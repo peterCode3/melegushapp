@@ -115,7 +115,6 @@ class MainDrawer extends StatelessWidget {
         selectedTileColor: colorScheme.primaryContainer,
         selectedColor: colorScheme.onPrimaryContainer,
         titleTextStyle: textTheme.labelLarge,
-        horizontalTitleGap: Spacing.medium,
         child: Column(
           children: [
             Expanded(
@@ -329,7 +328,7 @@ class _DrawerItemViewState extends State<DrawerItemView> {
         builder: (context, expanded, child) {
           return TweenAnimationBuilder(
             duration: Durations.medium2,
-            tween: Tween(begin: 0.0, end: expanded ? 1.0 : 0.0),
+            tween: Tween(end: expanded ? 1.0 : 0.0),
             builder: (context, value, child) {
               return Transform.rotate(angle: math.pi / 2 * value, child: child!);
             },
@@ -350,7 +349,7 @@ class _DrawerItemViewState extends State<DrawerItemView> {
             builder: (context, expanded, child) {
               return TweenAnimationBuilder(
                 duration: Durations.medium2,
-                tween: Tween(begin: 0.0, end: expanded ? 1.0 : 0.0),
+                tween: Tween(end: expanded ? 1.0 : 0.0),
                 builder: (context, value, child) {
                   return ClipPath(child: Align(heightFactor: value, alignment: Alignment.topCenter, child: child));
                 },
@@ -384,10 +383,11 @@ class DrawerSubItemView extends StatelessWidget {
       splashColor: colorScheme.primary.withValues(alpha: 0.1),
       hoverColor: colorScheme.primary.withValues(alpha: 0.1),
       focusColor: colorScheme.primary.withValues(alpha: 0.1),
+      iconColor: colorScheme.onSurfaceVariant,
       textColor: colorScheme.onSurfaceVariant,
       selectedTileColor: Colors.transparent,
       selectedColor: colorScheme.primary,
-      visualDensity: VisualDensity.compact,
+      minTileHeight: 48,
       shape: Shapes.small,
       onTap: () {
         MainDrawerHandler.of(context).closeDrawer();
