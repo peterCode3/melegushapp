@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:melegush/src/presentation/presentation.dart';
@@ -15,7 +14,13 @@ class AppRoutes {
   bool _userAuthorized;
 
   set userAuthorized(bool value) {
+    if (value == _userAuthorized) return;
     _userAuthorized = value;
+    if (value) {
+      _goRouter.go('/');
+    } else {
+      _goRouter.go('/auth');
+    }
   }
 
   bool _hasForceUpdate;

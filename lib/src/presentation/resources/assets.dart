@@ -39,6 +39,7 @@ abstract interface class MainNavIcons {
   static const String profile = '${_path}profile.svg';
   static const String shipment = '${_path}shipment.svg';
   static const String users = '${_path}users.svg';
+  static const String logout = '${_path}logout.svg';
 }
 
 abstract interface class LanguageIcons {

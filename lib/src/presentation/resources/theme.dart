@@ -90,6 +90,7 @@ class MelegushAppTheme {
       disabledColor: colorScheme.onSurface.withAlpha(100),
       canvasColor: colorScheme.surface,
       textTheme: _textTheme(colorScheme),
+      filledButtonTheme: FilledButtonThemeData(style: FilledButtonDefaultStyle(colorScheme)),
       elevatedButtonTheme: ElevatedButtonThemeData(style: ElevatedButtonDefaultStyle(colorScheme)),
       outlinedButtonTheme: OutlinedButtonThemeData(style: OutlinedButtonDefaultStyle(colorScheme)),
       textButtonTheme: TextButtonThemeData(style: TextButtonDefaultStyle(colorScheme)),

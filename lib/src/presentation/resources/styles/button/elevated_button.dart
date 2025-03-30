@@ -133,10 +133,10 @@ class ElevatedButtonNeutralStyle extends ButtonStyle with _ButtonExpandedForegro
   late final ColorScheme _colorScheme = _theme.colorScheme;
 
   @override
-  WidgetStateProperty<Color?>? get backgroundColor => _ElevatedButtonColor(_colorScheme.inverseSurface);
+  WidgetStateProperty<Color?>? get backgroundColor => _ElevatedButtonColor(_colorScheme.surfaceContainerHighest);
 
   @override
-  WidgetStateProperty<Color?>? get foregroundColor => _ElevatedButtonColor(_colorScheme.onInverseSurface);
+  WidgetStateProperty<Color?>? get foregroundColor => _ElevatedButtonColor(_colorScheme.onSurface);
 
   @override
   WidgetStateProperty<Color?>? get overlayColor => _ButtonOverlayColor(_colorScheme.onSurface);

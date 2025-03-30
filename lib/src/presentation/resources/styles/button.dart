@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../constraints.dart';
 
 part 'button/elevated_button.dart';
+part 'button/filled_button.dart';
 part 'button/outlined_button.dart';
 part 'button/text_button.dart';
 

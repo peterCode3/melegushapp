@@ -24,10 +24,6 @@ final class SessionExpiredException extends BaseException {
   const SessionExpiredException();
 }
 
-final class InvalidSessionException extends BaseException {
-  const InvalidSessionException();
-}
-
 final class ResponseDecryptionException extends BaseException {
   const ResponseDecryptionException(this.message);
 

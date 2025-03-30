@@ -15,6 +15,8 @@ import 'package:melegush/src/presentation/ui/main/main_route_shell.dart';
 import 'package:melegush/src/utils/utils.dart';
 import 'package:ui_components/ui_components.dart';
 
+import 'logout_modal.dart';
+
 class DrawerItem extends Equatable {
   const DrawerItem({required this.icon, required this.title, required this.path, this.items});
 
@@ -40,10 +42,20 @@ class DrawerSubItem extends Equatable {
 class MainDrawer extends StatelessWidget {
   const MainDrawer({super.key});
 
+  Future<void> _showLogoutModal(BuildContext context) async {
+    bool? result = await showDialog<bool>(context: context, builder: (context) => const LogoutModal());
+    if ((result ?? false) && context.mounted) {
+      context.read<UserProfileBloc>().add(const UserLoggedOut());
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    final ThemeData(:colorScheme, :textTheme) = context.theme;
     final mediaQueryPadding = context.mediaQueryPadding;
     final localizations = context.localizations;
+    final margin = AdaptiveLayout.marginOf(context);
+    final spacing = AdaptiveLayout.spacingOf(context);
 
     final drawerMenu = [
       DrawerItem(icon: MainNavIcons.dashboard, title: localizations.drawerItemDashboard, path: '/'),
@@ -95,27 +107,60 @@ class MainDrawer extends StatelessWidget {
     ];
 
     return Drawer(
-      child: CustomScrollView(
-        slivers: [
-          SliverGap(mediaQueryPadding.top + Spacing.normal),
-          const SliverSafeAreaDirectional(
-            top: false,
-            bottom: false,
-            minimum: EdgeInsets.symmetric(horizontal: Spacing.medium),
-            sliver: SliverToBoxAdapter(child: _ProfileCard()),
-          ),
-          const SliverGap(Spacing.normal),
-          SliverSafeAreaDirectional(
-            top: false,
-            bottom: false,
-            minimum: const EdgeInsets.symmetric(horizontal: Spacing.medium),
-            sliver: SliverList.builder(
-              itemCount: drawerMenu.length,
-              itemBuilder: (context, index) => DrawerItemView(item: drawerMenu[index]),
+      child: ListTileTheme.merge(
+        contentPadding: const EdgeInsetsDirectional.only(start: Spacing.normal, end: Spacing.small),
+        shape: Shapes.medium,
+        textColor: colorScheme.onSurface,
+        iconColor: colorScheme.onSurface,
+        selectedTileColor: colorScheme.primaryContainer,
+        selectedColor: colorScheme.onPrimaryContainer,
+        titleTextStyle: textTheme.labelLarge,
+        horizontalTitleGap: Spacing.medium,
+        child: Column(
+          children: [
+            Expanded(
+              child: CustomScrollView(
+                slivers: [
+                  SliverGap(mediaQueryPadding.top + spacing),
+                  SliverSafeArea(
+                    top: false,
+                    bottom: false,
+                    minimum: EdgeInsets.symmetric(horizontal: margin),
+                    sliver: const SliverToBoxAdapter(child: _ProfileCard()),
+                  ),
+                  SliverGap(spacing),
+                  SliverSafeArea(
+                    top: false,
+                    bottom: false,
+                    minimum: EdgeInsets.symmetric(horizontal: margin),
+                    sliver: SliverList.builder(
+                      itemCount: drawerMenu.length,
+                      itemBuilder: (context, index) => DrawerItemView(item: drawerMenu[index]),
+                    ),
+                  ),
+                ],
+              ),
             ),
-          ),
-          SliverGap(mediaQueryPadding.bottom + Spacing.normal),
-        ],
+            SafeArea(
+              top: false,
+              bottom: false,
+              minimum: EdgeInsets.symmetric(horizontal: margin),
+              child: const Divider(),
+            ),
+            SafeArea(
+              top: false,
+              bottom: false,
+              minimum: EdgeInsets.symmetric(horizontal: margin),
+              child: _DrawerItemTile(
+                onPressed: () => _showLogoutModal(context),
+                foregroundColor: colorScheme.error,
+                leading: const SvgIcon(MainNavIcons.logout),
+                title: const Text('Logout'),
+              ),
+            ),
+            Gap(mediaQueryPadding.bottom + spacing),
+          ],
+        ),
       ),
     );
   }
@@ -142,7 +187,16 @@ class _ProfileCard extends StatelessWidget {
               return const CommonShimmer(child: CircleAvatar(radius: 24));
             },
           ),
-          Expanded(child: Text(userData.fullName, style: textTheme.titleMedium)),
+          Expanded(
+            child: Column(
+              spacing: Spacing.xSmall,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(userData.fullName, style: textTheme.titleMedium),
+                Text(userData.username, style: textTheme.bodyMedium?.copyWith(color: colorScheme.onSurfaceVariant)),
+              ],
+            ),
+          ),
         ],
       );
     } else {
@@ -150,7 +204,16 @@ class _ProfileCard extends StatelessWidget {
         spacing: Spacing.medium,
         children: [
           const CommonShimmer(child: CircleAvatar(radius: 24)),
-          Expanded(child: TextShimmer(style: textTheme.titleMedium)),
+          Expanded(
+            child: Column(
+              spacing: Spacing.xSmall,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                TextShimmer(style: textTheme.titleMedium, width: 160),
+                TextShimmer(style: textTheme.bodyMedium, width: 120),
+              ],
+            ),
+          ),
         ],
       );
     }
@@ -159,6 +222,42 @@ class _ProfileCard extends StatelessWidget {
       elevation: 0,
       color: colorScheme.surfaceContainer,
       child: Padding(padding: const EdgeInsets.all(Spacing.medium), child: content),
+    );
+  }
+}
+
+class _DrawerItemTile extends StatelessWidget {
+  const _DrawerItemTile({
+    required this.onPressed,
+    required this.leading,
+    required this.title,
+    this.trailing,
+    this.selected = false,
+    this.foregroundColor,
+  });
+
+  final VoidCallback onPressed;
+  final Widget leading;
+  final Widget title;
+  final Widget? trailing;
+  final bool selected;
+  final Color? foregroundColor;
+
+  @override
+  Widget build(BuildContext context) {
+    final ThemeData(:colorScheme) = context.theme;
+
+    return ListTile(
+      onTap: onPressed,
+      splashColor: colorScheme.primary.withValues(alpha: 0.1),
+      hoverColor: colorScheme.primary.withValues(alpha: 0.1),
+      focusColor: colorScheme.primary.withValues(alpha: 0.1),
+      textColor: foregroundColor,
+      iconColor: foregroundColor,
+      selected: selected,
+      leading: leading,
+      title: title,
+      trailing: trailing,
     );
   }
 }
@@ -173,13 +272,12 @@ class DrawerItemView extends StatefulWidget {
 }
 
 class _DrawerItemViewState extends State<DrawerItemView> {
-  late ValueNotifier<bool> _selectedNotifier;
+  bool _selected = false;
   late ValueNotifier<bool> _expandedNotifier;
 
   @override
   void initState() {
     super.initState();
-    _selectedNotifier = ValueNotifier(false);
     _expandedNotifier = ValueNotifier(false);
   }
 
@@ -191,8 +289,8 @@ class _DrawerItemViewState extends State<DrawerItemView> {
       final uri = Uri.parse(fullPath);
       bool selected =
           uri.path == widget.item.path || uri.pathSegments.firstOrNull == widget.item.path.replaceFirst('/', '');
-      if (selected != _selectedNotifier.value) {
-        _selectedNotifier.value = selected;
+      if (selected != _selected) {
+        _selected = selected;
         if (selected && (widget.item.items?.isNotEmpty ?? false)) {
           _expandedNotifier.value = true;
         }
@@ -210,13 +308,23 @@ class _DrawerItemViewState extends State<DrawerItemView> {
 
   @override
   Widget build(BuildContext context) {
-    final ThemeData(:colorScheme, :textTheme) = context.theme;
-
     final effectiveSubItems = widget.item.items ?? [];
-    Widget? trailing;
 
-    if (effectiveSubItems.isNotEmpty) {
-      trailing = ValueListenableBuilder(
+    if (effectiveSubItems.isEmpty) {
+      return _DrawerItemTile(
+        onPressed: _handleTap,
+        selected: _selected,
+        leading: SvgIcon(widget.item.icon),
+        title: Text(widget.item.title),
+      );
+    }
+
+    final headerTile = _DrawerItemTile(
+      onPressed: _handleTap,
+      selected: _selected,
+      leading: SvgIcon(widget.item.icon),
+      title: Text(widget.item.title),
+      trailing: ValueListenableBuilder(
         valueListenable: _expandedNotifier,
         builder: (context, expanded, child) {
           return TweenAnimationBuilder(
@@ -228,40 +336,13 @@ class _DrawerItemViewState extends State<DrawerItemView> {
             child: child,
           );
         },
-        child: const Icon(Icons.chevron_right),
-      );
-    }
-
-    final headerTile = ValueListenableBuilder(
-      valueListenable: _selectedNotifier,
-      builder: (context, selected, child) {
-        return ListTile(
-          onTap: _handleTap,
-          contentPadding: const EdgeInsetsDirectional.only(start: Spacing.medium, end: Spacing.small),
-          splashColor: colorScheme.primary.withValues(alpha: 0.1),
-          hoverColor: colorScheme.primary.withValues(alpha: 0.1),
-          focusColor: colorScheme.primary.withValues(alpha: 0.1),
-          titleTextStyle: textTheme.labelLarge,
-          shape: Shapes.medium,
-          selected: selected,
-          iconColor: colorScheme.onSurface,
-          selectedTileColor: colorScheme.primaryContainer,
-          horizontalTitleGap: Spacing.medium,
-          selectedColor: colorScheme.onPrimaryContainer,
-          minVerticalPadding: 0,
-          visualDensity: VisualDensity.comfortable,
-          leading: SvgIcon(widget.item.icon),
-          title: Text(widget.item.title),
-          trailing: trailing,
-        );
-      },
+        child: const Icon(Icons.chevron_right_rounded),
+      ),
     );
 
-    Widget child;
-    if (effectiveSubItems.isEmpty) {
-      child = headerTile;
-    } else {
-      child = Column(
+    return Material(
+      type: MaterialType.transparency,
+      child: Column(
         children: [
           headerTile,
           ValueListenableBuilder(
@@ -276,26 +357,15 @@ class _DrawerItemViewState extends State<DrawerItemView> {
                 child: child,
               );
             },
-            child: ListTileTheme.merge(
-              titleTextStyle: textTheme.labelLarge,
-              textColor: colorScheme.onSurfaceVariant,
-              selectedTileColor: Colors.transparent,
-              selectedColor: colorScheme.primary,
-              visualDensity: VisualDensity.compact,
-              shape: Shapes.small,
-              contentPadding: const EdgeInsetsDirectional.only(start: Spacing.large, end: Spacing.small),
-              child: Column(
-                children: List.generate(effectiveSubItems.length, (index) {
-                  return DrawerSubItemView(subItem: effectiveSubItems[index]);
-                }),
-              ),
+            child: Column(
+              children: List.generate(effectiveSubItems.length, (index) {
+                return DrawerSubItemView(subItem: effectiveSubItems[index]);
+              }),
             ),
           ),
         ],
-      );
-    }
-
-    return Material(type: MaterialType.transparency, child: child);
+      ),
+    );
   }
 }
 
@@ -311,20 +381,27 @@ class DrawerSubItemView extends StatelessWidget {
     bool selected = fullPath != null && Uri.parse(fullPath).path == subItem.path;
 
     return ListTile(
+      splashColor: colorScheme.primary.withValues(alpha: 0.1),
+      hoverColor: colorScheme.primary.withValues(alpha: 0.1),
+      focusColor: colorScheme.primary.withValues(alpha: 0.1),
+      textColor: colorScheme.onSurfaceVariant,
+      selectedTileColor: Colors.transparent,
+      selectedColor: colorScheme.primary,
+      visualDensity: VisualDensity.compact,
+      shape: Shapes.small,
       onTap: () {
         MainDrawerHandler.of(context).closeDrawer();
         context.go(subItem.path);
       },
-      splashColor: colorScheme.primary.withValues(alpha: 0.1),
-      hoverColor: colorScheme.primary.withValues(alpha: 0.1),
-      focusColor: colorScheme.primary.withValues(alpha: 0.1),
       selected: selected,
       leading: SizedBox.square(
         dimension: 24,
         child: Center(
-          child: CircleAvatar(
-            radius: selected ? 4 : 2,
-            backgroundColor: selected ? colorScheme.primary : colorScheme.onSurfaceVariant,
+          child: Builder(
+            builder: (context) {
+              final foregroundColor = IconTheme.of(context).color;
+              return CircleAvatar(radius: selected ? 4 : 2, backgroundColor: foregroundColor);
+            },
           ),
         ),
       ),

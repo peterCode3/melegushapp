@@ -86,8 +86,6 @@ class AppBlocObserver extends BlocObserver {
         showErrorMessage(context: overlayContext, content: localizations.timeoutErrorMessage);
         break;
       case SessionExpiredException():
-        break;
-      case InvalidSessionException():
         context?.read<UserProfileBloc>().add(const UserLoggedOut());
         break;
       case ResponseDecryptionException():

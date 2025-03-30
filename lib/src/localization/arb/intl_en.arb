@@ -43,5 +43,9 @@
   "drawerSubItemShipmentTypes": "Shipment Types",
   "drawerSubItemShipmentCompanies": "Shipment Companies",
   "drawerSubItemVehicleTaskTypes": "Vehicle Task Types",
-  "drawerSubItemMyInvoices": "My Invoices"
+  "drawerSubItemMyInvoices": "My Invoices",
+  "logoutModalTitle": "Attention",
+  "logoutDescription": "Are you sure you want to log out?",
+  "logoutButtonLabel": "Logout",
+  "cancelButtonLabel": "Cancel"
 }

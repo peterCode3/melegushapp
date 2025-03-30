@@ -4,7 +4,6 @@ import 'dart:developer' as developer;
 import 'dart:io' as io;
 
 import 'package:dio/dio.dart';
-import 'package:melegush/src/core/core.dart';
 
 import '../local_storage_service.dart';
 
@@ -74,35 +73,6 @@ class ApiInterceptor extends QueuedInterceptorsWrapper {
       _printError(err.response?.data, 'Data');
     }
 
-    if (err.response?.statusCode == 401) {
-      final sessionToken = localStorageService.accessToken;
-      final requestToken = err.requestOptions.headers[io.HttpHeaders.authorizationHeader]?.toString().split(' ').last;
-      if (sessionToken == requestToken) {
-        try {
-          localStorageService.accessToken = await _refreshToken();
-        } on DioException catch (error) {
-          if (error.response?.statusCode case 401 || 409 || 404) {
-            return super.onError(err.copyWith(error: const InvalidSessionException()), handler);
-          }
-        }
-      }
-    }
-
     super.onError(err, handler);
-  }
-
-  Future<String> _refreshToken() async {
-    final headers = {
-      io.HttpHeaders.authorizationHeader: 'Bearer ${localStorageService.accessToken}',
-      io.HttpHeaders.acceptLanguageHeader: localStorageService.languageCode ?? 'en',
-      io.HttpHeaders.contentTypeHeader: Headers.jsonContentType,
-      io.HttpHeaders.acceptHeader: Headers.jsonContentType,
-    };
-    final response = await dioClient.put<Map<String, dynamic>>(
-      '/auth/refresh-sessions',
-      options: Options(headers: headers),
-    );
-    dynamic responseData = response.data;
-    return responseData['data']['sessionToken'].toString();
   }
 }

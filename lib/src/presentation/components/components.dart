@@ -9,6 +9,7 @@ export 'image.dart';
 export 'input_field.dart';
 export 'load_more_listener.dart';
 export 'loading_indicator.dart';
+export 'modals/alert_dialog.dart';
 export 'modals/permission_alert_sheet.dart';
 export 'shimmer.dart';
 export 'text_span.dart';

@@ -21,22 +21,15 @@ abstract mixin class RequestHandler {
     T? result;
     try {
       loadingHandler?.call(true);
-      // Retry when token expired and refresh token called
-      result = await retry(
-        request,
-        delayFactor: Durations.short2,
-        maxAttempts: 3,
-        retryIf: (exception) => exception is SessionExpiredException || exception is NetworkConnectionException,
-        maxDelay: Durations.medium2,
-      );
+      result = await request();
     } catch (error, stackTrace) {
       if (throwOnError) {
-        if (error is InvalidSessionException) handleError(error, null);
+        if (error is SessionExpiredException) handleError(error, null);
         rethrow;
       }
 
       if (errorHandler != null) {
-        if (error is InvalidSessionException) handleError(error, null);
+        if (error is SessionExpiredException) handleError(error, null);
         errorHandler.call(error, stackTrace);
       } else {
         handleError(error, stackTrace);

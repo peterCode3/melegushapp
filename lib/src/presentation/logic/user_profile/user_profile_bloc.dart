@@ -62,10 +62,7 @@ final class UserProfileBloc extends BaseBloc<UserProfileEvent, UserProfileState>
   FutureOr<void> _onUserLoggedOut(UserLoggedOut event, Emitter<UserProfileState> emit) async {
     HydratedBloc.storage.clear();
     await processRequest<void>(_userRepository.userUnauthorized);
-
     emit(const UserProfileState(isUserAuthorized: false));
-
-    add(const FetchUserProfile());
   }
 
   @override

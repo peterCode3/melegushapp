@@ -74,6 +74,13 @@ class _AuthViewState extends State<_AuthView> {
     super.dispose();
   }
 
+  void _onLogin() {
+    _usernameFocusNode.unfocus();
+    _passwordFocusNode.unfocus();
+
+    context.read<LoginCubit>().onLogin();
+  }
+
   @override
   Widget build(BuildContext context) {
     final ThemeData(:colorScheme, :textTheme) = context.theme;
@@ -164,8 +171,8 @@ class _AuthViewState extends State<_AuthView> {
                       selector: (state) => state.isValid,
                       builder: (context, isValid) {
                         return ElevatedButton(
-                          style: ElevatedButtonNeutralStyle(context),
-                          onPressed: !isValid ? null : () => context.read<LoginCubit>().onLogin(),
+                          style: ElevatedButtonPrimaryStyle(context),
+                          onPressed: !isValid ? null : _onLogin,
                           child: const Text('Login'),
                         );
                       },
