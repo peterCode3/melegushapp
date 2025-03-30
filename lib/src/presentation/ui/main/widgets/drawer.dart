@@ -3,10 +3,15 @@ import 'dart:math' as math;
 import 'package:adaptive_layout/adaptive_layout.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
+import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/localization/localization.dart';
+import 'package:melegush/src/presentation/components/components.dart';
+import 'package:melegush/src/presentation/logic/user_profile.dart';
 import 'package:melegush/src/presentation/resources/assets.dart';
+import 'package:melegush/src/presentation/ui/main/main_route_shell.dart';
 import 'package:melegush/src/utils/utils.dart';
 import 'package:ui_components/ui_components.dart';
 
@@ -93,14 +98,20 @@ class MainDrawer extends StatelessWidget {
       child: CustomScrollView(
         slivers: [
           SliverGap(mediaQueryPadding.top + Spacing.normal),
+          const SliverSafeAreaDirectional(
+            top: false,
+            bottom: false,
+            minimum: EdgeInsets.symmetric(horizontal: Spacing.medium),
+            sliver: SliverToBoxAdapter(child: _ProfileCard()),
+          ),
+          const SliverGap(Spacing.normal),
           SliverSafeAreaDirectional(
             top: false,
             bottom: false,
-            minimum: const EdgeInsets.symmetric(horizontal: Spacing.small),
-            sliver: SliverList.separated(
+            minimum: const EdgeInsets.symmetric(horizontal: Spacing.medium),
+            sliver: SliverList.builder(
               itemCount: drawerMenu.length,
-              separatorBuilder: (context, index) => const Gap(Spacing.small),
-              itemBuilder: (context, index) => _DrawerItemView(item: drawerMenu[index]),
+              itemBuilder: (context, index) => DrawerItemView(item: drawerMenu[index]),
             ),
           ),
           SliverGap(mediaQueryPadding.bottom + Spacing.normal),
@@ -110,16 +121,58 @@ class MainDrawer extends StatelessWidget {
   }
 }
 
-class _DrawerItemView extends StatefulWidget {
-  const _DrawerItemView({required this.item});
+class _ProfileCard extends StatelessWidget {
+  const _ProfileCard();
+
+  @override
+  Widget build(BuildContext context) {
+    final ThemeData(:colorScheme, :textTheme) = context.theme;
+
+    UserData? userData = context.select<UserProfileBloc, UserData?>((bloc) => bloc.state.data);
+
+    Widget content;
+    if (userData != null) {
+      content = Row(
+        spacing: Spacing.medium,
+        children: [
+          NetworkImageBuilder.circle(
+            imageUrl: userData.avatar?.file,
+            size: 48,
+            placeholderBuilder: (context) {
+              return const CommonShimmer(child: CircleAvatar(radius: 24));
+            },
+          ),
+          Expanded(child: Text(userData.fullName, style: textTheme.titleMedium)),
+        ],
+      );
+    } else {
+      content = Row(
+        spacing: Spacing.medium,
+        children: [
+          const CommonShimmer(child: CircleAvatar(radius: 24)),
+          Expanded(child: TextShimmer(style: textTheme.titleMedium)),
+        ],
+      );
+    }
+
+    return Card(
+      elevation: 0,
+      color: colorScheme.surfaceContainer,
+      child: Padding(padding: const EdgeInsets.all(Spacing.medium), child: content),
+    );
+  }
+}
+
+class DrawerItemView extends StatefulWidget {
+  const DrawerItemView({super.key, required this.item});
 
   final DrawerItem item;
 
   @override
-  State<_DrawerItemView> createState() => _DrawerItemViewState();
+  State<DrawerItemView> createState() => _DrawerItemViewState();
 }
 
-class _DrawerItemViewState extends State<_DrawerItemView> {
+class _DrawerItemViewState extends State<DrawerItemView> {
   late ValueNotifier<bool> _selectedNotifier;
   late ValueNotifier<bool> _expandedNotifier;
 
@@ -149,6 +202,7 @@ class _DrawerItemViewState extends State<_DrawerItemView> {
 
   void _handleTap() {
     if (widget.item.items?.isEmpty ?? true) {
+      MainDrawerHandler.of(context).closeDrawer();
       context.go(widget.item.path);
     }
     _expandedNotifier.value = !_expandedNotifier.value;
@@ -190,11 +244,12 @@ class _DrawerItemViewState extends State<_DrawerItemView> {
           titleTextStyle: textTheme.labelLarge,
           shape: Shapes.medium,
           selected: selected,
-          tileColor: colorScheme.surfaceContainerLow,
           iconColor: colorScheme.onSurface,
           selectedTileColor: colorScheme.primaryContainer,
           horizontalTitleGap: Spacing.medium,
           selectedColor: colorScheme.onPrimaryContainer,
+          minVerticalPadding: 0,
+          visualDensity: VisualDensity.comfortable,
           leading: SvgIcon(widget.item.icon),
           title: Text(widget.item.title),
           trailing: trailing,
@@ -226,12 +281,12 @@ class _DrawerItemViewState extends State<_DrawerItemView> {
               textColor: colorScheme.onSurfaceVariant,
               selectedTileColor: Colors.transparent,
               selectedColor: colorScheme.primary,
-              horizontalTitleGap: Spacing.small,
               visualDensity: VisualDensity.compact,
               shape: Shapes.small,
+              contentPadding: const EdgeInsetsDirectional.only(start: Spacing.large, end: Spacing.small),
               child: Column(
                 children: List.generate(effectiveSubItems.length, (index) {
-                  return _DrawerSubItemView(subItem: effectiveSubItems[index]);
+                  return DrawerSubItemView(subItem: effectiveSubItems[index]);
                 }),
               ),
             ),
@@ -244,8 +299,8 @@ class _DrawerItemViewState extends State<_DrawerItemView> {
   }
 }
 
-class _DrawerSubItemView extends StatelessWidget {
-  const _DrawerSubItemView({required this.subItem});
+class DrawerSubItemView extends StatelessWidget {
+  const DrawerSubItemView({super.key, required this.subItem});
 
   final DrawerSubItem subItem;
 
@@ -256,7 +311,10 @@ class _DrawerSubItemView extends StatelessWidget {
     bool selected = fullPath != null && Uri.parse(fullPath).path == subItem.path;
 
     return ListTile(
-      onTap: () => context.go(subItem.path),
+      onTap: () {
+        MainDrawerHandler.of(context).closeDrawer();
+        context.go(subItem.path);
+      },
       splashColor: colorScheme.primary.withValues(alpha: 0.1),
       hoverColor: colorScheme.primary.withValues(alpha: 0.1),
       focusColor: colorScheme.primary.withValues(alpha: 0.1),

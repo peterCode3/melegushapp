@@ -26,6 +26,11 @@ final class UserRepository extends BaseRepository {
 
   Stream<UserData?> get userStream => _userStreamController.stream;
 
+  void _updateUserData(UserData? userData) {
+    _localStorageService.userData = userData;
+    _userStreamController.add(userData);
+  }
+
   String generateRandomId() {
     final random = Random();
     return DateTime.now().millisecondsSinceEpoch.toString() + random.nextInt(10000).toString();
@@ -46,7 +51,9 @@ final class UserRepository extends BaseRepository {
 
   Future<UserData> getProfile() async {
     try {
-      return const UserData(id: 1, username: '');
+      final responseData = await _apiService.getUserProfile();
+      _updateUserData(responseData);
+      return responseData;
     } catch (error, stackTrace) {
       throw transformError(error, stackTrace);
     }

@@ -8,6 +8,7 @@ targets:
         options:
           explicit_to_json: true
           include_if_null: false
+          field_rename: snake
       injectable_generator:injectable_builder:
         generate_for:
           - "**/**_dependency.dart"

@@ -3,6 +3,7 @@ import 'dart:convert';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
+import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/utils/log.dart';
 
 import 'network/request/auth.dart';
@@ -42,7 +43,7 @@ class ApiService {
   //region ---------------------------------------- Auth ----------------------------------------
 
   Future<AuthSuccessResponse> userLogin(LoginRequest request) async {
-    final response = await _dioClient.post<dynamic>('/user/login/', data: request.toJson());
+    final response = await _dioClient.post<dynamic>('/v1/user/login/', data: request.toJson());
     return _parseResponseData(
       response,
       (responseData) => AuthSuccessResponse.fromJson(responseData as Map<String, dynamic>),
@@ -50,4 +51,17 @@ class ApiService {
   }
 
   //endregion ---------------------------------------- Auth ----------------------------------------
+
+  Future<UserData> getUserProfile() async {
+    final response = await _dioClient.get<dynamic>('/v1/user/account/');
+    return _parseResponseData(
+      response,
+      (responseData) => UserData.fromJson(responseData['user'] as Map<String, dynamic>),
+    );
+  }
+
+  Future<DashboardData> getDashboardData() async {
+    final response = await _dioClient.get<dynamic>('/v1/logistic/dashboard/');
+    return _parseResponseData(response, (responseData) => DashboardData.fromJson(responseData as Map<String, dynamic>));
+  }
 }

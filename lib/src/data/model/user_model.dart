@@ -3,7 +3,7 @@ import 'package:melegush/src/core/core.dart';
 
 part 'user_model.g.dart';
 
-@JsonSerializable(fieldRename: FieldRename.snake)
+@JsonSerializable()
 final class UserData extends BaseEntity {
   const UserData({
     required super.id,
@@ -17,6 +17,7 @@ final class UserData extends BaseEntity {
     this.isActive = true,
     this.isSuperuser = false,
     this.permissions = const [],
+    this.avatar,
   });
 
   factory UserData.fromJson(Map<String, dynamic> json) => _$UserDataFromJson(json);
@@ -31,6 +32,7 @@ final class UserData extends BaseEntity {
   final bool isActive;
   final bool isSuperuser;
   final List<String> permissions;
+  final UserAvatar? avatar;
 
   @override
   List<Object?> get props => [
@@ -44,6 +46,7 @@ final class UserData extends BaseEntity {
     isActive,
     isSuperuser,
     permissions,
+    avatar,
   ];
 
   Map<String, dynamic> toJson() => _$UserDataToJson(this);
@@ -59,6 +62,7 @@ final class UserData extends BaseEntity {
     bool? isActive,
     bool? isSuperuser,
     List<String>? permissions,
+    UserAvatar? avatar,
   }) {
     return UserData(
       id: id,
@@ -72,6 +76,23 @@ final class UserData extends BaseEntity {
       isActive: isActive ?? this.isActive,
       isSuperuser: isSuperuser ?? this.isSuperuser,
       permissions: permissions ?? this.permissions,
+      avatar: avatar ?? this.avatar,
     );
   }
+}
+
+@JsonSerializable()
+final class UserAvatar extends BaseEntity {
+  const UserAvatar({required super.id, required this.file, required this.name, required this.thumb});
+
+  factory UserAvatar.fromJson(Map<String, dynamic> json) => _$UserAvatarFromJson(json);
+
+  final String file;
+  final String name;
+  final String thumb;
+
+  @override
+  List<Object?> get props => [id, file, name, thumb];
+
+  Map<String, dynamic> toJson() => _$UserAvatarToJson(this);
 }

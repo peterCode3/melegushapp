@@ -56,7 +56,7 @@ class MelegushAppState extends State<MelegushApp> {
       child: MaterialApp.router(
         debugShowCheckedModeBanner: false,
         restorationScopeId: 'melegush_app',
-        themeMode: ThemeMode.system,
+        themeMode: ThemeMode.light,
         theme: themes.lightTheme,
         darkTheme: themes.darkTheme,
         locale: Locale(language.languageCode),

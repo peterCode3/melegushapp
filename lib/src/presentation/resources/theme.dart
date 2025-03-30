@@ -130,7 +130,7 @@ class MelegushAppTheme {
   }
 
   CardThemeData _cardThemeData(ColorScheme colorScheme) {
-    return CardThemeData(elevation: 8, margin: EdgeInsets.zero, color: colorScheme.surfaceContainer);
+    return CardThemeData(elevation: 0, margin: EdgeInsets.zero, color: colorScheme.surfaceContainer);
   }
 
   AppBarTheme _appBarTheme(ColorScheme colorScheme) {
@@ -143,7 +143,7 @@ class MelegushAppTheme {
         statusBarIconBrightness: ThemeData.estimateBrightnessForColor(colorScheme.onSurface),
         statusBarBrightness: ThemeData.estimateBrightnessForColor(colorScheme.surfaceContainer),
       ),
-      backgroundColor: colorScheme.surfaceContainerLowest,
+      backgroundColor: Colors.transparent,
       foregroundColor: colorScheme.onSurface,
     );
   }

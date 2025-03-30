@@ -1,5 +1,5 @@
 {
   "env_base_url": "https://melegush.insightful-ideas.com",
-  "env_api_base_url": "https://apishipping.insightful-ideas.com/api/v1",
+  "env_api_base_url": "https://apishipping.insightful-ideas.com/api",
   "env_socket_url": "wss://melegush.insightful-ideas.com:5001/ws"
 }
