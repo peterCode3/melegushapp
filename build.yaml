@@ -1,0 +1,13 @@
+targets:
+  $default:
+    builders:
+      json_serializable:
+        generate_for:
+          - "**/services/**.dart"
+          - "**/model/**.dart"
+        options:
+          explicit_to_json: true
+          include_if_null: false
+      injectable_generator:injectable_builder:
+        generate_for:
+          - "**/**_dependency.dart"

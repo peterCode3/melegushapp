@@ -1,0 +1,190 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:melegush/src/presentation/presentation.dart';
+
+class AppRoutes {
+  AppRoutes({required this.navigatorKey, bool userAuthorized = false})
+    : _userAuthorized = userAuthorized,
+      _hasForceUpdate = false,
+      _isUnderMaintenance = false;
+
+  final GlobalKey<NavigatorState> navigatorKey;
+  bool _userAuthorized;
+
+  set userAuthorized(bool value) {
+    _userAuthorized = value;
+  }
+
+  bool _hasForceUpdate;
+
+  set hasForceUpdate(bool value) {
+    _hasForceUpdate = value;
+  }
+
+  bool _isUnderMaintenance;
+
+  set isUnderMaintenance(bool value) {
+    _isUnderMaintenance = value;
+  }
+
+  RouterConfig<Object> get routerConfig => _goRouter;
+
+  FutureOr<String?> _checkAuthRedirect(BuildContext context, GoRouterState state) {
+    if (_userAuthorized) return '/';
+    return null;
+  }
+
+  String? _checkUserAuthorized(BuildContext context, GoRouterState state) {
+    if (_userAuthorized) return null;
+    return '/auth';
+  }
+
+  late final GoRouter _goRouter = GoRouter(
+    navigatorKey: navigatorKey,
+    debugLogDiagnostics: true,
+    redirect: (context, state) {
+      if (_hasForceUpdate) return '/force-update';
+      if (_isUnderMaintenance) return '/maintenance';
+      return null;
+    },
+    routes: [
+      GoRoute(
+        path: '/auth',
+        redirect: _checkAuthRedirect,
+        builder: (context, state) {
+          return const AuthScreen();
+        },
+      ),
+      ShellRoute(
+        routes: [
+          GoRoute(
+            path: '/',
+            redirect: _checkUserAuthorized,
+            builder: (context, state) {
+              return const DashboardScreen();
+            },
+            routes: [
+              // logistic routes
+              GoRoute(
+                path: 'logistic/vehicle',
+                builder: (context, state) {
+                  return const LogisticVehiclesScreen();
+                },
+              ),
+              GoRoute(
+                path: 'logistic/destination',
+                builder: (context, state) {
+                  return const LogisticDestinationsScreen();
+                },
+              ),
+              GoRoute(
+                path: 'logistic/delivery-status',
+                builder: (context, state) {
+                  return const LogisticDeliveryStatusesScreen();
+                },
+              ),
+              GoRoute(
+                path: 'logistic/vehicle-photo-category',
+                builder: (context, state) {
+                  return const LogisticPhotoCategoriesScreen();
+                },
+              ),
+              GoRoute(
+                path: 'logistic/invoice',
+                builder: (context, state) {
+                  return const LogisticInvoicesScreen();
+                },
+              ),
+              GoRoute(
+                path: 'logistic/vehicle-task',
+                builder: (context, state) {
+                  return const LogisticVehicleTasksScreen();
+                },
+              ),
+              GoRoute(
+                path: 'logistic/my-vehicle-task',
+                builder: (context, state) {
+                  return const LogisticMyVehicleTasksScreen();
+                },
+              ),
+              GoRoute(
+                path: 'logistic/pricing',
+                builder: (context, state) {
+                  return const LogisticCustomerInvoiceScreen();
+                },
+              ),
+
+              // shipment routes
+              GoRoute(
+                path: 'shipment/shipment',
+                builder: (context, state) {
+                  return const ShipmentsScreen();
+                },
+              ),
+              GoRoute(
+                path: 'shipment/shipment-type',
+                builder: (context, state) {
+                  return const ShipmentTypesScreen();
+                },
+              ),
+              GoRoute(
+                path: 'shipment/shipment-company',
+                builder: (context, state) {
+                  return const ShipmentCompaniesScreen();
+                },
+              ),
+              GoRoute(
+                path: 'shipment/vehicle-task-type',
+                builder: (context, state) {
+                  return const ShipmentVehicleTaskTypesScreen();
+                },
+              ),
+
+              // finance routes
+              GoRoute(
+                path: 'finance/customer-invoice',
+                builder: (context, state) {
+                  return const FinanceCustomerInvoiceScreen();
+                },
+              ),
+              GoRoute(
+                path: 'finance/my-invoice',
+                builder: (context, state) {
+                  return const FinanceMyInvoiceScreen();
+                },
+              ),
+
+              // user routes
+              GoRoute(
+                path: 'user/user',
+                builder: (context, state) {
+                  return const UsersScreen();
+                },
+              ),
+              GoRoute(
+                path: 'user/group',
+                builder: (context, state) {
+                  return const GroupsScreen();
+                },
+              ),
+
+              // profile routes
+              GoRoute(
+                path: 'profile',
+                builder: (context, state) {
+                  return const ProfileScreen();
+                },
+              ),
+            ],
+          ),
+        ],
+        builder: (context, state, child) {
+          return MainRouteShell(child: child);
+        },
+      ),
+    ],
+  );
+}

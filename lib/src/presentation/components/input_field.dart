@@ -1,0 +1,76 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:melegush/src/presentation/resources/assets.dart';
+import 'package:ui_components/ui_components.dart';
+
+class PasswordTextField extends StatefulWidget {
+  const PasswordTextField({
+    super.key,
+    required this.controller,
+    this.focusNode,
+    this.autofocus = false,
+    this.validator,
+    this.autofillHints,
+    this.textInputAction,
+    this.hintText,
+    this.labelText,
+    this.errorText,
+    this.onChanged,
+    this.onFieldSubmitted,
+  });
+
+  final TextEditingController controller;
+  final FocusNode? focusNode;
+  final bool autofocus;
+  final FormFieldValidator<String>? validator;
+  final Iterable<String>? autofillHints;
+  final TextInputAction? textInputAction;
+  final String? hintText;
+  final String? labelText;
+  final String? errorText;
+  final ValueChanged<String>? onChanged;
+  final ValueChanged<String>? onFieldSubmitted;
+
+  @override
+  State<PasswordTextField> createState() => _PasswordTextFieldState();
+}
+
+class _PasswordTextFieldState extends State<PasswordTextField> {
+  bool _isPasswordVisible = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return TextFormField(
+      controller: widget.controller,
+      focusNode: widget.focusNode,
+      autofocus: widget.autofocus,
+      obscureText: !_isPasswordVisible,
+      obscuringCharacter: '●',
+      autovalidateMode: AutovalidateMode.onUserInteraction,
+      autofillHints: widget.autofillHints,
+      validator: widget.validator,
+      onTapOutside: (event) => FocusScope.of(context).unfocus(),
+      textInputAction: widget.textInputAction,
+      keyboardType: TextInputType.emailAddress,
+      onChanged: widget.onChanged,
+      onFieldSubmitted: widget.onFieldSubmitted,
+      inputFormatters: [
+        FilteringTextInputFormatter.allow(RegExp(r'[A-Za-z0-9!@#$%^&*_,.?’:;"]')),
+        LengthLimitingTextInputFormatter(56),
+      ],
+      decoration: InputDecoration(
+        labelText: widget.labelText,
+        hintText: widget.hintText,
+        errorText: widget.errorText,
+        suffixIcon: IconButton(
+          onPressed: () {
+            setState(() {
+              _isPasswordVisible = !_isPasswordVisible;
+            });
+          },
+          icon: SvgIcon(_isPasswordVisible ? SvgIcons.eye : SvgIcons.eyeSlash),
+        ),
+      ),
+    );
+  }
+}

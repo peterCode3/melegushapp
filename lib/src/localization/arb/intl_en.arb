@@ -1,0 +1,47 @@
+{
+  "@@locale": "en",
+  "appName": "Melegush",
+  "internetErrorMessage": "Looks like you are not connected to internet right now. Please check your internet connection and try again.",
+  "serverErrorMessage": "We are experiencing some server issues, we apologises for inconvenience. Please try again after few minutes.",
+  "unknownErrorMessage": "It seems we have faced an error. Don't worry we will fix it as soon as possible. We'll see you in a moment.",
+  "timeoutErrorMessage": "Request timeout! Please try again.",
+  "permissionDeniedModalTitle": "Permission Denied",
+  "permissionPermanentlyDeniedModalTitle": "Permission Permanently Denied",
+  "permissionDeniedDescription": "You have denied the {permissionName} permission. Please go to device settings to enable {permissionName} permissions.",
+  "@permissionDeniedDescription": {
+    "placeholders": {
+      "permissionName": {
+        "type": "String"
+      }
+    }
+  },
+  "permissionPermanentlyDeniedDescription": "It looks like {permissionName} access has been permanently disabled. Please go to your device settings to manually enable {permissionName} permissions.",
+  "@permissionPermanentlyDeniedDescription": {
+    "placeholders": {
+      "permissionName": {
+        "type": "String"
+      }
+    }
+  },
+  "drawerItemDashboard": "Dashboard",
+  "drawerItemLogistics": "Logistics",
+  "drawerItemShipments": "Shipments",
+  "drawerItemFinance": "Finance",
+  "drawerItemUsers": "Users",
+  "drawerItemMyProfile": "My Profile",
+  "drawerSubItemUsers": "Users",
+  "drawerSubItemGroups": "Groups",
+  "drawerSubItemVehicles": "Vehicles",
+  "drawerSubItemDestinations": "Destinations",
+  "drawerSubItemDeliveryStatues": "Delivery Statues",
+  "drawerSubItemPhotoCategories": "Photo Categories",
+  "drawerSubItemInvoices": "Invoices",
+  "drawerSubItemTasks": "Tasks",
+  "drawerSubItemMyTasks": "My Tasks",
+  "drawerSubItemCustomerInvoices": "Customer Invoices",
+  "drawerSubItemShipments": "Shipments",
+  "drawerSubItemShipmentTypes": "Shipment Types",
+  "drawerSubItemShipmentCompanies": "Shipment Companies",
+  "drawerSubItemVehicleTaskTypes": "Vehicle Task Types",
+  "drawerSubItemMyInvoices": "My Invoices"
+}

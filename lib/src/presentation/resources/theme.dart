@@ -1,0 +1,281 @@
+import 'package:adaptive_layout/adaptive_layout.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:melegush/src/presentation/resources/resources.dart';
+
+class MelegushAppTheme {
+  MelegushAppTheme(this.context);
+
+  final BuildContext context;
+
+  static const String defaultFontFamily = 'PublicSans';
+
+  static StatusColor get _statusColor {
+    return const StatusColor(
+      pending: Color(0xFFF5AF19),
+      inProgress: Color(0xFFFF6B00),
+      success: Color(0xFF00AA73),
+      warning: Color(0xFF32ADE6),
+    );
+  }
+
+  ThemeData get lightTheme {
+    final mediaQuerySize = MediaQuery.sizeOf(context);
+    final mediaQueryPadding = MediaQuery.paddingOf(context);
+
+    final colorScheme = const ColorScheme(
+      brightness: Brightness.light,
+      primary: Color(0xFF0064FF),
+      onPrimary: Color(0xFFFFFFFF),
+      primaryContainer: Color(0xFFD4E4FC),
+      onPrimaryContainer: Color(0xFF0064FF),
+      secondary: Color(0xFF00B8D9),
+      onSecondary: Color(0xFFFFFFFF),
+      error: Color(0xFFEC3E33),
+      onError: Color(0xFFFFFFFF),
+      surface: Color(0xFFF9FAFB),
+      onSurface: Color(0xFF212B36),
+      surfaceContainerLowest: Color(0xFFFFFFFF),
+      surfaceContainerLow: Color(0xFFF4F6F8),
+      surfaceContainer: Color(0xFFEDEFF2),
+      surfaceContainerHigh: Color(0xFFE9ECEE),
+      surfaceContainerHighest: Color(0xFFE3E7EA),
+      onSurfaceVariant: Color(0xFF637381),
+      outline: Color(0xFFDFE4E8),
+      outlineVariant: Color(0xFFCFCFD0),
+      surfaceTint: Colors.transparent,
+    );
+
+    return _getTheme(colorScheme, mediaQuerySize, mediaQueryPadding);
+  }
+
+  ThemeData get darkTheme {
+    final mediaQuerySize = MediaQuery.sizeOf(context);
+    final mediaQueryPadding = MediaQuery.paddingOf(context);
+
+    final colorScheme = const ColorScheme(
+      brightness: Brightness.dark,
+      primary: Color(0xFF0064FF),
+      onPrimary: Color(0xFFFFFFFF),
+      primaryContainer: Color(0xFF132845),
+      onPrimaryContainer: Color(0xFFBDD7FF),
+      secondary: Color(0xFF00B8D9),
+      onSecondary: Color(0xFFFFFFFF),
+      error: Color(0xFFEC3E33),
+      onError: Color(0xFFFFFFFF),
+      surface: Color(0xFF171C23),
+      onSurface: Color(0xFFFFFFFF),
+      surfaceContainerLowest: Color(0xFF000000),
+      surfaceContainerLow: Color(0xFF1D242C),
+      surfaceContainer: Color(0xFF232B35),
+      surfaceContainerHigh: Color(0xFF2A323A),
+      surfaceContainerHighest: Color(0xFF313942),
+      onSurfaceVariant: Color(0xFF919EAB),
+      outline: Color(0xFF343B45),
+      outlineVariant: Color(0xFF45505C),
+      surfaceTint: Colors.transparent,
+    );
+
+    return _getTheme(colorScheme, mediaQuerySize, mediaQueryPadding);
+  }
+
+  ThemeData _getTheme(ColorScheme colorScheme, Size mediaQuerySize, EdgeInsets mediaQueryPadding) {
+    return ThemeData(
+      colorScheme: colorScheme,
+      fontFamily: defaultFontFamily,
+      visualDensity: VisualDensity.standard,
+      extensions: {_statusColor},
+      shadowColor: colorScheme.shadow,
+      hintColor: colorScheme.onSurfaceVariant,
+      disabledColor: colorScheme.onSurface.withAlpha(100),
+      canvasColor: colorScheme.surface,
+      textTheme: _textTheme(colorScheme),
+      elevatedButtonTheme: ElevatedButtonThemeData(style: ElevatedButtonDefaultStyle(colorScheme)),
+      outlinedButtonTheme: OutlinedButtonThemeData(style: OutlinedButtonDefaultStyle(colorScheme)),
+      textButtonTheme: TextButtonThemeData(style: TextButtonDefaultStyle(colorScheme)),
+      dividerTheme: DividerThemeData(color: colorScheme.outline, space: 1, thickness: 1),
+      appBarTheme: _appBarTheme(colorScheme),
+      inputDecorationTheme: _inputDecorationTheme(colorScheme),
+      checkboxTheme: _checkboxThemeData(colorScheme),
+      radioTheme: _radioThemeData(colorScheme),
+      cardTheme: _cardThemeData(colorScheme),
+      floatingActionButtonTheme: _floatingActionButtonTheme(colorScheme),
+      dialogTheme: _dialogTheme(colorScheme),
+      listTileTheme: _listTileThemeData(colorScheme),
+      expansionTileTheme: _expansionTileThemeData(colorScheme),
+      bottomSheetTheme: _bottomSheetThemeData(colorScheme, mediaQuerySize, mediaQueryPadding),
+      chipTheme: _chipThemeData(colorScheme),
+      drawerTheme: _drawerThemeData(colorScheme),
+    );
+  }
+
+  TextTheme _textTheme(ColorScheme colorScheme) {
+    return const TextTheme(
+      displayLarge: TextStyle(fontSize: 40, fontWeight: FontWeight.w700, letterSpacing: -0.25, height: 1.2),
+      displayMedium: TextStyle(fontSize: 36, fontWeight: FontWeight.w700, letterSpacing: 0.0, height: 1.2),
+      displaySmall: TextStyle(fontSize: 32, fontWeight: FontWeight.w700, letterSpacing: 0.0, height: 1.2),
+      headlineLarge: TextStyle(fontSize: 28, fontWeight: FontWeight.w700, letterSpacing: 0.0, height: 1.2),
+      headlineMedium: TextStyle(fontSize: 24, fontWeight: FontWeight.w700, letterSpacing: 0.0, height: 1.2),
+      headlineSmall: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, letterSpacing: 0.0, height: 1.2),
+      titleLarge: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, letterSpacing: 0.0, height: 1.2),
+      titleMedium: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, letterSpacing: 0.15, height: 1.2),
+      titleSmall: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, letterSpacing: 0.1, height: 1.2),
+      labelLarge: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, letterSpacing: 0.1, height: 1.2),
+      labelMedium: TextStyle(fontSize: 12, fontWeight: FontWeight.w500, letterSpacing: 0.5, height: 1.2),
+      labelSmall: TextStyle(fontSize: 11, fontWeight: FontWeight.w500, letterSpacing: 0.5, height: 1.2),
+      bodyLarge: TextStyle(fontSize: 16, fontWeight: FontWeight.w500, letterSpacing: 0.5, height: 1.5),
+      bodyMedium: TextStyle(fontSize: 14, fontWeight: FontWeight.w400, letterSpacing: 0.25, height: 1.5),
+      bodySmall: TextStyle(fontSize: 12, fontWeight: FontWeight.w400, letterSpacing: 0.4, height: 1.5),
+    );
+  }
+
+  CardThemeData _cardThemeData(ColorScheme colorScheme) {
+    return CardThemeData(elevation: 8, margin: EdgeInsets.zero, color: colorScheme.surfaceContainer);
+  }
+
+  AppBarTheme _appBarTheme(ColorScheme colorScheme) {
+    return AppBarTheme(
+      titleSpacing: 0,
+      centerTitle: false,
+      titleTextStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, inherit: true),
+      systemOverlayStyle: SystemUiOverlayStyle(
+        statusBarColor: Colors.transparent,
+        statusBarIconBrightness: ThemeData.estimateBrightnessForColor(colorScheme.onSurface),
+        statusBarBrightness: ThemeData.estimateBrightnessForColor(colorScheme.surfaceContainer),
+      ),
+      backgroundColor: colorScheme.surfaceContainerLowest,
+      foregroundColor: colorScheme.onSurface,
+    );
+  }
+
+  InputDecorationTheme _inputDecorationTheme(ColorScheme colorScheme) {
+    final border = WidgetStateInputBorder.resolveWith((states) {
+      final defaultBorder = OutlineInputBorder(
+        borderRadius: ShapeBorderRadius.small,
+        borderSide: BorderSide(color: colorScheme.outline),
+      );
+
+      if (states.contains(WidgetState.error)) {
+        if (states.contains(WidgetState.hovered)) {
+          return defaultBorder.copyWith(borderSide: BorderSide(color: colorScheme.errorContainer, width: 2.0));
+        }
+        if (states.contains(WidgetState.focused)) {
+          return defaultBorder.copyWith(borderSide: BorderSide(color: colorScheme.error, width: 2.0));
+        }
+        return defaultBorder.copyWith(borderSide: BorderSide(color: colorScheme.error));
+      }
+
+      if (states.contains(WidgetState.focused)) {
+        return defaultBorder.copyWith(borderSide: BorderSide(color: colorScheme.primary, width: 2.0));
+      }
+
+      return defaultBorder;
+    });
+
+    final iconColor = WidgetStateColor.resolveWith((states) {
+      if (states.contains(WidgetState.error)) return colorScheme.error;
+      if (states.contains(WidgetState.focused)) return colorScheme.onSurface;
+      return colorScheme.onSurfaceVariant;
+    });
+
+    return InputDecorationTheme(
+      constraints: LayoutConstraints.formField,
+      contentPadding: const EdgeInsets.all(Spacing.normal),
+      hintStyle: TextStyle(fontSize: 14, color: colorScheme.onSurfaceVariant, inherit: true),
+      suffixStyle: TextStyle(fontSize: 12, color: colorScheme.onSurfaceVariant, inherit: true),
+      border: border,
+      errorMaxLines: 3,
+      helperMaxLines: 3,
+      suffixIconColor: iconColor,
+      prefixIconColor: iconColor,
+      filled: false,
+    );
+  }
+
+  CheckboxThemeData _checkboxThemeData(ColorScheme colorScheme) {
+    return const CheckboxThemeData(splashRadius: 24, shape: Shapes.extraSmall);
+  }
+
+  RadioThemeData _radioThemeData(ColorScheme colorScheme) {
+    return const RadioThemeData(splashRadius: 24);
+  }
+
+  FloatingActionButtonThemeData _floatingActionButtonTheme(ColorScheme colorScheme) {
+    return const FloatingActionButtonThemeData(shape: CircleBorder());
+  }
+
+  DialogThemeData _dialogTheme(ColorScheme colorScheme) {
+    return DialogThemeData(
+      clipBehavior: Clip.antiAlias,
+      shape: Shapes.normal.copyWith(side: BorderSide(color: colorScheme.outlineVariant)),
+      backgroundColor: colorScheme.surfaceContainerLow,
+      insetPadding: const EdgeInsets.symmetric(vertical: Spacing.xLarge, horizontal: Spacing.xxLarge),
+    );
+  }
+
+  ListTileThemeData _listTileThemeData(ColorScheme colorScheme) {
+    return ListTileThemeData(
+      selectedTileColor: colorScheme.primaryContainer,
+      selectedColor: colorScheme.onPrimaryContainer,
+    );
+  }
+
+  ExpansionTileThemeData _expansionTileThemeData(ColorScheme colorScheme) {
+    return const ExpansionTileThemeData(
+      clipBehavior: Clip.antiAlias,
+      childrenPadding: EdgeInsetsDirectional.fromSTEB(Spacing.normal, Spacing.small, Spacing.normal, Spacing.normal),
+      shape: RoundedRectangleBorder(),
+      collapsedShape: RoundedRectangleBorder(),
+    );
+  }
+
+  BottomSheetThemeData _bottomSheetThemeData(
+    ColorScheme colorScheme,
+    Size mediaQuerySize,
+    EdgeInsets mediaQueryPadding,
+  ) {
+    final double maxHeight = mediaQuerySize.height - mediaQueryPadding.top - Spacing.xxxLarge;
+
+    return BottomSheetThemeData(
+      clipBehavior: Clip.antiAlias,
+      backgroundColor: colorScheme.surfaceContainer,
+      dragHandleColor: colorScheme.outline,
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: ShapeCornerRadius.normal)),
+      constraints: LayoutConstraints.compat.copyWith(maxHeight: maxHeight),
+      dragHandleSize: const Size(144, 4),
+    );
+  }
+
+  ChipThemeData _chipThemeData(ColorScheme colorScheme) {
+    return ChipThemeData(
+      shape: const StadiumBorder(),
+      side: BorderSide.none,
+      backgroundColor: colorScheme.surfaceContainerHigh,
+      selectedColor: colorScheme.primary,
+      labelStyle: TextStyle(
+        fontSize: 14,
+        fontWeight: FontWeight.w600,
+        inherit: true,
+        color: WidgetStateColor.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) {
+            return colorScheme.onPrimary;
+          }
+          return colorScheme.onSurface;
+        }),
+      ),
+    );
+  }
+
+  DrawerThemeData _drawerThemeData(ColorScheme colorScheme) {
+    return DrawerThemeData(
+      backgroundColor: colorScheme.surface,
+      scrimColor: colorScheme.primary.withValues(alpha: 0.05),
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadiusDirectional.horizontal(end: ShapeCornerRadius.normal),
+      ),
+      endShape: const RoundedRectangleBorder(
+        borderRadius: BorderRadiusDirectional.horizontal(start: ShapeCornerRadius.normal),
+      ),
+    );
+  }
+}
