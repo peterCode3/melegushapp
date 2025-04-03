@@ -31,7 +31,7 @@ class CustomAlertDialog extends StatelessWidget {
                   spacing: Spacing.small,
                   children: [
                     DefaultTextStyle.merge(
-                      style: textTheme.headlineSmall,
+                      style: textTheme.titleLarge,
                       textAlign: TextAlign.center,
                       child: Text(title),
                     ),

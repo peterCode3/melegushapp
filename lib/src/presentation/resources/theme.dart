@@ -74,6 +74,7 @@ class MelegushAppTheme {
       outline: const Color(0xFFDFE4E8),
       outlineVariant: const Color(0xFFCFCFD0),
       surfaceTint: Colors.transparent,
+      shadow: Colors.black26,
     );
 
     return _getTheme(colorScheme, mediaQuerySize, mediaQueryPadding);
@@ -104,6 +105,7 @@ class MelegushAppTheme {
       outline: const Color(0xFF343B45),
       outlineVariant: const Color(0xFF45505C),
       surfaceTint: Colors.transparent,
+      shadow: Colors.black26,
     );
 
     return _getTheme(colorScheme, mediaQuerySize, mediaQueryPadding);
@@ -181,7 +183,7 @@ class MelegushAppTheme {
   InputDecorationTheme _inputDecorationTheme(ColorScheme colorScheme) {
     final border = WidgetStateInputBorder.resolveWith((states) {
       final defaultBorder = OutlineInputBorder(
-        borderRadius: ShapeBorderRadius.small,
+        borderRadius: ShapeBorderRadius.medium,
         borderSide: BorderSide(color: colorScheme.outline),
       );
 
@@ -264,11 +266,11 @@ class MelegushAppTheme {
     Size mediaQuerySize,
     EdgeInsets mediaQueryPadding,
   ) {
-    final double maxHeight = mediaQuerySize.height - mediaQueryPadding.top - Spacing.xxxLarge;
+    final double maxHeight = mediaQuerySize.height - mediaQueryPadding.top - Spacing.xLarge;
 
     return BottomSheetThemeData(
       clipBehavior: Clip.antiAlias,
-      backgroundColor: colorScheme.surfaceContainer,
+      backgroundColor: colorScheme.surface,
       dragHandleColor: colorScheme.outline,
       shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: ShapeCornerRadius.normal)),
       constraints: LayoutConstraints.compat.copyWith(maxHeight: maxHeight),

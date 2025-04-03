@@ -49,12 +49,6 @@ class _MainDrawerHandler extends InheritedWidget {
 
   final MainDrawerHandlerState _state;
 
-  static _MainDrawerHandler of(BuildContext context) {
-    final _MainDrawerHandler? result = context.dependOnInheritedWidgetOfExactType<_MainDrawerHandler>();
-    assert(result != null, 'No _MainDrawerHandler found in context');
-    return result!;
-  }
-
   @override
   bool updateShouldNotify(_MainDrawerHandler old) {
     return _state != old._state;

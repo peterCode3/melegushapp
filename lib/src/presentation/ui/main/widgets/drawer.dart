@@ -1,10 +1,8 @@
 import 'dart:math' as math;
 
 import 'package:adaptive_layout/adaptive_layout.dart';
-import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/localization/localization.dart';
@@ -15,107 +13,21 @@ import 'package:melegush/src/presentation/ui/main/main_route_shell.dart';
 import 'package:melegush/src/utils/utils.dart';
 import 'package:ui_components/ui_components.dart';
 
-import 'logout_modal.dart';
-
-class DrawerItem extends Equatable {
-  const DrawerItem({required this.icon, required this.title, required this.path, this.items});
-
-  final String icon;
-  final String title;
-  final String path;
-  final List<DrawerSubItem>? items;
-
-  @override
-  List<Object?> get props => [title, items];
-}
-
-class DrawerSubItem extends Equatable {
-  const DrawerSubItem({required this.title, required this.path});
-
-  final String title;
-  final String path;
-
-  @override
-  List<Object?> get props => [title];
-}
-
 class MainDrawer extends StatelessWidget {
   const MainDrawer({super.key});
-
-  Future<void> _showLogoutModal(BuildContext context) async {
-    bool? result = await showDialog<bool>(context: context, builder: (context) => const LogoutModal());
-    if ((result ?? false) && context.mounted) {
-      context.read<UserProfileBloc>().add(const UserLoggedOut());
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
     final ThemeData(:colorScheme, :textTheme) = context.theme;
-    final mediaQueryPadding = context.mediaQueryPadding;
     final localizations = context.localizations;
     final margin = AdaptiveLayout.marginOf(context) / 2;
     final spacing = AdaptiveLayout.spacingOf(context);
 
-    final drawerMenu = [
-      DrawerItem(icon: MainNavIcons.dashboard, title: localizations.drawerItemDashboard, path: '/'),
-      DrawerItem(
-        icon: MainNavIcons.logistics,
-        title: localizations.drawerItemLogistics,
-        path: '/logistic',
-        items: [
-          DrawerSubItem(title: localizations.drawerSubItemVehicles, path: '/logistic/vehicle'),
-          DrawerSubItem(title: localizations.drawerSubItemDestinations, path: '/logistic/destination'),
-          DrawerSubItem(title: localizations.drawerSubItemDeliveryStatues, path: '/logistic/delivery-status'),
-          DrawerSubItem(title: localizations.drawerSubItemPhotoCategories, path: '/logistic/vehicle-photo-category'),
-          DrawerSubItem(title: localizations.drawerSubItemInvoices, path: '/logistic/invoice'),
-          DrawerSubItem(title: localizations.drawerSubItemTasks, path: '/logistic/vehicle-task'),
-          DrawerSubItem(title: localizations.drawerSubItemMyTasks, path: '/logistic/my-vehicle-task'),
-          DrawerSubItem(title: localizations.drawerSubItemCustomerInvoices, path: '/logistic/pricing'),
-        ],
-      ),
-      DrawerItem(
-        icon: MainNavIcons.shipment,
-        title: localizations.drawerItemShipments,
-        path: '/shipment',
-        items: [
-          DrawerSubItem(title: localizations.drawerSubItemShipments, path: '/shipment/shipment'),
-          DrawerSubItem(title: localizations.drawerSubItemShipmentTypes, path: '/shipment/shipment-type'),
-          DrawerSubItem(title: localizations.drawerSubItemShipmentCompanies, path: '/shipment/shipment-company'),
-          DrawerSubItem(title: localizations.drawerSubItemVehicleTaskTypes, path: '/shipment/vehicle-task-type'),
-        ],
-      ),
-      DrawerItem(
-        icon: MainNavIcons.finance,
-        title: localizations.drawerItemFinance,
-        path: '/finance',
-        items: [
-          DrawerSubItem(title: localizations.drawerSubItemCustomerInvoices, path: '/finance/customer-invoice'),
-          DrawerSubItem(title: localizations.drawerSubItemMyInvoices, path: '/finance/my-invoice'),
-        ],
-      ),
-      DrawerItem(
-        icon: MainNavIcons.users,
-        title: localizations.drawerItemUsers,
-        path: '/user',
-        items: [
-          DrawerSubItem(title: localizations.drawerSubItemUsers, path: '/user/user'),
-          DrawerSubItem(title: localizations.drawerSubItemGroups, path: '/user/group'),
-        ],
-      ),
-      DrawerItem(
-        icon: MainNavIcons.profile,
-        title: localizations.drawerItemMyProfile,
-        path: '/profile',
-      ),
-      const DrawerItem(
-        icon: MainNavIcons.settings,
-        title: 'Settings',
-        path: '/settings',
-      ),
-    ];
+    final mediaQuerySize = context.mediaQuerySize;
+    final drawerWidth = (mediaQuerySize.width * 0.8).clamp(240.0, 360.0);
 
     return Drawer(
+      width: drawerWidth,
       child: ListTileTheme.merge(
         contentPadding: const EdgeInsetsDirectional.only(start: Spacing.normal, end: Spacing.small),
         shape: Shapes.medium,
@@ -125,47 +37,104 @@ class MainDrawer extends StatelessWidget {
         selectedColor: colorScheme.onPrimaryContainer,
         titleTextStyle: textTheme.labelLarge,
         child: Column(
+          spacing: Spacing.small,
           children: [
+            SafeArea(
+              bottom: false,
+              minimum: EdgeInsets.symmetric(horizontal: margin),
+              child: const Padding(padding: EdgeInsets.only(top: Spacing.normal), child: _ProfileCard()),
+            ),
             Expanded(
-              child: CustomScrollView(
-                slivers: [
-                  SliverGap(mediaQueryPadding.top + spacing),
-                  SliverSafeArea(
-                    top: false,
-                    bottom: false,
-                    minimum: EdgeInsets.symmetric(horizontal: margin),
-                    sliver: const SliverToBoxAdapter(child: _ProfileCard()),
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.symmetric(vertical: Spacing.small),
+                child: SafeArea(
+                  top: false,
+                  minimum: EdgeInsets.symmetric(horizontal: margin),
+                  child: Column(
+                    children: [
+                      DrawerItemView(icon: MainNavIcons.dashboard, title: localizations.drawerItemDashboard, path: '/'),
+                      DrawerItemView(
+                        icon: MainNavIcons.logistics,
+                        title: localizations.drawerItemLogistics,
+                        path: '/logistic',
+                        children: [
+                          DrawerSubItemView(title: localizations.drawerSubItemVehicles, path: '/logistic/vehicle'),
+                          DrawerSubItemView(
+                            title: localizations.drawerSubItemDestinations,
+                            path: '/logistic/destination',
+                          ),
+                          DrawerSubItemView(
+                            title: localizations.drawerSubItemDeliveryStatues,
+                            path: '/logistic/delivery-status',
+                          ),
+                          DrawerSubItemView(
+                            title: localizations.drawerSubItemPhotoCategories,
+                            path: '/logistic/vehicle-photo-category',
+                          ),
+                          DrawerSubItemView(title: localizations.drawerSubItemInvoices, path: '/logistic/invoice'),
+                          DrawerSubItemView(title: localizations.drawerSubItemTasks, path: '/logistic/vehicle-task'),
+                          DrawerSubItemView(
+                            title: localizations.drawerSubItemMyTasks,
+                            path: '/logistic/my-vehicle-task',
+                          ),
+                          DrawerSubItemView(
+                            title: localizations.drawerSubItemCustomerInvoices,
+                            path: '/logistic/pricing',
+                          ),
+                        ],
+                      ),
+                      DrawerItemView(
+                        icon: MainNavIcons.shipment,
+                        title: localizations.drawerItemShipments,
+                        path: '/shipment',
+                        children: [
+                          DrawerSubItemView(title: localizations.drawerSubItemShipments, path: '/shipment/shipment'),
+                          DrawerSubItemView(
+                            title: localizations.drawerSubItemShipmentTypes,
+                            path: '/shipment/shipment-type',
+                          ),
+                          DrawerSubItemView(
+                            title: localizations.drawerSubItemShipmentCompanies,
+                            path: '/shipment/shipment-company',
+                          ),
+                          DrawerSubItemView(
+                            title: localizations.drawerSubItemVehicleTaskTypes,
+                            path: '/shipment/vehicle-task-type',
+                          ),
+                        ],
+                      ),
+                      DrawerItemView(
+                        icon: MainNavIcons.finance,
+                        title: localizations.drawerItemFinance,
+                        path: '/finance',
+                        children: [
+                          DrawerSubItemView(
+                            title: localizations.drawerSubItemCustomerInvoices,
+                            path: '/finance/customer-invoice',
+                          ),
+                          DrawerSubItemView(title: localizations.drawerSubItemMyInvoices, path: '/finance/my-invoice'),
+                        ],
+                      ),
+                      DrawerItemView(
+                        icon: MainNavIcons.users,
+                        title: localizations.drawerItemUsers,
+                        path: '/user',
+                        children: [
+                          DrawerSubItemView(title: localizations.drawerSubItemUsers, path: '/user/user'),
+                          DrawerSubItemView(title: localizations.drawerSubItemGroups, path: '/user/group'),
+                        ],
+                      ),
+                      DrawerItemView(
+                        icon: MainNavIcons.profile,
+                        title: localizations.drawerItemMyProfile,
+                        path: '/profile',
+                      ),
+                      const DrawerItemView(icon: MainNavIcons.settings, title: 'Settings', path: '/settings'),
+                    ],
                   ),
-                  SliverSafeArea(
-                    top: false,
-                    bottom: false,
-                    minimum: EdgeInsets.symmetric(horizontal: margin, vertical: spacing),
-                    sliver: SliverList.builder(
-                      itemCount: drawerMenu.length,
-                      itemBuilder: (context, index) => DrawerItemView(item: drawerMenu[index]),
-                    ),
-                  ),
-                ],
+                ),
               ),
             ),
-            SafeArea(
-              top: false,
-              bottom: false,
-              minimum: EdgeInsets.symmetric(horizontal: margin),
-              child: const Divider(),
-            ),
-            SafeArea(
-              top: false,
-              bottom: false,
-              minimum: EdgeInsets.symmetric(horizontal: margin),
-              child: _DrawerItemTile(
-                onPressed: () => _showLogoutModal(context),
-                foregroundColor: colorScheme.error,
-                leading: const SvgIcon(MainNavIcons.logout),
-                title: const Text('Logout'),
-              ),
-            ),
-            Gap(mediaQueryPadding.bottom + spacing),
           ],
         ),
       ),
@@ -187,13 +156,7 @@ class _ProfileCard extends StatelessWidget {
       content = Row(
         spacing: Spacing.medium,
         children: [
-          NetworkImageBuilder.circle(
-            imageUrl: userData.avatar?.file,
-            size: 48,
-            placeholderBuilder: (context) {
-              return const CommonShimmer(child: CircleAvatar(radius: 24));
-            },
-          ),
+          const UserAvatarView(),
           Expanded(
             child: Column(
               spacing: Spacing.xSmall,
@@ -240,7 +203,6 @@ class _DrawerItemTile extends StatelessWidget {
     required this.title,
     this.trailing,
     this.selected = false,
-    this.foregroundColor,
   });
 
   final VoidCallback onPressed;
@@ -248,7 +210,6 @@ class _DrawerItemTile extends StatelessWidget {
   final Widget title;
   final Widget? trailing;
   final bool selected;
-  final Color? foregroundColor;
 
   @override
   Widget build(BuildContext context) {
@@ -261,8 +222,6 @@ class _DrawerItemTile extends StatelessWidget {
         splashColor: colorScheme.primary.withValues(alpha: 0.1),
         hoverColor: colorScheme.primary.withValues(alpha: 0.1),
         focusColor: colorScheme.primary.withValues(alpha: 0.1),
-        textColor: foregroundColor,
-        iconColor: foregroundColor,
         selected: selected,
         leading: leading,
         title: title,
@@ -273,9 +232,12 @@ class _DrawerItemTile extends StatelessWidget {
 }
 
 class DrawerItemView extends StatefulWidget {
-  const DrawerItemView({super.key, required this.item});
+  const DrawerItemView({super.key, required this.icon, required this.title, required this.path, this.children});
 
-  final DrawerItem item;
+  final String icon;
+  final String title;
+  final String path;
+  final List<Widget>? children;
 
   @override
   State<DrawerItemView> createState() => _DrawerItemViewState();
@@ -297,11 +259,10 @@ class _DrawerItemViewState extends State<DrawerItemView> {
     final String? fullPath = GoRouterState.of(context).fullPath;
     if (fullPath != null) {
       final uri = Uri.parse(fullPath);
-      bool selected =
-          uri.path == widget.item.path || uri.pathSegments.firstOrNull == widget.item.path.replaceFirst('/', '');
+      bool selected = uri.path == widget.path || uri.pathSegments.firstOrNull == widget.path.replaceFirst('/', '');
       if (selected != _selected) {
         _selected = selected;
-        if (selected && (widget.item.items?.isNotEmpty ?? false)) {
+        if (selected && (widget.children?.isNotEmpty ?? false)) {
           _expandedNotifier.value = true;
         }
       }
@@ -309,31 +270,31 @@ class _DrawerItemViewState extends State<DrawerItemView> {
   }
 
   void _handleTap() {
-    if (widget.item.items?.isEmpty ?? true) {
+    if (widget.children?.isEmpty ?? true) {
       MainDrawerHandler.of(context).closeDrawer();
-      context.go(widget.item.path);
+      context.go(widget.path);
     }
     _expandedNotifier.value = !_expandedNotifier.value;
   }
 
   @override
   Widget build(BuildContext context) {
-    final effectiveSubItems = widget.item.items ?? [];
+    final effectiveSubItems = widget.children ?? [];
 
     if (effectiveSubItems.isEmpty) {
       return _DrawerItemTile(
         onPressed: _handleTap,
         selected: _selected,
-        leading: SvgIcon(widget.item.icon),
-        title: Text(widget.item.title),
+        leading: SvgIcon(widget.icon),
+        title: Text(widget.title),
       );
     }
 
     final headerTile = _DrawerItemTile(
       onPressed: _handleTap,
       selected: _selected,
-      leading: SvgIcon(widget.item.icon),
-      title: Text(widget.item.title),
+      leading: SvgIcon(widget.icon),
+      title: Text(widget.title),
       trailing: ValueListenableBuilder(
         valueListenable: _expandedNotifier,
         builder: (context, expanded, child) {
@@ -367,11 +328,7 @@ class _DrawerItemViewState extends State<DrawerItemView> {
                 child: child,
               );
             },
-            child: Column(
-              children: List.generate(effectiveSubItems.length, (index) {
-                return DrawerSubItemView(subItem: effectiveSubItems[index]);
-              }),
-            ),
+            child: Column(children: effectiveSubItems),
           ),
         ],
       ),
@@ -380,15 +337,16 @@ class _DrawerItemViewState extends State<DrawerItemView> {
 }
 
 class DrawerSubItemView extends StatelessWidget {
-  const DrawerSubItemView({super.key, required this.subItem});
+  const DrawerSubItemView({super.key, required this.title, required this.path});
 
-  final DrawerSubItem subItem;
+  final String title;
+  final String path;
 
   @override
   Widget build(BuildContext context) {
     final ThemeData(:colorScheme, :textTheme) = context.theme;
     final String? fullPath = GoRouterState.of(context).fullPath;
-    bool selected = fullPath != null && Uri.parse(fullPath).path == subItem.path;
+    bool selected = fullPath != null && Uri.parse(fullPath).path == path;
 
     return ListTile(
       splashColor: colorScheme.primary.withValues(alpha: 0.1),
@@ -402,7 +360,7 @@ class DrawerSubItemView extends StatelessWidget {
       shape: Shapes.small,
       onTap: () {
         MainDrawerHandler.of(context).closeDrawer();
-        context.go(subItem.path);
+        context.go(path);
       },
       selected: selected,
       leading: SizedBox.square(
@@ -416,7 +374,7 @@ class DrawerSubItemView extends StatelessWidget {
           ),
         ),
       ),
-      title: Text(subItem.title),
+      title: Text(title),
     );
   }
 }

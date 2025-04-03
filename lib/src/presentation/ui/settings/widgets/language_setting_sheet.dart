@@ -9,8 +9,8 @@ import 'package:melegush/src/presentation/resources/assets.dart';
 import 'package:melegush/src/presentation/resources/resources.dart';
 import 'package:melegush/src/utils/utils.dart';
 
-class LanguageSettingScreen extends StatelessWidget {
-  const LanguageSettingScreen({super.key});
+class LanguageSettingSheet extends StatelessWidget {
+  const LanguageSettingSheet({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -21,22 +21,18 @@ class LanguageSettingScreen extends StatelessWidget {
       const _LanguageTile(icon: LanguageIcons.russian, language: Language.russian),
     ];
 
-    return Scaffold(
-      extendBodyBehindAppBar: true,
-      appBar: const AppToolbar(title: Text('Language')),
-      body: Builder(
-        builder: (context) {
-          final mediaQueryPadding = context.mediaQueryPadding;
-          return Scrollbar(
-            child: CustomScrollView(
-              slivers: [
-                SliverGap(mediaQueryPadding.top + Spacing.normal),
-                SliverMenuList(items: languageItems),
-                SliverGap(mediaQueryPadding.bottom + Spacing.normal),
-              ],
-            ),
-          );
-        },
+    final mediaQueryPadding = context.mediaQueryPadding;
+
+    return BottomSheetLayout(
+      header: BottomSheetHeader(title: Text(localizations.languageScreenTitle)),
+      content: Scrollbar(
+        child: CustomScrollView(
+          slivers: [
+            SliverGap(mediaQueryPadding.top + Spacing.normal),
+            SliverMenuList(items: languageItems),
+            SliverGap(mediaQueryPadding.bottom + Spacing.normal),
+          ],
+        ),
       ),
     );
   }

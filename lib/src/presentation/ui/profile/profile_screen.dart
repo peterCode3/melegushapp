@@ -2,7 +2,6 @@ import 'package:adaptive_layout/adaptive_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
-import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
@@ -11,8 +10,31 @@ import 'package:melegush/src/presentation/presentation.dart';
 import 'package:melegush/src/presentation/resources/assets.dart';
 import 'package:melegush/src/utils/utils.dart';
 
+import 'change_password/change_password_sheet.dart';
+import 'edit_profile/edit_profile_sheet.dart';
+import 'widgets/logout_sheet.dart';
+
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
+
+  Future<void> _openEditProfile(BuildContext context) async {
+    await showCommonBottomSheet<bool>(context: context, builder: (context) => const EditProfileSheet());
+  }
+
+  Future<void> _openChangePassword(BuildContext context) async {
+    await showCommonBottomSheet<bool>(context: context, builder: (context) => const ChangePasswordSheet());
+  }
+
+  Future<void> _showLogoutSheet(BuildContext context) async {
+    final result = await showCommonBottomSheet<bool>(
+      context: context,
+      isScrollControlled: false,
+      builder: (context) => const LogoutSheet(),
+    );
+    if ((result ?? false) && context.mounted) {
+      context.read<UserProfileBloc>().add(const UserLoggedOut());
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -23,19 +45,19 @@ class ProfileScreen extends StatelessWidget {
 
     final menuItems = [
       MenuTile(
-        title: const Text('Edit Profile'),
+        title: Text(localizations.editProfileMenuLabel),
         icon: const SvgIcon(SvgIcons.editProfile),
-        onPressed: () => context.go('/profile/edit-profile'),
+        onPressed: () => _openEditProfile(context),
       ),
       MenuTile(
-        title: const Text('Change Password'),
+        title: Text(localizations.changePasswordMenuLabel),
         icon: const SvgIcon(SvgIcons.password),
-        onPressed: () => context.go('/profile/change-password'),
+        onPressed: () => _openChangePassword(context),
       ),
       MenuTile(
-        title: const Text('Logout'),
+        title: Text(localizations.logoutMenuLabel),
         icon: const SvgIcon(SvgIcons.logout),
-        onPressed: () => context.go('/profile/change-password'),
+        onPressed: () => _showLogoutSheet(context),
       ),
     ];
     return Scaffold(
@@ -83,13 +105,7 @@ class _ProfileHeader extends StatelessWidget {
       content = Row(
         spacing: Spacing.medium,
         children: [
-          NetworkImageBuilder.circle(
-            imageUrl: userData.avatar?.file,
-            size: 48,
-            placeholderBuilder: (context) {
-              return const CommonShimmer(child: CircleAvatar(radius: 24));
-            },
-          ),
+          const UserAvatarView(),
           Expanded(
             child: Column(
               spacing: Spacing.xSmall,

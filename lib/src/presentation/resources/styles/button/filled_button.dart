@@ -6,7 +6,7 @@ class FilledButtonDefaultStyle extends ButtonStyle with _ButtonExpandedForegroun
   final ColorScheme colorScheme;
 
   @override
-  WidgetStateProperty<OutlinedBorder?>? get shape => const WidgetStatePropertyAll(Shapes.small);
+  WidgetStateProperty<OutlinedBorder?>? get shape => const WidgetStatePropertyAll(Shapes.medium);
 
   @override
   WidgetStateProperty<Size?>? get minimumSize => const WidgetStatePropertyAll(LayoutConstants.minimumButtonSize);

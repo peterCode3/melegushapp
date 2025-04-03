@@ -182,40 +182,12 @@ class AppRoutes {
                 builder: (context, state) {
                   return const ProfileScreen();
                 },
-                routes: [
-                  GoRoute(
-                    path: 'edit-profile',
-                    builder: (context, state) {
-                      return const EditProfileScreen();
-                    },
-                  ),
-                  GoRoute(
-                    path: 'change-password',
-                    builder: (context, state) {
-                      return const ChangePasswordScreen();
-                    },
-                  ),
-                ],
               ),
               GoRoute(
                 path: 'settings',
                 builder: (context, state) {
                   return const SettingsScreen();
                 },
-                routes: [
-                  GoRoute(
-                    path: 'theme-settings',
-                    builder: (context, state) {
-                      return const ThemeSettingsScreen();
-                    },
-                  ),
-                  GoRoute(
-                    path: 'language',
-                    builder: (context, state) {
-                      return const LanguageSettingScreen();
-                    },
-                  ),
-                ],
               ),
             ],
           ),

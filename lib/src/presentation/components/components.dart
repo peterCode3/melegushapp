@@ -15,4 +15,4 @@ export 'modals/permission_alert_sheet.dart';
 export 'shimmer.dart';
 export 'text_span.dart';
 export 'tooltip.dart';
-export 'transparent_card.dart';
+export 'user/user_avatar.dart';

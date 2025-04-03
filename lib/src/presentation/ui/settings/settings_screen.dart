@@ -1,7 +1,6 @@
 import 'package:adaptive_layout/adaptive_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
-import 'package:go_router/go_router.dart';
 import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/presentation.dart';
@@ -9,8 +8,19 @@ import 'package:melegush/src/presentation/resources/assets.dart';
 import 'package:melegush/src/utils/utils.dart';
 import 'package:ui_components/ui_components.dart';
 
+import 'widgets/language_setting_sheet.dart';
+import 'widgets/theme_settings_sheet.dart';
+
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
+
+  void _openThemeSettings(BuildContext context) {
+    showCommonBottomSheet<void>(context: context, builder: (context) => const ThemeSettingsSheet());
+  }
+
+  void _openLanguageSettings(BuildContext context) {
+    showCommonBottomSheet<void>(context: context, builder: (context) => const LanguageSettingSheet());
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -21,18 +31,18 @@ class SettingsScreen extends StatelessWidget {
 
     final menuItems = [
       MenuTile(
-        title: const Text('Theme settings'),
+        title: Text(localizations.themeSettingsMenuLabel),
         icon: const SvgIcon(SvgIcons.theme),
-        onPressed: () => context.go('/settings/theme-settings'),
+        onPressed: () => _openThemeSettings(context),
       ),
       MenuTile(
-        title: const Text('Language'),
+        title: Text(localizations.languageMenuLabel),
         icon: const SvgIcon(SvgIcons.language),
-        onPressed: () => context.go('/settings/language'),
+        onPressed: () => _openLanguageSettings(context),
       ),
     ];
     return Scaffold(
-      appBar: const AppToolbar(leading: MainDrawerButton(), title: Text('Settings')),
+      appBar: AppToolbar(leading: const MainDrawerButton(), title: Text(localizations.settingsScreenTitle)),
       body: CustomScrollView(
         slivers: [
           SliverGap(spacing),

@@ -7,6 +7,7 @@ import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/utils/log.dart';
 
 import 'network/request/auth.dart';
+import 'network/request/user.dart';
 import 'network/response/auth.dart';
 
 List<T> _parseList<T>(dynamic value, T Function(Map<String, dynamic> json) parser) {
@@ -58,6 +59,15 @@ class ApiService {
       response,
       (responseData) => UserData.fromJson(responseData['user'] as Map<String, dynamic>),
     );
+  }
+
+  Future<void> changePassword(ChangePasswordRequest request) async {
+    /*final response =*/ await _dioClient.post<dynamic>('/v1/user/user/change-password/', data: request.toJson());
+
+    /*return _parseResponseData(
+      response,
+      (responseData) => UserData.fromJson(responseData['user'] as Map<String, dynamic>),
+    );*/
   }
 
   Future<DashboardData> getDashboardData() async {

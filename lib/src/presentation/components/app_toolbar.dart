@@ -51,7 +51,7 @@ class AppToolbar extends StatelessWidget implements PreferredSizeWidget {
     final iconColor = appBarTheme.iconTheme?.color ?? appBarTheme.foregroundColor ?? theme.colorScheme.onSurface;
 
     final effectiveTextStyle = const TextStyle()
-        .merge(appBarTheme.titleTextStyle ?? theme.textTheme.titleLarge)
+        .merge(appBarTheme.titleTextStyle ?? theme.textTheme.titleMedium)
         .copyWith(color: foregroundColor);
 
     Widget? leading = this.leading;

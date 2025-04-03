@@ -116,10 +116,17 @@ class BottomSheetLayout extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
       mainAxisSize: MainAxisSize.min,
       children: [
-        if (header != null) ...[header!, const Divider(height: 1, endIndent: 0, indent: 0)],
-        Flexible(child: content),
+        Flexible(
+          child: Column(
+            children: [
+              if (header != null) ...[header!],
+              Flexible(child: content),
+            ],
+          ),
+        ),
         if (bottom != null) bottom!,
       ],
     );
@@ -142,7 +149,7 @@ class BottomSheetHeader extends StatelessWidget implements PreferredSizeWidget {
 
     Widget? middle;
     if (title != null) {
-      middle = DefaultTextStyle.merge(style: theme.textTheme.titleLarge, textAlign: TextAlign.center, child: title!);
+      middle = DefaultTextStyle.merge(style: theme.textTheme.titleMedium, textAlign: TextAlign.center, child: title!);
     }
 
     Widget? trailing = action;
@@ -157,6 +164,7 @@ class BottomSheetHeader extends StatelessWidget implements PreferredSizeWidget {
 
     return Material(
       color: theme.bottomSheetTheme.backgroundColor ?? theme.colorScheme.surfaceContainerLow,
+      shape: LinearBorder(side: BorderSide(color: theme.colorScheme.outline), bottom: const LinearBorderEdge()),
       child: SafeAreaDirectional(
         bottom: false,
         minimum: const EdgeInsetsDirectional.only(start: Spacing.normal, end: Spacing.small),

@@ -14,12 +14,16 @@ import 'logic/change_password_cubit.dart';
 import 'logic/change_password_state.dart';
 import 'widget/change_password_form.dart';
 
-class ChangePasswordScreen extends StatelessWidget {
-  const ChangePasswordScreen({super.key});
+class ChangePasswordSheet extends StatelessWidget {
+  const ChangePasswordSheet({super.key});
 
   Future<void> _onStatusChanged(BuildContext context, ChangePasswordState state) async {
     if (state.status case ProgressStatusSuccess<bool>()) {
-      await showDialog<void>(context: context, builder: (context) => const ChangePasswordSuccessModal());
+      await showDialog<void>(
+        context: context,
+        barrierDismissible: false,
+        builder: (context) => const _ChangePasswordSuccessSheet(),
+      );
       if (context.mounted) {
         context.read<UserProfileBloc>().add(const UserLoggedOut());
       }
@@ -50,30 +54,21 @@ class _ChangePasswordView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final localizations = context.localizations;
-    final mediaQueryInsets = context.mediaQueryInsets;
-
     final margin = AdaptiveLayout.marginOf(context);
-    final safeAreaPadding = calculateSafeAreaPadding(
-      context: context,
-      top: false,
-      bottom: false,
-      minimum: EdgeInsets.all(margin),
-    );
 
-    return Scaffold(
-      appBar: AppToolbar(title: Text(localizations.changePasswordScreenTitle)),
-      body: SingleChildScrollView(
-        padding: safeAreaPadding,
+    return BottomSheetLayout(
+      header: BottomSheetHeader(title: Text(localizations.changePasswordScreenTitle)),
+      content: SingleChildScrollView(
+        padding: EdgeInsets.all(margin),
         child: Center(
           child: ConstrainedBox(constraints: LayoutConstraints.forms, child: const Form(child: ChangePasswordForm())),
         ),
       ),
-      bottomNavigationBar: Material(
+      bottom: Material(
         color: context.colorScheme.surfaceContainer,
-
         child: BottomPersistenceBar(
           constraints: LayoutConstraints.forms,
-          minimum: mediaQueryInsets + const EdgeInsets.all(Spacing.normal),
+          maintainBottomViewPadding: false,
           children: [
             BlocSelector<ChangePasswordCubit, ChangePasswordState, bool>(
               selector: (state) => state.isValid,
@@ -92,8 +87,8 @@ class _ChangePasswordView extends StatelessWidget {
   }
 }
 
-class ChangePasswordSuccessModal extends StatelessWidget {
-  const ChangePasswordSuccessModal({super.key});
+class _ChangePasswordSuccessSheet extends StatelessWidget {
+  const _ChangePasswordSuccessSheet();
 
   @override
   Widget build(BuildContext context) {
@@ -102,8 +97,8 @@ class ChangePasswordSuccessModal extends StatelessWidget {
     return CustomAlertDialog(
       title: localizations.changePasswordSuccessTitle,
       description: localizations.changePasswordSuccessDescription,
-      action: ElevatedButton(
-        style: ElevatedButtonPrimaryStyle(context),
+      action: FilledButton(
+        style: FilledButtonPrimaryStyle(context),
         onPressed: () => context.navigator.pop(),
         child: Text(localizations.signInAgainButtonLabel),
       ),

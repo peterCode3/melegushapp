@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:melegush/src/core/core.dart';
+import 'package:melegush/src/data/services/network/request/user.dart';
 import 'package:melegush/src/utils/log.dart';
 
 import '../model/user_model.dart';
@@ -69,6 +70,8 @@ final class UserRepository extends BaseRepository {
     required String newPassword,
     required String confirmPassword,
   }) async {
-    await Future.delayed(const Duration(seconds: 10));
+    await _apiService.changePassword(
+      ChangePasswordRequest(oldPassword: oldPassword, newPassword: newPassword, confirmPassword: confirmPassword),
+    );
   }
 }

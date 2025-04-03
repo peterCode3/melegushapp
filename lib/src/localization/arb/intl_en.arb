@@ -66,5 +66,12 @@
   "saveButtonLabel": "Save",
   "changePasswordSuccessTitle": "Password Successfully Changed",
   "changePasswordSuccessDescription": "Your password has been successfully updated. For your security, please sign in again using your new password to continue accessing your account.",
-  "signInAgainButtonLabel": "Sign In Again"
+  "signInAgainButtonLabel": "Sign In Again",
+  "themeSettingsMenuLabel": "Theme Settings",
+  "languageMenuLabel": "Language",
+  "settingsScreenTitle": "Settings",
+  "editProfileMenuLabel": "Edit Profile",
+  "changePasswordMenuLabel": "Change Password",
+  "logoutMenuLabel": "Logout",
+  "languageScreenTitle": "Language"
 }
