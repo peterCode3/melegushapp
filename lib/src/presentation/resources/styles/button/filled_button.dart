@@ -20,7 +20,7 @@ class FilledButtonDefaultStyle extends ButtonStyle with _ButtonExpandedForegroun
 
   @override
   WidgetStateProperty<Color?>? get backgroundColor =>
-      _FilledButtonColor(colorScheme.primary, colorScheme.surfaceContainerHighest);
+      _FilledButtonColor(colorScheme.primary, colorScheme.onSurface.withValues(alpha: 0.25));
 
   @override
   WidgetStateProperty<Color?>? get foregroundColor =>

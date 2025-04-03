@@ -54,7 +54,7 @@ class MainDrawer extends StatelessWidget {
     final ThemeData(:colorScheme, :textTheme) = context.theme;
     final mediaQueryPadding = context.mediaQueryPadding;
     final localizations = context.localizations;
-    final margin = AdaptiveLayout.marginOf(context);
+    final margin = AdaptiveLayout.marginOf(context) / 2;
     final spacing = AdaptiveLayout.spacingOf(context);
 
     final drawerMenu = [
@@ -103,7 +103,16 @@ class MainDrawer extends StatelessWidget {
           DrawerSubItem(title: localizations.drawerSubItemGroups, path: '/user/group'),
         ],
       ),
-      DrawerItem(icon: MainNavIcons.profile, title: localizations.drawerItemMyProfile, path: '/profile'),
+      DrawerItem(
+        icon: MainNavIcons.profile,
+        title: localizations.drawerItemMyProfile,
+        path: '/profile',
+      ),
+      const DrawerItem(
+        icon: MainNavIcons.settings,
+        title: 'Settings',
+        path: '/settings',
+      ),
     ];
 
     return Drawer(
@@ -127,11 +136,10 @@ class MainDrawer extends StatelessWidget {
                     minimum: EdgeInsets.symmetric(horizontal: margin),
                     sliver: const SliverToBoxAdapter(child: _ProfileCard()),
                   ),
-                  SliverGap(spacing),
                   SliverSafeArea(
                     top: false,
                     bottom: false,
-                    minimum: EdgeInsets.symmetric(horizontal: margin),
+                    minimum: EdgeInsets.symmetric(horizontal: margin, vertical: spacing),
                     sliver: SliverList.builder(
                       itemCount: drawerMenu.length,
                       itemBuilder: (context, index) => DrawerItemView(item: drawerMenu[index]),
@@ -246,17 +254,20 @@ class _DrawerItemTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final ThemeData(:colorScheme) = context.theme;
 
-    return ListTile(
-      onTap: onPressed,
-      splashColor: colorScheme.primary.withValues(alpha: 0.1),
-      hoverColor: colorScheme.primary.withValues(alpha: 0.1),
-      focusColor: colorScheme.primary.withValues(alpha: 0.1),
-      textColor: foregroundColor,
-      iconColor: foregroundColor,
-      selected: selected,
-      leading: leading,
-      title: title,
-      trailing: trailing,
+    return Material(
+      type: MaterialType.transparency,
+      child: ListTile(
+        onTap: onPressed,
+        splashColor: colorScheme.primary.withValues(alpha: 0.1),
+        hoverColor: colorScheme.primary.withValues(alpha: 0.1),
+        focusColor: colorScheme.primary.withValues(alpha: 0.1),
+        textColor: foregroundColor,
+        iconColor: foregroundColor,
+        selected: selected,
+        leading: leading,
+        title: title,
+        trailing: trailing,
+      ),
     );
   }
 }

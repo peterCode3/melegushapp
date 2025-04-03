@@ -1,7 +1,26 @@
 import 'package:adaptive_layout/adaptive_layout.dart';
+import 'package:equatable/equatable.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:melegush/src/presentation/resources/resources.dart';
+
+class AppThemeColors extends Equatable with Diagnosticable {
+  const AppThemeColors({required this.primary, required this.onPrimary});
+
+  final Color primary;
+  final Color onPrimary;
+
+  @override
+  List<Object?> get props => [primary, onPrimary];
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties.add(ColorProperty('primary', primary));
+    properties.add(ColorProperty('onPrimary', onPrimary));
+  }
+}
 
 class MelegushAppTheme {
   MelegushAppTheme(this.context);
@@ -19,60 +38,71 @@ class MelegushAppTheme {
     );
   }
 
-  ThemeData get lightTheme {
+  static final AppThemeColors defaultThemeColor = availableThemeColors.first;
+
+  static final availableThemeColors = [
+    const AppThemeColors(primary: Color(0xFF2065D1), onPrimary: Color(0xFFFFFFFF)),
+    const AppThemeColors(primary: Color(0xFF0064FF), onPrimary: Color(0xFFFFFFFF)),
+    const AppThemeColors(primary: Color(0xFF7635DC), onPrimary: Color(0xFFFFFFFF)),
+    const AppThemeColors(primary: Color(0xFF00AB55), onPrimary: Color(0xFFFFFFFF)),
+    const AppThemeColors(primary: Color(0xFFFDA92D), onPrimary: Color(0xFF000000)),
+    const AppThemeColors(primary: Color(0xFFFF3030), onPrimary: Color(0xFFFFFFFF)),
+  ];
+
+  ThemeData getLightTheme(AppThemeColors appColorScheme) {
     final mediaQuerySize = MediaQuery.sizeOf(context);
     final mediaQueryPadding = MediaQuery.paddingOf(context);
 
-    final colorScheme = const ColorScheme(
+    final colorScheme = ColorScheme(
       brightness: Brightness.light,
-      primary: Color(0xFF0064FF),
-      onPrimary: Color(0xFFFFFFFF),
-      primaryContainer: Color(0xFFD4E4FC),
-      onPrimaryContainer: Color(0xFF0064FF),
-      secondary: Color(0xFF00B8D9),
-      onSecondary: Color(0xFFFFFFFF),
-      error: Color(0xFFEC3E33),
-      onError: Color(0xFFFFFFFF),
-      surface: Color(0xFFF9FAFB),
-      onSurface: Color(0xFF212B36),
-      surfaceContainerLowest: Color(0xFFFFFFFF),
-      surfaceContainerLow: Color(0xFFF4F6F8),
-      surfaceContainer: Color(0xFFEDEFF2),
-      surfaceContainerHigh: Color(0xFFE9ECEE),
-      surfaceContainerHighest: Color(0xFFE3E7EA),
-      onSurfaceVariant: Color(0xFF637381),
-      outline: Color(0xFFDFE4E8),
-      outlineVariant: Color(0xFFCFCFD0),
+      primary: appColorScheme.primary,
+      onPrimary: appColorScheme.onPrimary,
+      primaryContainer: Color.alphaBlend(Colors.white70, appColorScheme.primary),
+      onPrimaryContainer: Color.alphaBlend(Colors.black12, appColorScheme.primary),
+      secondary: const Color(0xFF00B8D9),
+      onSecondary: const Color(0xFFFFFFFF),
+      error: const Color(0xFFEC3E33),
+      onError: const Color(0xFFFFFFFF),
+      surface: const Color(0xFFF9FAFB),
+      onSurface: const Color(0xFF212B36),
+      surfaceContainerLowest: const Color(0xFFFFFFFF),
+      surfaceContainerLow: const Color(0xFFF4F6F8),
+      surfaceContainer: const Color(0xFFEDEFF2),
+      surfaceContainerHigh: const Color(0xFFE9ECEE),
+      surfaceContainerHighest: const Color(0xFFE3E7EA),
+      onSurfaceVariant: const Color(0xFF637381),
+      outline: const Color(0xFFDFE4E8),
+      outlineVariant: const Color(0xFFCFCFD0),
       surfaceTint: Colors.transparent,
     );
 
     return _getTheme(colorScheme, mediaQuerySize, mediaQueryPadding);
   }
 
-  ThemeData get darkTheme {
+  ThemeData getDarkTheme(AppThemeColors appColorScheme) {
     final mediaQuerySize = MediaQuery.sizeOf(context);
     final mediaQueryPadding = MediaQuery.paddingOf(context);
 
-    final colorScheme = const ColorScheme(
+    final colorScheme = ColorScheme(
       brightness: Brightness.dark,
-      primary: Color(0xFF0064FF),
-      onPrimary: Color(0xFFFFFFFF),
-      primaryContainer: Color(0xFF132845),
-      onPrimaryContainer: Color(0xFFBDD7FF),
-      secondary: Color(0xFF00B8D9),
-      onSecondary: Color(0xFFFFFFFF),
-      error: Color(0xFFEC3E33),
-      onError: Color(0xFFFFFFFF),
-      surface: Color(0xFF171C23),
-      onSurface: Color(0xFFFFFFFF),
-      surfaceContainerLowest: Color(0xFF000000),
-      surfaceContainerLow: Color(0xFF1D242C),
-      surfaceContainer: Color(0xFF232B35),
-      surfaceContainerHigh: Color(0xFF2A323A),
-      surfaceContainerHighest: Color(0xFF313942),
-      onSurfaceVariant: Color(0xFF919EAB),
-      outline: Color(0xFF343B45),
-      outlineVariant: Color(0xFF45505C),
+      primary: appColorScheme.primary,
+      onPrimary: appColorScheme.onPrimary,
+      primaryContainer: Color.alphaBlend(Colors.black54, appColorScheme.primary),
+      onPrimaryContainer: Color.alphaBlend(Colors.white54, appColorScheme.primary),
+      secondary: const Color(0xFF00B8D9),
+      onSecondary: const Color(0xFFFFFFFF),
+      error: const Color(0xFFEC3E33),
+      onError: const Color(0xFFFFFFFF),
+      surface: const Color(0xFF171C23),
+      onSurface: const Color(0xFFFFFFFF),
+      surfaceContainerLowest: const Color(0xFF000000),
+      surfaceContainerLow: const Color(0xFF1D242C),
+      surfaceContainer: const Color(0xFF232B35),
+      surfaceContainerHigh: const Color(0xFF2A323A),
+      surfaceContainerHighest: const Color(0xFF313942),
+      onSurfaceVariant: const Color(0xFF919EAB),
+      outline: const Color(0xFF343B45),
+      outlineVariant: const Color(0xFF45505C),
       surfaceTint: Colors.transparent,
     );
 
@@ -122,9 +152,9 @@ class MelegushAppTheme {
       titleMedium: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, letterSpacing: 0.15, height: 1.2),
       titleSmall: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, letterSpacing: 0.1, height: 1.2),
       labelLarge: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, letterSpacing: 0.1, height: 1.2),
-      labelMedium: TextStyle(fontSize: 12, fontWeight: FontWeight.w500, letterSpacing: 0.5, height: 1.2),
+      labelMedium: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, letterSpacing: 0.5, height: 1.2),
       labelSmall: TextStyle(fontSize: 11, fontWeight: FontWeight.w500, letterSpacing: 0.5, height: 1.2),
-      bodyLarge: TextStyle(fontSize: 16, fontWeight: FontWeight.w500, letterSpacing: 0.5, height: 1.5),
+      bodyLarge: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, letterSpacing: 0.5, height: 1.5),
       bodyMedium: TextStyle(fontSize: 14, fontWeight: FontWeight.w400, letterSpacing: 0.25, height: 1.5),
       bodySmall: TextStyle(fontSize: 12, fontWeight: FontWeight.w400, letterSpacing: 0.4, height: 1.5),
     );
@@ -137,8 +167,7 @@ class MelegushAppTheme {
   AppBarTheme _appBarTheme(ColorScheme colorScheme) {
     return AppBarTheme(
       titleSpacing: 0,
-      centerTitle: false,
-      titleTextStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, inherit: true),
+      centerTitle: true,
       systemOverlayStyle: SystemUiOverlayStyle(
         statusBarColor: Colors.transparent,
         statusBarIconBrightness: ThemeData.estimateBrightnessForColor(colorScheme.onSurface),

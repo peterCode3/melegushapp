@@ -63,4 +63,12 @@ final class UserRepository extends BaseRepository {
     await Future.wait<void>([_localStorageService.clearData()]);
     _userStreamController.add(null);
   }
+
+  Future<void> changePassword({
+    required String oldPassword,
+    required String newPassword,
+    required String confirmPassword,
+  }) async {
+    await Future.delayed(const Duration(seconds: 10));
+  }
 }

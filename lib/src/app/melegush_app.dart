@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:go_router/go_router.dart';
 import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/presentation.dart';
 import 'package:melegush/src/presentation/resources/resources.dart';
@@ -45,6 +44,8 @@ class MelegushAppState extends State<MelegushApp> {
   @override
   Widget build(BuildContext context) {
     final language = context.select<LocalizationBloc, Language>((value) => value.state.selectedLanguage);
+    final themeMode = context.select<AppThemeBloc, ThemeMode>((value) => value.state.themeMode);
+    final themeColors = context.select<AppThemeBloc, AppThemeColors>((value) => value.state.themeColors);
     final themes = MelegushAppTheme(context);
 
     return MultiBlocListener(
@@ -57,9 +58,9 @@ class MelegushAppState extends State<MelegushApp> {
       child: MaterialApp.router(
         debugShowCheckedModeBanner: false,
         restorationScopeId: 'melegush_app',
-        themeMode: ThemeMode.light,
-        theme: themes.lightTheme,
-        darkTheme: themes.darkTheme,
+        themeMode: themeMode,
+        theme: themes.getLightTheme(themeColors),
+        darkTheme: themes.getDarkTheme(themeColors),
         locale: Locale(language.languageCode),
         supportedLocales: AppLocalizations.delegate.supportedLocales,
         routerConfig: _appRouteGenerator.routerConfig,

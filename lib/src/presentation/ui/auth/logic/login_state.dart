@@ -2,6 +2,7 @@ import 'package:equatable/equatable.dart';
 import 'package:formz/formz.dart';
 import 'package:melegush/src/core/core.dart';
 import 'package:melegush/src/data/data.dart';
+import 'package:melegush/src/utils/utils.dart';
 
 class LoginState extends Equatable with FormzMixin {
   const LoginState({
@@ -30,33 +31,5 @@ class LoginState extends Equatable with FormzMixin {
       passwordInput: passwordInput ?? this.passwordInput,
       status: status ?? this.status,
     );
-  }
-}
-
-enum UsernameInputError { required }
-
-class UsernameInput extends FormzInput<String, UsernameInputError> {
-  const UsernameInput.pure([String? initialValue]) : super.pure(initialValue ?? '');
-
-  const UsernameInput.dirty(super.value) : super.dirty();
-
-  @override
-  UsernameInputError? validator(String value) {
-    if (value.isEmpty) return UsernameInputError.required;
-    return null;
-  }
-}
-
-enum UserPasswordInputError { required }
-
-class UserPasswordInput extends FormzInput<String, UserPasswordInputError> {
-  const UserPasswordInput.pure([String? initialValue]) : super.pure(initialValue ?? '');
-
-  const UserPasswordInput.dirty(super.value) : super.dirty();
-
-  @override
-  UserPasswordInputError? validator(String value) {
-    if (value.isEmpty) return UserPasswordInputError.required;
-    return null;
   }
 }

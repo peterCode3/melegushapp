@@ -7,7 +7,7 @@ import 'package:dio/dio.dart';
 
 import '../local_storage_service.dart';
 
-class ApiInterceptor extends QueuedInterceptorsWrapper {
+class ApiInterceptor extends Interceptor {
   ApiInterceptor({required this.logEnabled, required this.localStorageService, required this.dioClient});
 
   final bool logEnabled;

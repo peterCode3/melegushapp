@@ -9,25 +9,21 @@ abstract interface class SvgIcons {
   static const String warning = '${_path}warning.svg';
   static const String eye = '${_path}eye.svg';
   static const String eyeSlash = '${_path}eye-slash.svg';
+  static const String password = '${_path}password.svg';
+  static const String theme = '${_path}theme.svg';
+  static const String language = '${_path}language.svg';
+  static const String editProfile = '${_path}edit-profile.svg';
+  static const String logout = '${_path}logout.svg';
+  static const String lightMode = '${_path}light-mode.svg';
+  static const String darkMode = '${_path}dark-mode.svg';
+  static const String systemMode = '${_path}system-mode.svg';
+  static const String check = '${_path}check.svg';
 }
 
 abstract interface class AppImages {
   static const _path = 'assets/images/';
 
   static const String dummyProfile = '${_path}profile.webp';
-  static const String player1 = '${_path}player1.webp';
-  static const String player2 = '${_path}player2.webp';
-  static const String player3 = '${_path}player3.webp';
-  static const String player4 = '${_path}player4.webp';
-  static const String englishFlag = '${_path}english.webp';
-  static const String spanishFlag = '${_path}spanish.webp';
-  static const String frenchFlag = '${_path}french.webp';
-  static const String chineseFlag = '${_path}chinese.webp';
-  static const String italianFlag = '${_path}italian.webp';
-
-  static const String deliveryUsps = '${_path}delivery-usps.webp';
-  static const String deliveryUps = '${_path}delivery-ups.webp';
-  static const String deliveryFedEx = '${_path}delivery-FedEx.webp';
 }
 
 abstract interface class MainNavIcons {
@@ -39,6 +35,7 @@ abstract interface class MainNavIcons {
   static const String profile = '${_path}profile.svg';
   static const String shipment = '${_path}shipment.svg';
   static const String users = '${_path}users.svg';
+  static const String settings = '${_path}settings.svg';
   static const String logout = '${_path}logout.svg';
 }
 

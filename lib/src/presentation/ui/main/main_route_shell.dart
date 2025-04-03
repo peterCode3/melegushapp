@@ -93,7 +93,12 @@ class MainDrawerHandlerState extends State<MainDrawerHandler> {
   Widget build(BuildContext context) {
     return _MainDrawerHandler(
       state: this,
-      child: Scaffold(key: _scaffoldKey, drawer: const MainDrawer(), body: widget.child),
+      child: Scaffold(
+        resizeToAvoidBottomInset: false,
+        key: _scaffoldKey,
+        drawer: const MainDrawer(),
+        body: widget.child,
+      ),
     );
   }
 }

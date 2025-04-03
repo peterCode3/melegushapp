@@ -15,7 +15,7 @@ class LocalizationState extends Equatable {
 
 enum Language {
   english(name: 'English', languageCode: 'en'),
-  spanish(name: 'Русский', languageCode: 'ru');
+  russian(name: 'Русский', languageCode: 'ru');
 
   const Language({required this.name, required this.languageCode});
 
