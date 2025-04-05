@@ -1,0 +1,13 @@
+import 'package:melegush/src/core/core.dart';
+import 'package:melegush/src/data/data.dart';
+
+final class LogisticRepository extends BaseRepository {
+  LogisticRepository({required ApiService apiService}) : _apiService = apiService;
+
+  final ApiService _apiService;
+
+  Future<LogisticVehicleList> getVehicles({int page = 1, int pageSize = 20}) async {
+    final responseData = await _apiService.getLogisticVehicles();
+    return responseData;
+  }
+}

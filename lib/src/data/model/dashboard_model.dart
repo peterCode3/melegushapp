@@ -1,6 +1,10 @@
 import 'package:equatable/equatable.dart';
 import 'package:json_annotation/json_annotation.dart';
 
+import 'common/file_attachment_model.dart';
+import 'common/localization_model.dart';
+import 'customer_model.dart';
+
 part 'dashboard_model.g.dart';
 
 @JsonSerializable()
@@ -80,8 +84,8 @@ class Status extends Equatable {
   const Status({required this.id, required this.name, required this.icon, required this.vehicleCount});
 
   final int? id;
-  final Name? name;
-  final dynamic icon;
+  final LocalizedValue? name;
+  final FileAttachment? icon;
 
   final int? vehicleCount;
 
@@ -91,21 +95,6 @@ class Status extends Equatable {
 
   @override
   List<Object?> get props => [id, name, icon, vehicleCount];
-}
-
-@JsonSerializable()
-class Name extends Equatable {
-  const Name({required this.en, required this.ru});
-
-  final String? en;
-  final String? ru;
-
-  factory Name.fromJson(Map<String, dynamic> json) => _$NameFromJson(json);
-
-  Map<String, dynamic> toJson() => _$NameToJson(this);
-
-  @override
-  List<Object?> get props => [en, ru];
 }
 
 @JsonSerializable()
@@ -153,7 +142,7 @@ class UserFinance extends Equatable {
 class UsersByVehiclesCount extends Equatable {
   const UsersByVehiclesCount({required this.customers, required this.unassociatedVehicles});
 
-  final List<Customer>? customers;
+  final List<CustomerData>? customers;
 
   final UnassociatedVehicles? unassociatedVehicles;
 
@@ -163,38 +152,6 @@ class UsersByVehiclesCount extends Equatable {
 
   @override
   List<Object?> get props => [customers, unassociatedVehicles];
-}
-
-@JsonSerializable()
-class Customer extends Equatable {
-  const Customer({
-    required this.id,
-    required this.firstName,
-    required this.lastName,
-    required this.fullName,
-    required this.total,
-    required this.delivered,
-    required this.notDelivered,
-  });
-
-  final int? id;
-
-  final String? firstName;
-
-  final String? lastName;
-
-  final String? fullName;
-  final int? total;
-  final int? delivered;
-
-  final int? notDelivered;
-
-  factory Customer.fromJson(Map<String, dynamic> json) => _$CustomerFromJson(json);
-
-  Map<String, dynamic> toJson() => _$CustomerToJson(this);
-
-  @override
-  List<Object?> get props => [id, firstName, lastName, fullName, total, delivered, notDelivered];
 }
 
 @JsonSerializable()
@@ -243,9 +200,9 @@ class Destination extends Equatable {
   });
 
   final int? id;
-  final Name? country;
-  final Name? city;
-  final DestinationIcon? icon;
+  final LocalizedValue? country;
+  final LocalizedValue? city;
+  final FileAttachment? icon;
   final int? total;
   final int? delivered;
 
@@ -257,31 +214,4 @@ class Destination extends Equatable {
 
   @override
   List<Object?> get props => [id, country, city, icon, total, delivered, notDelivered];
-}
-
-@JsonSerializable()
-class DestinationIcon extends Equatable {
-  const DestinationIcon({
-    required this.id,
-    required this.file,
-    required this.name,
-    required this.type,
-    required this.thumb,
-    required this.fileSize,
-  });
-
-  final int? id;
-  final String? file;
-  final String? name;
-  final String? type;
-  final String? thumb;
-
-  final int? fileSize;
-
-  factory DestinationIcon.fromJson(Map<String, dynamic> json) => _$DestinationIconFromJson(json);
-
-  Map<String, dynamic> toJson() => _$DestinationIconToJson(this);
-
-  @override
-  List<Object?> get props => [id, file, name, type, thumb, fileSize];
 }

@@ -38,7 +38,15 @@ class ApiService {
   final Dio _dioClient;
 
   FutureOr<T> _parseResponseData<T>(Response<dynamic> response, T Function(dynamic responseData) parser) {
-    return compute((message) => parser(message), response.data);
+    return compute((message) {
+      try {
+        return parser(message);
+      } catch (error, stackTrace) {
+        Log.error(error);
+        Log.error(stackTrace);
+      }
+      return parser(message);
+    }, response.data);
   }
 
   //region ---------------------------------------- Auth ----------------------------------------
@@ -53,6 +61,7 @@ class ApiService {
 
   //endregion ---------------------------------------- Auth ----------------------------------------
 
+  //region ---------------------------------------- User ----------------------------------------
   Future<UserData> getUserProfile() async {
     final response = await _dioClient.get<dynamic>('/v1/user/account/');
     return _parseResponseData(
@@ -62,16 +71,24 @@ class ApiService {
   }
 
   Future<void> changePassword(ChangePasswordRequest request) async {
-    /*final response =*/ await _dioClient.post<dynamic>('/v1/user/user/change-password/', data: request.toJson());
-
-    /*return _parseResponseData(
-      response,
-      (responseData) => UserData.fromJson(responseData['user'] as Map<String, dynamic>),
-    );*/
+    await _dioClient.post<dynamic>('/v1/user/user/change-password/', data: request.toJson());
   }
 
   Future<DashboardData> getDashboardData() async {
     final response = await _dioClient.get<dynamic>('/v1/logistic/dashboard/');
     return _parseResponseData(response, (responseData) => DashboardData.fromJson(responseData as Map<String, dynamic>));
   }
+
+  //endregion ---------------------------------------- User ----------------------------------------
+
+  //region ---------------------------------------- Logistic ----------------------------------------
+  Future<LogisticVehicleList> getLogisticVehicles() async {
+    final response = await _dioClient.get<dynamic>('/v1/logistic/vehicle/?page=1&page_size=10');
+    return _parseResponseData(
+      response,
+      (responseData) => LogisticVehicleList.fromJson(responseData as Map<String, dynamic>),
+    );
+  }
+
+  //endregion ---------------------------------------- Logistic ----------------------------------------
 }

@@ -1,7 +1,13 @@
+export 'model/common/file_attachment_model.dart';
+export 'model/common/localization_model.dart';
+export 'model/common/page_metadata_model.dart';
+export 'model/customer_model.dart';
 export 'model/dashboard_model.dart';
+export 'model/logistic/vehicle_model.dart';
 export 'model/user_model.dart';
 export 'repository/auth_repository.dart';
 export 'repository/common_repository.dart';
+export 'repository/logistic_repository.dart';
 export 'repository/user_repository.dart';
 export 'services/api_service.dart';
 export 'services/local_storage_service.dart';
