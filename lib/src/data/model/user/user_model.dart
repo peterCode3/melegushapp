@@ -4,6 +4,7 @@ import 'package:json_annotation/json_annotation.dart';
 import '../common/file_attachment_model.dart';
 import '../common/page_metadata_model.dart';
 import 'group_model.dart';
+
 part 'user_model.g.dart';
 
 @JsonSerializable()
@@ -70,4 +71,39 @@ class UserData extends Equatable {
   ];
 
   Map<String, dynamic> toJson() => _$UserDataToJson(this);
+}
+
+@JsonSerializable()
+class UsersFilterData extends Equatable {
+  const UsersFilterData({this.groups = const []});
+
+  final List<GroupData> groups;
+
+  factory UsersFilterData.fromJson(Map<String, dynamic> json) => _$UsersFilterDataFromJson(json);
+
+  Map<String, dynamic> toJson() => _$UsersFilterDataToJson(this);
+
+  @override
+  List<Object?> get props => [groups];
+}
+
+@JsonEnum(valueField: 'value')
+enum UserStatus {
+  all(),
+  active('active'),
+  notActive('not-active');
+
+  final String? value;
+
+  const UserStatus([this.value]);
+}
+
+@JsonEnum(valueField: 'value')
+enum UserType {
+  staff('staff'),
+  superuser('superuser');
+
+  final String value;
+
+  const UserType(this.value);
 }

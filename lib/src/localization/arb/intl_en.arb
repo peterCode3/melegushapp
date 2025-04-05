@@ -73,5 +73,7 @@
   "editProfileMenuLabel": "Edit Profile",
   "changePasswordMenuLabel": "Change Password",
   "logoutMenuLabel": "Logout",
-  "languageScreenTitle": "Language"
+  "languageScreenTitle": "Language",
+  "clearFilterButtonLabel": "Clear Filter",
+  "applyButtonLabel": "Apply"
 }

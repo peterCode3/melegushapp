@@ -207,7 +207,7 @@ class MelegushAppTheme {
 
     final iconColor = WidgetStateColor.resolveWith((states) {
       if (states.contains(WidgetState.error)) return colorScheme.error;
-      if (states.contains(WidgetState.focused)) return colorScheme.primary;
+      if (states.contains(WidgetState.focused)) return colorScheme.onPrimaryContainer;
       return colorScheme.onSurfaceVariant;
     });
 

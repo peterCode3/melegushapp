@@ -28,7 +28,7 @@ final class UserGroupsBloc extends BaseBloc<UserGroupsEvent, UserGroupsState> {
 
   Future<void> _onFetch(UserGroupsFetch event, Emitter<UserGroupsState> emit) async {
     final result = await processRequest(
-      () => userRepository.getGroups(page: state.currentPage),
+      () => userRepository.getGroups(page: state.currentPage, searchQuery: state.searchQuery),
       loadingHandler: (loading) => emit(state.copyWith(loading: loading)),
       errorHandler: (error, stackTrace) => emit(state.copyWith(error: error)),
     );

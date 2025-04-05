@@ -14,9 +14,23 @@ final class UserRepository extends BaseRepository {
     return responseData;
   }
 
-  Future<UserList> getUsers({int page = 1, int pageSize = 10, String? searchQuery}) async {
+  Future<UserList> getUsers({
+    int page = 1,
+    int pageSize = 10,
+    String? searchQuery,
+    required UserStatus status,
+    required Set<UserType> types,
+    required Iterable<int> groups,
+  }) async {
     final responseData = await _apiService.getUsersList(
-      UserListRequest(page: page, pageSize: pageSize, search: searchQuery?.isEmpty ?? true ? null : searchQuery),
+      UserListRequest(
+        page: page,
+        pageSize: pageSize,
+        search: searchQuery?.isEmpty ?? true ? null : searchQuery,
+        status: status.value,
+        type: types.isEmpty ? null : types.map((e) => e.value).join(','),
+        groups: groups.isEmpty ? null : groups.join(','),
+      ),
     );
     return responseData;
   }

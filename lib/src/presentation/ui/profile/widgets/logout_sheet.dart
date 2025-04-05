@@ -36,7 +36,6 @@ class LogoutSheet extends StatelessWidget {
             ),
           ),
           BottomPersistenceBar(
-            constraints: LayoutConstraints.compat,
             spacing: Spacing.normal,
             direction: Axis.horizontal,
             children: [

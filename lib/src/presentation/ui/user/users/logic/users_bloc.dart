@@ -12,15 +12,16 @@ final class UsersBloc extends BaseBloc<UsersEvent, UsersState> {
   UsersBloc({required this.userRepository}) : super(const UsersState()) {
     on<UsersFetch>(_onFetch, transformer: restartable());
     on<UsersRefresh>(_onRefresh, transformer: restartable());
+    on<UsersNextPage>(_onNextPage, transformer: restartable());
+    on<UsersPreviousPage>(_onPreviousPage, transformer: restartable());
+    on<UsersPageChanged>(_onPageChanged, transformer: restartable());
     on<UsersSearchQueryChanged>(
       _onSearchQueryChanged,
       transformer: (events, mapper) {
         return events.throttle(const Duration(milliseconds: 1000), trailing: true).switchMap(mapper);
       },
     );
-    on<UsersNextPage>(_onNextPage, transformer: restartable());
-    on<UsersPreviousPage>(_onPreviousPage, transformer: restartable());
-    on<UsersPageChanged>(_onPageChanged, transformer: restartable());
+    on<UsersFilterChanged>(_onFilterChanged, transformer: restartable());
   }
 
   @protected
@@ -28,7 +29,13 @@ final class UsersBloc extends BaseBloc<UsersEvent, UsersState> {
 
   Future<void> _onFetch(UsersFetch event, Emitter<UsersState> emit) async {
     final result = await processRequest(
-      () => userRepository.getUsers(page: state.currentPage, searchQuery: state.searchQuery),
+      () => userRepository.getUsers(
+        page: state.currentPage,
+        searchQuery: state.searchQuery,
+        status: state.filter.status,
+        types: state.filter.types,
+        groups: state.filter.groups.map((e) => e.id),
+      ),
       loadingHandler: (loading) => emit(state.copyWith(loading: loading)),
       errorHandler: (error, stackTrace) => emit(state.copyWith(error: error)),
     );
@@ -39,18 +46,6 @@ final class UsersBloc extends BaseBloc<UsersEvent, UsersState> {
 
   Future<void> _onRefresh(UsersRefresh event, Emitter<UsersState> emit) async {
     emit(state.copyWith(data: []));
-    add(const UsersFetch());
-  }
-
-  Future<void> _onSearchQueryChanged(UsersSearchQueryChanged event, Emitter<UsersState> emit) async {
-    final searchQuery = event.query.trim();
-    if (searchQuery == state.searchQuery) return;
-
-    emit(state.copyWith(searchQuery: event.query, currentPage: 1));
-    if (searchQuery.isEmpty) {
-      add(const UsersRefresh());
-      return;
-    }
     add(const UsersFetch());
   }
 
@@ -70,6 +65,25 @@ final class UsersBloc extends BaseBloc<UsersEvent, UsersState> {
 
   Future<void> _onPageChanged(UsersPageChanged event, Emitter<UsersState> emit) async {
     emit(state.copyWith(currentPage: event.page));
+    add(const UsersFetch());
+  }
+
+  Future<void> _onSearchQueryChanged(UsersSearchQueryChanged event, Emitter<UsersState> emit) async {
+    final searchQuery = event.query.trim();
+    if (searchQuery == state.searchQuery) return;
+
+    emit(state.copyWith(searchQuery: event.query, currentPage: 1));
+    if (searchQuery.isEmpty) {
+      add(const UsersRefresh());
+      return;
+    }
+    add(const UsersFetch());
+  }
+
+  Future<void> _onFilterChanged(UsersFilterChanged event, Emitter<UsersState> emit) async {
+    if (state.filter == event.filter) return;
+
+    emit(state.copyWith(filter: event.filter, currentPage: 1, data: []));
     add(const UsersFetch());
   }
 }

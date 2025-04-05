@@ -8,9 +8,10 @@ import '../components.dart';
 enum SortOrder { asc, desc, none }
 
 class PaginationDataColumn extends Equatable {
-  const PaginationDataColumn({required this.label, this.maxWidth, this.hasCopyOption = false});
+  const PaginationDataColumn({required this.label, this.minWidth, this.maxWidth, this.hasCopyOption = false});
 
   final String label;
+  final double? minWidth;
   final double? maxWidth;
   final bool hasCopyOption;
 
@@ -99,8 +100,8 @@ class _PaginationDataTableState extends State<PaginationDataTable> {
       effectiveColumns.add(
         DataColumn(
           label: ConstrainedBox(
-            constraints: BoxConstraints(maxWidth: column.maxWidth ?? 160),
-            child: Text(column.label, softWrap: true),
+            constraints: BoxConstraints(minWidth: column.minWidth ?? 0, maxWidth: column.maxWidth ?? 160),
+            child: Text(column.label, softWrap: true, textAlign: TextAlign.center),
           ),
         ),
       );
@@ -113,7 +114,6 @@ class _PaginationDataTableState extends State<PaginationDataTable> {
         final columnInfo = columns[cellIndex];
 
         final cell = row.children[cellIndex];
-        double? maxWidth = columnInfo?.maxWidth;
 
         Widget effectiveChild;
         if (cell.child != null) {
@@ -141,7 +141,12 @@ class _PaginationDataTableState extends State<PaginationDataTable> {
           effectiveChild = SelectableText(cell.label ?? '');
         }
 
-        return DataCell(ConstrainedBox(constraints: BoxConstraints(maxWidth: maxWidth ?? 160), child: effectiveChild));
+        return DataCell(
+          ConstrainedBox(
+            constraints: BoxConstraints(minWidth: columnInfo?.minWidth ?? 0, maxWidth: columnInfo?.maxWidth ?? 160),
+            child: effectiveChild,
+          ),
+        );
       });
 
       effectiveRows.add(DataRow(cells: children));
