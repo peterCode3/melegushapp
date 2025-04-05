@@ -33,7 +33,7 @@ class _UserGroupsView extends StatelessWidget {
     final hasMetadata = context.select<UserGroupsBloc, bool>((bloc) => bloc.state.metadata.totalPages > 0);
 
     return Scaffold(
-      appBar: const AppToolbar(leading: MainDrawerButton()),
+      appBar: const AppToolbar(leading: MainDrawerButton(), title: Text('Groups')),
       body: const _UserGroupsContentView(),
       bottomNavigationBar: hasMetadata ? const _BottomBar() : null,
     );
@@ -61,9 +61,7 @@ class _UserGroupsContentView extends StatelessWidget {
         rows: List.generate(data.length, (index) {
           return PaginationDataRow(
             children: [
-              PaginationDataCell(
-                child: Text(data[index].id.toString(), style: textTheme.titleSmall),
-              ),
+              PaginationDataCell(child: Text(data[index].id.toString(), style: textTheme.titleSmall)),
               PaginationDataCell(label: data[index].title),
               PaginationDataCell(label: data[index].name),
               PaginationDataCell(

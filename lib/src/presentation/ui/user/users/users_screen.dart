@@ -5,7 +5,7 @@ import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/components/svg_icon.dart';
 import 'package:melegush/src/presentation/presentation.dart';
-import 'package:melegush/src/presentation/resources/assets.dart';
+import 'package:melegush/src/presentation/resources/resources.dart';
 import 'package:melegush/src/utils/utils.dart';
 
 import 'logic/users_bloc.dart';
@@ -33,7 +33,7 @@ class _UsersView extends StatelessWidget {
     final hasMetadata = context.select<UsersBloc, bool>((bloc) => bloc.state.metadata.totalPages > 0);
 
     return Scaffold(
-      appBar: const AppToolbar(leading: MainDrawerButton()),
+      appBar: const AppToolbar(leading: MainDrawerButton(), title: Text('Users')),
       body: const _UsersContentView(),
       bottomNavigationBar: hasMetadata ? const _BottomBar() : null,
     );
@@ -45,7 +45,8 @@ class _UsersContentView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ThemeData(:colorScheme, :textTheme) = context.theme;
+    final ThemeData(:colorScheme, :textTheme, :extension) = context.theme;
+    final statusColor = extension<StatusColor>()!;
     final data = context.select<UsersBloc, List<UserData>>((bloc) => bloc.state.data);
     final loading = context.select<UsersBloc, bool>((bloc) => bloc.state.loading);
 
@@ -65,7 +66,14 @@ class _UsersContentView extends StatelessWidget {
               PaginationDataCell(child: Text(data[index].id.toString(), style: textTheme.titleSmall)),
               PaginationDataCell(label: data[index].fullName),
               PaginationDataCell(label: data[index].username),
-              PaginationDataCell(label: data[index].isActive ? 'Active' : 'Not Active'),
+              PaginationDataCell(
+                child: Text(
+                  data[index].isActive ? 'Active' : 'Not Active',
+                  style: textTheme.labelLarge?.copyWith(
+                    color: data[index].isActive ? statusColor.success : statusColor.pending,
+                  ),
+                ),
+              ),
               PaginationDataCell(
                 child: Row(
                   mainAxisSize: MainAxisSize.min,

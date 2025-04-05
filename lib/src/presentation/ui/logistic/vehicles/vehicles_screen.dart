@@ -34,7 +34,7 @@ class _LogisticVehiclesView extends StatelessWidget {
     final hasMetadata = context.select<LogisticVehiclesBloc, bool>((bloc) => bloc.state.metadata.totalPages > 0);
 
     return Scaffold(
-      appBar: const AppToolbar(leading: MainDrawerButton()),
+      appBar: const AppToolbar(leading: MainDrawerButton(), title: Text('Vehicles')),
       body: const _LogisticVehiclesContentView(),
       bottomNavigationBar: hasMetadata ? const _BottomBar() : null,
     );
