@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:melegush/src/data/data.dart';
+import 'package:melegush/src/data/model/logistic/destination_model.dart';
 import 'package:melegush/src/utils/log.dart';
 
 import 'network/request/auth.dart';
@@ -87,6 +88,14 @@ class ApiService {
     return _parseResponseData(
       response,
       (responseData) => LogisticVehicleList.fromJson(responseData as Map<String, dynamic>),
+    );
+  }
+
+  Future<LogisticDestinationList> getLogisticDestination() async {
+    final response = await _dioClient.get<dynamic>('/v1/logistic/vehicle/?page=1&page_size=10');
+    return _parseResponseData(
+      response,
+      (responseData) => LogisticDestinationList.fromJson(responseData as Map<String, dynamic>),
     );
   }
 
