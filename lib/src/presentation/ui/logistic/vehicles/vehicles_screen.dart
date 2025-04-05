@@ -4,7 +4,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/presentation.dart';
+import 'package:melegush/src/presentation/resources/assets.dart';
 import 'package:melegush/src/utils/utils.dart';
+import 'package:ui_components/ui_components.dart';
 
 import 'logic/vehicles_bloc.dart';
 import 'logic/vehicles_event.dart';
@@ -32,8 +34,8 @@ class _LogisticVehiclesView extends StatelessWidget {
     final hasMetadata = context.select<LogisticVehiclesBloc, bool>((bloc) => bloc.state.metadata.totalPages > 0);
 
     return Scaffold(
-      appBar: AppToolbar(leading: MainDrawerButton()),
-      body: _LogisticVehiclesContentView(),
+      appBar: const AppToolbar(leading: MainDrawerButton(), title: Text('Vehicles')),
+      body: const _LogisticVehiclesContentView(),
       bottomNavigationBar: hasMetadata ? const _BottomBar() : null,
     );
   }
@@ -44,6 +46,7 @@ class _LogisticVehiclesContentView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final ThemeData(:colorScheme, :textTheme) = context.theme;
     final data = context.select<LogisticVehiclesBloc, List<LogisticVehicleData>>((bloc) => bloc.state.data);
     final loading = context.select<LogisticVehiclesBloc, bool>((bloc) => bloc.state.loading);
     final languageCode = context.locale.languageCode;
@@ -63,7 +66,7 @@ class _LogisticVehiclesContentView extends StatelessWidget {
         rows: List.generate(data.length, (index) {
           return PaginationDataRow(
             children: [
-              PaginationDataCell(child: Text(data[index].id.toString())),
+              PaginationDataCell(child: Text(data[index].id.toString(), style: textTheme.titleSmall)),
               PaginationDataCell(
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
@@ -85,30 +88,46 @@ class _LogisticVehiclesContentView extends StatelessWidget {
                 const PaginationDataCell(label: '-'),
               PaginationDataCell(label: data[index].customer?.fullName),
               PaginationDataCell(label: data[index].status?.status?.name.byLocale(languageCode)),
-              const PaginationDataCell(child: Row(mainAxisSize: MainAxisSize.min, children: [])),
+              PaginationDataCell(
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    IconButton(
+                      style: IconButton.styleFrom(
+                        foregroundColor: colorScheme.onPrimaryContainer,
+                        visualDensity: VisualDensity.compact,
+                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      ),
+                      onPressed: () {},
+                      icon: const SvgIcon(SvgIcons.eye),
+                    ),
+                    IconButton(
+                      style: IconButton.styleFrom(
+                        foregroundColor: colorScheme.secondary,
+                        visualDensity: VisualDensity.compact,
+                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      ),
+                      onPressed: () {},
+                      icon: const SvgIcon(SvgIcons.edit),
+                    ),
+                    IconButton(
+                      style: IconButton.styleFrom(
+                        foregroundColor: colorScheme.error,
+                        visualDensity: VisualDensity.compact,
+                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      ),
+                      onPressed: () {},
+                      icon: const SvgIcon(SvgIcons.delete),
+                    ),
+                  ],
+                ),
+              ),
             ],
           );
         }),
         loading: loading,
       ),
     );
-  }
-}
-
-class _LogisticVehiclesEmptyView extends StatelessWidget {
-  const _LogisticVehiclesEmptyView();
-
-  @override
-  Widget build(BuildContext context) {
-    final bool loading = context.select<LogisticVehiclesBloc, bool>((bloc) => bloc.state.loading);
-    if (loading) {
-      return const Center(child: LoadingIndicator());
-    }
-
-    final error = context.select<LogisticVehiclesBloc, Object?>((bloc) => bloc.state.error);
-    if (error != null) {}
-
-    return const SizedBox.shrink();
   }
 }
 
@@ -123,15 +142,9 @@ class _BottomBar extends StatelessWidget {
     return PaginationDataTableFooter(
       totalPages: metadata.totalPages,
       currentPage: currentPage,
-      onPageChanged: (page) {
-        context.read<LogisticVehiclesBloc>().add(LogisticVehiclesPageChanged(page: page));
-      },
-      onPreviousPage: () {
-        context.read<LogisticVehiclesBloc>().add(const LogisticVehiclesPreviousPage());
-      },
-      onNextPage: () {
-        context.read<LogisticVehiclesBloc>().add(const LogisticVehiclesNextPage());
-      },
+      onPageChanged: (page) => context.read<LogisticVehiclesBloc>().add(LogisticVehiclesPageChanged(page: page)),
+      onPreviousPage: () => context.read<LogisticVehiclesBloc>().add(const LogisticVehiclesPreviousPage()),
+      onNextPage: () => context.read<LogisticVehiclesBloc>().add(const LogisticVehiclesNextPage()),
     );
   }
 }

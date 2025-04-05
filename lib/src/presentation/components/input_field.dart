@@ -74,3 +74,70 @@ class _PasswordTextFieldState extends State<PasswordTextField> {
     );
   }
 }
+
+
+class SearchInputField extends StatelessWidget {
+  const SearchInputField({
+    super.key,
+    required this.controller,
+    required this.focusNode,
+    required this.hintText,
+    this.onChanged,
+    this.onTyping,
+    required this.onSearch,
+    required this.onClear,
+  });
+
+  final TextEditingController controller;
+  final FocusNode focusNode;
+  final ValueChanged<String>? onChanged;
+  final ValueChanged<bool>? onTyping;
+  final ValueSetter<String> onSearch;
+  final VoidCallback onClear;
+  final String hintText;
+
+  @override
+  Widget build(BuildContext context) {
+    return TextFormField(
+      controller: controller,
+      focusNode: focusNode,
+      onChanged: (value) {
+        onTyping?.call(true);
+        onChanged?.call(value);
+      },
+      onFieldSubmitted: (value) {
+        onTyping?.call(false);
+        onSearch.call(value);
+      },
+      keyboardType: TextInputType.text,
+      textInputAction: TextInputAction.search,
+      style: const TextStyle(fontSize: 14),
+      enableSuggestions: true,
+      decoration: InputDecoration(
+        filled: true,
+        hintText: hintText,
+        contentPadding: EdgeInsets.zero,
+        prefixIcon: IconButton(
+          onPressed: () {
+            onTyping?.call(false);
+            onSearch.call(controller.text);
+          },
+          visualDensity: VisualDensity.compact,
+          icon: const SvgIcon(SvgIcons.search),
+        ),
+        suffixIcon: ValueListenableBuilder(
+          valueListenable: controller,
+          builder: (context, value, child) {
+            return Visibility(visible: value.text.isNotEmpty, child: child!);
+          },
+          child: IconButton(
+            onPressed: onClear,
+            visualDensity: VisualDensity.compact,
+            icon: const SvgIcon(SvgIcons.close, size: 20),
+          ),
+        ),
+      ),
+    );
+  }
+}
+

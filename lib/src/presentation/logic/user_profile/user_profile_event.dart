@@ -13,13 +13,13 @@ class FetchUserProfile extends UserProfileEvent {
 class UserProfileUpdated extends UserProfileEvent {
   const UserProfileUpdated(this.userData);
 
-  final UserData? userData;
+  final UserProfileData? userData;
 }
 
 class UserLoggedIn extends UserProfileEvent {
   const UserLoggedIn(this.userData);
 
-  final UserData userData;
+  final UserProfileData userData;
 }
 
 class UserLoggedOut extends UserProfileEvent {

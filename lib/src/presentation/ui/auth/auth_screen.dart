@@ -19,7 +19,7 @@ class AuthScreen extends StatelessWidget {
   const AuthScreen({super.key});
 
   void _onStatusChanged(BuildContext context, LoginState state) {
-    if (state.status case ProgressStatusSuccess<UserData>(result: UserData userData)) {
+    if (state.status case ProgressStatusSuccess<UserProfileData>(result: UserProfileData userData)) {
       context.read<UserProfileBloc>().add(UserLoggedIn(userData));
       context.go('/');
     }

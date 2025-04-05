@@ -39,3 +39,26 @@ class MenuIconButton extends StatelessWidget {
     );
   }
 }
+
+class FilterIconButton extends StatelessWidget {
+  const FilterIconButton({super.key, required this.onPressed, this.color, this.isActive = false});
+
+  final VoidCallback onPressed;
+  final bool isActive;
+  final Color? color;
+
+  @override
+  Widget build(BuildContext context) {
+    return IconButton(
+      color: color,
+      padding: const EdgeInsets.all(Spacing.medium),
+      onPressed: onPressed,
+      icon: Badge(
+        smallSize: 10,
+        isLabelVisible: isActive,
+        backgroundColor: context.theme.colorScheme.onPrimaryContainer,
+        child: const SvgIcon(SvgIcons.filter),
+      ),
+    );
+  }
+}

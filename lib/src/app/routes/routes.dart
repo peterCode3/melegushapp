@@ -172,7 +172,7 @@ class AppRoutes {
               GoRoute(
                 path: 'user/group',
                 builder: (context, state) {
-                  return const GroupsScreen();
+                  return const UserGroupsScreen();
                 },
               ),
 

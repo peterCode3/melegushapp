@@ -59,13 +59,11 @@ class PaginationDataTable extends StatefulWidget {
 
 class _PaginationDataTableState extends State<PaginationDataTable> {
   late final ScrollController _horizontalScrollController;
-  late final ScrollController _verticalScrollController;
 
   @override
   void initState() {
     super.initState();
     _horizontalScrollController = ScrollController();
-    _verticalScrollController = ScrollController();
   }
 
   @override
@@ -79,13 +77,11 @@ class _PaginationDataTableState extends State<PaginationDataTable> {
   @override
   void dispose() {
     _horizontalScrollController.dispose();
-    _verticalScrollController.dispose();
     super.dispose();
   }
 
   void _resetScrollController() {
     _horizontalScrollController.position.jumpTo(0);
-    _verticalScrollController.position.jumpTo(0);
   }
 
   @override
@@ -100,13 +96,14 @@ class _PaginationDataTableState extends State<PaginationDataTable> {
       final column = widget.columns[columnIndex];
       columns[columnIndex] = column;
 
-      Widget child = Text(column.label, softWrap: true);
-
-      if (column.maxWidth != null) {
-        child = ConstrainedBox(constraints: BoxConstraints(maxWidth: column.maxWidth!), child: child);
-      }
-
-      effectiveColumns.add(DataColumn(label: child));
+      effectiveColumns.add(
+        DataColumn(
+          label: ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: column.maxWidth ?? 160),
+            child: Text(column.label, softWrap: true),
+          ),
+        ),
+      );
     }
 
     for (int rowIndex = 0; rowIndex < widget.rows.length; rowIndex++) {
@@ -144,11 +141,7 @@ class _PaginationDataTableState extends State<PaginationDataTable> {
           effectiveChild = SelectableText(cell.label ?? '');
         }
 
-        if (maxWidth != null) {
-          effectiveChild = ConstrainedBox(constraints: BoxConstraints(maxWidth: maxWidth), child: effectiveChild);
-        }
-
-        return DataCell(effectiveChild);
+        return DataCell(ConstrainedBox(constraints: BoxConstraints(maxWidth: maxWidth ?? 160), child: effectiveChild));
       });
 
       effectiveRows.add(DataRow(cells: children));
@@ -163,37 +156,33 @@ class _PaginationDataTableState extends State<PaginationDataTable> {
           return SingleChildScrollView(
             controller: _horizontalScrollController,
             scrollDirection: Axis.horizontal,
-            physics: const ClampingScrollPhysics(),
             primary: false,
-            child: SingleChildScrollView(
-              controller: _verticalScrollController,
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                ConstrainedBox(
+                  constraints: BoxConstraints(minWidth: constraints.maxWidth),
+                  child: DataTable(
+                    headingRowColor: WidgetStatePropertyAll(colorScheme.surfaceContainerHighest),
+                    headingTextStyle: textTheme.titleMedium,
+                    dataTextStyle: textTheme.bodyMedium,
+                    columnSpacing: Spacing.normal,
+                    dataRowMinHeight: widget.minRowHeight,
+                    dataRowMaxHeight: widget.maxRowHeight,
+                    columns: effectiveColumns,
+                    rows: effectiveRows,
+                  ),
+                ),
+                if (effectiveRows.isEmpty)
                   ConstrainedBox(
-                    constraints: BoxConstraints(minWidth: constraints.maxWidth),
-                    child: DataTable(
-                      headingRowColor: WidgetStatePropertyAll(colorScheme.surfaceContainerHighest),
-                      headingTextStyle: textTheme.titleMedium,
-                      dataTextStyle: textTheme.bodyMedium,
-                      columnSpacing: Spacing.normal,
-                      dataRowMinHeight: widget.minRowHeight,
-                      dataRowMaxHeight: widget.maxRowHeight,
-                      columns: effectiveColumns,
-                      rows: effectiveRows,
+                    constraints: const BoxConstraints(minHeight: 480),
+                    child: Visibility(
+                      visible: widget.loading,
+                      replacement: const Center(child: Text('No Data Found!')),
+                      child: const LoadingIndicator(),
                     ),
                   ),
-                  if (effectiveRows.isEmpty)
-                    ConstrainedBox(
-                      constraints: const BoxConstraints(minHeight: 640),
-                      child: Visibility(
-                        visible: widget.loading,
-                        replacement: const Center(child: Text('No Data Found!')),
-                        child: const LoadingIndicator(),
-                      ),
-                    ),
-                ],
-              ),
+              ],
             ),
           );
         },

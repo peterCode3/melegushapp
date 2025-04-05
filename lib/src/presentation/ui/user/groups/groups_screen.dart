@@ -1,12 +1,130 @@
+import 'package:adaptive_layout/adaptive_layout.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/presentation.dart';
+import 'package:melegush/src/presentation/resources/assets.dart';
+import 'package:melegush/src/utils/utils.dart';
+import 'package:ui_components/ui_components.dart';
 
-class GroupsScreen extends StatelessWidget {
-  const GroupsScreen({super.key});
+import 'logic/groups_bloc.dart';
+import 'logic/groups_event.dart';
+
+class UserGroupsScreen extends StatelessWidget {
+  const UserGroupsScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(appBar: AppToolbar(leading: MainDrawerButton()));
+    return BlocProvider(
+      create: (context) {
+        return UserGroupsBloc(userRepository: RepositoryProvider.of(context))..add(const UserGroupsFetch());
+      },
+      child: const _UserGroupsView(),
+    );
+  }
+}
+
+class _UserGroupsView extends StatelessWidget {
+  const _UserGroupsView();
+
+  @override
+  Widget build(BuildContext context) {
+    final hasMetadata = context.select<UserGroupsBloc, bool>((bloc) => bloc.state.metadata.totalPages > 0);
+
+    return Scaffold(
+      appBar: AppToolbar(
+        leading: const MainDrawerButton(),
+        title: const Text('Groups'),
+        actions: [FilterIconButton(onPressed: () {})],
+      ),
+      body: const _UserGroupsContentView(),
+      bottomNavigationBar: hasMetadata ? const _BottomBar() : null,
+    );
+  }
+}
+
+class _UserGroupsContentView extends StatelessWidget {
+  const _UserGroupsContentView();
+
+  @override
+  Widget build(BuildContext context) {
+    final ThemeData(:colorScheme, :textTheme) = context.theme;
+    final data = context.select<UserGroupsBloc, List<GroupData>>((bloc) => bloc.state.data);
+    final loading = context.select<UserGroupsBloc, bool>((bloc) => bloc.state.loading);
+
+    return SafeArea(
+      minimum: const EdgeInsets.all(Spacing.small),
+      child: PaginationDataTable(
+        columns: [
+          const PaginationDataColumn(label: 'Id'),
+          const PaginationDataColumn(label: 'Title'),
+          const PaginationDataColumn(label: 'Name'),
+          const PaginationDataColumn(label: 'Actions'),
+        ],
+        rows: List.generate(data.length, (index) {
+          return PaginationDataRow(
+            children: [
+              PaginationDataCell(child: Text(data[index].id.toString(), style: textTheme.titleSmall)),
+              PaginationDataCell(label: data[index].title),
+              PaginationDataCell(label: data[index].name),
+              PaginationDataCell(
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    IconButton(
+                      style: IconButton.styleFrom(
+                        foregroundColor: colorScheme.onPrimaryContainer,
+                        visualDensity: VisualDensity.compact,
+                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      ),
+                      onPressed: () {},
+                      icon: const SvgIcon(SvgIcons.eye),
+                    ),
+                    IconButton(
+                      style: IconButton.styleFrom(
+                        foregroundColor: colorScheme.secondary,
+                        visualDensity: VisualDensity.compact,
+                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      ),
+                      onPressed: () {},
+                      icon: const SvgIcon(SvgIcons.edit),
+                    ),
+                    IconButton(
+                      style: IconButton.styleFrom(
+                        foregroundColor: colorScheme.error,
+                        visualDensity: VisualDensity.compact,
+                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      ),
+                      onPressed: () {},
+                      icon: const SvgIcon(SvgIcons.delete),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          );
+        }),
+        loading: loading,
+      ),
+    );
+  }
+}
+
+class _BottomBar extends StatelessWidget {
+  const _BottomBar();
+
+  @override
+  Widget build(BuildContext context) {
+    final metadata = context.select<UserGroupsBloc, PageMetadata>((bloc) => bloc.state.metadata);
+    final currentPage = context.select<UserGroupsBloc, int>((bloc) => bloc.state.currentPage);
+
+    return PaginationDataTableFooter(
+      totalPages: metadata.totalPages,
+      currentPage: currentPage,
+      onPageChanged: (page) => context.read<UserGroupsBloc>().add(UserGroupsPageChanged(page: page)),
+      onPreviousPage: () => context.read<UserGroupsBloc>().add(const UserGroupsPreviousPage()),
+      onNextPage: () => context.read<UserGroupsBloc>().add(const UserGroupsNextPage()),
+    );
   }
 }

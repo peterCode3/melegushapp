@@ -33,11 +33,7 @@ Future<void> bootstrap(AsyncAppBuilder builder) async {
           providers: [
             RepositoryProvider(
               create: (context) {
-                return AuthRepository(
-                  localStorageService: dependencyHelper.get(),
-                  apiService: dependencyHelper.get(),
-                  environment: dependencyHelper.get(),
-                );
+                return AuthRepository(localStorageService: dependencyHelper.get(), apiService: dependencyHelper.get());
               },
               dispose: (value) => value.dispose(),
             ),
@@ -55,16 +51,16 @@ Future<void> bootstrap(AsyncAppBuilder builder) async {
             ),
             RepositoryProvider(
               create: (context) {
-                return UserRepository(localStorageService: dependencyHelper.get(), apiService: dependencyHelper.get());
+                return CommonRepository(
+                  localStorageService: dependencyHelper.get(),
+                  apiService: dependencyHelper.get(),
+                );
               },
               dispose: (value) => value.dispose(),
             ),
             RepositoryProvider(
               create: (context) {
-                return CommonRepository(
-                  localStorageService: dependencyHelper.get(),
-                  apiService: dependencyHelper.get(),
-                );
+                return UserRepository(apiService: dependencyHelper.get());
               },
               dispose: (value) => value.dispose(),
             ),
@@ -88,7 +84,7 @@ Future<void> bootstrap(AsyncAppBuilder builder) async {
               ),
               BlocProvider(
                 create: (context) {
-                  return UserProfileBloc(userRepository: RepositoryProvider.of(context));
+                  return UserProfileBloc(authRepository: RepositoryProvider.of(context));
                 },
               ),
             ],

@@ -67,14 +67,11 @@ class ApiService {
     );
   }
 
-  //endregion ---------------------------------------- Auth ----------------------------------------
-
-  //region ---------------------------------------- User ----------------------------------------
-  Future<UserData> getUserProfile() async {
+  Future<UserProfileData> getUserProfile() async {
     final response = await _dioClient.get<dynamic>('/v1/user/account/');
     return _parseResponseData(
       response,
-      (responseData) => UserData.fromJson(responseData['user'] as Map<String, dynamic>),
+      (responseData) => UserProfileData.fromJson(responseData['user'] as Map<String, dynamic>),
     );
   }
 
@@ -87,7 +84,7 @@ class ApiService {
     return _parseResponseData(response, (responseData) => DashboardData.fromJson(responseData as Map<String, dynamic>));
   }
 
-  //endregion ---------------------------------------- User ----------------------------------------
+  //endregion ---------------------------------------- Auth ----------------------------------------
 
   //region ---------------------------------------- Dashboard ----------------------------------------
   Future<DashboardData> getDashboard() async {
@@ -166,4 +163,17 @@ class ApiService {
   }
 
   //endregion ---------------------------------------- Logistic ----------------------------------------
+
+  //region ---------------------------------------- Users ----------------------------------------
+  Future<UserList> getUsersList(UserListRequest request) async {
+    final response = await _dioClient.get<dynamic>('/v1/user/user/', queryParameters: request.toJson());
+    return _parseResponseData(response, (responseData) => UserList.fromJson(responseData as Map<String, dynamic>));
+  }
+
+  Future<GroupList> getGroupList(GroupListRequest request) async {
+    final response = await _dioClient.get<dynamic>('/v1/user/group/', queryParameters: request.toJson());
+    return _parseResponseData(response, (responseData) => GroupList.fromJson(responseData as Map<String, dynamic>));
+  }
+
+  //endregion ---------------------------------------- Users ----------------------------------------
 }

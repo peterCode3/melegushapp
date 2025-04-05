@@ -12,7 +12,6 @@ class StatisticsByCustomersView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ThemeData(:colorScheme, :textTheme) = context.theme;
-    final languageCode = context.locale.languageCode;
 
     return Card(
       color: colorScheme.surfaceContainer,
