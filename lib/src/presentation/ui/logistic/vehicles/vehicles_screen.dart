@@ -2,6 +2,7 @@ import 'package:adaptive_layout/adaptive_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:melegush/src/data/data.dart';
+import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/presentation.dart';
 import 'package:melegush/src/presentation/resources/assets.dart';
@@ -32,9 +33,10 @@ class _LogisticVehiclesView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final hasMetadata = context.select<LogisticVehiclesBloc, bool>((bloc) => bloc.state.metadata.totalPages > 0);
+    final localizations = context.localizations;
 
     return Scaffold(
-      appBar: const AppToolbar(leading: MainDrawerButton(), title: Text('Vehicles')),
+      appBar: AppToolbar(leading: const MainDrawerButton(), title: Text(localizations.vehiclesScreenTitle)),
       body: const _LogisticVehiclesContentView(),
       bottomNavigationBar: hasMetadata ? const _BottomBar() : null,
     );

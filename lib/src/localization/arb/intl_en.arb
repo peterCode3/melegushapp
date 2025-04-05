@@ -75,5 +75,13 @@
   "logoutMenuLabel": "Logout",
   "languageScreenTitle": "Language",
   "clearFilterButtonLabel": "Clear Filter",
-  "applyButtonLabel": "Apply"
+  "applyButtonLabel": "Apply",
+  "vehiclesScreenTitle": "Vehicles",
+  "destinationsScreenTitle": "Destinations",
+  "deliveryStatusScreenTitle": "Delivery Status",
+  "photoCategoriesScreenTitle": "Photo Categories",
+  "invoicesScreenTitle": "Invoices",
+  "tasksScreenTitle": "Tasks",
+  "myTasksScreenTitle": "My Tasks",
+  "customerInvoicesScreenTitle": "Customer Invoices"
 }
