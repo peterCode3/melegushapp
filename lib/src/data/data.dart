@@ -7,6 +7,7 @@ export 'model/logistic/vehicle_model.dart';
 export 'model/user_model.dart';
 export 'repository/auth_repository.dart';
 export 'repository/common_repository.dart';
+export 'repository/dashboard_repository.dart';
 export 'repository/logistic_repository.dart';
 export 'repository/user_repository.dart';
 export 'services/api_service.dart';

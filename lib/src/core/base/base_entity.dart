@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:intl/intl.dart';
 import 'package:json_annotation/json_annotation.dart';
+import 'package:melegush/src/utils/utils.dart';
 
 const dateField = JsonKey(fromJson: parseUtcDateTime, toJson: toUtcDateTimeString);
 const dateFieldNullable = JsonKey(fromJson: parseUtcDateTimeNullable, toJson: toUtcDateTimeStringNullable);
@@ -8,6 +9,10 @@ const createdAtField = JsonKey(name: 'createdAt', fromJson: parseUtcDateTime, to
 const updatedAtField = JsonKey(name: 'updatedAt', fromJson: parseUtcDateTime, toJson: toUtcDateTimeString);
 
 final _utcDateTimeFormat = DateFormat('yyyy-MM-dd HH:mm:ss');
+
+double parseDouble(String value) {
+  return value.toDouble();
+}
 
 DateTime parseUtcDateTime(String value) {
   return _utcDateTimeFormat.parseUtc(value.replaceAll('T', ' ').replaceAll('Z', ' ').trim());

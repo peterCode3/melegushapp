@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:json_annotation/json_annotation.dart';
+import 'package:melegush/src/core/base/base_entity.dart';
 
 import 'common/file_attachment_model.dart';
 import 'common/localization_model.dart';
@@ -11,23 +12,23 @@ part 'dashboard_model.g.dart';
 class DashboardData extends Equatable {
   const DashboardData({
     required this.primaryCurrency,
-    required this.totalVehicles,
-    required this.totalShipments,
-    required this.totalCustomers,
+    this.totalVehicles = 0,
+    this.totalShipments = 0,
+    this.totalCustomers = 0,
     required this.statusesWithVehicleCount,
     required this.usersByVehiclesCount,
-    required this.userFinances,
+    this.userFinances = const [],
     required this.vehiclesByDestination,
   });
 
-  final PrimaryCurrency? primaryCurrency;
-  final int? totalVehicles;
-  final int? totalShipments;
-  final int? totalCustomers;
-  final StatusesWithVehicleCount? statusesWithVehicleCount;
-  final UsersByVehiclesCount? usersByVehiclesCount;
-  final List<UserFinance>? userFinances;
-  final VehiclesByDestination? vehiclesByDestination;
+  final PrimaryCurrency primaryCurrency;
+  final int totalVehicles;
+  final int totalShipments;
+  final int totalCustomers;
+  final StatusesWithVehicleCount statusesWithVehicleCount;
+  final UsersByVehiclesCount usersByVehiclesCount;
+  final List<CustomerFinance> userFinances;
+  final VehiclesByDestination vehiclesByDestination;
 
   factory DashboardData.fromJson(Map<String, dynamic> json) => _$DashboardDataFromJson(json);
 
@@ -47,13 +48,12 @@ class DashboardData extends Equatable {
 }
 
 @JsonSerializable()
-class PrimaryCurrency extends Equatable {
-  const PrimaryCurrency({required this.id, required this.name, required this.code, required this.icon});
+final class PrimaryCurrency extends BaseEntity {
+  const PrimaryCurrency({required super.id, required this.name, required this.code, required this.icon});
 
-  final int? id;
-  final String? name;
-  final String? code;
-  final dynamic icon;
+  final String name;
+  final String code;
+  final FileAttachment? icon;
 
   factory PrimaryCurrency.fromJson(Map<String, dynamic> json) => _$PrimaryCurrencyFromJson(json);
 
@@ -65,11 +65,10 @@ class PrimaryCurrency extends Equatable {
 
 @JsonSerializable()
 class StatusesWithVehicleCount extends Equatable {
-  const StatusesWithVehicleCount({required this.statuses, required this.emptyStatus});
+  const StatusesWithVehicleCount({this.statuses = const [], this.emptyStatus = 0});
 
-  final List<Status>? statuses;
-
-  final int? emptyStatus;
+  final List<Status> statuses;
+  final int emptyStatus;
 
   factory StatusesWithVehicleCount.fromJson(Map<String, dynamic> json) => _$StatusesWithVehicleCountFromJson(json);
 
@@ -80,14 +79,12 @@ class StatusesWithVehicleCount extends Equatable {
 }
 
 @JsonSerializable()
-class Status extends Equatable {
-  const Status({required this.id, required this.name, required this.icon, required this.vehicleCount});
+base class Status extends BaseEntity {
+  const Status({required super.id, required this.name, required this.icon, this.vehicleCount = 0});
 
-  final int? id;
-  final LocalizedValue? name;
+  final LocalizedValue name;
   final FileAttachment? icon;
-
-  final int? vehicleCount;
+  final int vehicleCount;
 
   factory Status.fromJson(Map<String, dynamic> json) => _$StatusFromJson(json);
 
@@ -98,9 +95,9 @@ class Status extends Equatable {
 }
 
 @JsonSerializable()
-class UserFinance extends Equatable {
-  const UserFinance({
-    required this.id,
+final class CustomerFinance extends BaseEntity {
+  const CustomerFinance({
+    required super.id,
     required this.firstName,
     required this.lastName,
     required this.fullName,
@@ -109,22 +106,19 @@ class UserFinance extends Equatable {
     required this.balance,
   });
 
-  final int? id;
+  final String firstName;
+  final String lastName;
+  final String fullName;
+  @JsonKey(fromJson: parseDouble)
+  final double totalUnpaidInvoiceAmount;
+  @JsonKey(fromJson: parseDouble)
+  final double totalPaidInvoiceAmount;
+  @JsonKey(fromJson: parseDouble)
+  final double balance;
 
-  final String? firstName;
+  factory CustomerFinance.fromJson(Map<String, dynamic> json) => _$CustomerFinanceFromJson(json);
 
-  final String? lastName;
-
-  final String? fullName;
-
-  final String? totalUnpaidInvoiceAmount;
-
-  final String? totalPaidInvoiceAmount;
-  final String? balance;
-
-  factory UserFinance.fromJson(Map<String, dynamic> json) => _$UserFinanceFromJson(json);
-
-  Map<String, dynamic> toJson() => _$UserFinanceToJson(this);
+  Map<String, dynamic> toJson() => _$CustomerFinanceToJson(this);
 
   @override
   List<Object?> get props => [
@@ -140,11 +134,10 @@ class UserFinance extends Equatable {
 
 @JsonSerializable()
 class UsersByVehiclesCount extends Equatable {
-  const UsersByVehiclesCount({required this.customers, required this.unassociatedVehicles});
+  const UsersByVehiclesCount({this.customers = const [], required this.unassociatedVehicles});
 
-  final List<CustomerData>? customers;
-
-  final UnassociatedVehicles? unassociatedVehicles;
+  final List<CustomerData> customers;
+  final UnassociatedVehicles unassociatedVehicles;
 
   factory UsersByVehiclesCount.fromJson(Map<String, dynamic> json) => _$UsersByVehiclesCountFromJson(json);
 
@@ -155,29 +148,11 @@ class UsersByVehiclesCount extends Equatable {
 }
 
 @JsonSerializable()
-class UnassociatedVehicles extends Equatable {
-  const UnassociatedVehicles({required this.total, required this.delivered, required this.notDelivered});
-
-  final int? total;
-  final int? delivered;
-
-  final int? notDelivered;
-
-  factory UnassociatedVehicles.fromJson(Map<String, dynamic> json) => _$UnassociatedVehiclesFromJson(json);
-
-  Map<String, dynamic> toJson() => _$UnassociatedVehiclesToJson(this);
-
-  @override
-  List<Object?> get props => [total, delivered, notDelivered];
-}
-
-@JsonSerializable()
 class VehiclesByDestination extends Equatable {
-  const VehiclesByDestination({required this.destinations, required this.unassociatedVehicles});
+  const VehiclesByDestination({this.destinations = const [], required this.unassociatedVehicles});
 
-  final List<Destination>? destinations;
-
-  final UnassociatedVehicles? unassociatedVehicles;
+  final List<Destination> destinations;
+  final UnassociatedVehicles unassociatedVehicles;
 
   factory VehiclesByDestination.fromJson(Map<String, dynamic> json) => _$VehiclesByDestinationFromJson(json);
 
@@ -188,25 +163,39 @@ class VehiclesByDestination extends Equatable {
 }
 
 @JsonSerializable()
-class Destination extends Equatable {
+class UnassociatedVehicles extends Equatable {
+  const UnassociatedVehicles({this.total = 0, this.delivered = 0, this.notDelivered = 0});
+
+  final int total;
+  final int delivered;
+  final int notDelivered;
+
+  factory UnassociatedVehicles.fromJson(Map<String, dynamic> json) => _$UnassociatedVehiclesFromJson(json);
+
+  Map<String, dynamic> toJson() => _$UnassociatedVehiclesToJson(this);
+
+  @override
+  List<Object?> get props => [total, delivered, notDelivered];
+}
+
+@JsonSerializable()
+final class Destination extends BaseEntity {
   const Destination({
-    required this.id,
+    required super.id,
     required this.country,
     required this.city,
     required this.icon,
-    required this.total,
-    required this.delivered,
-    required this.notDelivered,
+    this.total = 0,
+    this.delivered = 0,
+    this.notDelivered = 0,
   });
 
-  final int? id;
-  final LocalizedValue? country;
-  final LocalizedValue? city;
+  final LocalizedValue country;
+  final LocalizedValue city;
   final FileAttachment? icon;
-  final int? total;
-  final int? delivered;
-
-  final int? notDelivered;
+  final int total;
+  final int delivered;
+  final int notDelivered;
 
   factory Destination.fromJson(Map<String, dynamic> json) => _$DestinationFromJson(json);
 

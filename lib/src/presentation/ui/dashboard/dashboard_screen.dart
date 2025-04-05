@@ -1,17 +1,32 @@
-import 'dart:async';
-
 import 'package:adaptive_layout/adaptive_layout.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gap/gap.dart';
+import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/presentation.dart';
 import 'package:melegush/src/utils/utils.dart';
+
+import 'logic/dashboard_bloc.dart';
+import 'logic/dashboard_event.dart';
+import 'widgets/customer_finance.dart';
+import 'widgets/statistics_by_customers.dart';
+import 'widgets/statistics_by_destinations.dart';
+import 'widgets/statistics_by_status.dart';
+import 'widgets/status_count.dart';
 
 class DashboardScreen extends StatelessWidget {
   const DashboardScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const _DashboardView();
+    return BlocProvider(
+      create: (context) {
+        return DashboardBloc(dashboardRepository: RepositoryProvider.of(context))..add(const DashboardFetch());
+      },
+      child: const _DashboardView(),
+    );
   }
 }
 
@@ -20,12 +35,33 @@ class _DashboardView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    return const Scaffold(appBar: AppToolbar(leading: MainDrawerButton()), body: _DashboardContentView());
+  }
+}
+
+class _DashboardContentView extends StatelessWidget {
+  const _DashboardContentView();
+
+  @override
+  Widget build(BuildContext context) {
     final margin = AdaptiveLayout.marginOf(context);
     final spacing = AdaptiveLayout.spacingOf(context);
 
-    return Scaffold(
-      appBar: const AppToolbar(leading: MainDrawerButton()),
-      body: CustomScrollView(
+    final data = context.select<DashboardBloc, DashboardData?>((bloc) => bloc.state.data);
+    if (data == null) {
+      bool loading = context.select<DashboardBloc, bool>((bloc) => bloc.state.loading);
+      if (loading) {
+        return const Center(child: LoadingIndicator());
+      }
+      return const SizedBox.shrink();
+    }
+
+    return RefreshIndicator(
+      onRefresh: () {
+        context.read<DashboardBloc>().add(const DashboardFetch());
+        return Future.value();
+      },
+      child: CustomScrollView(
         slivers: [
           SliverSafeArea(
             top: false,
@@ -39,107 +75,30 @@ class _DashboardView extends StatelessWidget {
                 crossAxisSpacing: spacing,
               ),
               delegate: SliverChildListDelegate([
-                const _DashboardCard(count: 26, label: 'Total vehicles', unit: 'pcs.'),
-                const _DashboardCard(count: 5, label: 'Total customers', unit: 'pcs.'),
-                const _DashboardCard(count: 20, label: 'Total shipments', unit: 'pcs.'),
+                DashboardCard(count: data.totalVehicles, label: 'Total vehicles', unit: 'pcs.'),
+                DashboardCard(count: data.totalCustomers, label: 'Total customers', unit: 'pcs.'),
+                DashboardCard(count: data.totalShipments, label: 'Total shipments', unit: 'pcs.'),
               ]),
             ),
           ),
-        ],
-      ),
-    );
-  }
-}
-
-class _DashboardCard extends StatefulWidget {
-  const _DashboardCard({required this.count, required this.label, required this.unit});
-
-  final int count;
-  final String unit;
-  final String label;
-
-  @override
-  State<_DashboardCard> createState() => _DashboardCardState();
-}
-
-class _DashboardCardState extends State<_DashboardCard> with SingleTickerProviderStateMixin {
-  late final AnimationController _controller;
-
-  @override
-  void initState() {
-    super.initState();
-    _controller = AnimationController.unbounded(vsync: this);
-    if (widget.count > 0) {
-      WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
-        _animateToCount();
-      });
-    }
-  }
-
-  @override
-  void didUpdateWidget(covariant _DashboardCard oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (oldWidget.count != widget.count) {
-      Timer.run(_animateToCount);
-    }
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  void _animateToCount() {
-    final currentValue = _controller.value;
-    final newValue = widget.count;
-    Duration duration = Duration(milliseconds: ((currentValue - newValue) * 10).toInt().abs().clamp(300, 3000));
-    _controller.animateTo(newValue.toDouble(), duration: duration, curve: Curves.easeIn);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final ThemeData(:colorScheme, :textTheme) = context.theme;
-
-    return Card(
-      clipBehavior: Clip.antiAlias,
-      child: Padding(
-        padding: const EdgeInsets.all(Spacing.normal),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: Spacing.small,
-          children: [
-            Flexible(
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                child: AnimatedBuilder(
-                  animation: _controller,
-                  builder: (context, child) {
-                    return Text.rich(
-                      TextSpan(
-                        children: [
-                          TextSpan(
-                            text: _controller.value.round().toString(),
-                            style: textTheme.headlineLarge?.copyWith(
-                              fontFeatures: [const FontFeature.tabularFigures()],
-                            ),
-                          ),
-                          const TextSpan(text: ' '),
-                          TextSpan(
-                            text: widget.unit,
-                            style: textTheme.titleMedium?.copyWith(color: colorScheme.onSurfaceVariant),
-                          ),
-                        ],
-                      ),
-                    );
-                  },
-                ),
+          SliverSafeArea(
+            top: false,
+            bottom: false,
+            minimum: EdgeInsets.symmetric(horizontal: margin),
+            sliver: SliverToBoxAdapter(
+              child: Column(
+                spacing: spacing,
+                children: [
+                  StatisticsByStatusView(data: data.statusesWithVehicleCount),
+                  CustomerFinanceView(data: data.userFinances, currency: data.primaryCurrency),
+                  StatisticsByDestinationsView(data: data.vehiclesByDestination),
+                  StatisticsByCustomersView(data: data.usersByVehiclesCount),
+                ],
               ),
             ),
-            Text(widget.label, style: textTheme.titleMedium),
-          ],
-        ),
+          ),
+          SliverGap(context.mediaQueryPadding.bottom + spacing),
+        ],
       ),
     );
   }
