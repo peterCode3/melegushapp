@@ -7,13 +7,17 @@ final class UserRepository extends BaseRepository {
 
   final ApiService _apiService;
 
-  Future<GroupList> getGroups({int page = 1, int pageSize = 10}) async {
-    final responseData = await _apiService.getGroupList(GroupListRequest(page: page, pageSize: pageSize));
+  Future<GroupList> getGroups({int page = 1, int pageSize = 10, String? searchQuery}) async {
+    final responseData = await _apiService.getGroupList(
+      GroupListRequest(page: page, pageSize: pageSize, search: searchQuery?.isEmpty ?? true ? null : searchQuery),
+    );
     return responseData;
   }
 
-  Future<UserList> getUsers({int page = 1, int pageSize = 10}) async {
-    final responseData = await _apiService.getUsersList(UserListRequest(page: page, pageSize: pageSize));
+  Future<UserList> getUsers({int page = 1, int pageSize = 10, String? searchQuery}) async {
+    final responseData = await _apiService.getUsersList(
+      UserListRequest(page: page, pageSize: pageSize, search: searchQuery?.isEmpty ?? true ? null : searchQuery),
+    );
     return responseData;
   }
 }
