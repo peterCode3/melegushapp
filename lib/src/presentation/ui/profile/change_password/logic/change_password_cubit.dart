@@ -1,7 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:melegush/src/core/core.dart';
 import 'package:melegush/src/data/data.dart';
-import 'package:melegush/src/data/repository/user_repository.dart';
 import 'package:melegush/src/utils/utils.dart';
 
 import 'change_password_state.dart';

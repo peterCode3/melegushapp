@@ -5,7 +5,6 @@ import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/utils/log.dart';
 
 import '../services/network/request/auth.dart';
-import '../services/network/request/user.dart';
 import '../services/network/response/auth.dart';
 
 final class AuthRepository extends BaseRepository {

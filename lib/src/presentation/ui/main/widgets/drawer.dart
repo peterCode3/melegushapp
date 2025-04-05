@@ -21,7 +21,6 @@ class MainDrawer extends StatelessWidget {
     final ThemeData(:colorScheme, :textTheme) = context.theme;
     final localizations = context.localizations;
     final margin = AdaptiveLayout.marginOf(context) / 2;
-    final spacing = AdaptiveLayout.spacingOf(context);
 
     final mediaQuerySize = context.mediaQuerySize;
     final drawerWidth = (mediaQuerySize.width * 0.8).clamp(240.0, 360.0);

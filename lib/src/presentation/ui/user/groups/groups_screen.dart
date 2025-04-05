@@ -5,6 +5,7 @@ import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/presentation.dart';
 import 'package:melegush/src/presentation/resources/assets.dart';
+import 'package:melegush/src/utils/utils.dart';
 import 'package:ui_components/ui_components.dart';
 
 import 'logic/groups_bloc.dart';
@@ -44,6 +45,7 @@ class _UserGroupsContentView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final ThemeData(:colorScheme, :textTheme) = context.theme;
     final data = context.select<UserGroupsBloc, List<GroupData>>((bloc) => bloc.state.data);
     final loading = context.select<UserGroupsBloc, bool>((bloc) => bloc.state.loading);
 
@@ -59,16 +61,42 @@ class _UserGroupsContentView extends StatelessWidget {
         rows: List.generate(data.length, (index) {
           return PaginationDataRow(
             children: [
-              PaginationDataCell(label: data[index].id.toString()),
+              PaginationDataCell(
+                child: Text(data[index].id.toString(), style: textTheme.titleSmall),
+              ),
               PaginationDataCell(label: data[index].title),
               PaginationDataCell(label: data[index].name),
               PaginationDataCell(
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    IconButton(onPressed: () {}, icon: const SvgIcon(SvgIcons.eye)),
-                    IconButton(onPressed: () {}, icon: const SvgIcon(SvgIcons.edit)),
-                    IconButton(onPressed: () {}, icon: const SvgIcon(SvgIcons.delete)),
+                    IconButton(
+                      style: IconButton.styleFrom(
+                        foregroundColor: colorScheme.onPrimaryContainer,
+                        visualDensity: VisualDensity.compact,
+                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      ),
+                      onPressed: () {},
+                      icon: const SvgIcon(SvgIcons.eye),
+                    ),
+                    IconButton(
+                      style: IconButton.styleFrom(
+                        foregroundColor: colorScheme.secondary,
+                        visualDensity: VisualDensity.compact,
+                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      ),
+                      onPressed: () {},
+                      icon: const SvgIcon(SvgIcons.edit),
+                    ),
+                    IconButton(
+                      style: IconButton.styleFrom(
+                        foregroundColor: colorScheme.error,
+                        visualDensity: VisualDensity.compact,
+                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      ),
+                      onPressed: () {},
+                      icon: const SvgIcon(SvgIcons.delete),
+                    ),
                   ],
                 ),
               ),
