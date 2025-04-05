@@ -1,0 +1,24 @@
+import 'package:flutter/foundation.dart';
+
+@immutable
+sealed class LogisticCustomerInvoiceEvent {
+  const LogisticCustomerInvoiceEvent();
+}
+
+class LogisticCustomerInvoiceFetch extends LogisticCustomerInvoiceEvent {
+  const LogisticCustomerInvoiceFetch();
+}
+
+class LogisticsCustomerInvoiceNextPage extends LogisticCustomerInvoiceEvent {
+  const LogisticsCustomerInvoiceNextPage();
+}
+
+class LogisticsCustomerInvoicePreviousPage extends LogisticCustomerInvoiceEvent {
+  const LogisticsCustomerInvoicePreviousPage();
+}
+
+class LogisticsCustomerInvoicePageChanged extends LogisticCustomerInvoiceEvent {
+  const LogisticsCustomerInvoicePageChanged({required this.page});
+
+  final int page;
+}

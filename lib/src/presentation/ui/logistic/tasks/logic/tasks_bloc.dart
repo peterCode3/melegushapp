@@ -1,0 +1,50 @@
+import 'package:bloc_concurrency/bloc_concurrency.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:melegush/src/core/core.dart';
+import 'package:melegush/src/data/data.dart';
+
+import 'tasks_event.dart';
+import 'tasks_state.dart';
+
+final class LogisticTasksBloc extends BaseBloc<LogisticTasksEvent, LogisticTasksState> {
+  LogisticTasksBloc({required this.logisticRepository}) : super(const LogisticTasksState()) {
+    on<LogisticTasksFetch>(_onFetch, transformer: restartable());
+    on<LogisticsTasksNextPage>(_onNextPage, transformer: restartable());
+    on<LogisticsTasksPreviousPage>(_onPreviousPage, transformer: restartable());
+    on<LogisticsTasksPageChanged>(_onPageChanged, transformer: restartable());
+  }
+
+  @protected
+  final LogisticRepository logisticRepository;
+
+  Future<void> _onFetch(LogisticTasksFetch event, Emitter<LogisticTasksState> emit) async {
+    final result = await processRequest(
+      () => logisticRepository.getTasks(page: state.currentPage),
+      loadingHandler: (loading) => emit(state.copyWith(loading: loading)),
+      errorHandler: (error, stackTrace) => emit(state.copyWith(error: error)),
+    );
+    if (result != null) {
+      emit(state.copyWith(data: result.results, metadata: result.page));
+    }
+  }
+
+  Future<void> _onNextPage(LogisticsTasksNextPage event, Emitter<LogisticTasksState> emit) async {
+    if (state.currentPage < state.metadata.totalPages) {
+      emit(state.copyWith(currentPage: state.currentPage + 1));
+      add(const LogisticTasksFetch());
+    }
+  }
+
+  Future<void> _onPreviousPage(LogisticsTasksPreviousPage event, Emitter<LogisticTasksState> emit) async {
+    if (state.currentPage > 1) {
+      emit(state.copyWith(currentPage: state.currentPage - 1));
+      add(const LogisticTasksFetch());
+    }
+  }
+
+  Future<void> _onPageChanged(LogisticsTasksPageChanged event, Emitter<LogisticTasksState> emit) async {
+    emit(state.copyWith(currentPage: event.page));
+    add(const LogisticTasksFetch());
+  }
+}

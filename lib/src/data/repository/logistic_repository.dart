@@ -1,6 +1,12 @@
 import 'package:melegush/src/core/core.dart';
 import 'package:melegush/src/data/data.dart';
+import 'package:melegush/src/data/model/logistic/customer_invoice_model.dart';
+import 'package:melegush/src/data/model/logistic/delivery_status_model.dart';
 import 'package:melegush/src/data/model/logistic/destination_model.dart';
+import 'package:melegush/src/data/model/logistic/invoice_model.dart';
+import 'package:melegush/src/data/model/logistic/my_task_model.dart';
+import 'package:melegush/src/data/model/logistic/photo_category_model.dart';
+import 'package:melegush/src/data/model/logistic/vehicle_task_model.dart';
 
 import '../services/network/request/logistic.dart';
 
@@ -17,7 +23,51 @@ final class LogisticRepository extends BaseRepository {
   }
 
   Future<LogisticDestinationList> getDestinations({int page = 1, int pageSize = 20}) async {
-    final responseData = await _apiService.getLogisticDestination();
+    final responseData = await _apiService.getLogisticDestination(
+      LogisticVehicleListRequest(page: page, pageSize: pageSize),
+    );
+    return responseData;
+  }
+
+  Future<LogisticDeliveryStatusList> getDeliveryStatuses({int page = 1, int pageSize = 20}) async {
+    final responseData = await _apiService.getLogisticDeliveryStatues(
+      LogisticVehicleListRequest(page: page, pageSize: pageSize),
+    );
+    return responseData;
+  }
+
+  Future<LogisticPhotoCategoryList> getPhotoCategories({int page = 1, int pageSize = 20}) async {
+    final responseData = await _apiService.getLogisticPhotoCategories(
+      LogisticVehicleListRequest(page: page, pageSize: pageSize),
+    );
+    return responseData;
+  }
+
+  Future<LogisticInvoiceList> getInvoices({int page = 1, int pageSize = 20}) async {
+    final responseData = await _apiService.getLogisticInvoices(
+      LogisticVehicleListRequest(page: page, pageSize: pageSize),
+    );
+    return responseData;
+  }
+
+  Future<LogisticVehicleTaskList> getTasks({int page = 1, int pageSize = 20}) async {
+    final responseData = await _apiService.getLogisticTasks(
+      LogisticVehicleListRequest(page: page, pageSize: pageSize),
+    );
+    return responseData;
+  }
+
+  Future<LogisticMyVehicleTaskList> getMyVehicleTasks({int page = 1, int pageSize = 20}) async {
+    final responseData = await _apiService.getLogisticMyVehicleTasks(
+      LogisticVehicleListRequest(page: page, pageSize: pageSize),
+    );
+    return responseData;
+  }
+
+  Future<LogisticCustomerInvoiceList> getCustomerInvoice({int page = 1, int pageSize = 20}) async {
+    final responseData = await _apiService.getLogisticCustomerInvoice(
+      LogisticVehicleListRequest(page: page, pageSize: pageSize),
+    );
     return responseData;
   }
 }

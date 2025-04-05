@@ -1,0 +1,50 @@
+import 'package:bloc_concurrency/bloc_concurrency.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:melegush/src/core/core.dart';
+import 'package:melegush/src/data/data.dart';
+
+import 'my_tasks_event.dart';
+import 'my_tasks_state.dart';
+
+final class LogisticMyVehicleTasksBloc extends BaseBloc<LogisticMyVehicleTasksEvent, LogisticMyVehicleTasksState> {
+  LogisticMyVehicleTasksBloc({required this.logisticRepository}) : super(const LogisticMyVehicleTasksState()) {
+    on<LogisticMyVehicleTasksFetch>(_onFetch, transformer: restartable());
+    on<LogisticsMyVehicleTasksNextPage>(_onNextPage, transformer: restartable());
+    on<LogisticsMyVehicleTasksPreviousPage>(_onPreviousPage, transformer: restartable());
+    on<LogisticsMyVehicleTasksPageChanged>(_onPageChanged, transformer: restartable());
+  }
+
+  @protected
+  final LogisticRepository logisticRepository;
+
+  Future<void> _onFetch(LogisticMyVehicleTasksFetch event, Emitter<LogisticMyVehicleTasksState> emit) async {
+    final result = await processRequest(
+      () => logisticRepository.getMyVehicleTasks(page: state.currentPage),
+      loadingHandler: (loading) => emit(state.copyWith(loading: loading)),
+      errorHandler: (error, stackTrace) => emit(state.copyWith(error: error)),
+    );
+    if (result != null) {
+      emit(state.copyWith(data: result.results, metadata: result.page));
+    }
+  }
+
+  Future<void> _onNextPage(LogisticsMyVehicleTasksNextPage event, Emitter<LogisticMyVehicleTasksState> emit) async {
+    if (state.currentPage < state.metadata.totalPages) {
+      emit(state.copyWith(currentPage: state.currentPage + 1));
+      add(const LogisticMyVehicleTasksFetch());
+    }
+  }
+
+  Future<void> _onPreviousPage(LogisticsMyVehicleTasksPreviousPage event, Emitter<LogisticMyVehicleTasksState> emit) async {
+    if (state.currentPage > 1) {
+      emit(state.copyWith(currentPage: state.currentPage - 1));
+      add(const LogisticMyVehicleTasksFetch());
+    }
+  }
+
+  Future<void> _onPageChanged(LogisticsMyVehicleTasksPageChanged event, Emitter<LogisticMyVehicleTasksState> emit) async {
+    emit(state.copyWith(currentPage: event.page));
+    add(const LogisticMyVehicleTasksFetch());
+  }
+}
