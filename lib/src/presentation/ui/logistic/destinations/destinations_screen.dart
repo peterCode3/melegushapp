@@ -1,12 +1,126 @@
+import 'package:adaptive_layout/adaptive_layout.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:melegush/src/data/data.dart';
+import 'package:melegush/src/data/model/logistic/destination_model.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/presentation.dart';
+import 'package:melegush/src/presentation/ui/logistic/destinations/logic/destination_bloc.dart';
+import 'package:melegush/src/presentation/ui/logistic/destinations/logic/destination_event.dart';
+import 'package:melegush/src/utils/extensions/build_context_extensions.dart';
 
 class LogisticDestinationsScreen extends StatelessWidget {
   const LogisticDestinationsScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(appBar: AppToolbar(leading: MainDrawerButton()));
+    return BlocProvider(
+      create: (context) {
+        return LogisticsDestinationBloc(logisticRepository: RepositoryProvider.of(context))
+          ..add(const LogisticDestinationFetch());
+      },
+      child: const _LogisticDestinationsView(),
+    );
+  }
+}
+
+class _LogisticDestinationsView extends StatelessWidget {
+  const _LogisticDestinationsView();
+
+  @override
+  Widget build(BuildContext context) {
+    final hasMetadata = context.select<LogisticsDestinationBloc, bool>((bloc) => bloc.state.metadata.totalPages > 0);
+
+    return Scaffold(
+      appBar: const AppToolbar(leading: MainDrawerButton()),
+      body: const _LogisticDestinationContentView(),
+      bottomNavigationBar: hasMetadata ? const _BottomBar() : null,
+    );
+  }
+}
+
+class _LogisticDestinationContentView extends StatelessWidget {
+  const _LogisticDestinationContentView();
+
+  @override
+  Widget build(BuildContext context) {
+    final data = context.select<LogisticsDestinationBloc, List<LogisticDestinationData>>((bloc) => bloc.state.data);
+    final loading = context.select<LogisticsDestinationBloc, bool>((bloc) => bloc.state.loading);
+    final languageCode = context.locale.languageCode;
+
+    return SafeArea(
+      minimum: const EdgeInsets.all(Spacing.small),
+      child: PaginationDataTable(
+        columns: [
+          const PaginationDataColumn(label: 'Id'),
+          const PaginationDataColumn(label: 'Country'),
+          const PaginationDataColumn(label: 'City'),
+          const PaginationDataColumn(label: 'Icon'),
+          const PaginationDataColumn(label: 'Actions'),
+        ],
+        rows: List.generate(data.length, (index) {
+          return PaginationDataRow(
+            children: [
+              PaginationDataCell(child: Text(data[index].id.toString())),
+              if (data[index].country != null) PaginationDataCell(label: data[index].country!.byLocale(languageCode)),
+              if (data[index].city != null) PaginationDataCell(label: data[index].city!.byLocale(languageCode)),
+              PaginationDataCell(
+                child: Padding(
+                  padding: const EdgeInsets.all(Spacing.small),
+                  child: NetworkImageBuilder(
+                    imageUrl: data[index].icon?.file,
+                    fit: BoxFit.cover,
+                    placeholderBuilder: (context) => const CommonShimmer(child: Material()),
+                  ),
+                ),
+              ),
+              const PaginationDataCell(child: Row(mainAxisSize: MainAxisSize.min, children: [])),
+            ],
+          );
+        }),
+        loading: loading,
+      ),
+    );
+  }
+}
+
+class _LogisticDestinationEmptyView extends StatelessWidget {
+  const _LogisticDestinationEmptyView();
+
+  @override
+  Widget build(BuildContext context) {
+    final bool loading = context.select<LogisticsDestinationBloc, bool>((bloc) => bloc.state.loading);
+    if (loading) {
+      return const Center(child: LoadingIndicator());
+    }
+
+    final error = context.select<LogisticsDestinationBloc, Object?>((bloc) => bloc.state.error);
+    if (error != null) {}
+
+    return const SizedBox.shrink();
+  }
+}
+
+class _BottomBar extends StatelessWidget {
+  const _BottomBar();
+
+  @override
+  Widget build(BuildContext context) {
+    final metadata = context.select<LogisticsDestinationBloc, PageMetadata>((bloc) => bloc.state.metadata);
+    final currentPage = context.select<LogisticsDestinationBloc, int>((bloc) => bloc.state.currentPage);
+
+    return PaginationDataTableFooter(
+      totalPages: metadata.totalPages,
+      currentPage: currentPage,
+      onPageChanged: (page) {
+        context.read<LogisticsDestinationBloc>().add(LogisticsDestinationPageChanged(page: page));
+      },
+      onPreviousPage: () {
+        context.read<LogisticsDestinationBloc>().add(const LogisticsDestinationPreviousPage());
+      },
+      onNextPage: () {
+        context.read<LogisticsDestinationBloc>().add(const LogisticsDestinationNextPage());
+      },
+    );
   }
 }

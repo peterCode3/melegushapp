@@ -13,7 +13,7 @@ abstract interface class AppConstants {
   static const serverTimeFormat = 'HH:mm:ss';
   static const serverDateTimeFormat = '$serverDateFormat $serverTimeFormat';
   static const localDateFormat = 'dd/MM/yyyy';
-  static const localTimeFormat = 'hh:mm a';
+  static const localTimeFormat = 'HH:mm';
   static const localDateTimeFormat = '$localDateFormat $localTimeFormat';
   static const dateOfBirthFormat = 'yyyy/MM/dd';
   static const transactionsDateFormat = 'MMM dd, yyyy';

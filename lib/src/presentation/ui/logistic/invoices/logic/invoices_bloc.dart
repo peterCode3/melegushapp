@@ -1,0 +1,50 @@
+import 'package:bloc_concurrency/bloc_concurrency.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:melegush/src/core/core.dart';
+import 'package:melegush/src/data/data.dart';
+
+import 'invoices_event.dart';
+import 'invoices_state.dart';
+
+final class LogisticInvoicesBloc extends BaseBloc<LogisticInvoicesEvent, LogisticInvoicesState> {
+  LogisticInvoicesBloc({required this.logisticRepository}) : super(const LogisticInvoicesState()) {
+    on<LogisticInvoicesFetch>(_onFetch, transformer: restartable());
+    on<LogisticsInvoicesNextPage>(_onNextPage, transformer: restartable());
+    on<LogisticsInvoicesPreviousPage>(_onPreviousPage, transformer: restartable());
+    on<LogisticsInvoicesPageChanged>(_onPageChanged, transformer: restartable());
+  }
+
+  @protected
+  final LogisticRepository logisticRepository;
+
+  Future<void> _onFetch(LogisticInvoicesFetch event, Emitter<LogisticInvoicesState> emit) async {
+    final result = await processRequest(
+      () => logisticRepository.getInvoices(page: state.currentPage),
+      loadingHandler: (loading) => emit(state.copyWith(loading: loading)),
+      errorHandler: (error, stackTrace) => emit(state.copyWith(error: error)),
+    );
+    if (result != null) {
+      emit(state.copyWith(data: result.results, metadata: result.page));
+    }
+  }
+
+  Future<void> _onNextPage(LogisticsInvoicesNextPage event, Emitter<LogisticInvoicesState> emit) async {
+    if (state.currentPage < state.metadata.totalPages) {
+      emit(state.copyWith(currentPage: state.currentPage + 1));
+      add(const LogisticInvoicesFetch());
+    }
+  }
+
+  Future<void> _onPreviousPage(LogisticsInvoicesPreviousPage event, Emitter<LogisticInvoicesState> emit) async {
+    if (state.currentPage > 1) {
+      emit(state.copyWith(currentPage: state.currentPage - 1));
+      add(const LogisticInvoicesFetch());
+    }
+  }
+
+  Future<void> _onPageChanged(LogisticsInvoicesPageChanged event, Emitter<LogisticInvoicesState> emit) async {
+    emit(state.copyWith(currentPage: event.page));
+    add(const LogisticInvoicesFetch());
+  }
+}

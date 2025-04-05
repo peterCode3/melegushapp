@@ -4,6 +4,13 @@ import 'dart:convert';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:melegush/src/data/data.dart';
+import 'package:melegush/src/data/model/logistic/customer_invoice_model.dart';
+import 'package:melegush/src/data/model/logistic/delivery_status_model.dart';
+import 'package:melegush/src/data/model/logistic/destination_model.dart';
+import 'package:melegush/src/data/model/logistic/invoice_model.dart';
+import 'package:melegush/src/data/model/logistic/my_task_model.dart';
+import 'package:melegush/src/data/model/logistic/photo_category_model.dart';
+import 'package:melegush/src/data/model/logistic/vehicle_task_model.dart';
 import 'package:melegush/src/utils/log.dart';
 
 import 'network/request/auth.dart';
@@ -93,6 +100,65 @@ class ApiService {
     return _parseResponseData(
       response,
       (responseData) => LogisticVehicleList.fromJson(responseData as Map<String, dynamic>),
+    );
+  }
+
+  Future<LogisticDestinationList> getLogisticDestination(LogisticVehicleListRequest request) async {
+    final response = await _dioClient.get<dynamic>('/v1/logistic/destination/', queryParameters: request.toJson());
+    return _parseResponseData(
+      response,
+      (responseData) => LogisticDestinationList.fromJson(responseData as Map<String, dynamic>),
+    );
+  }
+
+  Future<LogisticDeliveryStatusList> getLogisticDeliveryStatues(LogisticVehicleListRequest request) async {
+    final response = await _dioClient.get<dynamic>('/v1/logistic/delivery-status/', queryParameters: request.toJson());
+    return _parseResponseData(
+      response,
+          (responseData) => LogisticDeliveryStatusList.fromJson(responseData as Map<String, dynamic>),
+    );
+  }
+
+  Future<LogisticPhotoCategoryList> getLogisticPhotoCategories(LogisticVehicleListRequest request) async {
+    final response = await _dioClient.get<dynamic>(
+      '/v1/logistic/vehicle-photo-category',
+      queryParameters: request.toJson(),
+    );
+    return _parseResponseData(
+      response,
+          (responseData) => LogisticPhotoCategoryList.fromJson(responseData as Map<String, dynamic>),
+    );
+  }
+
+  Future<LogisticInvoiceList> getLogisticInvoices(LogisticVehicleListRequest request) async {
+    final response = await _dioClient.get<dynamic>('/v1/logistic/invoice', queryParameters: request.toJson());
+    return _parseResponseData(
+      response,
+          (responseData) => LogisticInvoiceList.fromJson(responseData as Map<String, dynamic>),
+    );
+  }
+
+  Future<LogisticVehicleTaskList> getLogisticTasks(LogisticVehicleListRequest request) async {
+    final response = await _dioClient.get<dynamic>('/v1/logistic/vehicle-task/', queryParameters: request.toJson());
+    return _parseResponseData(
+      response,
+          (responseData) => LogisticVehicleTaskList.fromJson(responseData as Map<String, dynamic>),
+    );
+  }
+
+  Future<LogisticMyVehicleTaskList> getLogisticMyVehicleTasks(LogisticVehicleListRequest request) async {
+    final response = await _dioClient.get<dynamic>('/v1/logistic/vehicle-task/', queryParameters: request.toJson());
+    return _parseResponseData(
+        response,
+            (responseData) => LogisticMyVehicleTaskList.fromJson(responseData as Map<String, dynamic>)
+    );
+  }
+
+  Future<LogisticCustomerInvoiceList> getLogisticCustomerInvoice(LogisticVehicleListRequest request) async {
+    final response = await _dioClient.get<dynamic>('/v1/logistic/pricing', queryParameters: request.toJson());
+    return _parseResponseData(
+        response,
+            (responseData) => LogisticCustomerInvoiceList.fromJson(responseData as Map<String, dynamic>)
     );
   }
 

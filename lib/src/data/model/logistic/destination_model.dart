@@ -24,8 +24,8 @@ class LogisticDestinationList extends Equatable {
 final class LogisticDestinationData extends BaseEntity {
   const LogisticDestinationData({required super.id, required this.country, required this.city, required this.icon});
 
-  final LocalizedValue country;
-  final LocalizedValue city;
+  final LocalizedValue? country;
+  final LocalizedValue? city;
   final FileAttachment? icon;
 
   factory LogisticDestinationData.fromJson(Map<String, dynamic> json) => _$LogisticDestinationDataFromJson(json);
