@@ -141,6 +141,7 @@ class _ThemeOptions extends StatelessWidget {
     Color effectiveOutlineColor = selected ? colorScheme.primary : colorScheme.outline;
 
     return Card(
+      elevation: 0,
       color: effectiveBackgroundColor,
       shape: Shapes.medium.copyWith(side: BorderSide(color: effectiveOutlineColor, width: 2)),
       child: InkWell(
@@ -169,7 +170,6 @@ class _ThemeColorOption extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ThemeData(:colorScheme, :textTheme) = context.theme;
     final bool selected = context.select<AppThemeBloc, bool>(
       (value) => value.state.themeColors.primary == themeColors.primary,
     );
@@ -178,6 +178,7 @@ class _ThemeColorOption extends StatelessWidget {
     Color effectiveForegroundColor = themeColors.onPrimary;
 
     return Card(
+      elevation: 0,
       color: effectiveBackgroundColor,
       child: InkWell(
         borderRadius: ShapeBorderRadius.medium,

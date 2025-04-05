@@ -83,6 +83,14 @@ class ApiService {
 
   //endregion ---------------------------------------- User ----------------------------------------
 
+  //region ---------------------------------------- Dashboard ----------------------------------------
+  Future<DashboardData> getDashboard() async {
+    final response = await _dioClient.get<dynamic>('/v1/logistic/dashboard');
+    return _parseResponseData(response, (responseData) => DashboardData.fromJson(responseData as Map<String, dynamic>));
+  }
+
+  //endregion ---------------------------------------- Dashboard ----------------------------------------
+
   //region ---------------------------------------- Logistic ----------------------------------------
   Future<LogisticVehicleList> getLogisticVehicles(LogisticVehicleListRequest request) async {
     final response = await _dioClient.get<dynamic>('/v1/logistic/vehicle/', queryParameters: request.toJson());

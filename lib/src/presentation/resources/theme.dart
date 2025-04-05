@@ -314,9 +314,9 @@ class MelegushAppTheme {
 
   DataTableThemeData _dataTableThemeData(ColorScheme colorScheme) {
     return DataTableThemeData(
-      headingRowHeight: 64,
-      dataRowMinHeight: 48,
-      dataRowMaxHeight: 64,
+      headingRowHeight: 56,
+      dataRowMinHeight: 40,
+      dataRowMaxHeight: 56,
       headingRowColor: WidgetStateProperty.all(colorScheme.surfaceContainerHighest),
       columnSpacing: Spacing.xLarge,
       horizontalMargin: Spacing.medium,

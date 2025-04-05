@@ -1,24 +1,25 @@
-import 'dart:math';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
 class LoadingIndicator extends StatefulWidget {
-  const LoadingIndicator({super.key, this.size = 48, this.color});
+  const LoadingIndicator({super.key, this.size = 40});
 
   final double size;
-  final Color? color;
 
   @override
-  State<LoadingIndicator> createState() => _LoadingIndicator();
+  State<LoadingIndicator> createState() => _SpinKitFadingCubeState();
 }
 
-class _LoadingIndicator extends State<LoadingIndicator> with SingleTickerProviderStateMixin {
-  late final AnimationController _controller;
+class _SpinKitFadingCubeState extends State<LoadingIndicator> with SingleTickerProviderStateMixin {
+  late final AnimationController _controller = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1000),
+  );
 
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(vsync: this, duration: Durations.extralong4);
     _controller.repeat();
   }
 
@@ -30,68 +31,38 @@ class _LoadingIndicator extends State<LoadingIndicator> with SingleTickerProvide
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final color = widget.color ?? Theme.of(context).colorScheme.primary;
+    final color = Theme.of(context).colorScheme.primary;
 
     return Center(
-      heightFactor: 1.0,
-      widthFactor: 1.0,
-      child: RepaintBoundary(
-        child: CustomPaint(
-          size: Size.square(widget.size),
-          painter: _LoadingCirclePainter(animation: _controller, strokeColor: color, color: colorScheme.onSurface),
+      child: SizedBox.fromSize(
+        size: Size(widget.size * 2, widget.size),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          children: List.generate(3, (i) {
+            return ScaleTransition(
+              scale: DelayTween(begin: 0.0, end: 1.0, delay: i * .2).animate(_controller),
+              child: SizedBox.fromSize(
+                size: Size.square(widget.size * 0.5),
+                child: DecoratedBox(decoration: BoxDecoration(color: color, shape: BoxShape.circle)),
+              ),
+            );
+          }),
         ),
       ),
     );
   }
 }
 
-class _LoadingCirclePainter extends CustomPainter {
-  _LoadingCirclePainter({required this.animation, required this.color, required this.strokeColor})
-    : scaleAnimation = TweenSequence([
-        TweenSequenceItem(tween: Tween(begin: 0.75, end: 1.0), weight: 0.5),
-        TweenSequenceItem(tween: Tween(begin: 1.0, end: 0.75), weight: 0.5),
-      ]).animate(animation),
-      super(repaint: animation);
+class DelayTween extends Tween<double> {
+  DelayTween({super.begin, super.end, required this.delay});
 
-  final Animation<double> animation;
-  final Animation<double> scaleAnimation;
-  final Color color;
-  final Color strokeColor;
+  final double delay;
 
   @override
-  void paint(Canvas canvas, Size size) {
-    final paint =
-        Paint()
-          ..color = color
-          ..style = PaintingStyle.fill;
-
-    final center = Offset(size.width / 2, size.height / 2);
-    final outerCircleRadius = (size.shortestSide / 2) * scaleAnimation.value;
-    final innerCircleRadius = outerCircleRadius * 0.5;
-
-    canvas.drawCircle(center, innerCircleRadius, paint);
-
-    final strokePaint =
-        Paint()
-          ..color = strokeColor
-          ..strokeCap = StrokeCap.round
-          ..strokeWidth = size.shortestSide / 8
-          ..style = PaintingStyle.stroke;
-
-    double sweepAngle = (pi / 180) * 120;
-    final outerCircleRect = Rect.fromCircle(center: center, radius: outerCircleRadius);
-
-    double outerCircle1StartAngle = 2 * pi * animation.value;
-    double outerCircle2StartAngle = outerCircle1StartAngle + pi;
-
-    final stroke1Path = Path()..addArc(outerCircleRect, outerCircle1StartAngle, sweepAngle);
-    final stroke2Path = Path()..addArc(outerCircleRect, outerCircle2StartAngle, sweepAngle);
-
-    canvas.drawPath(stroke1Path, strokePaint);
-    canvas.drawPath(stroke2Path, strokePaint);
+  double lerp(double t) {
+    return super.lerp((math.sin((t - delay) * 2 * math.pi) + 1) / 2);
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+  double evaluate(Animation<double> animation) => lerp(animation.value);
 }
