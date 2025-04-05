@@ -68,9 +68,9 @@ final class UserProfileBloc extends BaseBloc<UserProfileEvent, UserProfileState>
   UserProfileState? fromJson(Map<String, dynamic> json) {
     try {
       if (json.containsKey('isUserAuthorized')) {
-        UserData? userData;
+        UserProfileData? userData;
         if (json case {'user': Map<String, dynamic> userJson}) {
-          userData = UserData.fromJson(userJson);
+          userData = UserProfileData.fromJson(userJson);
         }
 
         return UserProfileState(isUserAuthorized: json['isUserAuthorized'] == true, data: userData);

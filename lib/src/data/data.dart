@@ -4,6 +4,8 @@ export 'model/common/page_metadata_model.dart';
 export 'model/customer_model.dart';
 export 'model/dashboard_model.dart';
 export 'model/logistic/vehicle_model.dart';
+export 'model/user/group_model.dart';
+export 'model/user/user_model.dart';
 export 'model/user_model.dart';
 export 'repository/auth_repository.dart';
 export 'repository/common_repository.dart';

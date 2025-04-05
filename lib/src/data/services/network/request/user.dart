@@ -4,17 +4,31 @@ import 'package:json_annotation/json_annotation.dart';
 part 'user.g.dart';
 
 @JsonSerializable()
-final class ChangePasswordRequest extends Equatable {
-  const ChangePasswordRequest({required this.oldPassword, required this.newPassword, required this.confirmPassword});
+final class UserListRequest extends Equatable {
+  const UserListRequest({required this.page, required this.pageSize});
 
-  factory ChangePasswordRequest.fromJson(Map<String, dynamic> json) => _$ChangePasswordRequestFromJson(json);
+  factory UserListRequest.fromJson(Map<String, dynamic> json) => _$UserListRequestFromJson(json);
 
-  final String oldPassword;
-  final String newPassword;
-  final String confirmPassword;
+  final int page;
+  final int pageSize;
 
   @override
-  List<Object?> get props => [oldPassword, newPassword, confirmPassword];
+  List<Object?> get props => [page, pageSize];
 
-  Map<String, dynamic> toJson() => _$ChangePasswordRequestToJson(this);
+  Map<String, dynamic> toJson() => _$UserListRequestToJson(this);
+}
+
+@JsonSerializable()
+final class GroupListRequest extends Equatable {
+  const GroupListRequest({required this.page, required this.pageSize});
+
+  factory GroupListRequest.fromJson(Map<String, dynamic> json) => _$GroupListRequestFromJson(json);
+
+  final int page;
+  final int pageSize;
+
+  @override
+  List<Object?> get props => [page, pageSize];
+
+  Map<String, dynamic> toJson() => _$GroupListRequestToJson(this);
 }

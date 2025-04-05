@@ -4,7 +4,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/presentation.dart';
+import 'package:melegush/src/presentation/resources/assets.dart';
 import 'package:melegush/src/utils/utils.dart';
+import 'package:ui_components/ui_components.dart';
 
 import 'logic/vehicles_bloc.dart';
 import 'logic/vehicles_event.dart';
@@ -85,30 +87,22 @@ class _LogisticVehiclesContentView extends StatelessWidget {
                 const PaginationDataCell(label: '-'),
               PaginationDataCell(label: data[index].customer?.fullName),
               PaginationDataCell(label: data[index].status?.status?.name.byLocale(languageCode)),
-              const PaginationDataCell(child: Row(mainAxisSize: MainAxisSize.min, children: [])),
+              PaginationDataCell(
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    IconButton(onPressed: () {}, icon: const SvgIcon(SvgIcons.eye)),
+                    IconButton(onPressed: () {}, icon: const SvgIcon(SvgIcons.edit)),
+                    IconButton(onPressed: () {}, icon: const SvgIcon(SvgIcons.delete)),
+                  ],
+                ),
+              ),
             ],
           );
         }),
         loading: loading,
       ),
     );
-  }
-}
-
-class _LogisticVehiclesEmptyView extends StatelessWidget {
-  const _LogisticVehiclesEmptyView();
-
-  @override
-  Widget build(BuildContext context) {
-    final bool loading = context.select<LogisticVehiclesBloc, bool>((bloc) => bloc.state.loading);
-    if (loading) {
-      return const Center(child: LoadingIndicator());
-    }
-
-    final error = context.select<LogisticVehiclesBloc, Object?>((bloc) => bloc.state.error);
-    if (error != null) {}
-
-    return const SizedBox.shrink();
   }
 }
 
@@ -123,15 +117,9 @@ class _BottomBar extends StatelessWidget {
     return PaginationDataTableFooter(
       totalPages: metadata.totalPages,
       currentPage: currentPage,
-      onPageChanged: (page) {
-        context.read<LogisticVehiclesBloc>().add(LogisticVehiclesPageChanged(page: page));
-      },
-      onPreviousPage: () {
-        context.read<LogisticVehiclesBloc>().add(const LogisticVehiclesPreviousPage());
-      },
-      onNextPage: () {
-        context.read<LogisticVehiclesBloc>().add(const LogisticVehiclesNextPage());
-      },
+      onPageChanged: (page) => context.read<LogisticVehiclesBloc>().add(LogisticVehiclesPageChanged(page: page)),
+      onPreviousPage: () => context.read<LogisticVehiclesBloc>().add(const LogisticVehiclesPreviousPage()),
+      onNextPage: () => context.read<LogisticVehiclesBloc>().add(const LogisticVehiclesNextPage()),
     );
   }
 }

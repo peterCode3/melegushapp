@@ -45,15 +45,15 @@ class LocalStorageService {
     _preferences.setString('refresh_token', value);
   }
 
-  UserData? get userData {
+  UserProfileData? get userData {
     String? userDataJson = _preferences.getString('user');
     if (userDataJson != null) {
-      return UserData.fromJson(jsonDecode(userDataJson) as Map<String, dynamic>);
+      return UserProfileData.fromJson(jsonDecode(userDataJson) as Map<String, dynamic>);
     }
     return null;
   }
 
-  set userData(UserData? value) {
+  set userData(UserProfileData? value) {
     if (value == null) {
       _preferences.remove('user');
       return;

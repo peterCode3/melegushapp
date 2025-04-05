@@ -18,6 +18,8 @@ abstract interface class SvgIcons {
   static const String darkMode = '${_path}dark-mode.svg';
   static const String systemMode = '${_path}system-mode.svg';
   static const String check = '${_path}check.svg';
+  static const String edit = '${_path}edit.svg';
+  static const String delete = '${_path}delete.svg';
 }
 
 abstract interface class AppImages {

@@ -1,11 +1,12 @@
 import 'package:json_annotation/json_annotation.dart';
 import 'package:melegush/src/core/core.dart';
+import 'package:melegush/src/data/data.dart';
 
 part 'user_model.g.dart';
 
 @JsonSerializable()
-final class UserData extends BaseEntity {
-  const UserData({
+final class UserProfileData extends BaseEntity {
+  const UserProfileData({
     required super.id,
     required this.username,
     this.firstName = '',
@@ -20,7 +21,7 @@ final class UserData extends BaseEntity {
     this.avatar,
   });
 
-  factory UserData.fromJson(Map<String, dynamic> json) => _$UserDataFromJson(json);
+  factory UserProfileData.fromJson(Map<String, dynamic> json) => _$UserProfileDataFromJson(json);
 
   final String username;
   final String firstName;
@@ -32,7 +33,7 @@ final class UserData extends BaseEntity {
   final bool isActive;
   final bool isSuperuser;
   final List<String> permissions;
-  final UserAvatar? avatar;
+  final FileAttachment? avatar;
 
   @override
   List<Object?> get props => [
@@ -49,9 +50,9 @@ final class UserData extends BaseEntity {
     avatar,
   ];
 
-  Map<String, dynamic> toJson() => _$UserDataToJson(this);
+  Map<String, dynamic> toJson() => _$UserProfileDataToJson(this);
 
-  UserData copyWith({
+  UserProfileData copyWith({
     String? username,
     String? firstName,
     String? lastName,
@@ -62,9 +63,9 @@ final class UserData extends BaseEntity {
     bool? isActive,
     bool? isSuperuser,
     List<String>? permissions,
-    UserAvatar? avatar,
+    FileAttachment? avatar,
   }) {
-    return UserData(
+    return UserProfileData(
       id: id,
       username: username ?? this.username,
       firstName: firstName ?? this.firstName,
@@ -79,20 +80,4 @@ final class UserData extends BaseEntity {
       avatar: avatar ?? this.avatar,
     );
   }
-}
-
-@JsonSerializable()
-final class UserAvatar extends BaseEntity {
-  const UserAvatar({required super.id, required this.file, required this.name, required this.thumb});
-
-  factory UserAvatar.fromJson(Map<String, dynamic> json) => _$UserAvatarFromJson(json);
-
-  final String file;
-  final String name;
-  final String thumb;
-
-  @override
-  List<Object?> get props => [id, file, name, thumb];
-
-  Map<String, dynamic> toJson() => _$UserAvatarToJson(this);
 }

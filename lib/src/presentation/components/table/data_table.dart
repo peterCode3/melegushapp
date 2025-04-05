@@ -100,13 +100,14 @@ class _PaginationDataTableState extends State<PaginationDataTable> {
       final column = widget.columns[columnIndex];
       columns[columnIndex] = column;
 
-      Widget child = Text(column.label, softWrap: true);
-
-      if (column.maxWidth != null) {
-        child = ConstrainedBox(constraints: BoxConstraints(maxWidth: column.maxWidth!), child: child);
-      }
-
-      effectiveColumns.add(DataColumn(label: child));
+      effectiveColumns.add(
+        DataColumn(
+          label: ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: column.maxWidth ?? 160),
+            child: Text(column.label, softWrap: true),
+          ),
+        ),
+      );
     }
 
     for (int rowIndex = 0; rowIndex < widget.rows.length; rowIndex++) {
@@ -144,11 +145,7 @@ class _PaginationDataTableState extends State<PaginationDataTable> {
           effectiveChild = SelectableText(cell.label ?? '');
         }
 
-        if (maxWidth != null) {
-          effectiveChild = ConstrainedBox(constraints: BoxConstraints(maxWidth: maxWidth), child: effectiveChild);
-        }
-
-        return DataCell(effectiveChild);
+        return DataCell(ConstrainedBox(constraints: BoxConstraints(maxWidth: maxWidth ?? 160), child: effectiveChild));
       });
 
       effectiveRows.add(DataRow(cells: children));

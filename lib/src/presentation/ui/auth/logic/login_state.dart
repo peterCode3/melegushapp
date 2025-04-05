@@ -13,7 +13,7 @@ class LoginState extends Equatable with FormzMixin {
 
   final UsernameInput usernameInput;
   final UserPasswordInput passwordInput;
-  final ProgressStatus<UserData> status;
+  final ProgressStatus<UserProfileData> status;
 
   @override
   List<Object?> get props => [usernameInput, passwordInput, status];
@@ -24,7 +24,7 @@ class LoginState extends Equatable with FormzMixin {
   LoginState copyWith({
     UsernameInput? usernameInput,
     UserPasswordInput? passwordInput,
-    ProgressStatus<UserData>? status,
+    ProgressStatus<UserProfileData>? status,
   }) {
     return LoginState(
       usernameInput: usernameInput ?? this.usernameInput,

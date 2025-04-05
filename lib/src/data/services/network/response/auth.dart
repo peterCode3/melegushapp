@@ -12,7 +12,7 @@ class AuthSuccessResponse extends Equatable {
 
   final String access;
   final String refresh;
-  final UserData user;
+  final UserProfileData user;
 
   @override
   List<Object?> get props => [access, refresh, user];

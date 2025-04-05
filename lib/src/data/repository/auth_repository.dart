@@ -16,7 +16,7 @@ final class AuthRepository extends BaseRepository {
   final LocalStorageService _localStorageService;
   final ApiService _apiService;
 
-  final StreamController<UserData?> _userStreamController = StreamController.broadcast();
+  final StreamController<UserProfileData?> _userStreamController = StreamController.broadcast();
 
   @override
   void dispose() {
@@ -24,7 +24,7 @@ final class AuthRepository extends BaseRepository {
     super.dispose();
   }
 
-  Stream<UserData?> get userStream => _userStreamController.stream;
+  Stream<UserProfileData?> get userStream => _userStreamController.stream;
 
   void _onUserAuthenticated(AuthSuccessResponse response) {
     _localStorageService.accessToken = response.access;
@@ -32,7 +32,7 @@ final class AuthRepository extends BaseRepository {
     _updateUserData(response.user);
   }
 
-  void _updateUserData(UserData? userData) {
+  void _updateUserData(UserProfileData? userData) {
     _localStorageService.userData = userData;
     _userStreamController.add(userData);
   }
@@ -41,7 +41,7 @@ final class AuthRepository extends BaseRepository {
     return _localStorageService.accessToken != null;
   }
 
-  UserData? getCurrentUser() {
+  UserProfileData? getCurrentUser() {
     try {
       return _localStorageService.userData;
     } catch (error) {
@@ -50,13 +50,13 @@ final class AuthRepository extends BaseRepository {
     return null;
   }
 
-  Future<UserData> login({required String username, required String password}) async {
+  Future<UserProfileData> login({required String username, required String password}) async {
     final responseData = await _apiService.userLogin(LoginRequest(username: username, password: password));
     _onUserAuthenticated(responseData);
     return responseData.user;
   }
 
-  Future<UserData> getProfile() async {
+  Future<UserProfileData> getProfile() async {
     try {
       final responseData = await _apiService.getUserProfile();
       _updateUserData(responseData);

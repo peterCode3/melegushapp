@@ -98,7 +98,7 @@ class _ProfileHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final ThemeData(:colorScheme, :textTheme) = context.theme;
 
-    UserData? userData = context.select<UserProfileBloc, UserData?>((bloc) => bloc.state.data);
+    UserProfileData? userData = context.select<UserProfileBloc, UserProfileData?>((bloc) => bloc.state.data);
 
     Widget content;
     if (userData != null) {
