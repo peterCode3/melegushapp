@@ -3,9 +3,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/data/model/logistic/my_task_model.dart';
+import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/presentation.dart';
+import 'package:melegush/src/presentation/resources/resources.dart';
 import 'package:melegush/src/presentation/ui/logistic/my_tasks/logic/my_tasks_bloc.dart';
+import 'package:melegush/src/utils/utils.dart';
+import 'package:ui_components/ui_components.dart';
 
 import 'logic/my_tasks_event.dart';
 
@@ -31,9 +35,10 @@ class _LogisticMyVehicleTasksView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final hasMetadata = context.select<LogisticMyVehicleTasksBloc, bool>((bloc) => bloc.state.metadata.totalPages > 0);
+    final localizations = context.localizations;
 
     return Scaffold(
-      appBar: const AppToolbar(leading: MainDrawerButton()),
+      appBar: AppToolbar(leading: const MainDrawerButton(), title: Text(localizations.myTasksScreenTitle)),
       body: const _LogisticMyVehicleTasksContentView(),
       bottomNavigationBar: hasMetadata ? const _BottomBar() : null,
     );
@@ -47,6 +52,7 @@ class _LogisticMyVehicleTasksContentView extends StatelessWidget {
   Widget build(BuildContext context) {
     final data = context.select<LogisticMyVehicleTasksBloc, List<LogisticMyVehicleTaskData>>((bloc) => bloc.state.data);
     final loading = context.select<LogisticMyVehicleTasksBloc, bool>((bloc) => bloc.state.loading);
+    final ThemeData(:colorScheme, :textTheme) = context.theme;
 
     return SafeArea(
       minimum: const EdgeInsets.all(Spacing.small),
@@ -67,7 +73,40 @@ class _LogisticMyVehicleTasksContentView extends StatelessWidget {
               PaginationDataCell(label: data[index].vehicle),
               PaginationDataCell(label: data[index].note),
               PaginationDataCell(label: data[index].status),
-              const PaginationDataCell(child: Row(mainAxisSize: MainAxisSize.min, children: [])),
+              PaginationDataCell(
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    IconButton(
+                      style: IconButton.styleFrom(
+                        foregroundColor: colorScheme.onPrimaryContainer,
+                        visualDensity: VisualDensity.compact,
+                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      ),
+                      onPressed: () {},
+                      icon: const SvgIcon(SvgIcons.eye),
+                    ),
+                    IconButton(
+                      style: IconButton.styleFrom(
+                        foregroundColor: colorScheme.secondary,
+                        visualDensity: VisualDensity.compact,
+                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      ),
+                      onPressed: () {},
+                      icon: const SvgIcon(SvgIcons.edit),
+                    ),
+                    IconButton(
+                      style: IconButton.styleFrom(
+                        foregroundColor: colorScheme.error,
+                        visualDensity: VisualDensity.compact,
+                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      ),
+                      onPressed: () {},
+                      icon: const SvgIcon(SvgIcons.delete),
+                    ),
+                  ],
+                ),
+              ),
             ],
           );
         }),

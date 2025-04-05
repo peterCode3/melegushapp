@@ -3,10 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/data/model/logistic/customer_invoice_model.dart';
+import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/presentation.dart';
-import 'package:melegush/src/utils/constants.dart';
-import 'package:melegush/src/utils/extensions/date_time_extensions.dart';
+import 'package:melegush/src/presentation/resources/resources.dart';
+import 'package:melegush/src/utils/utils.dart';
+import 'package:ui_components/ui_components.dart';
 
 import 'logic/customer_invoice_bloc.dart';
 import 'logic/customer_invoice_event.dart';
@@ -33,9 +35,10 @@ class _LogisticCustomerInvoiceView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final hasMetadata = context.select<LogisticCustomerInvoiceBloc, bool>((bloc) => bloc.state.metadata.totalPages > 0);
+    final localizations = context.localizations;
 
     return Scaffold(
-      appBar: const AppToolbar(leading: MainDrawerButton()),
+      appBar: AppToolbar(leading: const MainDrawerButton(), title: Text(localizations.customerInvoicesScreenTitle)),
       body: const _LogisticCustomerInvoiceContentView(),
       bottomNavigationBar: hasMetadata ? const _BottomBar() : null,
     );
@@ -50,6 +53,7 @@ class _LogisticCustomerInvoiceContentView extends StatelessWidget {
     final data = context.select<LogisticCustomerInvoiceBloc, List<LogisticCustomerInvoiceData>>((bloc) =>
     bloc.state.data);
     final loading = context.select<LogisticCustomerInvoiceBloc, bool>((bloc) => bloc.state.loading);
+    final ThemeData(:colorScheme, :textTheme) = context.theme;
 
     return SafeArea(
       minimum: const EdgeInsets.all(Spacing.small),
@@ -66,7 +70,40 @@ class _LogisticCustomerInvoiceContentView extends StatelessWidget {
               PaginationDataCell(child: Text(data[index].id.toString())),
               PaginationDataCell(label: data[index].type?.name),
               PaginationDataCell(label: data[index].date?.toLocalString(AppConstants.localDateFormat)),
-              const PaginationDataCell(child: Row(mainAxisSize: MainAxisSize.min, children: [])),
+              PaginationDataCell(
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    IconButton(
+                      style: IconButton.styleFrom(
+                        foregroundColor: colorScheme.onPrimaryContainer,
+                        visualDensity: VisualDensity.compact,
+                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      ),
+                      onPressed: () {},
+                      icon: const SvgIcon(SvgIcons.eye),
+                    ),
+                    IconButton(
+                      style: IconButton.styleFrom(
+                        foregroundColor: colorScheme.secondary,
+                        visualDensity: VisualDensity.compact,
+                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      ),
+                      onPressed: () {},
+                      icon: const SvgIcon(SvgIcons.edit),
+                    ),
+                    IconButton(
+                      style: IconButton.styleFrom(
+                        foregroundColor: colorScheme.error,
+                        visualDensity: VisualDensity.compact,
+                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      ),
+                      onPressed: () {},
+                      icon: const SvgIcon(SvgIcons.delete),
+                    ),
+                  ],
+                ),
+              ),
             ],
           );
         }),

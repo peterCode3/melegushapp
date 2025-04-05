@@ -73,5 +73,13 @@
   "editProfileMenuLabel": "Edit Profile",
   "changePasswordMenuLabel": "Change Password",
   "logoutMenuLabel": "Logout",
-  "languageScreenTitle": "Language"
+  "languageScreenTitle": "Language",
+  "vehiclesScreenTitle": "Vehicles",
+  "destinationsScreenTitle": "Destinations",
+  "deliveryStatusScreenTitle": "Delivery Status",
+  "photoCategoriesScreenTitle": "Photo Categories",
+  "invoicesScreenTitle": "Invoices",
+  "tasksScreenTitle": "Tasks",
+  "myTasksScreenTitle": "My Tasks",
+  "customerInvoicesScreenTitle": "Customer Invoices"
 }

@@ -3,11 +3,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/data/model/logistic/destination_model.dart';
+import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/presentation.dart';
+import 'package:melegush/src/presentation/resources/resources.dart';
 import 'package:melegush/src/presentation/ui/logistic/destinations/logic/destination_bloc.dart';
 import 'package:melegush/src/presentation/ui/logistic/destinations/logic/destination_event.dart';
 import 'package:melegush/src/utils/extensions/build_context_extensions.dart';
+import 'package:ui_components/ui_components.dart';
 
 class LogisticDestinationsScreen extends StatelessWidget {
   const LogisticDestinationsScreen({super.key});
@@ -30,9 +33,10 @@ class _LogisticDestinationsView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final hasMetadata = context.select<LogisticsDestinationBloc, bool>((bloc) => bloc.state.metadata.totalPages > 0);
+    final localizations = context.localizations;
 
     return Scaffold(
-      appBar: const AppToolbar(leading: MainDrawerButton()),
+      appBar: AppToolbar(leading: const MainDrawerButton(), title: Text(localizations.destinationsScreenTitle)),
       body: const _LogisticDestinationContentView(),
       bottomNavigationBar: hasMetadata ? const _BottomBar() : null,
     );
@@ -47,6 +51,7 @@ class _LogisticDestinationContentView extends StatelessWidget {
     final data = context.select<LogisticsDestinationBloc, List<LogisticDestinationData>>((bloc) => bloc.state.data);
     final loading = context.select<LogisticsDestinationBloc, bool>((bloc) => bloc.state.loading);
     final languageCode = context.locale.languageCode;
+    final ThemeData(:colorScheme, :textTheme) = context.theme;
 
     return SafeArea(
       minimum: const EdgeInsets.all(Spacing.small),
@@ -74,7 +79,40 @@ class _LogisticDestinationContentView extends StatelessWidget {
                   ),
                 ),
               ),
-              const PaginationDataCell(child: Row(mainAxisSize: MainAxisSize.min, children: [])),
+              PaginationDataCell(
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    IconButton(
+                      style: IconButton.styleFrom(
+                        foregroundColor: colorScheme.onPrimaryContainer,
+                        visualDensity: VisualDensity.compact,
+                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      ),
+                      onPressed: () {},
+                      icon: const SvgIcon(SvgIcons.eye),
+                    ),
+                    IconButton(
+                      style: IconButton.styleFrom(
+                        foregroundColor: colorScheme.secondary,
+                        visualDensity: VisualDensity.compact,
+                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      ),
+                      onPressed: () {},
+                      icon: const SvgIcon(SvgIcons.edit),
+                    ),
+                    IconButton(
+                      style: IconButton.styleFrom(
+                        foregroundColor: colorScheme.error,
+                        visualDensity: VisualDensity.compact,
+                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      ),
+                      onPressed: () {},
+                      icon: const SvgIcon(SvgIcons.delete),
+                    ),
+                  ],
+                ),
+              ),
             ],
           );
         }),
