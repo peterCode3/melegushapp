@@ -7,6 +7,7 @@ import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/utils/log.dart';
 
 import 'network/request/auth.dart';
+import 'network/request/logistic.dart';
 import 'network/request/user.dart';
 import 'network/response/auth.dart';
 
@@ -82,8 +83,8 @@ class ApiService {
   //endregion ---------------------------------------- User ----------------------------------------
 
   //region ---------------------------------------- Logistic ----------------------------------------
-  Future<LogisticVehicleList> getLogisticVehicles() async {
-    final response = await _dioClient.get<dynamic>('/v1/logistic/vehicle/?page=1&page_size=10');
+  Future<LogisticVehicleList> getLogisticVehicles(LogisticVehicleListRequest request) async {
+    final response = await _dioClient.get<dynamic>('/v1/logistic/vehicle/', queryParameters: request.toJson());
     return _parseResponseData(
       response,
       (responseData) => LogisticVehicleList.fromJson(responseData as Map<String, dynamic>),

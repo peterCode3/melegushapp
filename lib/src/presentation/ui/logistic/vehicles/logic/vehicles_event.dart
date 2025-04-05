@@ -1,24 +1,24 @@
 import 'package:flutter/foundation.dart';
 
 @immutable
-sealed class LogisticsVehiclesEvent {
-  const LogisticsVehiclesEvent();
+sealed class LogisticVehiclesEvent {
+  const LogisticVehiclesEvent();
 }
 
-class LogisticVehiclesFetch extends LogisticsVehiclesEvent {
+class LogisticVehiclesFetch extends LogisticVehiclesEvent {
   const LogisticVehiclesFetch();
 }
 
-class LogisticsVehiclesNextPage extends LogisticsVehiclesEvent {
-  const LogisticsVehiclesNextPage();
+class LogisticVehiclesNextPage extends LogisticVehiclesEvent {
+  const LogisticVehiclesNextPage();
 }
 
-class LogisticsVehiclesPreviousPage extends LogisticsVehiclesEvent {
-  const LogisticsVehiclesPreviousPage();
+class LogisticVehiclesPreviousPage extends LogisticVehiclesEvent {
+  const LogisticVehiclesPreviousPage();
 }
 
-class LogisticsVehiclesPageChanged extends LogisticsVehiclesEvent {
-  const LogisticsVehiclesPageChanged({required this.page});
+class LogisticVehiclesPageChanged extends LogisticVehiclesEvent {
+  const LogisticVehiclesPageChanged({required this.page});
 
   final int page;
 }
