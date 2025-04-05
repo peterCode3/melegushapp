@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:melegush/src/core/core.dart';
-import 'package:retry/retry.dart';
 
 typedef RequestCallback<T> = FutureOr<T> Function();
 typedef ErrorHandlerCallback = void Function(Object error, StackTrace? stackTrace);
@@ -38,25 +37,5 @@ abstract mixin class RequestHandler {
       loadingHandler?.call(false);
     }
     return result;
-  }
-
-  @protected
-  Future<T?> processRequestWithRetry<T>(
-    RequestCallback<T> request, {
-    LoadingHandlerCallback? loadingHandler,
-    ErrorHandlerCallback? errorHandler,
-    bool throwOnError = false,
-  }) async {
-    return processRequest(
-      () => retry(
-        request,
-        delayFactor: const Duration(milliseconds: 100),
-        maxAttempts: 3,
-        maxDelay: const Duration(milliseconds: 500),
-      ),
-      loadingHandler: loadingHandler,
-      errorHandler: errorHandler,
-      throwOnError: throwOnError,
-    );
   }
 }
