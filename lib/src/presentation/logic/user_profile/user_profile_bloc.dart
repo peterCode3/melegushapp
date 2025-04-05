@@ -11,10 +11,9 @@ import 'user_profile_state.dart';
 
 final class UserProfileBloc extends BaseBloc<UserProfileEvent, UserProfileState>
     with HydratedMixin, StreamSubscriptionMixin {
-  UserProfileBloc({required UserRepository userRepository})
-    : _userRepository = userRepository,
-      super(
-        UserProfileState(isUserAuthorized: userRepository.isUserAuthorized(), data: userRepository.getCurrentUser()),
+  UserProfileBloc({required this.authRepository})
+    : super(
+        UserProfileState(isUserAuthorized: authRepository.isUserAuthorized(), data: authRepository.getCurrentUser()),
       ) {
     hydrate();
 
@@ -24,13 +23,13 @@ final class UserProfileBloc extends BaseBloc<UserProfileEvent, UserProfileState>
     on<UserLoggedOut>(_onUserLoggedOut, transformer: droppable());
 
     addSubscription(
-      _userRepository.userStream.listen((event) {
+      authRepository.userStream.listen((event) {
         add(UserProfileUpdated(event));
       }),
     );
   }
 
-  final UserRepository _userRepository;
+  final AuthRepository authRepository;
 
   @override
   Future<void> close() async {
@@ -40,7 +39,7 @@ final class UserProfileBloc extends BaseBloc<UserProfileEvent, UserProfileState>
 
   FutureOr<void> _onFetchUserProfile(FetchUserProfile event, Emitter<UserProfileState> emit) async {
     final result = await processRequest(
-      _userRepository.getProfile,
+      authRepository.getProfile,
       loadingHandler: (loading) => emit(state.copyWith(loading: loading)),
       errorHandler: (error, stackTrace) => emit(state.copyWith(error: error)),
     );
@@ -61,7 +60,7 @@ final class UserProfileBloc extends BaseBloc<UserProfileEvent, UserProfileState>
 
   FutureOr<void> _onUserLoggedOut(UserLoggedOut event, Emitter<UserProfileState> emit) async {
     HydratedBloc.storage.clear();
-    await processRequest<void>(_userRepository.userUnauthorized);
+    await processRequest<void>(authRepository.userUnauthorized);
     emit(const UserProfileState(isUserAuthorized: false));
   }
 

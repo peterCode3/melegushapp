@@ -1,16 +1,18 @@
+import 'package:flutter/foundation.dart';
 import 'package:melegush/src/core/core.dart';
+import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/data/repository/user_repository.dart';
 import 'package:melegush/src/utils/utils.dart';
 
 import 'change_password_state.dart';
 
 base class ChangePasswordCubit extends BaseCubit<ChangePasswordState> {
-  ChangePasswordCubit({required UserRepository userRepository, required LoadingHandler loadingHandler})
-    : _userRepository = userRepository,
-      _loadingHandler = loadingHandler,
+  ChangePasswordCubit({required this.authRepository, required LoadingHandler loadingHandler})
+    : _loadingHandler = loadingHandler,
       super(const ChangePasswordState());
 
-  final UserRepository _userRepository;
+  @protected
+  final AuthRepository authRepository;
   final LoadingHandler _loadingHandler;
 
   void onOldPasswordChanged(String value) {
@@ -31,7 +33,7 @@ base class ChangePasswordCubit extends BaseCubit<ChangePasswordState> {
     try {
       emit(state.copyWith(status: const ProgressStatus.processing()));
       await processRequest(
-        () => _userRepository.changePassword(
+        () => authRepository.changePassword(
           oldPassword: state.oldPasswordInput.value,
           newPassword: state.passwordInput.value,
           confirmPassword: state.confirmPasswordInput.value,

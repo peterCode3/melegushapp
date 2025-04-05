@@ -35,7 +35,7 @@ class ChangePasswordSheet extends StatelessWidget {
     return BlocProvider(
       create: (context) {
         return ChangePasswordCubit(
-          userRepository: RepositoryProvider.of(context),
+          authRepository: RepositoryProvider.of(context),
           loadingHandler: LoadingDialogHandler(context: context),
         );
       },

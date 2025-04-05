@@ -1,31 +1,83 @@
+import 'dart:async';
+
 import 'package:melegush/src/core/core.dart';
 import 'package:melegush/src/data/data.dart';
+import 'package:melegush/src/utils/log.dart';
 
 import '../services/network/request/auth.dart';
+import '../services/network/request/user.dart';
 import '../services/network/response/auth.dart';
 
 final class AuthRepository extends BaseRepository {
-  AuthRepository({
-    required LocalStorageService localStorageService,
-    required ApiService apiService,
-    required AppEnvironment environment,
-  }) : _localStorageService = localStorageService,
-       _apiService = apiService,
-       _environment = environment;
+  AuthRepository({required LocalStorageService localStorageService, required ApiService apiService})
+    : _localStorageService = localStorageService,
+      _apiService = apiService;
 
   final LocalStorageService _localStorageService;
   final ApiService _apiService;
-  final AppEnvironment _environment;
+
+  final StreamController<UserData?> _userStreamController = StreamController.broadcast();
+
+  @override
+  void dispose() {
+    _userStreamController.close();
+    super.dispose();
+  }
+
+  Stream<UserData?> get userStream => _userStreamController.stream;
 
   void _onUserAuthenticated(AuthSuccessResponse response) {
     _localStorageService.accessToken = response.access;
     _localStorageService.refreshToken = response.refresh;
-    _localStorageService.userData = response.user;
+    _updateUserData(response.user);
+  }
+
+  void _updateUserData(UserData? userData) {
+    _localStorageService.userData = userData;
+    _userStreamController.add(userData);
+  }
+
+  bool isUserAuthorized() {
+    return _localStorageService.accessToken != null;
+  }
+
+  UserData? getCurrentUser() {
+    try {
+      return _localStorageService.userData;
+    } catch (error) {
+      Log.debug(error);
+    }
+    return null;
   }
 
   Future<UserData> login({required String username, required String password}) async {
     final responseData = await _apiService.userLogin(LoginRequest(username: username, password: password));
     _onUserAuthenticated(responseData);
     return responseData.user;
+  }
+
+  Future<UserData> getProfile() async {
+    try {
+      final responseData = await _apiService.getUserProfile();
+      _updateUserData(responseData);
+      return responseData;
+    } catch (error, stackTrace) {
+      throw transformError(error, stackTrace);
+    }
+  }
+
+  Future<void> userUnauthorized() async {
+    await Future.wait<void>([_localStorageService.clearData()]);
+    _userStreamController.add(null);
+  }
+
+  Future<void> changePassword({
+    required String oldPassword,
+    required String newPassword,
+    required String confirmPassword,
+  }) async {
+    await _apiService.changePassword(
+      ChangePasswordRequest(oldPassword: oldPassword, newPassword: newPassword, confirmPassword: confirmPassword),
+    );
   }
 }
