@@ -66,10 +66,7 @@ class AppToolbar extends StatelessWidget implements PreferredSizeWidget {
 
     Widget? action;
     if (actions?.isNotEmpty ?? false) {
-      action = IconButtonTheme(
-        data: IconButtonThemeData(style: IconButton.styleFrom(visualDensity: VisualDensity.compact)),
-        child: Row(mainAxisSize: MainAxisSize.min, children: actions!),
-      );
+      action = Row(mainAxisSize: MainAxisSize.min, children: actions!);
     }
 
     return Material(

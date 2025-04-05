@@ -4,6 +4,31 @@ import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/logic/user_profile.dart';
 import 'package:melegush/src/utils/utils.dart';
 
+class _UserAvatarPlaceholder extends StatelessWidget {
+  const _UserAvatarPlaceholder({super.key, required this.nameCharacter, required this.size});
+
+  final String nameCharacter;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = context.colorScheme;
+
+    return Material(
+      type: MaterialType.circle,
+      clipBehavior: Clip.antiAlias,
+      color: colorScheme.primaryContainer,
+      child: Center(
+        child: Text(
+          nameCharacter,
+          style: TextStyle(fontSize: size / 2, fontWeight: FontWeight.w700, color: colorScheme.onPrimaryContainer),
+          textScaler: TextScaler.noScaling,
+        ),
+      ),
+    );
+  }
+}
+
 class UserAvatarView extends StatelessWidget {
   const UserAvatarView({super.key, this.size = 48});
 
@@ -11,8 +36,6 @@ class UserAvatarView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = context.colorScheme;
-
     final userAvatarUrl = context.select<UserProfileBloc, String?>((value) => value.state.data?.avatar?.file);
     final firstName = context.select<UserProfileBloc, String>((value) => value.state.data?.firstName ?? '');
 
@@ -20,18 +43,26 @@ class UserAvatarView extends StatelessWidget {
       imageUrl: userAvatarUrl,
       size: size,
       placeholderBuilder: (context) {
-        return Material(
-          type: MaterialType.circle,
-          clipBehavior: Clip.antiAlias,
-          color: colorScheme.primaryContainer,
-          child: Center(
-            child: Text(
-              firstName.isEmpty ? '' : firstName.substring(0, 1),
-              style: TextStyle(fontSize: size / 2, fontWeight: FontWeight.w700, color: colorScheme.onPrimaryContainer),
-              textScaler: TextScaler.noScaling,
-            ),
-          ),
-        );
+        return _UserAvatarPlaceholder(nameCharacter: firstName.characters.take(1).toString(), size: size);
+      },
+    );
+  }
+}
+
+class OtherUserAvatarView extends StatelessWidget {
+  const OtherUserAvatarView({super.key, this.size = 48, required this.avatarUrl, required this.name});
+
+  final String? avatarUrl;
+  final String name;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    return NetworkImageBuilder.circle(
+      imageUrl: avatarUrl,
+      size: size,
+      placeholderBuilder: (context) {
+        return _UserAvatarPlaceholder(nameCharacter: name.characters.take(1).toString(), size: size);
       },
     );
   }

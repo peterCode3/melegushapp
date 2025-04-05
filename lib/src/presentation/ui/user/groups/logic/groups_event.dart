@@ -9,6 +9,16 @@ class UserGroupsFetch extends UserGroupsEvent {
   const UserGroupsFetch();
 }
 
+class UserGroupsRefresh extends UserGroupsEvent {
+  const UserGroupsRefresh();
+}
+
+class UserGroupsSearchQueryChanged extends UserGroupsEvent {
+  const UserGroupsSearchQueryChanged({required this.query});
+
+  final String query;
+}
+
 class UserGroupsNextPage extends UserGroupsEvent {
   const UserGroupsNextPage();
 }

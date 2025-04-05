@@ -9,6 +9,16 @@ class UsersFetch extends UsersEvent {
   const UsersFetch();
 }
 
+class UsersRefresh extends UsersEvent {
+  const UsersRefresh();
+}
+
+class UsersSearchQueryChanged extends UsersEvent {
+  const UsersSearchQueryChanged({required this.query});
+
+  final String query;
+}
+
 class UsersNextPage extends UsersEvent {
   const UsersNextPage();
 }

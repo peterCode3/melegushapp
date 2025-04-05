@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:melegush/src/core/core.dart';
 import 'package:melegush/src/data/data.dart';
+import 'package:stream_transform/stream_transform.dart';
 
 import 'groups_event.dart';
 import 'groups_state.dart';
@@ -10,6 +11,13 @@ import 'groups_state.dart';
 final class UserGroupsBloc extends BaseBloc<UserGroupsEvent, UserGroupsState> {
   UserGroupsBloc({required this.userRepository}) : super(const UserGroupsState()) {
     on<UserGroupsFetch>(_onFetch, transformer: restartable());
+    on<UserGroupsRefresh>(_onRefresh, transformer: restartable());
+    on<UserGroupsSearchQueryChanged>(
+      _onSearchQueryChanged,
+      transformer: (events, mapper) {
+        return events.throttle(const Duration(milliseconds: 1000), trailing: true).switchMap(mapper);
+      },
+    );
     on<UserGroupsNextPage>(_onNextPage, transformer: restartable());
     on<UserGroupsPreviousPage>(_onPreviousPage, transformer: restartable());
     on<UserGroupsPageChanged>(_onPageChanged, transformer: restartable());
@@ -19,7 +27,6 @@ final class UserGroupsBloc extends BaseBloc<UserGroupsEvent, UserGroupsState> {
   final UserRepository userRepository;
 
   Future<void> _onFetch(UserGroupsFetch event, Emitter<UserGroupsState> emit) async {
-    emit(state.copyWith(data: []));
     final result = await processRequest(
       () => userRepository.getGroups(page: state.currentPage),
       loadingHandler: (loading) => emit(state.copyWith(loading: loading)),
@@ -28,6 +35,23 @@ final class UserGroupsBloc extends BaseBloc<UserGroupsEvent, UserGroupsState> {
     if (result != null) {
       emit(state.copyWith(data: result.results, metadata: result.page));
     }
+  }
+
+  Future<void> _onRefresh(UserGroupsRefresh event, Emitter<UserGroupsState> emit) async {
+    emit(state.copyWith(data: []));
+    add(const UserGroupsFetch());
+  }
+
+  Future<void> _onSearchQueryChanged(UserGroupsSearchQueryChanged event, Emitter<UserGroupsState> emit) async {
+    final searchQuery = event.query.trim();
+    if (searchQuery == state.searchQuery) return;
+
+    emit(state.copyWith(searchQuery: event.query, currentPage: 1));
+    if (searchQuery.isEmpty) {
+      add(const UserGroupsRefresh());
+      return;
+    }
+    add(const UserGroupsFetch());
   }
 
   Future<void> _onNextPage(UserGroupsNextPage event, Emitter<UserGroupsState> emit) async {

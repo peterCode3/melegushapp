@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:melegush/src/core/core.dart';
 import 'package:melegush/src/data/data.dart';
+import 'package:stream_transform/stream_transform.dart';
 
 import 'users_event.dart';
 import 'users_state.dart';
@@ -10,6 +11,13 @@ import 'users_state.dart';
 final class UsersBloc extends BaseBloc<UsersEvent, UsersState> {
   UsersBloc({required this.userRepository}) : super(const UsersState()) {
     on<UsersFetch>(_onFetch, transformer: restartable());
+    on<UsersRefresh>(_onRefresh, transformer: restartable());
+    on<UsersSearchQueryChanged>(
+      _onSearchQueryChanged,
+      transformer: (events, mapper) {
+        return events.throttle(const Duration(milliseconds: 1000), trailing: true).switchMap(mapper);
+      },
+    );
     on<UsersNextPage>(_onNextPage, transformer: restartable());
     on<UsersPreviousPage>(_onPreviousPage, transformer: restartable());
     on<UsersPageChanged>(_onPageChanged, transformer: restartable());
@@ -19,15 +27,31 @@ final class UsersBloc extends BaseBloc<UsersEvent, UsersState> {
   final UserRepository userRepository;
 
   Future<void> _onFetch(UsersFetch event, Emitter<UsersState> emit) async {
-    emit(state.copyWith(data: []));
     final result = await processRequest(
-      () => userRepository.getUsers(page: state.currentPage),
+      () => userRepository.getUsers(page: state.currentPage, searchQuery: state.searchQuery),
       loadingHandler: (loading) => emit(state.copyWith(loading: loading)),
       errorHandler: (error, stackTrace) => emit(state.copyWith(error: error)),
     );
     if (result != null) {
       emit(state.copyWith(data: result.results, metadata: result.page));
     }
+  }
+
+  Future<void> _onRefresh(UsersRefresh event, Emitter<UsersState> emit) async {
+    emit(state.copyWith(data: []));
+    add(const UsersFetch());
+  }
+
+  Future<void> _onSearchQueryChanged(UsersSearchQueryChanged event, Emitter<UsersState> emit) async {
+    final searchQuery = event.query.trim();
+    if (searchQuery == state.searchQuery) return;
+
+    emit(state.copyWith(searchQuery: event.query, currentPage: 1));
+    if (searchQuery.isEmpty) {
+      add(const UsersRefresh());
+      return;
+    }
+    add(const UsersFetch());
   }
 
   Future<void> _onNextPage(UsersNextPage event, Emitter<UsersState> emit) async {
