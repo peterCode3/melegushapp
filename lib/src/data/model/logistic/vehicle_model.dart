@@ -42,10 +42,10 @@ final class LogisticVehicleData extends BaseEntity {
   final String manufacturer;
   final String model;
   final String vin;
-  final VehicleCharacteristics characteristics;
-  final CustomerData customer;
-  final VehicleDestination destination;
-  final LogisticVehicleStatus status;
+  final VehicleCharacteristics? characteristics;
+  final CustomerData? customer;
+  final VehicleDestination? destination;
+  final LogisticVehicleStatus? status;
 
   @override
   List<Object?> get props => [id, manufacturer, model, vin, characteristics, customer, destination, status];
@@ -61,8 +61,8 @@ class VehicleCharacteristics extends Equatable {
 
   final String year;
   final String color;
-  final String lotId;
-  final String buyerId;
+  final String? lotId;
+  final String? buyerId;
 
   @override
   List<Object?> get props => [year, color, lotId, buyerId];

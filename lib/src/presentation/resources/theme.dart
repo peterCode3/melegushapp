@@ -139,6 +139,7 @@ class MelegushAppTheme {
       bottomSheetTheme: _bottomSheetThemeData(colorScheme, mediaQuerySize, mediaQueryPadding),
       chipTheme: _chipThemeData(colorScheme),
       drawerTheme: _drawerThemeData(colorScheme),
+      dataTableTheme: _dataTableThemeData(colorScheme),
     );
   }
 
@@ -308,6 +309,17 @@ class MelegushAppTheme {
       endShape: const RoundedRectangleBorder(
         borderRadius: BorderRadiusDirectional.horizontal(start: ShapeCornerRadius.normal),
       ),
+    );
+  }
+
+  DataTableThemeData _dataTableThemeData(ColorScheme colorScheme) {
+    return DataTableThemeData(
+      headingRowHeight: 64,
+      dataRowMinHeight: 48,
+      dataRowMaxHeight: 64,
+      headingRowColor: WidgetStateProperty.all(colorScheme.surfaceContainerHighest),
+      columnSpacing: Spacing.xLarge,
+      horizontalMargin: Spacing.medium,
     );
   }
 }

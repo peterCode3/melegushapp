@@ -1,8 +1,10 @@
+import 'package:adaptive_layout/adaptive_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/presentation.dart';
+import 'package:melegush/src/utils/utils.dart';
 
 import 'logic/vehicles_bloc.dart';
 import 'logic/vehicles_event.dart';
@@ -14,7 +16,7 @@ class LogisticVehiclesScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) {
-        return LogisticsVehiclesBloc(logisticRepository: RepositoryProvider.of(context))
+        return LogisticVehiclesBloc(logisticRepository: RepositoryProvider.of(context))
           ..add(const LogisticVehiclesFetch());
       },
       child: const _LogisticVehiclesView(),
@@ -27,11 +29,11 @@ class _LogisticVehiclesView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final hasMetadata = context.select<LogisticsVehiclesBloc, bool>((bloc) => bloc.state.metadata.totalPages > 0);
+    final hasMetadata = context.select<LogisticVehiclesBloc, bool>((bloc) => bloc.state.metadata.totalPages > 0);
 
     return Scaffold(
-      appBar: const AppToolbar(leading: MainDrawerButton()),
-      body: const _LogisticVehiclesContentView(),
+      appBar: AppToolbar(leading: MainDrawerButton()),
+      body: _LogisticVehiclesContentView(),
       bottomNavigationBar: hasMetadata ? const _BottomBar() : null,
     );
   }
@@ -42,7 +44,71 @@ class _LogisticVehiclesContentView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    final data = context.select<LogisticVehiclesBloc, List<LogisticVehicleData>>((bloc) => bloc.state.data);
+    final loading = context.select<LogisticVehiclesBloc, bool>((bloc) => bloc.state.loading);
+    final languageCode = context.locale.languageCode;
+
+    return SafeArea(
+      minimum: const EdgeInsets.all(Spacing.small),
+      child: PaginationDataTable(
+        columns: [
+          const PaginationDataColumn(label: 'Id'),
+          const PaginationDataColumn(label: 'Vehicle Make'),
+          const PaginationDataColumn(label: 'VIN'),
+          const PaginationDataColumn(label: 'Delivery Destinations', maxWidth: 120),
+          const PaginationDataColumn(label: 'Customer', maxWidth: 120),
+          const PaginationDataColumn(label: 'Status'),
+          const PaginationDataColumn(label: 'Actions'),
+        ],
+        rows: List.generate(data.length, (index) {
+          return PaginationDataRow(
+            children: [
+              PaginationDataCell(child: Text(data[index].id.toString())),
+              PaginationDataCell(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(data[index].manufacturer),
+                    if (data[index].characteristics?.color != null)
+                      Text('${data[index].characteristics?.color}, ${data[index].characteristics?.year}'),
+                  ],
+                ),
+              ),
+              PaginationDataCell(child: Text(data[index].vin)),
+              if (data[index].destination != null)
+                PaginationDataCell(
+                  label:
+                      '${data[index].destination!.country.byLocale(languageCode)}, ${data[index].destination!.city.byLocale(languageCode)}',
+                )
+              else
+                const PaginationDataCell(label: '-'),
+              PaginationDataCell(label: data[index].customer?.fullName),
+              PaginationDataCell(label: data[index].status?.status?.name.byLocale(languageCode)),
+              const PaginationDataCell(child: Row(mainAxisSize: MainAxisSize.min, children: [])),
+            ],
+          );
+        }),
+        loading: loading,
+      ),
+    );
+  }
+}
+
+class _LogisticVehiclesEmptyView extends StatelessWidget {
+  const _LogisticVehiclesEmptyView();
+
+  @override
+  Widget build(BuildContext context) {
+    final bool loading = context.select<LogisticVehiclesBloc, bool>((bloc) => bloc.state.loading);
+    if (loading) {
+      return const Center(child: LoadingIndicator());
+    }
+
+    final error = context.select<LogisticVehiclesBloc, Object?>((bloc) => bloc.state.error);
+    if (error != null) {}
+
+    return const SizedBox.shrink();
   }
 }
 
@@ -51,8 +117,21 @@ class _BottomBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final metadata = context.select<LogisticsVehiclesBloc, PageMetadata>((bloc) => bloc.state.metadata);
+    final metadata = context.select<LogisticVehiclesBloc, PageMetadata>((bloc) => bloc.state.metadata);
+    final currentPage = context.select<LogisticVehiclesBloc, int>((bloc) => bloc.state.currentPage);
 
-    return const Placeholder();
+    return PaginationDataTableFooter(
+      totalPages: metadata.totalPages,
+      currentPage: currentPage,
+      onPageChanged: (page) {
+        context.read<LogisticVehiclesBloc>().add(LogisticVehiclesPageChanged(page: page));
+      },
+      onPreviousPage: () {
+        context.read<LogisticVehiclesBloc>().add(const LogisticVehiclesPreviousPage());
+      },
+      onNextPage: () {
+        context.read<LogisticVehiclesBloc>().add(const LogisticVehiclesNextPage());
+      },
+    );
   }
 }
