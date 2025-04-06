@@ -1,8 +1,11 @@
+import 'dart:async';
+
 import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:melegush/src/core/core.dart';
 import 'package:melegush/src/data/data.dart';
+import 'package:stream_transform/stream_transform.dart';
 
 import 'tasks_event.dart';
 import 'tasks_state.dart';
@@ -13,6 +16,13 @@ final class LogisticTasksBloc extends BaseBloc<LogisticTasksEvent, LogisticTasks
     on<LogisticsTasksNextPage>(_onNextPage, transformer: restartable());
     on<LogisticsTasksPreviousPage>(_onPreviousPage, transformer: restartable());
     on<LogisticsTasksPageChanged>(_onPageChanged, transformer: restartable());
+    on<LogisticTasksRefresh>(_onRefresh, transformer: restartable());
+    on<LogisticTasksSearchQueryChanged>(
+      _onSearchQueryChanged,
+      transformer: (events, mapper) {
+        return events.throttle(const Duration(milliseconds: 1000), trailing: true).switchMap(mapper);
+      },
+    );
   }
 
   @protected
@@ -20,7 +30,7 @@ final class LogisticTasksBloc extends BaseBloc<LogisticTasksEvent, LogisticTasks
 
   Future<void> _onFetch(LogisticTasksFetch event, Emitter<LogisticTasksState> emit) async {
     final result = await processRequest(
-      () => logisticRepository.getTasks(page: state.currentPage),
+      () => logisticRepository.getVehicleTasks(page: state.currentPage, searchQuery: state.searchQuery),
       loadingHandler: (loading) => emit(state.copyWith(loading: loading)),
       errorHandler: (error, stackTrace) => emit(state.copyWith(error: error)),
     );
@@ -45,6 +55,23 @@ final class LogisticTasksBloc extends BaseBloc<LogisticTasksEvent, LogisticTasks
 
   Future<void> _onPageChanged(LogisticsTasksPageChanged event, Emitter<LogisticTasksState> emit) async {
     emit(state.copyWith(currentPage: event.page));
+    add(const LogisticTasksFetch());
+  }
+
+  FutureOr<void> _onRefresh(LogisticTasksRefresh event, Emitter<LogisticTasksState> emit) {
+    emit(state.copyWith(data: []));
+    add(const LogisticTasksFetch());
+  }
+
+  void _onSearchQueryChanged(LogisticTasksSearchQueryChanged event, Emitter<LogisticTasksState> emit) {
+    final searchQuery = event.query.trim();
+    if (searchQuery == state.searchQuery) return;
+
+    emit(state.copyWith(searchQuery: event.query, currentPage: 1));
+    if (searchQuery.isEmpty) {
+      add(const LogisticTasksRefresh());
+      return;
+    }
     add(const LogisticTasksFetch());
   }
 }

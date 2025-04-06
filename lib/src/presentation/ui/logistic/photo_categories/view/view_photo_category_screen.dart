@@ -1,0 +1,83 @@
+import 'package:adaptive_layout/adaptive_layout.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:melegush/src/data/model/logistic/photo_category_model.dart';
+import 'package:melegush/src/presentation/components/components.dart';
+import 'package:melegush/src/presentation/components/svg_icon.dart';
+import 'package:melegush/src/presentation/resources/resources.dart';
+import 'package:melegush/src/utils/utils.dart';
+
+import 'logic/photo_category_detail_cubit.dart';
+
+class ViewPhotoCategoryScreen extends StatelessWidget {
+  const ViewPhotoCategoryScreen({super.key, required this.id, this.photoCategoryData});
+
+  final int id;
+  final LogisticPhotoCategoryData? photoCategoryData;
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocProvider(
+      create: (context) {
+        return PhotoCategoryCubit(
+          id: id,
+          photoCategoryData: photoCategoryData,
+          logisticRepository: RepositoryProvider.of(context),
+        )..fetch();
+      },
+      child: const _PhotoCategoryInfoView(),
+    );
+  }
+}
+
+class _PhotoCategoryInfoView extends StatelessWidget {
+  const _PhotoCategoryInfoView();
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppToolbar(
+        title: const Text('Photo Category Info'),
+        actions: [
+          IconButton(
+            onPressed: () {
+              final photoCategoryId = context.read<PhotoCategoryCubit>().id;
+              context.push('/PhotoCategory/PhotoCategory/edit/$photoCategoryId');
+            },
+            icon: const SvgIcon(SvgIcons.edit),
+          ),
+        ],
+      ),
+      body: const _PhotoCategoryInfoContentView(),
+    );
+  }
+}
+
+class _PhotoCategoryInfoContentView extends StatelessWidget {
+  const _PhotoCategoryInfoContentView();
+
+  @override
+  Widget build(BuildContext context) {
+    final languageCode = context.locale.languageCode;
+    final photoCategoryData = context.select<PhotoCategoryCubit, LogisticPhotoCategoryData?>(
+      (cubit) => cubit.state.data,
+    );
+    if (photoCategoryData == null) {
+      final loading = context.select<PhotoCategoryCubit, bool>((cubit) => cubit.state.loading);
+      return Visibility(visible: loading, child: const LoadingIndicator());
+    }
+
+    return SingleChildScrollView(
+      child: SafeArea(
+        minimum: const EdgeInsets.all(Spacing.medium),
+        child: InfoTable(
+          children: [
+            InfoTableRow(label: const Text('Id'), child: Text(photoCategoryData.id.toString())),
+            InfoTableRow(label: const Text('Name'), child: Text(photoCategoryData.name!.byLocale(languageCode))),
+          ],
+        ),
+      ),
+    );
+  }
+}

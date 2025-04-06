@@ -22,3 +22,13 @@ class LogisticsDeliveryStatusPageChanged extends LogisticDeliveryStatusEvent {
 
   final int page;
 }
+
+class LogisticDeliveryStatusSearchQueryChanged extends LogisticDeliveryStatusEvent {
+  const LogisticDeliveryStatusSearchQueryChanged({required this.query});
+
+  final String query;
+}
+
+class LogisticDeliveryStatusRefresh extends LogisticDeliveryStatusEvent {
+  const LogisticDeliveryStatusRefresh();
+}

@@ -3,7 +3,18 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/data.dart';
+import 'package:melegush/src/data/model/logistic/delivery_status_model.dart';
+import 'package:melegush/src/data/model/logistic/destination_model.dart';
+import 'package:melegush/src/data/model/logistic/my_task_model.dart';
+import 'package:melegush/src/data/model/logistic/photo_category_model.dart';
+import 'package:melegush/src/data/model/logistic/vehicle_task_model.dart';
 import 'package:melegush/src/presentation/presentation.dart';
+import 'package:melegush/src/presentation/ui/logistic/delivery_statuses/view/view_delivery_status_screen.dart';
+import 'package:melegush/src/presentation/ui/logistic/destinations/view/view_destination_screen.dart';
+import 'package:melegush/src/presentation/ui/logistic/my_tasks/view/view_my_task_screen.dart';
+import 'package:melegush/src/presentation/ui/logistic/photo_categories/view/view_photo_category_screen.dart';
+import 'package:melegush/src/presentation/ui/logistic/tasks/view/view_task_screen.dart';
+import 'package:melegush/src/presentation/ui/logistic/vehicles/view/view_vehicle_screen.dart';
 import 'package:melegush/src/utils/utils.dart';
 
 class AppRoutes {
@@ -82,9 +93,31 @@ class AppRoutes {
                 },
               ),
               GoRoute(
+                path: 'logistic/vehicle/view/:id',
+                builder: (context, state) {
+                  final id = state.pathParameters['id'].toInt();
+                  LogisticVehicleData? vehicleData;
+                  if (state.extra case {'vehicleData': LogisticVehicleData data}) {
+                    vehicleData = data;
+                  }
+                  return ViewVehicleScreen(id: id, vehicleData: vehicleData);
+                },
+              ),
+              GoRoute(
                 path: 'logistic/destination',
                 builder: (context, state) {
                   return const LogisticDestinationsScreen();
+                },
+              ),
+              GoRoute(
+                path: 'logistic/destination/view/:id',
+                builder: (context, state) {
+                  final id = state.pathParameters['id'].toInt();
+                  LogisticDestinationData? destinationData;
+                  if (state.extra case {'destinationData': LogisticDestinationData data}) {
+                    destinationData = data;
+                  }
+                  return ViewDestinationScreen(id: id, destinationData: destinationData);
                 },
               ),
               GoRoute(
@@ -94,9 +127,31 @@ class AppRoutes {
                 },
               ),
               GoRoute(
+                path: 'logistic/delivery-status/view/:id',
+                builder: (context, state) {
+                  final id = state.pathParameters['id'].toInt();
+                  LogisticDeliveryStatusData? deliveryStatusData;
+                  if (state.extra case {'deliveryStatusData': LogisticDeliveryStatusData data}) {
+                    deliveryStatusData = data;
+                  }
+                  return ViewDeliveryStatusScreen(id: id, deliveryStatusData: deliveryStatusData);
+                },
+              ),
+              GoRoute(
                 path: 'logistic/vehicle-photo-category',
                 builder: (context, state) {
                   return const LogisticPhotoCategoriesScreen();
+                },
+              ),
+              GoRoute(
+                path: 'logistic/vehicle-photo-category/view/:id',
+                builder: (context, state) {
+                  final id = state.pathParameters['id'].toInt();
+                  LogisticPhotoCategoryData? taskData;
+                  if (state.extra case {'photoCategoryData': LogisticPhotoCategoryData data}) {
+                    taskData = data;
+                  }
+                  return ViewPhotoCategoryScreen(id: id, photoCategoryData: taskData);
                 },
               ),
               GoRoute(
@@ -112,9 +167,31 @@ class AppRoutes {
                 },
               ),
               GoRoute(
+                path: 'logistic/vehicle-task/view/:id',
+                builder: (context, state) {
+                  final id = state.pathParameters['id'].toInt();
+                  LogisticVehicleTaskData? taskData;
+                  if (state.extra case {'taskData': LogisticVehicleTaskData data}) {
+                    taskData = data;
+                  }
+                  return ViewTaskScreen(id: id, taskData: taskData);
+                },
+              ),
+              GoRoute(
                 path: 'logistic/my-vehicle-task',
                 builder: (context, state) {
                   return const LogisticMyVehicleTasksScreen();
+                },
+              ),
+              GoRoute(
+                path: 'logistic/my-vehicle-task/view/:id',
+                builder: (context, state) {
+                  final id = state.pathParameters['id'].toInt();
+                  LogisticMyVehicleTaskData? myTaskData;
+                  if (state.extra case {'myTaskData': LogisticMyVehicleTaskData data}) {
+                    myTaskData = data;
+                  }
+                  return ViewMyTaskScreen(id: id, myTaskData: myTaskData);
                 },
               ),
               GoRoute(

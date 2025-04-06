@@ -22,3 +22,13 @@ class LogisticsPhotoCategoriesPageChanged extends LogisticPhotoCategoriesEvent {
 
   final int page;
 }
+
+class LogisticPhotoCategoriesSearchQueryChanged extends LogisticPhotoCategoriesEvent {
+  const LogisticPhotoCategoriesSearchQueryChanged({required this.query});
+
+  final String query;
+}
+
+class LogisticPhotoCategoriesRefresh extends LogisticPhotoCategoriesEvent {
+  const LogisticPhotoCategoriesRefresh();
+}

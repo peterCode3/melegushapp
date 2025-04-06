@@ -1,8 +1,11 @@
+import 'dart:async';
+
 import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:melegush/src/core/core.dart';
 import 'package:melegush/src/data/data.dart';
+import 'package:stream_transform/stream_transform.dart';
 
 import 'customer_invoice_event.dart';
 import 'customer_invoice_state.dart';
@@ -13,6 +16,13 @@ final class LogisticCustomerInvoiceBloc extends BaseBloc<LogisticCustomerInvoice
     on<LogisticsCustomerInvoiceNextPage>(_onNextPage, transformer: restartable());
     on<LogisticsCustomerInvoicePreviousPage>(_onPreviousPage, transformer: restartable());
     on<LogisticsCustomerInvoicePageChanged>(_onPageChanged, transformer: restartable());
+    on<LogisticCustomerInvoiceRefresh>(_onRefresh, transformer: restartable());
+    on<LogisticCustomerInvoiceSearchQueryChanged>(
+      _onSearchQueryChanged,
+      transformer: (events, mapper) {
+        return events.throttle(const Duration(milliseconds: 1000), trailing: true).switchMap(mapper);
+      },
+    );
   }
 
   @protected
@@ -20,7 +30,7 @@ final class LogisticCustomerInvoiceBloc extends BaseBloc<LogisticCustomerInvoice
 
   Future<void> _onFetch(LogisticCustomerInvoiceFetch event, Emitter<LogisticCustomerInvoiceState> emit) async {
     final result = await processRequest(
-      () => logisticRepository.getCustomerInvoice(page: state.currentPage),
+          () => logisticRepository.getCustomerInvoice(page: state.currentPage, searchQuery: state.searchQuery),
       loadingHandler: (loading) => emit(state.copyWith(loading: loading)),
       errorHandler: (error, stackTrace) => emit(state.copyWith(error: error)),
     );
@@ -45,6 +55,24 @@ final class LogisticCustomerInvoiceBloc extends BaseBloc<LogisticCustomerInvoice
 
   Future<void> _onPageChanged(LogisticsCustomerInvoicePageChanged event, Emitter<LogisticCustomerInvoiceState> emit) async {
     emit(state.copyWith(currentPage: event.page));
+    add(const LogisticCustomerInvoiceFetch());
+  }
+
+  FutureOr<void> _onRefresh(LogisticCustomerInvoiceRefresh event, Emitter<LogisticCustomerInvoiceState> emit) {
+    emit(state.copyWith(data: []));
+    add(const LogisticCustomerInvoiceFetch());
+  }
+
+  void _onSearchQueryChanged(LogisticCustomerInvoiceSearchQueryChanged event,
+      Emitter<LogisticCustomerInvoiceState> emit) {
+    final searchQuery = event.query.trim();
+    if (searchQuery == state.searchQuery) return;
+
+    emit(state.copyWith(searchQuery: event.query, currentPage: 1));
+    if (searchQuery.isEmpty) {
+      add(const LogisticCustomerInvoiceRefresh());
+      return;
+    }
     add(const LogisticCustomerInvoiceFetch());
   }
 }
