@@ -121,6 +121,7 @@ class BottomSheetLayout extends StatelessWidget {
       children: [
         Flexible(
           child: Column(
+            mainAxisSize: MainAxisSize.min,
             children: [
               if (header != null) ...[header!],
               Flexible(child: content),

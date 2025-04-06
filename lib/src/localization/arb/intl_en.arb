@@ -74,6 +74,8 @@
   "changePasswordMenuLabel": "Change Password",
   "logoutMenuLabel": "Logout",
   "languageScreenTitle": "Language",
+  "clearFilterButtonLabel": "Clear Filter",
+  "applyButtonLabel": "Apply",
   "vehiclesScreenTitle": "Vehicles",
   "destinationsScreenTitle": "Destinations",
   "deliveryStatusScreenTitle": "Delivery Status",

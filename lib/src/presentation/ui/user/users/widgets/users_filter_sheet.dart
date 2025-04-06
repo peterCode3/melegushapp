@@ -1,0 +1,144 @@
+import 'package:adaptive_layout/adaptive_layout.dart';
+import 'package:flutter/material.dart';
+import 'package:melegush/src/data/data.dart';
+import 'package:melegush/src/presentation/components/bottom_sheet.dart';
+import 'package:melegush/src/presentation/components/filter/filter_action_bar.dart';
+import 'package:melegush/src/presentation/components/filter/selection_chip.dart';
+import 'package:melegush/src/utils/extensions/build_context_extensions.dart';
+
+import '../logic/users_state.dart';
+
+class UsersFilterSheet extends StatefulWidget {
+  const UsersFilterSheet({super.key, required this.filter, required this.hasFilter});
+
+  final UsersFilter? filter;
+  final bool hasFilter;
+
+  @override
+  State<UsersFilterSheet> createState() => _UsersFilterSheetState();
+}
+
+class _UsersFilterSheetState extends State<UsersFilterSheet> {
+  late final ValueNotifier<UserStatus> _statusNotifier;
+  late final ValueNotifier<Set<UserType>> _typesNotifier;
+  late final ValueNotifier<Set<GroupData>> _groupsNotifier;
+
+  @override
+  void initState() {
+    super.initState();
+    _statusNotifier = ValueNotifier(widget.filter?.status ?? UserStatus.all);
+    _typesNotifier = ValueNotifier(widget.filter?.types ?? const <UserType>{});
+    _groupsNotifier = ValueNotifier(widget.filter?.groups ?? const <GroupData>{});
+  }
+
+  @override
+  void dispose() {
+    _statusNotifier.dispose();
+    _typesNotifier.dispose();
+    _groupsNotifier.dispose();
+    super.dispose();
+  }
+
+  void _onCancel() {
+    context.navigator.pop();
+  }
+
+  void _onClearFilters() {
+    context.navigator.pop(const UsersFilter());
+  }
+
+  void _onApply() {
+    context.navigator.pop(
+      UsersFilter(status: _statusNotifier.value, types: _typesNotifier.value, groups: _groupsNotifier.value),
+    );
+  }
+
+  void _onStatusSelected(UserStatus status) {
+    _statusNotifier.value = status;
+  }
+
+  void _onTypeSelected(UserType superuser) {
+    final types = {..._typesNotifier.value};
+    if (types.contains(superuser)) {
+      types.remove(superuser);
+    } else {
+      types.add(superuser);
+    }
+    _typesNotifier.value = types;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return BottomSheetLayout(
+      content: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const ListTile(visualDensity: VisualDensity.compact, title: Text('Status')),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(Spacing.normal, Spacing.none, Spacing.normal, Spacing.normal),
+            child: ValueListenableBuilder(
+              valueListenable: _statusNotifier,
+              builder: (context, status, _) {
+                return Wrap(
+                  spacing: Spacing.small,
+                  runSpacing: Spacing.small,
+                  children: [
+                    SelectionChip(
+                      selected: status == UserStatus.all,
+                      label: 'All',
+                      onPressed: () => _onStatusSelected(UserStatus.all),
+                    ),
+                    SelectionChip(
+                      selected: status == UserStatus.active,
+                      label: 'Active',
+                      onPressed: () => _onStatusSelected(UserStatus.active),
+                    ),
+                    SelectionChip(
+                      selected: status == UserStatus.notActive,
+                      label: 'Not Active',
+                      onPressed: () => _onStatusSelected(UserStatus.notActive),
+                    ),
+                  ],
+                );
+              },
+            ),
+          ),
+          const Divider(),
+          const ListTile(visualDensity: VisualDensity.compact, title: Text('User Type')),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(Spacing.normal, Spacing.none, Spacing.normal, Spacing.normal),
+            child: ValueListenableBuilder(
+              valueListenable: _typesNotifier,
+              builder: (context, types, _) {
+                return Wrap(
+                  spacing: Spacing.small,
+                  runSpacing: Spacing.small,
+                  children: [
+                    SelectionChip(
+                      selected: types.contains(UserType.staff),
+                      label: 'Staff',
+                      onPressed: () => _onTypeSelected(UserType.staff),
+                    ),
+                    SelectionChip(
+                      selected: types.contains(UserType.superuser),
+                      label: 'Superuser',
+                      onPressed: () => _onTypeSelected(UserType.superuser),
+                    ),
+                  ],
+                );
+              },
+            ),
+          ),
+          const Divider(),
+        ],
+      ),
+      bottom: FilterActionsBar(
+        hasFilterApplied: widget.hasFilter,
+        onCancel: _onCancel,
+        onClearFilters: _onClearFilters,
+        onApply: _onApply,
+      ),
+    );
+  }
+}

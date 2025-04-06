@@ -6,10 +6,12 @@ import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/components/svg_icon.dart';
 import 'package:melegush/src/presentation/presentation.dart';
 import 'package:melegush/src/presentation/resources/resources.dart';
+import 'package:melegush/src/presentation/ui/user/users/logic/users_state.dart';
 import 'package:melegush/src/utils/utils.dart';
 
 import 'logic/users_bloc.dart';
 import 'logic/users_event.dart';
+import 'widgets/users_filter_sheet.dart';
 
 class UsersScreen extends StatelessWidget {
   const UsersScreen({super.key});
@@ -28,12 +30,35 @@ class UsersScreen extends StatelessWidget {
 class _UsersView extends StatelessWidget {
   const _UsersView();
 
+  Future<void> _showFilterSheet(BuildContext context) async {
+    final filter = context.read<UsersBloc>().state.filter;
+    final result = await showCommonBottomSheet<UsersFilter>(
+      context: context,
+      isScrollControlled: false,
+      builder: (context) => UsersFilterSheet(filter: filter, hasFilter: filter != const UsersFilter()),
+    );
+    if (result != null && context.mounted) {
+      context.read<UsersBloc>().add(UsersFilterChanged(filter: result));
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final hasMetadata = context.select<UsersBloc, bool>((bloc) => bloc.state.metadata.totalPages > 0);
 
     return Scaffold(
-      appBar: const AppToolbar(leading: MainDrawerButton(), title: Text('Users')),
+      appBar: AppToolbar(
+        leading: const MainDrawerButton(),
+        title: const Text('Users'),
+        actions: [
+          BlocSelector<UsersBloc, UsersState, bool>(
+            selector: (state) => state.filter != const UsersFilter(),
+            builder: (context, hasFilters) {
+              return FilterIconButton(isActive: hasFilters, onPressed: () => _showFilterSheet(context));
+            },
+          ),
+        ],
+      ),
       body: const _UsersContentView(),
       bottomNavigationBar: hasMetadata ? const _BottomBar() : null,
     );
@@ -89,7 +114,7 @@ class _UsersContentViewState extends State<_UsersContentView> {
               onClear: () {
                 _searchController.clear();
                 _searchFocusNode.unfocus();
-                context.read<UsersBloc>().add(const UsersRefresh());
+                context.read<UsersBloc>().add(const UsersSearchQueryChanged(query: ''));
               },
             ),
             PaginationDataTable(
@@ -129,7 +154,6 @@ class _UsersContentViewState extends State<_UsersContentView> {
                           IconButton(
                             style: IconButton.styleFrom(
                               foregroundColor: colorScheme.onPrimaryContainer,
-                              visualDensity: VisualDensity.compact,
                               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                             ),
                             onPressed: () {},
@@ -138,7 +162,6 @@ class _UsersContentViewState extends State<_UsersContentView> {
                           IconButton(
                             style: IconButton.styleFrom(
                               foregroundColor: colorScheme.secondary,
-                              visualDensity: VisualDensity.compact,
                               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                             ),
                             onPressed: () {},
@@ -147,7 +170,6 @@ class _UsersContentViewState extends State<_UsersContentView> {
                           IconButton(
                             style: IconButton.styleFrom(
                               foregroundColor: colorScheme.error,
-                              visualDensity: VisualDensity.compact,
                               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                             ),
                             onPressed: () {},

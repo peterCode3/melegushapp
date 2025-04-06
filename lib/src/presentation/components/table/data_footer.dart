@@ -121,7 +121,7 @@ class _PageButton extends StatelessWidget {
     final colorScheme = theme.colorScheme;
 
     final foregroundColor = selected ? colorScheme.onPrimaryContainer : colorScheme.onSurface;
-    final backgroundColor = selected ? colorScheme.primaryContainer : colorScheme.surfaceContainerLowest;
+    final backgroundColor = selected ? colorScheme.primaryContainer : colorScheme.surfaceContainerLow;
     final borderSide = selected ? BorderSide(color: foregroundColor) : BorderSide.none;
 
     return Material(

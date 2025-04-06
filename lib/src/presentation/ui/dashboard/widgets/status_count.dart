@@ -24,7 +24,7 @@ class _DashboardCardState extends State<DashboardCard> with SingleTickerProvider
     _controller = AnimationController.unbounded(vsync: this);
     if (widget.count > 0) {
       WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
-        _animateToCount();
+        if (mounted) _animateToCount();
       });
     }
   }
