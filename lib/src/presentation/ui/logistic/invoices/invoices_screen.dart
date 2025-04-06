@@ -11,6 +11,7 @@ import 'package:melegush/src/presentation/resources/resources.dart';
 import 'package:melegush/src/utils/constants.dart';
 import 'package:melegush/src/utils/extensions/build_context_extensions.dart';
 import 'package:melegush/src/utils/extensions/date_time_extensions.dart';
+import 'package:melegush/src/utils/pdf_viewer.dart';
 import 'package:ui_components/ui_components.dart';
 
 import 'logic/invoices_bloc.dart';
@@ -126,7 +127,8 @@ class _LogisticInvoicesContentViewState extends State<_LogisticInvoicesContentVi
                               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                             ),
                             onPressed: () {
-                              context.push('/logistic/invoice/view/${data[index].id}', extra: {'invoiceData': data[index]});
+                              ///TODO : Add Url Here and change icon in this
+                              showFullScreenNetworkPdf(context, "url here");
                             },
                             icon: const SvgIcon(SvgIcons.eye),
                           ),

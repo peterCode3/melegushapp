@@ -124,18 +124,6 @@ class _LogisticCustomerInvoiceContentViewState extends State<_LogisticCustomerIn
                         children: [
                           IconButton(
                             style: IconButton.styleFrom(
-                              foregroundColor: colorScheme.onPrimaryContainer,
-                              visualDensity: VisualDensity.compact,
-                              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                            ),
-                            onPressed: () {
-                              context.push('/logistic/pricing/view/${data[index].id}',
-                                  extra: {'customerInvoiceData': data[index]});
-                            },
-                            icon: const SvgIcon(SvgIcons.eye),
-                          ),
-                          IconButton(
-                            style: IconButton.styleFrom(
                               foregroundColor: colorScheme.secondary,
                               visualDensity: VisualDensity.compact,
                               tapTargetSize: MaterialTapTargetSize.shrinkWrap,

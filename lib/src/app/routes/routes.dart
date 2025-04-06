@@ -3,18 +3,14 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/data.dart';
-import 'package:melegush/src/data/model/logistic/customer_invoice_model.dart';
 import 'package:melegush/src/data/model/logistic/delivery_status_model.dart';
 import 'package:melegush/src/data/model/logistic/destination_model.dart';
-import 'package:melegush/src/data/model/logistic/invoice_model.dart';
 import 'package:melegush/src/data/model/logistic/my_task_model.dart';
 import 'package:melegush/src/data/model/logistic/photo_category_model.dart';
 import 'package:melegush/src/data/model/logistic/vehicle_task_model.dart';
 import 'package:melegush/src/presentation/presentation.dart';
-import 'package:melegush/src/presentation/ui/logistic/customer_invoice/view/view_customer_invoice_screen.dart';
 import 'package:melegush/src/presentation/ui/logistic/delivery_statuses/view/view_delivery_status_screen.dart';
 import 'package:melegush/src/presentation/ui/logistic/destinations/view/view_destination_screen.dart';
-import 'package:melegush/src/presentation/ui/logistic/invoices/view/view_invoice_screen.dart';
 import 'package:melegush/src/presentation/ui/logistic/my_tasks/view/view_my_task_screen.dart';
 import 'package:melegush/src/presentation/ui/logistic/photo_categories/view/view_photo_category_screen.dart';
 import 'package:melegush/src/presentation/ui/logistic/tasks/view/view_task_screen.dart';
@@ -165,17 +161,6 @@ class AppRoutes {
                 },
               ),
               GoRoute(
-                path: 'logistic/invoice/view/:id',
-                builder: (context, state) {
-                  final id = state.pathParameters['id'].toInt();
-                  LogisticInvoiceData? invoiceData;
-                  if (state.extra case {'invoiceData': LogisticInvoiceData data}) {
-                    invoiceData = data;
-                  }
-                  return ViewInvoiceScreen(id: id, invoiceData: invoiceData);
-                },
-              ),
-              GoRoute(
                 path: 'logistic/vehicle-task',
                 builder: (context, state) {
                   return const LogisticVehicleTasksScreen();
@@ -213,17 +198,6 @@ class AppRoutes {
                 path: 'logistic/pricing',
                 builder: (context, state) {
                   return const LogisticCustomerInvoiceScreen();
-                },
-              ),
-              GoRoute(
-                path: 'logistic/pricing/view/:id',
-                builder: (context, state) {
-                  final id = state.pathParameters['id'].toInt();
-                  LogisticCustomerInvoiceData? customerInvoiceData;
-                  if (state.extra case {'customerInvoiceData': LogisticCustomerInvoiceData data}) {
-                    customerInvoiceData = data;
-                  }
-                  return ViewCustomerInvoiceScreen(id: id, customerInvoiceData: customerInvoiceData);
                 },
               ),
 
