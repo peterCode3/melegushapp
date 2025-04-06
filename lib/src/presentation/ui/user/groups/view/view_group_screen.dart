@@ -1,8 +1,11 @@
 import 'package:adaptive_layout/adaptive_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/presentation/components/components.dart';
+import 'package:melegush/src/presentation/resources/assets.dart';
+import 'package:ui_components/ui_components.dart';
 
 import 'logic/group_detail_cubit.dart';
 
@@ -28,7 +31,21 @@ class _GroupInfoView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(appBar: AppToolbar(title: Text('Group Info')), body: _GroupInfoContentView());
+    return Scaffold(
+      appBar: AppToolbar(
+        title: const Text('Group Info'),
+        actions: [
+          IconButton(
+            onPressed: () {
+              final groupId = context.read<GroupDetailCubit>().id;
+              context.push('/user/user/edit/$groupId');
+            },
+            icon: const SvgIcon(SvgIcons.edit),
+          ),
+        ],
+      ),
+      body: const _GroupInfoContentView(),
+    );
   }
 }
 

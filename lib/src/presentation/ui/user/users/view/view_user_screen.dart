@@ -1,6 +1,7 @@
 import 'package:adaptive_layout/adaptive_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/components/svg_icon.dart';
@@ -31,7 +32,21 @@ class _UserInfoView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(appBar: AppToolbar(title: Text('User Info')), body: _UserInfoContentView());
+    return Scaffold(
+      appBar: AppToolbar(
+        title: const Text('User Info'),
+        actions: [
+          IconButton(
+            onPressed: () {
+              final userId = context.read<UserDetailCubit>().id;
+              context.push('/user/user/edit/$userId');
+            },
+            icon: const SvgIcon(SvgIcons.edit),
+          ),
+        ],
+      ),
+      body: const _UserInfoContentView(),
+    );
   }
 }
 
