@@ -59,7 +59,7 @@ class _LogisticVehiclesContentView extends StatelessWidget {
         columns: [
           const PaginationDataColumn(label: 'Id'),
           const PaginationDataColumn(label: 'Vehicle Make'),
-          const PaginationDataColumn(label: 'VIN'),
+          const PaginationDataColumn(label: 'VIN', hasCopyOption: true),
           const PaginationDataColumn(label: 'Delivery Destinations', maxWidth: 120),
           const PaginationDataColumn(label: 'Customer', maxWidth: 120),
           const PaginationDataColumn(label: 'Status'),
@@ -80,7 +80,7 @@ class _LogisticVehiclesContentView extends StatelessWidget {
                   ],
                 ),
               ),
-              PaginationDataCell(child: Text(data[index].vin)),
+              PaginationDataCell(label: data[index].vin),
               if (data[index].destination != null)
                 PaginationDataCell(
                   label:

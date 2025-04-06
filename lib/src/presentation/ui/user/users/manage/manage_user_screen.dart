@@ -9,6 +9,18 @@ class ManageUserScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    return const _ManageUserView();
   }
 }
+
+
+
+class _ManageUserView extends StatelessWidget {
+  const _ManageUserView();
+
+  @override
+  Widget build(BuildContext context) {
+    return const Scaffold();
+  }
+}
+

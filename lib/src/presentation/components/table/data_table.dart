@@ -1,7 +1,10 @@
 import 'package:adaptive_layout/adaptive_layout.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:melegush/src/presentation/resources/assets.dart';
 import 'package:melegush/src/utils/utils.dart';
+import 'package:ui_components/ui_components.dart';
 
 import '../components.dart';
 
@@ -101,7 +104,7 @@ class _PaginationDataTableState extends State<PaginationDataTable> {
         DataColumn(
           label: ConstrainedBox(
             constraints: BoxConstraints(minWidth: column.minWidth ?? 0, maxWidth: column.maxWidth ?? 160),
-            child: Text(column.label, softWrap: true, textAlign: TextAlign.center),
+            child: Text(column.label, softWrap: true),
           ),
         ),
       );
@@ -120,21 +123,26 @@ class _PaginationDataTableState extends State<PaginationDataTable> {
           effectiveChild = cell.child!;
         } else if (columnInfo?.hasCopyOption ?? false) {
           effectiveChild = Row(
+            spacing: Spacing.small,
             children: [
               Expanded(child: SelectableText(cell.label ?? '-')),
-              /*const Gap(Spacing.small),
-                IconButton(
-                  style: IconButton.styleFrom(
-                    foregroundColor: theme.colorScheme.onSurfaceVariant,
-                    backgroundColor: theme.colorScheme.surfaceContainerHighest,
-                    shape: const RoundedRectangleBorder(borderRadius: ShapeBorderRadius.small),
-                  ),
-                  onPressed: () => Clipboard.setData(ClipboardData(text: cell.label ?? '')),
-                  constraints: BoxConstraints.tight(const Size.square(32)),
-                  padding: const EdgeInsets.all(Spacing.xSmall),
-                  iconSize: 20,
-                  icon: const SvgIcon(SvgIcons.copy),
-                ),*/
+              IconButton(
+                style: IconButton.styleFrom(
+                  foregroundColor: colorScheme.onSurfaceVariant,
+                  backgroundColor: colorScheme.surfaceContainerHighest,
+                  visualDensity: VisualDensity.compact,
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  shape: const RoundedRectangleBorder(borderRadius: ShapeBorderRadius.small),
+                ),
+                onPressed: () {
+                  Clipboard.setData(ClipboardData(text: cell.label ?? ''));
+                  showGeneralMessage(context: context, content: 'Copied to clipboard!');
+                },
+                constraints: BoxConstraints.tight(const Size.square(40)),
+                padding: const EdgeInsets.all(Spacing.xSmall),
+                iconSize: 20,
+                icon: const SvgIcon(SvgIcons.copy),
+              ),
             ],
           );
         } else {

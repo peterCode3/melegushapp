@@ -43,7 +43,6 @@ class UsersScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppToolbar(
         leading: const MainDrawerButton(),
-        title: const Text('Users'),
         actions: [
           Builder(
             builder: (context) {
@@ -97,99 +96,116 @@ class _UsersContentViewState extends State<_UsersContentView> {
     final data = context.select<UsersBloc, List<UserData>>((bloc) => bloc.state.data);
     final loading = context.select<UsersBloc, bool>((bloc) => bloc.state.loading);
 
-    return SingleChildScrollView(
-      child: SafeArea(
-        top: false,
-        bottom: false,
-        minimum: const EdgeInsets.symmetric(horizontal: Spacing.medium, vertical: Spacing.small),
-        child: Column(
-          spacing: Spacing.medium,
-          children: [
-            SearchInputField(
-              controller: _searchController,
-              focusNode: _searchFocusNode,
-              hintText: 'Search',
-              onChanged: (value) => context.read<UsersBloc>().add(UsersSearchQueryChanged(query: value)),
-              onSearch: (value) => context.read<UsersBloc>().add(UsersSearchQueryChanged(query: value)),
-              onClear: () {
-                _searchController.clear();
-                _searchFocusNode.unfocus();
-                context.read<UsersBloc>().add(const UsersSearchQueryChanged(query: ''));
-              },
-            ),
-            PaginationDataTable(
-              columns: [
-                const PaginationDataColumn(label: 'Id'),
-                const PaginationDataColumn(label: 'Avatar'),
-                const PaginationDataColumn(label: 'Name'),
-                const PaginationDataColumn(label: 'Username'),
-                const PaginationDataColumn(label: 'Status'),
-                const PaginationDataColumn(label: 'Actions'),
-              ],
-              rows: List.generate(data.length, (index) {
-                return PaginationDataRow(
-                  children: [
-                    PaginationDataCell(child: Text(data[index].id.toString(), style: textTheme.titleSmall)),
-                    PaginationDataCell(
-                      child: OtherUserAvatarView(
-                        avatarUrl: data[index].avatar?.file,
-                        name: data[index].firstName,
-                        size: 40,
-                      ),
-                    ),
-                    PaginationDataCell(label: data[index].fullName),
-                    PaginationDataCell(label: data[index].username),
-                    PaginationDataCell(
-                      child: Text(
-                        data[index].isActive ? 'Active' : 'Not Active',
-                        style: textTheme.labelLarge?.copyWith(
-                          color: data[index].isActive ? statusColor.success : statusColor.pending,
-                        ),
-                      ),
-                    ),
-                    PaginationDataCell(
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
+    return Column(
+      children: [
+        ListTile(
+          contentPadding: const EdgeInsets.symmetric(horizontal: Spacing.medium),
+          titleTextStyle: textTheme.titleLarge,
+          title: const Text('Users'),
+          trailing: ElevatedButton.icon(
+            style: ElevatedButtonSecondaryStyle(context, visualDensity: VisualDensity.comfortable, expanded: false),
+            onPressed: () => context.push('/user/user/create'),
+            icon: const SvgIcon(SvgIcons.add),
+            label: const Text('New User'),
+          ),
+        ),
+        Expanded(
+          child: SingleChildScrollView(
+            child: SafeArea(
+              top: false,
+              bottom: false,
+              minimum: const EdgeInsets.symmetric(horizontal: Spacing.medium, vertical: Spacing.small),
+              child: Column(
+                spacing: Spacing.medium,
+                children: [
+                  SearchInputField(
+                    controller: _searchController,
+                    focusNode: _searchFocusNode,
+                    hintText: 'Search',
+                    onChanged: (value) => context.read<UsersBloc>().add(UsersSearchQueryChanged(query: value)),
+                    onSearch: (value) => context.read<UsersBloc>().add(UsersSearchQueryChanged(query: value)),
+                    onClear: () {
+                      _searchController.clear();
+                      _searchFocusNode.unfocus();
+                      context.read<UsersBloc>().add(const UsersSearchQueryChanged(query: ''));
+                    },
+                  ),
+                  PaginationDataTable(
+                    columns: [
+                      const PaginationDataColumn(label: 'Id'),
+                      const PaginationDataColumn(label: 'Avatar'),
+                      const PaginationDataColumn(label: 'Name'),
+                      const PaginationDataColumn(label: 'Username'),
+                      const PaginationDataColumn(label: 'Status'),
+                      const PaginationDataColumn(label: 'Actions'),
+                    ],
+                    rows: List.generate(data.length, (index) {
+                      return PaginationDataRow(
                         children: [
-                          IconButton(
-                            style: IconButton.styleFrom(
-                              foregroundColor: colorScheme.onPrimaryContainer,
-                              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                          PaginationDataCell(child: Text(data[index].id.toString(), style: textTheme.titleSmall)),
+                          PaginationDataCell(
+                            child: OtherUserAvatarView(
+                              avatarUrl: data[index].avatar?.file,
+                              name: data[index].firstName,
+                              size: 40,
                             ),
-                            onPressed: () {
-                              context.push('/user/user/view/${data[index].id}', extra: {'user': data[index]});
-                            },
-                            icon: const SvgIcon(SvgIcons.eye),
                           ),
-                          IconButton(
-                            style: IconButton.styleFrom(
-                              foregroundColor: colorScheme.secondary,
-                              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                          PaginationDataCell(label: data[index].fullName),
+                          PaginationDataCell(label: data[index].username),
+                          PaginationDataCell(
+                            child: Text(
+                              data[index].isActive ? 'Active' : 'Not Active',
+                              style: textTheme.labelLarge?.copyWith(
+                                color: data[index].isActive ? statusColor.success : statusColor.pending,
+                              ),
                             ),
-                            onPressed: () {
-                              context.push('/user/user/edit/${data[index].id}', extra: {'user': data[index]});
-                            },
-                            icon: const SvgIcon(SvgIcons.edit),
                           ),
-                          IconButton(
-                            style: IconButton.styleFrom(
-                              foregroundColor: colorScheme.error,
-                              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                          PaginationDataCell(
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                IconButton(
+                                  style: IconButton.styleFrom(
+                                    foregroundColor: colorScheme.onPrimaryContainer,
+                                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                                  ),
+                                  onPressed: () {
+                                    context.push('/user/user/view/${data[index].id}', extra: {'user': data[index]});
+                                  },
+                                  icon: const SvgIcon(SvgIcons.eye),
+                                ),
+                                IconButton(
+                                  style: IconButton.styleFrom(
+                                    foregroundColor: colorScheme.secondary,
+                                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                                  ),
+                                  onPressed: () {
+                                    context.push('/user/user/edit/${data[index].id}', extra: {'user': data[index]});
+                                  },
+                                  icon: const SvgIcon(SvgIcons.edit),
+                                ),
+                                IconButton(
+                                  style: IconButton.styleFrom(
+                                    foregroundColor: colorScheme.error,
+                                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                                  ),
+                                  onPressed: () {},
+                                  icon: const SvgIcon(SvgIcons.delete),
+                                ),
+                              ],
                             ),
-                            onPressed: () {},
-                            icon: const SvgIcon(SvgIcons.delete),
                           ),
                         ],
-                      ),
-                    ),
-                  ],
-                );
-              }),
-              loading: loading,
+                      );
+                    }),
+                    loading: loading,
+                  ),
+                ],
+              ),
             ),
-          ],
+          ),
         ),
-      ),
+      ],
     );
   }
 }
