@@ -193,5 +193,15 @@ class ApiService {
     return _parseResponseData(response, (responseData) => GroupData.fromJson(responseData as Map<String, dynamic>));
   }
 
+  Future<GroupData> createGroup(CreateUpdateGroupRequest request) async {
+    final response = await _dioClient.post<dynamic>('/v1/user/group/', data: request.toJson());
+    return _parseResponseData(response, (responseData) => GroupData.fromJson(responseData as Map<String, dynamic>));
+  }
+
+  Future<GroupData> updateGroup(int id, CreateUpdateGroupRequest request) async {
+    final response = await _dioClient.put<dynamic>('/v1/user/group/$id/', data: request.toJson());
+    return _parseResponseData(response, (responseData) => GroupData.fromJson(responseData as Map<String, dynamic>));
+  }
+
   //endregion ---------------------------------------- Users ----------------------------------------
 }

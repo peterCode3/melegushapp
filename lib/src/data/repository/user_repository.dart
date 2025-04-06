@@ -49,4 +49,14 @@ final class UserRepository extends BaseRepository {
     final responseData = await _apiService.getUsersFilter();
     return responseData;
   }
+
+  Future<GroupData> createGroup({required String title, required String name}) async {
+    final responseData = await _apiService.createGroup(CreateUpdateGroupRequest(title: title, name: name));
+    return responseData;
+  }
+
+  Future<GroupData> updateGroup({required int id, required String title, required String name}) async {
+    final responseData = await _apiService.updateGroup(id, CreateUpdateGroupRequest(title: title, name: name));
+    return responseData;
+  }
 }

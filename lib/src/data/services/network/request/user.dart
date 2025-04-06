@@ -37,3 +37,18 @@ final class GroupListRequest extends Equatable {
 
   Map<String, dynamic> toJson() => _$GroupListRequestToJson(this);
 }
+
+@JsonSerializable()
+final class CreateUpdateGroupRequest extends Equatable {
+  const CreateUpdateGroupRequest({required this.title, required this.name});
+
+  factory CreateUpdateGroupRequest.fromJson(Map<String, dynamic> json) => _$CreateUpdateGroupRequestFromJson(json);
+
+  final String title;
+  final String name;
+
+  @override
+  List<Object?> get props => [title, name];
+
+  Map<String, dynamic> toJson() => _$CreateUpdateGroupRequestToJson(this);
+}
