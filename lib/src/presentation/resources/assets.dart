@@ -25,6 +25,7 @@ abstract interface class SvgIcons {
   static const String close = '${_path}close.svg';
   static const String copy = '${_path}copy.svg';
   static const String add = '${_path}add.svg';
+  static const String camera = '${_path}camera.svg';
 }
 
 abstract interface class AppImages {

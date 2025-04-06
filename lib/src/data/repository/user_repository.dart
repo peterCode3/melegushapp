@@ -1,3 +1,4 @@
+import 'package:cross_file/cross_file.dart';
 import 'package:melegush/src/core/core.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/data/services/network/request/user.dart';
@@ -72,7 +73,13 @@ final class UserRepository extends BaseRepository {
     required bool isActive,
     required bool isSuperuser,
     required bool isStaff,
+    int? avatarId,
+    XFile? avatarFile,
   }) async {
+    if (avatarFile != null) {
+      final attachment = await _apiService.uploadFile('avatar', avatarFile);
+      avatarId = attachment.id;
+    }
     final request = CreateUpdateUserRequest(
       firstName: firstName,
       lastName: lastName,
@@ -83,12 +90,14 @@ final class UserRepository extends BaseRepository {
       isActive: isActive,
       isSuperuser: isSuperuser,
       isStaff: isStaff,
+      avatar: avatarId,
     );
+    final removeAvatar = avatarId == null && avatarFile == null;
     UserData responseData;
     if (id == null) {
-      responseData = await _apiService.createUser(request);
+      responseData = await _apiService.createUser(request, removeAvatar);
     } else {
-      responseData = await _apiService.updateUser(id, request);
+      responseData = await _apiService.updateUser(id, request, removeAvatar);
     }
     return responseData;
   }

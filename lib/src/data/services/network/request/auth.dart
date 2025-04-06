@@ -34,3 +34,49 @@ final class ChangePasswordRequest extends Equatable {
 
   Map<String, dynamic> toJson() => _$ChangePasswordRequestToJson(this);
 }
+
+
+@JsonSerializable()
+final class UpdateUserRequest extends Equatable {
+  const UpdateUserRequest({
+    required this.firstName,
+    required this.lastName,
+    required this.username,
+    required this.email,
+    required this.phone,
+    this.password,
+    this.avatar,
+    required this.isActive,
+    required this.isSuperuser,
+    required this.isStaff,
+  });
+
+  factory UpdateUserRequest.fromJson(Map<String, dynamic> json) => _$UpdateUserRequestFromJson(json);
+
+  final String firstName;
+  final String lastName;
+  final String username;
+  final String email;
+  final String phone;
+  final String? password;
+  final int? avatar;
+  final bool isActive;
+  final bool isSuperuser;
+  final bool isStaff;
+
+  @override
+  List<Object?> get props => [
+    firstName,
+    lastName,
+    username,
+    email,
+    phone,
+    password,
+    avatar,
+    isActive,
+    isSuperuser,
+    isStaff,
+  ];
+
+  Map<String, dynamic> toJson() => _$UpdateUserRequestToJson(this);
+}

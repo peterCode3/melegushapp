@@ -1,4 +1,7 @@
+import 'dart:io';
+
 import 'package:adaptive_layout/adaptive_layout.dart';
+import 'package:cross_file/cross_file.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:melegush/src/core/base/progress_status.dart';
@@ -42,7 +45,6 @@ class ManageUserScreen extends StatelessWidget {
           userData: userData,
           loadingHandler: LoadingDialogHandler(context: context),
           photosPermissionHandler: PhotosPermissionHandler(context),
-          cameraPermissionHandler: CameraPermissionHandler(context),
           userRepository: RepositoryProvider.of(context),
         );
       },
@@ -135,6 +137,16 @@ class _ManageUserFormState extends State<_ManageUserForm> {
         child: Column(
           spacing: Spacing.normal,
           children: [
+            Builder(
+              builder: (context) {
+                return _UserAvatarPicker(
+                  avatar: context.select<ManageUserCubit, FileAttachment?>((cubit) => cubit.state.avatar.value),
+                  file: context.select<ManageUserCubit, XFile?>((cubit) => cubit.state.avatarFile.value),
+                  onSelectAvatar: () => context.read<ManageUserCubit>().chooseAvatar(),
+                  onRemoveAvatar: () => context.read<ManageUserCubit>().removeAvatar(),
+                );
+              },
+            ),
             BlocSelector<ManageUserCubit, ManageUserState, UserFirstNameInput>(
               selector: (state) => state.firstNameInput,
               builder: (context, firstNameInput) {
@@ -275,6 +287,58 @@ class _ManageUserFormState extends State<_ManageUserForm> {
           ],
         ),
       ),
+    );
+  }
+}
+
+class _UserAvatarPicker extends StatelessWidget {
+  const _UserAvatarPicker({this.avatar, this.file, required this.onSelectAvatar, required this.onRemoveAvatar});
+
+  final FileAttachment? avatar;
+  final XFile? file;
+  final VoidCallback onSelectAvatar;
+  final VoidCallback onRemoveAvatar;
+
+  @override
+  Widget build(BuildContext context) {
+    final ThemeData(:colorScheme, :textTheme) = context.theme;
+
+    Widget child;
+    if (file != null) {
+      child = Image.file(File(file!.path), fit: BoxFit.cover, width: 120, height: 120);
+    } else if (avatar != null) {
+      child = OtherUserAvatarView(avatarUrl: avatar?.file, name: '', size: 120);
+    } else {
+      child = InkWell(
+        onTap: onSelectAvatar,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          spacing: Spacing.small,
+          children: [
+            const SvgIcon(SvgIcons.camera),
+            Text('Upload Photo', style: textTheme.bodySmall?.copyWith(color: colorScheme.onSurfaceVariant)),
+          ],
+        ),
+      );
+    }
+
+    return Column(
+      spacing: Spacing.small,
+      children: [
+        Material(
+          type: MaterialType.circle,
+          color: colorScheme.surfaceContainerHighest,
+          clipBehavior: Clip.antiAlias,
+          child: SizedBox(height: 120, width: 120, child: child),
+        ),
+        if (avatar != null || file != null)
+          OutlinedButton.icon(
+            style: OutlinedButtonErrorStyle(context, visualDensity: VisualDensity.comfortable, expanded: false),
+            onPressed: onRemoveAvatar,
+            icon: const SvgIcon(SvgIcons.delete),
+            label: const Text('Delete Avatar'),
+          ),
+      ],
     );
   }
 }
