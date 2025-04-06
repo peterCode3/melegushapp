@@ -23,7 +23,7 @@ final class UserProfileBloc extends BaseBloc<UserProfileEvent, UserProfileState>
     on<UserLoggedOut>(_onUserLoggedOut, transformer: droppable());
 
     addSubscription(
-      authRepository.userStream.listen((event) {
+      authRepository.userStream.distinct().listen((event) {
         add(UserProfileUpdated(event));
       }),
     );
@@ -50,11 +50,11 @@ final class UserProfileBloc extends BaseBloc<UserProfileEvent, UserProfileState>
 
   FutureOr<void> _onUserProfileUpdated(UserProfileUpdated event, Emitter<UserProfileState> emit) async {
     emit(state.copyWith(data: event.userData));
+    add(const FetchUserProfile());
   }
 
   FutureOr<void> _onUserLoggedIn(UserLoggedIn event, Emitter<UserProfileState> emit) async {
     emit(state.copyWith(isUserAuthorized: true, data: event.userData));
-
     add(const FetchUserProfile());
   }
 

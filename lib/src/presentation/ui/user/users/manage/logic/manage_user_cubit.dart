@@ -1,4 +1,6 @@
+import 'package:cross_file/cross_file.dart';
 import 'package:flutter/foundation.dart';
+import 'package:image_picker/image_picker.dart' hide XFile;
 import 'package:melegush/src/core/core.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/utils/utils.dart';
@@ -11,11 +13,9 @@ final class ManageUserCubit extends BaseCubit<ManageUserState> {
     this.userData,
     required LoadingHandler loadingHandler,
     required PermissionHandler photosPermissionHandler,
-    required PermissionHandler cameraPermissionHandler,
     required this.userRepository,
   }) : _loadingHandler = loadingHandler,
        _photosPermissionHandler = photosPermissionHandler,
-       _cameraPermissionHandler = cameraPermissionHandler,
        super(
          ManageUserState(
            isEdit: userId != null,
@@ -31,6 +31,7 @@ final class ManageUserCubit extends BaseCubit<ManageUserState> {
            isActive: userData?.isActive ?? true,
            isSuperuser: userData?.isSuperuser ?? false,
            isStaff: userData?.isStaff ?? false,
+           avatar: Optional(userData?.avatar),
          ),
        );
 
@@ -38,9 +39,9 @@ final class ManageUserCubit extends BaseCubit<ManageUserState> {
   final UserData? userData;
   final LoadingHandler _loadingHandler;
   final PermissionHandler _photosPermissionHandler;
-  final PermissionHandler _cameraPermissionHandler;
   @protected
   final UserRepository userRepository;
+  final ImagePicker _imagePicker = ImagePicker();
 
   void onFirstNameChanged(String value) {
     emit(state.copyWith(firstNameInput: UserFirstNameInput.dirty(value)));
@@ -78,6 +79,27 @@ final class ManageUserCubit extends BaseCubit<ManageUserState> {
     emit(state.copyWith(isStaff: value));
   }
 
+  Future<void> chooseAvatar() async {
+    final permissionResult = await _photosPermissionHandler.resolvePermission();
+    if (permissionResult) {
+      XFile? file = await _imagePicker.pickImage(source: ImageSource.gallery, maxWidth: 840, imageQuality: 75);
+      if (file != null) {
+        final fileSizeInBytes = await file.length();
+        final fileSizeInMB = fileSizeInBytes / (1024 * 1024);
+        if (fileSizeInMB > 3) {
+          addError(const RequestProcessingException(message: "File size should be less than 3 MB"));
+          return;
+        }
+
+        emit(state.copyWith(avatarFile: Optional(file)));
+      }
+    }
+  }
+
+  Future<void> removeAvatar() async {
+    emit(state.copyWith(avatarFile: const Optional.empty(), avatar: const Optional.empty()));
+  }
+
   Future<void> save() async {
     if (state.isNotValid) return;
 
@@ -98,6 +120,8 @@ final class ManageUserCubit extends BaseCubit<ManageUserState> {
           isActive: state.isActive,
           isSuperuser: state.isSuperuser,
           isStaff: state.isStaff,
+          avatarFile: state.avatarFile.value,
+          avatarId: state.avatar.value?.id,
         ),
         loadingHandler: _loadingHandler.handleLoading,
         throwOnError: true,

@@ -5,6 +5,8 @@ import 'package:flutter/foundation.dart';
 final class Optional<T extends Object> extends Equatable {
   const Optional([this._value]);
 
+  const Optional.empty() : _value = null;
+
   final T? _value;
 
   @override

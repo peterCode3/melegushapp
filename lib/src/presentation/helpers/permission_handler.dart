@@ -82,21 +82,6 @@ final class NotificationPermissionHandler extends _PermissionHandlerImpl {
   }
 }
 
-final class CameraPermissionHandler extends _PermissionHandlerImpl {
-  const CameraPermissionHandler(super.context);
-
-  @override
-  FutureOr<PermissionHelper> _getPermissionHelper() => PermissionHelper.camera;
-
-  @override
-  FutureOr<String> _getPermissionName() => 'Camera';
-
-  @override
-  Future<ServiceResult> checkService() {
-    throw UnsupportedError('checkService() method is not supported!');
-  }
-}
-
 final class PhotosPermissionHandler extends _PermissionHandlerImpl {
   const PhotosPermissionHandler(super.context);
 
@@ -124,6 +109,24 @@ final class PhotosPermissionHandler extends _PermissionHandlerImpl {
       return 'Storage';
     }
     return 'Photos';
+  }
+
+  @override
+  Future<PermissionResult> checkPermission() async {
+    if (Platform.isAndroid) {
+      final androidInfo = await DeviceInfoPlugin().androidInfo;
+      if (androidInfo.version.sdkInt >= 33) return PermissionResult.granted;
+    }
+    return super.checkPermission();
+  }
+
+  @override
+  Future<PermissionResult> requestPermission() async {
+    if (Platform.isAndroid) {
+      final androidInfo = await DeviceInfoPlugin().androidInfo;
+      if (androidInfo.version.sdkInt >= 33) return PermissionResult.granted;
+    }
+    return super.requestPermission();
   }
 
   @override

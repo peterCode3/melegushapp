@@ -83,7 +83,7 @@ class _DestinationInfoContentView extends StatelessWidget {
                 child: NetworkImageBuilder(
                   imageUrl: destinationData.icon?.file,
                   fit: BoxFit.cover,
-                  height: 48,
+                  height: 32,
                   placeholderBuilder: (context) => const CommonShimmer(child: Material()),
                 ),
               ),

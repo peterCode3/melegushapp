@@ -12,6 +12,7 @@ export 'loading_indicator.dart';
 export 'menu_tile.dart';
 export 'modals/alert_dialog.dart';
 export 'modals/permission_alert_sheet.dart';
+export 'pdf_viewer.dart';
 export 'shimmer.dart';
 export 'table/data_footer.dart';
 export 'table/data_table.dart';

@@ -1,8 +1,10 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:cross_file/cross_file.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
+import 'package:http_parser/http_parser.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/data/model/logistic/customer_invoice_model.dart';
 import 'package:melegush/src/data/model/logistic/delivery_status_model.dart';
@@ -12,6 +14,7 @@ import 'package:melegush/src/data/model/logistic/my_task_model.dart';
 import 'package:melegush/src/data/model/logistic/photo_category_model.dart';
 import 'package:melegush/src/data/model/logistic/vehicle_task_model.dart';
 import 'package:melegush/src/utils/log.dart';
+import 'package:mime/mime.dart' as mime;
 
 import 'network/request/auth.dart';
 import 'network/request/logistic.dart';
@@ -77,6 +80,13 @@ class ApiService {
 
   Future<void> changePassword(ChangePasswordRequest request) async {
     await _dioClient.post<dynamic>('/v1/user/user/change-password/', data: request.toJson());
+  }
+
+  Future<void> updateProfile( UpdateProfileRequest request, [bool removeAvatar = false]) async {
+    await _dioClient.post<dynamic>(
+      '/v1/user/user/change-profile/',
+      data: {...request.toJson(), if (removeAvatar) 'avatar': null},
+    );
   }
 
   Future<DashboardData> getDashboardData() async {
@@ -251,15 +261,38 @@ class ApiService {
     return _parseResponseData(response, (responseData) => GroupData.fromJson(responseData as Map<String, dynamic>));
   }
 
-  Future<UserData> createUser(CreateUpdateUserRequest request) async {
-    final response = await _dioClient.post<dynamic>('/v1/user/user/', data: request.toJson());
+  Future<UserData> createUser(CreateUpdateUserRequest request, [bool removeAvatar = false]) async {
+    final response = await _dioClient.post<dynamic>(
+      '/v1/user/user/',
+      data: {...request.toJson(), if (removeAvatar) 'avatar': null},
+    );
     return _parseResponseData(response, (responseData) => UserData.fromJson(responseData as Map<String, dynamic>));
   }
 
-  Future<UserData> updateUser(int id, CreateUpdateUserRequest request) async {
-    final response = await _dioClient.put<dynamic>('/v1/user/user/$id/', data: request.toJson());
+  Future<UserData> updateUser(int id, CreateUpdateUserRequest request, [bool removeAvatar = false]) async {
+    final response = await _dioClient.put<dynamic>(
+      '/v1/user/user/$id/',
+      data: {...request.toJson(), if (removeAvatar) 'avatar': null},
+    );
     return _parseResponseData(response, (responseData) => UserData.fromJson(responseData as Map<String, dynamic>));
   }
 
   //endregion ---------------------------------------- Users ----------------------------------------
+
+  Future<FileAttachment> uploadFile(String type, XFile file) async {
+    final bytes = await file.readAsBytes();
+    final mimeType = file.mimeType ?? mime.lookupMimeType(file.name, headerBytes: bytes);
+    MultipartFile multipartFile = MultipartFile.fromBytes(
+      bytes,
+      filename: file.name,
+      contentType: mimeType == null ? null : MediaType.parse(mimeType),
+    );
+    final formData = FormData.fromMap({'type': type, 'file': multipartFile});
+
+    final response = await _dioClient.post<dynamic>('/v1/main/file/', data: formData);
+    return _parseResponseData(
+      response,
+      (responseData) => FileAttachment.fromJson(responseData as Map<String, dynamic>),
+    );
+  }
 }

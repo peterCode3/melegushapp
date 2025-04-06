@@ -1,14 +1,14 @@
 import 'package:adaptive_layout/adaptive_layout.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:melegush/src/presentation/resources/assets.dart';
 import 'package:melegush/src/utils/utils.dart';
 import 'package:path/path.dart' as path;
 import 'package:path_provider/path_provider.dart';
 import 'package:pdfx/pdfx.dart';
 import 'package:ui_components/ui_components.dart';
 
-import '../presentation/components/components.dart';
-import '../presentation/resources/resources.dart';
+import 'components.dart';
 
 void showFullScreenNetworkPdf(BuildContext context, String fileUrl) {
   showGeneralDialog(

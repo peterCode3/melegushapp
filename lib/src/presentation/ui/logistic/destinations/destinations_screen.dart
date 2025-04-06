@@ -121,6 +121,7 @@ class _LogisticDestinationContentViewState extends State<_LogisticDestinationCon
                         child: NetworkImageBuilder(
                           imageUrl: data[index].icon?.file,
                           fit: BoxFit.cover,
+                          height: 32,
                           placeholderBuilder: (context) => const CommonShimmer(child: Material()),
                         ),
                       ),

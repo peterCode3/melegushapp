@@ -28,7 +28,6 @@ class LogisticDeliveryStatusesScreen extends StatelessWidget {
   }
 }
 
-
 class _LogisticDeliveryStatusView extends StatelessWidget {
   const _LogisticDeliveryStatusView();
 
@@ -72,8 +71,9 @@ class _LogisticDeliveryStatusContentViewState extends State<_LogisticDeliverySta
 
   @override
   Widget build(BuildContext context) {
-    final data = context.select<LogisticDeliveryStatusBloc, List<LogisticDeliveryStatusData>>((bloc) =>
-    bloc.state.data);
+    final data = context.select<LogisticDeliveryStatusBloc, List<LogisticDeliveryStatusData>>(
+      (bloc) => bloc.state.data,
+    );
     final loading = context.select<LogisticDeliveryStatusBloc, bool>((bloc) => bloc.state.loading);
     final languageCode = context.locale.languageCode;
     final ThemeData(:colorScheme, :textTheme) = context.theme;
@@ -91,18 +91,19 @@ class _LogisticDeliveryStatusContentViewState extends State<_LogisticDeliverySta
               focusNode: _searchFocusNode,
               hintText: 'Search',
               onChanged:
-                  (value) =>
-                  context.read<LogisticDeliveryStatusBloc>().add(
-                      LogisticDeliveryStatusSearchQueryChanged(query: value)),
+                  (value) => context.read<LogisticDeliveryStatusBloc>().add(
+                    LogisticDeliveryStatusSearchQueryChanged(query: value),
+                  ),
               onSearch:
-                  (value) =>
-                  context.read<LogisticDeliveryStatusBloc>().add(
-                      LogisticDeliveryStatusSearchQueryChanged(query: value)),
+                  (value) => context.read<LogisticDeliveryStatusBloc>().add(
+                    LogisticDeliveryStatusSearchQueryChanged(query: value),
+                  ),
               onClear: () {
                 _searchController.clear();
                 _searchFocusNode.unfocus();
                 context.read<LogisticDeliveryStatusBloc>().add(
-                    const LogisticDeliveryStatusSearchQueryChanged(query: ' '));
+                  const LogisticDeliveryStatusSearchQueryChanged(query: ' '),
+                );
               },
             ),
             PaginationDataTable(
@@ -116,16 +117,17 @@ class _LogisticDeliveryStatusContentViewState extends State<_LogisticDeliverySta
                 return PaginationDataRow(
                   children: [
                     PaginationDataCell(child: Text(data[index].id.toString())),
-                    if (data[index].name != null)
-                      PaginationDataCell(label: data[index].name!.byLocale(languageCode)),
-                    PaginationDataCell(child: Padding(
-                      padding: const EdgeInsets.all(Spacing.small),
-                      child: NetworkImageBuilder(
-                        imageUrl: data[index].icon?.file,
-                        fit: BoxFit.cover,
-                        placeholderBuilder: (context) => const CommonShimmer(child: Material()),
+                    if (data[index].name != null) PaginationDataCell(label: data[index].name!.byLocale(languageCode)),
+                    PaginationDataCell(
+                      child: Padding(
+                        padding: const EdgeInsets.all(Spacing.small),
+                        child: NetworkImageBuilder(
+                          imageUrl: data[index].icon?.file,
+                          fit: BoxFit.cover,
+                          height: 32,
+                          placeholderBuilder: (context) => const CommonShimmer(child: Material()),
+                        ),
                       ),
-                    ),
                     ),
                     PaginationDataCell(
                       child: Row(
@@ -138,8 +140,10 @@ class _LogisticDeliveryStatusContentViewState extends State<_LogisticDeliverySta
                               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                             ),
                             onPressed: () {
-                              context.push('/logistic/delivery-status/view/${data[index].id}',
-                                  extra: {'deliveryStatusData': data[index]});
+                              context.push(
+                                '/logistic/delivery-status/view/${data[index].id}',
+                                extra: {'deliveryStatusData': data[index]},
+                              );
                             },
                             icon: const SvgIcon(SvgIcons.eye),
                           ),

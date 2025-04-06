@@ -1,3 +1,4 @@
+import 'package:cross_file/cross_file.dart';
 import 'package:equatable/equatable.dart';
 import 'package:formz/formz.dart';
 import 'package:melegush/src/core/core.dart';
@@ -13,6 +14,8 @@ class ManageUserState extends Equatable with FormzMixin {
     this.emailAddressInput = const EmailAddressInput.pure(),
     this.phoneNumberInput = const PhoneNumberInput.pure(),
     this.passwordInput = const PasswordInput.pure(),
+    this.avatarFile = const Optional.empty(),
+    this.avatar = const Optional.empty(),
     this.isActive = true,
     this.isSuperuser = false,
     this.isStaff = false,
@@ -26,6 +29,8 @@ class ManageUserState extends Equatable with FormzMixin {
   final EmailAddressInput emailAddressInput;
   final PhoneNumberInput phoneNumberInput;
   final PasswordInput passwordInput;
+  final Optional<XFile> avatarFile;
+  final Optional<FileAttachment> avatar;
   final bool isActive;
   final bool isSuperuser;
   final bool isStaff;
@@ -40,6 +45,8 @@ class ManageUserState extends Equatable with FormzMixin {
     emailAddressInput,
     phoneNumberInput,
     passwordInput,
+    avatarFile,
+    avatar,
     isActive,
     isSuperuser,
     isStaff,
@@ -63,6 +70,8 @@ class ManageUserState extends Equatable with FormzMixin {
     EmailAddressInput? emailAddressInput,
     PhoneNumberInput? phoneNumberInput,
     PasswordInput? passwordInput,
+    Optional<XFile>? avatarFile,
+    Optional<FileAttachment>? avatar,
     bool? isActive,
     bool? isSuperuser,
     bool? isStaff,
@@ -76,6 +85,8 @@ class ManageUserState extends Equatable with FormzMixin {
       emailAddressInput: emailAddressInput ?? this.emailAddressInput,
       phoneNumberInput: phoneNumberInput ?? this.phoneNumberInput,
       passwordInput: passwordInput ?? this.passwordInput,
+      avatarFile: avatarFile ?? this.avatarFile,
+      avatar: avatar ?? this.avatar,
       isActive: isActive ?? this.isActive,
       isSuperuser: isSuperuser ?? this.isSuperuser,
       isStaff: isStaff ?? this.isStaff,
