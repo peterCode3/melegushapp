@@ -82,6 +82,13 @@ class ApiService {
     await _dioClient.post<dynamic>('/v1/user/user/change-password/', data: request.toJson());
   }
 
+  Future<void> updateProfile( UpdateProfileRequest request, [bool removeAvatar = false]) async {
+    await _dioClient.post<dynamic>(
+      '/v1/user/user/change-profile/',
+      data: {...request.toJson(), if (removeAvatar) 'avatar': null},
+    );
+  }
+
   Future<DashboardData> getDashboardData() async {
     final response = await _dioClient.get<dynamic>('/v1/logistic/dashboard/');
     return _parseResponseData(response, (responseData) => DashboardData.fromJson(responseData as Map<String, dynamic>));

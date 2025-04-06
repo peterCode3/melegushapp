@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:cross_file/cross_file.dart';
 import 'package:melegush/src/core/core.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/utils/log.dart';
@@ -77,6 +78,34 @@ final class AuthRepository extends BaseRepository {
   }) async {
     await _apiService.changePassword(
       ChangePasswordRequest(oldPassword: oldPassword, newPassword: newPassword, confirmPassword: confirmPassword),
+    );
+  }
+
+  Future<void> updateUserProfile({
+    required String firstName,
+    required String lastName,
+    required String username,
+    required String email,
+    required String phone,
+    XFile? avatarFile,
+    int? avatarId,
+  }) async {
+    if (avatarFile != null) {
+      final attachment = await _apiService.uploadFile('avatar', avatarFile);
+      avatarId = attachment.id;
+    }
+    await _apiService.updateProfile(
+      UpdateProfileRequest(
+        id: _localStorageService.userData!.id,
+        firstName: firstName,
+        lastName: lastName,
+        fullName: [firstName, lastName].join(' ').trim(),
+        username: username,
+        email: email,
+        phone: phone,
+        avatar: avatarId,
+      ),
+      avatarId == null && avatarFile == null,
     );
   }
 }

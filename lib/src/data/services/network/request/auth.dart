@@ -18,7 +18,6 @@ final class LoginRequest extends Equatable {
   Map<String, dynamic> toJson() => _$LoginRequestToJson(this);
 }
 
-
 @JsonSerializable()
 final class ChangePasswordRequest extends Equatable {
   const ChangePasswordRequest({required this.oldPassword, required this.newPassword, required this.confirmPassword});
@@ -35,48 +34,32 @@ final class ChangePasswordRequest extends Equatable {
   Map<String, dynamic> toJson() => _$ChangePasswordRequestToJson(this);
 }
 
-
 @JsonSerializable()
-final class UpdateUserRequest extends Equatable {
-  const UpdateUserRequest({
+final class UpdateProfileRequest extends Equatable {
+  const UpdateProfileRequest({
+    required this.id,
     required this.firstName,
     required this.lastName,
+    required this.fullName,
     required this.username,
     required this.email,
     required this.phone,
-    this.password,
     this.avatar,
-    required this.isActive,
-    required this.isSuperuser,
-    required this.isStaff,
   });
 
-  factory UpdateUserRequest.fromJson(Map<String, dynamic> json) => _$UpdateUserRequestFromJson(json);
+  factory UpdateProfileRequest.fromJson(Map<String, dynamic> json) => _$UpdateProfileRequestFromJson(json);
 
+  final int id;
   final String firstName;
   final String lastName;
+  final String fullName;
   final String username;
   final String email;
   final String phone;
-  final String? password;
   final int? avatar;
-  final bool isActive;
-  final bool isSuperuser;
-  final bool isStaff;
 
   @override
-  List<Object?> get props => [
-    firstName,
-    lastName,
-    username,
-    email,
-    phone,
-    password,
-    avatar,
-    isActive,
-    isSuperuser,
-    isStaff,
-  ];
+  List<Object?> get props => [id, firstName, lastName, fullName, username, email, phone, avatar];
 
-  Map<String, dynamic> toJson() => _$UpdateUserRequestToJson(this);
+  Map<String, dynamic> toJson() => _$UpdateProfileRequestToJson(this);
 }
