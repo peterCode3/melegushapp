@@ -1,0 +1,95 @@
+import 'package:adaptive_layout/adaptive_layout.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:melegush/src/data/model/logistic/delivery_status_model.dart';
+import 'package:melegush/src/presentation/components/components.dart';
+import 'package:melegush/src/presentation/components/svg_icon.dart';
+import 'package:melegush/src/presentation/resources/resources.dart';
+import 'package:melegush/src/utils/utils.dart';
+
+import 'logic/delivery_status_detail_cubit.dart';
+
+class ViewDeliveryStatusScreen extends StatelessWidget {
+  const ViewDeliveryStatusScreen({super.key, required this.id, this.deliveryStatusData});
+
+  final int id;
+  final LogisticDeliveryStatusData? deliveryStatusData;
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocProvider(
+      create: (context) {
+        return DeliveryStatusDetailCubit(
+          id: id,
+          deliveryStatusData: deliveryStatusData,
+          logisticRepository: RepositoryProvider.of(context),
+        )..fetch();
+      },
+      child: const _DeliveryStatusInfoView(),
+    );
+  }
+}
+
+class _DeliveryStatusInfoView extends StatelessWidget {
+  const _DeliveryStatusInfoView();
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppToolbar(
+        title: const Text('Delivery Status Info'),
+        actions: [
+          IconButton(
+            onPressed: () {
+              final taskID = context.read<DeliveryStatusDetailCubit>().id;
+              context.push('/logistic/Task/edit/$taskID');
+            },
+            icon: const SvgIcon(SvgIcons.edit),
+          ),
+        ],
+      ),
+      body: const _DeliveryStatusInfoContentView(),
+    );
+  }
+}
+
+class _DeliveryStatusInfoContentView extends StatelessWidget {
+  const _DeliveryStatusInfoContentView();
+
+  @override
+  Widget build(BuildContext context) {
+    final languageCode = context.locale.languageCode;
+    final deliveryStatusData = context.select<DeliveryStatusDetailCubit, LogisticDeliveryStatusData?>(
+      (cubit) => cubit.state.data,
+    );
+    if (deliveryStatusData == null) {
+      final loading = context.select<DeliveryStatusDetailCubit, bool>((cubit) => cubit.state.loading);
+      return Visibility(visible: loading, child: const LoadingIndicator());
+    }
+
+    return SingleChildScrollView(
+      child: SafeArea(
+        minimum: const EdgeInsets.all(Spacing.medium),
+        child: InfoTable(
+          children: [
+            InfoTableRow(label: const Text('Id'), child: Text(deliveryStatusData.id.toString())),
+            InfoTableRow(label: const Text('Name'), child: Text(deliveryStatusData.name!.byLocale(languageCode))),
+            InfoTableRow(
+              label: const Text('Icon'),
+              child: Padding(
+                padding: const EdgeInsets.all(Spacing.small),
+                child: NetworkImageBuilder(
+                  imageUrl: deliveryStatusData.icon?.file,
+                  fit: BoxFit.cover,
+                  height: 48,
+                  placeholderBuilder: (context) => const CommonShimmer(child: Material()),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

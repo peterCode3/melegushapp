@@ -1,6 +1,7 @@
 import 'package:adaptive_layout/adaptive_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/data/model/logistic/photo_category_model.dart';
 import 'package:melegush/src/localization/localization.dart';
@@ -81,7 +82,7 @@ class _LogisticPhotoCategoriesContentViewState extends State<_LogisticPhotoCateg
       child: SafeArea(
         top: false,
         bottom: false,
-        minimum: const EdgeInsets.all(Spacing.small),
+        minimum: const EdgeInsets.all(Spacing.medium),
         child: Column(
           spacing: Spacing.medium,
           children: [
@@ -119,7 +120,9 @@ class _LogisticPhotoCategoriesContentViewState extends State<_LogisticPhotoCateg
                               visualDensity: VisualDensity.compact,
                               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                             ),
-                            onPressed: () {},
+                            onPressed: () {
+                              context.push('/logistic/vehicle-photo-category/view/${data[index].id}', extra: {'photoCategoryData': data[index]});
+                            },
                             icon: const SvgIcon(SvgIcons.eye),
                           ),
                           IconButton(

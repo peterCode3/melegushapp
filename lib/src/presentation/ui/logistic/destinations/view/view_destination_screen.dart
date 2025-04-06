@@ -1,0 +1,96 @@
+import 'package:adaptive_layout/adaptive_layout.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:melegush/src/data/model/logistic/destination_model.dart';
+import 'package:melegush/src/presentation/components/components.dart';
+import 'package:melegush/src/presentation/components/svg_icon.dart';
+import 'package:melegush/src/presentation/resources/resources.dart';
+import 'package:melegush/src/utils/utils.dart';
+
+import 'logic/destination_detail_cubit.dart';
+
+class ViewDestinationScreen extends StatelessWidget {
+  const ViewDestinationScreen({super.key, required this.id, this.destinationData});
+
+  final int id;
+  final LogisticDestinationData? destinationData;
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocProvider(
+      create: (context) {
+        return DestinationDetailCubit(
+          id: id,
+          destinationData: destinationData,
+          logisticRepository: RepositoryProvider.of(context),
+        )..fetch();
+      },
+      child: const _DestinationInfoView(),
+    );
+  }
+}
+
+class _DestinationInfoView extends StatelessWidget {
+  const _DestinationInfoView();
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppToolbar(
+        title: const Text('Destination Info'),
+        actions: [
+          IconButton(
+            onPressed: () {
+              final taskID = context.read<DestinationDetailCubit>().id;
+              context.push('/logistic/Task/edit/$taskID');
+            },
+            icon: const SvgIcon(SvgIcons.edit),
+          ),
+        ],
+      ),
+      body: const _DestinationInfoContentView(),
+    );
+  }
+}
+
+class _DestinationInfoContentView extends StatelessWidget {
+  const _DestinationInfoContentView();
+
+  @override
+  Widget build(BuildContext context) {
+    final languageCode = context.locale.languageCode;
+    final destinationData = context.select<DestinationDetailCubit, LogisticDestinationData?>(
+      (cubit) => cubit.state.data,
+    );
+    if (destinationData == null) {
+      final loading = context.select<DestinationDetailCubit, bool>((cubit) => cubit.state.loading);
+      return Visibility(visible: loading, child: const LoadingIndicator());
+    }
+
+    return SingleChildScrollView(
+      child: SafeArea(
+        minimum: const EdgeInsets.all(Spacing.medium),
+        child: InfoTable(
+          children: [
+            InfoTableRow(label: const Text('Id'), child: Text(destinationData.id.toString())),
+            InfoTableRow(label: const Text('Country'), child: Text(destinationData.country!.byLocale(languageCode))),
+            InfoTableRow(label: const Text('City'), child: Text(destinationData.city!.byLocale(languageCode))),
+            InfoTableRow(
+              label: const Text('Icon'),
+              child: Padding(
+                padding: const EdgeInsets.all(Spacing.small),
+                child: NetworkImageBuilder(
+                  imageUrl: destinationData.icon?.file,
+                  fit: BoxFit.cover,
+                  height: 48,
+                  placeholderBuilder: (context) => const CommonShimmer(child: Material()),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

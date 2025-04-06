@@ -1,6 +1,7 @@
 import 'package:adaptive_layout/adaptive_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/data/model/logistic/delivery_status_model.dart';
 import 'package:melegush/src/localization/localization.dart';
@@ -81,7 +82,7 @@ class _LogisticDeliveryStatusContentViewState extends State<_LogisticDeliverySta
       child: SafeArea(
         top: false,
         bottom: false,
-        minimum: const EdgeInsets.all(Spacing.small),
+        minimum: const EdgeInsets.all(Spacing.medium),
         child: Column(
           spacing: Spacing.medium,
           children: [
@@ -136,7 +137,10 @@ class _LogisticDeliveryStatusContentViewState extends State<_LogisticDeliverySta
                               visualDensity: VisualDensity.compact,
                               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                             ),
-                            onPressed: () {},
+                            onPressed: () {
+                              context.push('/logistic/delivery-status/view/${data[index].id}',
+                                  extra: {'deliveryStatusData': data[index]});
+                            },
                             icon: const SvgIcon(SvgIcons.eye),
                           ),
                           IconButton(

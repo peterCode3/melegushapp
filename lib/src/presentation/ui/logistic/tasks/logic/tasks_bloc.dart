@@ -30,7 +30,7 @@ final class LogisticTasksBloc extends BaseBloc<LogisticTasksEvent, LogisticTasks
 
   Future<void> _onFetch(LogisticTasksFetch event, Emitter<LogisticTasksState> emit) async {
     final result = await processRequest(
-      () => logisticRepository.getTasks(page: state.currentPage, searchQuery: state.searchQuery),
+      () => logisticRepository.getVehicleTasks(page: state.currentPage, searchQuery: state.searchQuery),
       loadingHandler: (loading) => emit(state.copyWith(loading: loading)),
       errorHandler: (error, stackTrace) => emit(state.copyWith(error: error)),
     );

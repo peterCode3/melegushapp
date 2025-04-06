@@ -1,6 +1,7 @@
 import 'package:adaptive_layout/adaptive_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/data/model/logistic/invoice_model.dart';
 import 'package:melegush/src/localization/localization.dart';
@@ -81,7 +82,7 @@ class _LogisticInvoicesContentViewState extends State<_LogisticInvoicesContentVi
       child: SafeArea(
         top: false,
         bottom: false,
-        minimum: const EdgeInsets.all(Spacing.small),
+        minimum: const EdgeInsets.all(Spacing.medium),
         child: Column(
           spacing: Spacing.medium,
           children: [
@@ -124,7 +125,9 @@ class _LogisticInvoicesContentViewState extends State<_LogisticInvoicesContentVi
                               visualDensity: VisualDensity.compact,
                               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                             ),
-                            onPressed: () {},
+                            onPressed: () {
+                              context.push('/logistic/invoice/view/${data[index].id}', extra: {'invoiceData': data[index]});
+                            },
                             icon: const SvgIcon(SvgIcons.eye),
                           ),
                           IconButton(

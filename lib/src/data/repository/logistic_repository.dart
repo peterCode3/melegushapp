@@ -30,6 +30,11 @@ final class LogisticRepository extends BaseRepository {
     return responseData;
   }
 
+  Future<LogisticVehicleData> getVehicleData(int id) async {
+    final responseData = await _apiService.getLogisticVehicleData(id);
+    return responseData;
+  }
+
   Future<LogisticDestinationList> getDestinations({ int page = 1,
     int pageSize = 10,
     String? searchQuery,}) async {
@@ -42,6 +47,11 @@ final class LogisticRepository extends BaseRepository {
     return responseData;
   }
 
+  Future<LogisticDestinationData> getDestinationData(int id) async {
+    final responseData = await _apiService.getLogisticDestinationData(id);
+    return responseData;
+  }
+
   Future<LogisticDeliveryStatusList> getDeliveryStatuses({ int page = 1,
     int pageSize = 10,
     String? searchQuery,}) async {
@@ -51,6 +61,11 @@ final class LogisticRepository extends BaseRepository {
         search: searchQuery?.isEmpty ?? true ? null : searchQuery,
       ),
     );
+    return responseData;
+  }
+
+  Future<LogisticDeliveryStatusData> getDeliveryStatusData(int id) async {
+    final responseData = await _apiService.getLogisticDeliveryStatusData(id);
     return responseData;
   }
 
@@ -67,6 +82,11 @@ final class LogisticRepository extends BaseRepository {
     return responseData;
   }
 
+  Future<LogisticPhotoCategoryData> getPhotoCategoriesData(int id) async {
+    final responseData = await _apiService.getLogisticPhotoCategoriesData(id);
+    return responseData;
+  }
+
   Future<LogisticInvoiceList> getInvoices({ int page = 1,
     int pageSize = 10,
     String? searchQuery,}) async {
@@ -79,7 +99,12 @@ final class LogisticRepository extends BaseRepository {
     return responseData;
   }
 
-  Future<LogisticVehicleTaskList> getTasks({
+  Future<LogisticInvoiceData> getInvoiceData(int id) async {
+    final responseData = await _apiService.getLogisticInvoiceData(id);
+    return responseData;
+  }
+
+  Future<LogisticVehicleTaskList> getVehicleTasks({
     int page = 1,
     int pageSize = 10,
     String? searchQuery,}) async {
@@ -90,6 +115,11 @@ final class LogisticRepository extends BaseRepository {
         search: searchQuery?.isEmpty ?? true ? null : searchQuery,
       ),
     );
+    return responseData;
+  }
+
+  Future<LogisticVehicleTaskData> getVehicleTaskData(int id) async {
+    final responseData = await _apiService.getLogisticTaskData(id);
     return responseData;
   }
 
@@ -105,6 +135,11 @@ final class LogisticRepository extends BaseRepository {
     return responseData;
   }
 
+  Future<LogisticMyVehicleTaskData> getMyVehicleTaskData(int id) async {
+    final responseData = await _apiService.getLogisticMyVehicleTaskData(id);
+    return responseData;
+  }
+
   Future<LogisticCustomerInvoiceList> getCustomerInvoice({ int page = 1,
     int pageSize = 10,
     String? searchQuery,}) async {
@@ -116,4 +151,10 @@ final class LogisticRepository extends BaseRepository {
     );
     return responseData;
   }
+
+  Future<LogisticCustomerInvoiceData> getCustomerInvoiceData(int id) async {
+    final responseData = await _apiService.getLogisticCustomerInvoiceData(id);
+    return responseData;
+  }
+
 }
