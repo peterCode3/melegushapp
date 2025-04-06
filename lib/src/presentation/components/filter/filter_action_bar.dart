@@ -2,6 +2,7 @@ import 'package:adaptive_layout/adaptive_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/resources/resources.dart';
+import 'package:melegush/src/utils/extensions/build_context_extensions.dart';
 import 'package:ui_components/ui_components.dart';
 
 class FilterActionsBar extends StatelessWidget {
@@ -23,6 +24,7 @@ class FilterActionsBar extends StatelessWidget {
     final localizations = context.localizations;
 
     return Material(
+      color: context.colorScheme.surfaceContainer,
       child: BottomPersistenceBar(
         maintainBottomViewPadding: false,
         spacing: Spacing.normal,

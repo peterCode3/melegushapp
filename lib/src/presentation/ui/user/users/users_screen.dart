@@ -20,7 +20,9 @@ class UsersScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) {
-        return UsersBloc(userRepository: RepositoryProvider.of(context))..add(const UsersFetch());
+        return UsersBloc(userRepository: RepositoryProvider.of(context))
+          ..add(const UsersFetch())
+          ..add(const UsersFilterFetch());
       },
       child: const _UsersView(),
     );
@@ -31,11 +33,18 @@ class _UsersView extends StatelessWidget {
   const _UsersView();
 
   Future<void> _showFilterSheet(BuildContext context) async {
+    final usersState = context.read<UsersBloc>().state;
+    final filterData = usersState.filterData.data;
+    if (filterData == null) return;
+
     final filter = context.read<UsersBloc>().state.filter;
+
     final result = await showCommonBottomSheet<UsersFilter>(
       context: context,
       isScrollControlled: false,
-      builder: (context) => UsersFilterSheet(filter: filter, hasFilter: filter != const UsersFilter()),
+      builder: (context) {
+        return UsersFilterSheet(filterData: filterData, filter: filter, hasFilter: filter != const UsersFilter());
+      },
     );
     if (result != null && context.mounted) {
       context.read<UsersBloc>().add(UsersFilterChanged(filter: result));
@@ -51,10 +60,16 @@ class _UsersView extends StatelessWidget {
         leading: const MainDrawerButton(),
         title: const Text('Users'),
         actions: [
-          BlocSelector<UsersBloc, UsersState, bool>(
-            selector: (state) => state.filter != const UsersFilter(),
-            builder: (context, hasFilters) {
-              return FilterIconButton(isActive: hasFilters, onPressed: () => _showFilterSheet(context));
+          Builder(
+            builder: (context) {
+              bool showFilters = context.select<UsersBloc, bool>(
+                (bloc) => bloc.state.filterData.data != null && bloc.state.metadata.count > 0,
+              );
+              bool hasFilters = context.select<UsersBloc, bool>((bloc) => bloc.state.filter != const UsersFilter());
+              return Visibility(
+                visible: showFilters,
+                child: FilterIconButton(isActive: hasFilters, onPressed: () => _showFilterSheet(context)),
+              );
             },
           ),
         ],

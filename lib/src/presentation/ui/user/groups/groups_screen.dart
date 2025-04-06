@@ -33,11 +33,7 @@ class _UserGroupsView extends StatelessWidget {
     final hasMetadata = context.select<UserGroupsBloc, bool>((bloc) => bloc.state.metadata.totalPages > 0);
 
     return Scaffold(
-      appBar: AppToolbar(
-        leading: const MainDrawerButton(),
-        title: const Text('Groups'),
-        actions: [FilterIconButton(onPressed: () {})],
-      ),
+      appBar: const AppToolbar(leading: MainDrawerButton(), title: Text('Groups')),
       body: const _UserGroupsContentView(),
       bottomNavigationBar: hasMetadata ? const _BottomBar() : null,
     );

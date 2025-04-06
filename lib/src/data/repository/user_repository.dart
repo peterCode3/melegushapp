@@ -34,4 +34,9 @@ final class UserRepository extends BaseRepository {
     );
     return responseData;
   }
+
+  Future<UsersFilterData> getUsersFilter() async {
+    final responseData = await _apiService.getUsersFilter();
+    return responseData;
+  }
 }
