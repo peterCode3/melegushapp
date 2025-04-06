@@ -15,6 +15,7 @@ export 'modals/permission_alert_sheet.dart';
 export 'shimmer.dart';
 export 'table/data_footer.dart';
 export 'table/data_table.dart';
+export 'table/info_table.dart';
 export 'text_span.dart';
 export 'tooltip.dart';
 export 'user/user_avatar.dart';

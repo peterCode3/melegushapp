@@ -170,6 +170,11 @@ class ApiService {
     return _parseResponseData(response, (responseData) => UserList.fromJson(responseData as Map<String, dynamic>));
   }
 
+  Future<UserData> getUserData(int id) async {
+    final response = await _dioClient.get<dynamic>('/v1/user/user/$id');
+    return _parseResponseData(response, (responseData) => UserData.fromJson(responseData as Map<String, dynamic>));
+  }
+
   Future<UsersFilterData> getUsersFilter() async {
     final response = await _dioClient.get<dynamic>('/v1/user/user/filter-data/');
     return _parseResponseData(
@@ -181,6 +186,11 @@ class ApiService {
   Future<GroupList> getGroupList(GroupListRequest request) async {
     final response = await _dioClient.get<dynamic>('/v1/user/group/', queryParameters: request.toJson());
     return _parseResponseData(response, (responseData) => GroupList.fromJson(responseData as Map<String, dynamic>));
+  }
+
+  Future<GroupData> getGroupData(int id) async {
+    final response = await _dioClient.get<dynamic>('/v1/user/group/$id');
+    return _parseResponseData(response, (responseData) => GroupData.fromJson(responseData as Map<String, dynamic>));
   }
 
   //endregion ---------------------------------------- Users ----------------------------------------

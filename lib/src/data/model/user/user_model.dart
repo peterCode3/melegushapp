@@ -36,7 +36,7 @@ class UserData extends Equatable {
     required this.isStaff,
     required this.isActive,
     required this.isSuperuser,
-    required this.groups,
+    this.groups = const [],
   });
 
   factory UserData.fromJson(Map<String, dynamic> json) => _$UserDataFromJson(json);
@@ -52,7 +52,7 @@ class UserData extends Equatable {
   final bool isStaff;
   final bool isActive;
   final bool isSuperuser;
-  final List<GroupData>? groups;
+  final List<GroupData> groups;
 
   @override
   List<Object?> get props => [

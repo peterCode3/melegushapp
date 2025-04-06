@@ -1,6 +1,7 @@
 import 'package:adaptive_layout/adaptive_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/presentation.dart';
@@ -99,7 +100,9 @@ class _UserGroupsContentViewState extends State<_UserGroupsContentView> {
                               foregroundColor: colorScheme.onPrimaryContainer,
                               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                             ),
-                            onPressed: () {},
+                            onPressed: () {
+                              context.push('/user/group/view/${data[index].id}', extra: {'group': data[index]});
+                            },
                             icon: const SvgIcon(SvgIcons.eye),
                           ),
                           IconButton(
@@ -107,7 +110,9 @@ class _UserGroupsContentViewState extends State<_UserGroupsContentView> {
                               foregroundColor: colorScheme.secondary,
                               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                             ),
-                            onPressed: () {},
+                            onPressed: () {
+                              context.push('/user/group/edit/${data[index].id}', extra: {'group': data[index]});
+                            },
                             icon: const SvgIcon(SvgIcons.edit),
                           ),
                           IconButton(

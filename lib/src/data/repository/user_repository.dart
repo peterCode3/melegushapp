@@ -14,6 +14,11 @@ final class UserRepository extends BaseRepository {
     return responseData;
   }
 
+  Future<GroupData> getGroupData(int id) async {
+    final responseData = await _apiService.getGroupData(id);
+    return responseData;
+  }
+
   Future<UserList> getUsers({
     int page = 1,
     int pageSize = 10,
@@ -32,6 +37,11 @@ final class UserRepository extends BaseRepository {
         groups: groups.isEmpty ? null : groups.join(','),
       ),
     );
+    return responseData;
+  }
+
+  Future<UserData> getUserData(int id) async {
+    final responseData = await _apiService.getUserData(id);
     return responseData;
   }
 
