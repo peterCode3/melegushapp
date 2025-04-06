@@ -11,6 +11,10 @@ class UsersFetch extends UsersEvent {
   const UsersFetch();
 }
 
+class UsersFilterFetch extends UsersEvent {
+  const UsersFilterFetch();
+}
+
 class UsersRefresh extends UsersEvent {
   const UsersRefresh();
 }

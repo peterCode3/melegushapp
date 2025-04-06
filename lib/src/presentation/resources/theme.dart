@@ -267,7 +267,7 @@ class MelegushAppTheme {
     Size mediaQuerySize,
     EdgeInsets mediaQueryPadding,
   ) {
-    final double maxHeight = mediaQuerySize.height - mediaQueryPadding.top - Spacing.xLarge;
+    final double maxHeight = mediaQuerySize.height - mediaQueryPadding.top - Spacing.xxxLarge;
 
     return BottomSheetThemeData(
       clipBehavior: Clip.antiAlias,

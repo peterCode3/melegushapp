@@ -116,7 +116,6 @@ class SearchInputField extends StatelessWidget {
       decoration: InputDecoration(
         filled: true,
         hintText: hintText,
-        contentPadding: EdgeInsets.zero,
         prefixIcon: IconButton(
           onPressed: () {
             onTyping?.call(false);

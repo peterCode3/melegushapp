@@ -1,6 +1,7 @@
 import 'package:adaptive_layout/adaptive_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/presentation.dart';
@@ -16,28 +17,10 @@ class UserGroupsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) {
-        return UserGroupsBloc(userRepository: RepositoryProvider.of(context))..add(const UserGroupsFetch());
-      },
-      child: const _UserGroupsView(),
-    );
-  }
-}
-
-class _UserGroupsView extends StatelessWidget {
-  const _UserGroupsView();
-
-  @override
-  Widget build(BuildContext context) {
     final hasMetadata = context.select<UserGroupsBloc, bool>((bloc) => bloc.state.metadata.totalPages > 0);
 
     return Scaffold(
-      appBar: AppToolbar(
-        leading: const MainDrawerButton(),
-        title: const Text('Groups'),
-        actions: [FilterIconButton(onPressed: () {})],
-      ),
+      appBar: const AppToolbar(leading: MainDrawerButton(), title: Text('Groups')),
       body: const _UserGroupsContentView(),
       bottomNavigationBar: hasMetadata ? const _BottomBar() : null,
     );
@@ -117,7 +100,9 @@ class _UserGroupsContentViewState extends State<_UserGroupsContentView> {
                               foregroundColor: colorScheme.onPrimaryContainer,
                               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                             ),
-                            onPressed: () {},
+                            onPressed: () {
+                              context.push('/user/group/view/${data[index].id}', extra: {'group': data[index]});
+                            },
                             icon: const SvgIcon(SvgIcons.eye),
                           ),
                           IconButton(
@@ -125,7 +110,9 @@ class _UserGroupsContentViewState extends State<_UserGroupsContentView> {
                               foregroundColor: colorScheme.secondary,
                               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                             ),
-                            onPressed: () {},
+                            onPressed: () {
+                              context.push('/user/group/edit/${data[index].id}', extra: {'group': data[index]});
+                            },
                             icon: const SvgIcon(SvgIcons.edit),
                           ),
                           IconButton(

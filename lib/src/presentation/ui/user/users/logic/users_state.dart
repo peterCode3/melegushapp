@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:melegush/src/core/base/base_state.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/presentation/logic/pagination.dart';
 
@@ -10,13 +11,15 @@ final class UsersState extends PaginationState<UserData> {
     super.metadata = const PageMetadata.initial(),
     super.currentPage = 1,
     super.searchQuery = '',
+    this.filterData = const DataState(),
     this.filter = const UsersFilter(),
   });
 
+  final DataState<UsersFilterData> filterData;
   final UsersFilter filter;
 
   @override
-  List<Object?> get props => super.props..addAll([metadata, currentPage, searchQuery, filter]);
+  List<Object?> get props => super.props..addAll([metadata, currentPage, searchQuery, filterData, filter]);
 
   @override
   UsersState copyWith({
@@ -26,6 +29,7 @@ final class UsersState extends PaginationState<UserData> {
     PageMetadata? metadata,
     int? currentPage,
     String? searchQuery,
+    DataState<UsersFilterData>? filterData,
     UsersFilter? filter,
   }) {
     return UsersState(
@@ -35,6 +39,7 @@ final class UsersState extends PaginationState<UserData> {
       metadata: metadata ?? this.metadata,
       currentPage: currentPage ?? this.currentPage,
       searchQuery: searchQuery ?? this.searchQuery,
+      filterData: filterData ?? this.filterData,
       filter: filter ?? this.filter,
     );
   }

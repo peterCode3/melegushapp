@@ -11,6 +11,7 @@ import 'users_state.dart';
 final class UsersBloc extends BaseBloc<UsersEvent, UsersState> {
   UsersBloc({required this.userRepository}) : super(const UsersState()) {
     on<UsersFetch>(_onFetch, transformer: restartable());
+    on<UsersFilterFetch>(_onFilterFetch, transformer: restartable());
     on<UsersRefresh>(_onRefresh, transformer: restartable());
     on<UsersNextPage>(_onNextPage, transformer: restartable());
     on<UsersPreviousPage>(_onPreviousPage, transformer: restartable());
@@ -41,6 +42,17 @@ final class UsersBloc extends BaseBloc<UsersEvent, UsersState> {
     );
     if (result != null) {
       emit(state.copyWith(data: result.results, metadata: result.page));
+    }
+  }
+
+  Future<void> _onFilterFetch(UsersFilterFetch event, Emitter<UsersState> emit) async {
+    final result = await processRequest(
+      userRepository.getUsersFilter,
+      loadingHandler: (loading) => emit(state.copyWith(filterData: state.filterData.copyWith(loading: loading))),
+      errorHandler: (error, stackTrace) => emit(state.copyWith(filterData: state.filterData.copyWith(error: error))),
+    );
+    if (result != null) {
+      emit(state.copyWith(filterData: DataState(data: result)));
     }
   }
 
