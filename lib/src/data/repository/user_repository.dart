@@ -51,6 +51,11 @@ final class UserRepository extends BaseRepository {
     return responseData;
   }
 
+  Future<UsersFormData> getUsersFormData(int? id) async {
+    final responseData = await _apiService.getUsersFormData(id);
+    return responseData;
+  }
+
   Future<GroupData> createUpdateGroup({int? id, required String title, required String name}) async {
     final request = CreateUpdateGroupRequest(title: title, name: name);
     GroupData responseData;
@@ -75,6 +80,7 @@ final class UserRepository extends BaseRepository {
     required bool isStaff,
     int? avatarId,
     XFile? avatarFile,
+    required List<int> groups,
   }) async {
     if (avatarFile != null) {
       final attachment = await _apiService.uploadFile('avatar', avatarFile);
@@ -91,6 +97,7 @@ final class UserRepository extends BaseRepository {
       isSuperuser: isSuperuser,
       isStaff: isStaff,
       avatar: avatarId,
+      groups: groups,
     );
     final removeAvatar = avatarId == null && avatarFile == null;
     UserData responseData;

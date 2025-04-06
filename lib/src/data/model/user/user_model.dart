@@ -87,6 +87,20 @@ class UsersFilterData extends Equatable {
   List<Object?> get props => [groups];
 }
 
+@JsonSerializable()
+class UsersFormData extends Equatable {
+  const UsersFormData({this.groups = const []});
+
+  final List<GroupData> groups;
+
+  factory UsersFormData.fromJson(Map<String, dynamic> json) => _$UsersFormDataFromJson(json);
+
+  Map<String, dynamic> toJson() => _$UsersFormDataToJson(this);
+
+  @override
+  List<Object?> get props => [groups];
+}
+
 @JsonEnum(valueField: 'value')
 enum UserStatus {
   all(),

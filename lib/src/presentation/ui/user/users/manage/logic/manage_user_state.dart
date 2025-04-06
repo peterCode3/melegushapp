@@ -16,10 +16,12 @@ class ManageUserState extends Equatable with FormzMixin {
     this.passwordInput = const PasswordInput.pure(),
     this.avatarFile = const Optional.empty(),
     this.avatar = const Optional.empty(),
+    this.groups = const [],
     this.isActive = true,
     this.isSuperuser = false,
     this.isStaff = false,
     this.status = const ProgressStatus.initial(),
+    this.formData = const DataState(),
   });
 
   final bool isEdit;
@@ -31,10 +33,12 @@ class ManageUserState extends Equatable with FormzMixin {
   final PasswordInput passwordInput;
   final Optional<XFile> avatarFile;
   final Optional<FileAttachment> avatar;
+  final List<GroupData> groups;
   final bool isActive;
   final bool isSuperuser;
   final bool isStaff;
   final ProgressStatus<UserData> status;
+  final DataState<UsersFormData> formData;
 
   @override
   List<Object?> get props => [
@@ -47,10 +51,12 @@ class ManageUserState extends Equatable with FormzMixin {
     passwordInput,
     avatarFile,
     avatar,
+    groups,
     isActive,
     isSuperuser,
     isStaff,
     status,
+    formData,
   ];
 
   @override
@@ -72,10 +78,12 @@ class ManageUserState extends Equatable with FormzMixin {
     PasswordInput? passwordInput,
     Optional<XFile>? avatarFile,
     Optional<FileAttachment>? avatar,
+    List<GroupData>? groups,
     bool? isActive,
     bool? isSuperuser,
     bool? isStaff,
     ProgressStatus<UserData>? status,
+    DataState<UsersFormData>? formData,
   }) {
     return ManageUserState(
       isEdit: isEdit,
@@ -87,10 +95,12 @@ class ManageUserState extends Equatable with FormzMixin {
       passwordInput: passwordInput ?? this.passwordInput,
       avatarFile: avatarFile ?? this.avatarFile,
       avatar: avatar ?? this.avatar,
+      groups: groups ?? this.groups,
       isActive: isActive ?? this.isActive,
       isSuperuser: isSuperuser ?? this.isSuperuser,
       isStaff: isStaff ?? this.isStaff,
       status: status ?? this.status,
+      formData: formData ?? this.formData,
     );
   }
 }

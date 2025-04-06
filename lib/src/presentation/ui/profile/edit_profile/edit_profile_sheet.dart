@@ -170,8 +170,9 @@ class _EditProfileFormState extends State<_EditProfileForm> {
               builder: (context, state) {
                 return TextFormField(
                   controller: _usernameController,
-                  keyboardType: TextInputType.name,
-                  textInputAction: TextInputAction.next,
+                  readOnly: true,
+                  keyboardType: TextInputType.none,
+                  textInputAction: TextInputAction.none,
                   autofillHints: {AutofillHints.newUsername},
                   onChanged: (value) => context.read<EditProfileCubit>().onUsernameChanged(value),
                   decoration: InputDecoration(

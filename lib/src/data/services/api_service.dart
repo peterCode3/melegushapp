@@ -82,7 +82,7 @@ class ApiService {
     await _dioClient.post<dynamic>('/v1/user/user/change-password/', data: request.toJson());
   }
 
-  Future<void> updateProfile( UpdateProfileRequest request, [bool removeAvatar = false]) async {
+  Future<void> updateProfile(UpdateProfileRequest request, [bool removeAvatar = false]) async {
     await _dioClient.post<dynamic>(
       '/v1/user/user/change-profile/',
       data: {...request.toJson(), if (removeAvatar) 'avatar': null},
@@ -116,7 +116,9 @@ class ApiService {
   Future<LogisticVehicleData> getLogisticVehicleData(int id) async {
     final response = await _dioClient.get<dynamic>('/v1/logistic/vehicle/$id');
     return _parseResponseData(
-        response, (responseData) => LogisticVehicleData.fromJson(responseData as Map<String, dynamic>));
+      response,
+      (responseData) => LogisticVehicleData.fromJson(responseData as Map<String, dynamic>),
+    );
   }
 
   Future<LogisticDestinationList> getLogisticDestination(LogisticVehicleListRequest request) async {
@@ -130,7 +132,9 @@ class ApiService {
   Future<LogisticDestinationData> getLogisticDestinationData(int id) async {
     final response = await _dioClient.get<dynamic>('/v1/logistic/destination/$id');
     return _parseResponseData(
-        response, (responseData) => LogisticDestinationData.fromJson(responseData as Map<String, dynamic>));
+      response,
+      (responseData) => LogisticDestinationData.fromJson(responseData as Map<String, dynamic>),
+    );
   }
 
   Future<LogisticDeliveryStatusList> getLogisticDeliveryStatues(LogisticVehicleListRequest request) async {
@@ -144,7 +148,9 @@ class ApiService {
   Future<LogisticDeliveryStatusData> getLogisticDeliveryStatusData(int id) async {
     final response = await _dioClient.get<dynamic>('/v1/logistic/delivery-status/$id');
     return _parseResponseData(
-        response, (responseData) => LogisticDeliveryStatusData.fromJson(responseData as Map<String, dynamic>));
+      response,
+      (responseData) => LogisticDeliveryStatusData.fromJson(responseData as Map<String, dynamic>),
+    );
   }
 
   Future<LogisticPhotoCategoryList> getLogisticPhotoCategories(LogisticVehicleListRequest request) async {
@@ -161,7 +167,9 @@ class ApiService {
   Future<LogisticPhotoCategoryData> getLogisticPhotoCategoriesData(int id) async {
     final response = await _dioClient.get<dynamic>('/v1/logistic/vehicle-photo-category/$id');
     return _parseResponseData(
-        response, (responseData) => LogisticPhotoCategoryData.fromJson(responseData as Map<String, dynamic>));
+      response,
+      (responseData) => LogisticPhotoCategoryData.fromJson(responseData as Map<String, dynamic>),
+    );
   }
 
   Future<LogisticInvoiceList> getLogisticInvoices(LogisticVehicleListRequest request) async {
@@ -175,7 +183,9 @@ class ApiService {
   Future<LogisticInvoiceData> getLogisticInvoiceData(int id) async {
     final response = await _dioClient.get<dynamic>('/v1/logistic/invoice/$id');
     return _parseResponseData(
-        response, (responseData) => LogisticInvoiceData.fromJson(responseData as Map<String, dynamic>));
+      response,
+      (responseData) => LogisticInvoiceData.fromJson(responseData as Map<String, dynamic>),
+    );
   }
 
   Future<LogisticVehicleTaskList> getLogisticTasks(LogisticVehicleListRequest request) async {
@@ -189,7 +199,9 @@ class ApiService {
   Future<LogisticVehicleTaskData> getLogisticTaskData(int id) async {
     final response = await _dioClient.get<dynamic>('/v1/logistic/vehicle-task/$id');
     return _parseResponseData(
-        response, (responseData) => LogisticVehicleTaskData.fromJson(responseData as Map<String, dynamic>));
+      response,
+      (responseData) => LogisticVehicleTaskData.fromJson(responseData as Map<String, dynamic>),
+    );
   }
 
   Future<LogisticMyVehicleTaskList> getLogisticMyVehicleTasks(LogisticVehicleListRequest request) async {
@@ -203,7 +215,9 @@ class ApiService {
   Future<LogisticMyVehicleTaskData> getLogisticMyVehicleTaskData(int id) async {
     final response = await _dioClient.get<dynamic>('/v1/logistic/vehicle/my/$id');
     return _parseResponseData(
-        response, (responseData) => LogisticMyVehicleTaskData.fromJson(responseData as Map<String, dynamic>));
+      response,
+      (responseData) => LogisticMyVehicleTaskData.fromJson(responseData as Map<String, dynamic>),
+    );
   }
 
   Future<LogisticCustomerInvoiceList> getLogisticCustomerInvoice(LogisticVehicleListRequest request) async {
@@ -217,7 +231,9 @@ class ApiService {
   Future<LogisticCustomerInvoiceData> getLogisticCustomerInvoiceData(int id) async {
     final response = await _dioClient.get<dynamic>('/v1/logistic/pricing/$id');
     return _parseResponseData(
-        response, (responseData) => LogisticCustomerInvoiceData.fromJson(responseData as Map<String, dynamic>));
+      response,
+      (responseData) => LogisticCustomerInvoiceData.fromJson(responseData as Map<String, dynamic>),
+    );
   }
 
   //endregion ---------------------------------------- Logistic ----------------------------------------
@@ -239,6 +255,13 @@ class ApiService {
       response,
       (responseData) => UsersFilterData.fromJson(responseData as Map<String, dynamic>),
     );
+  }
+
+  Future<UsersFormData> getUsersFormData(int? id) async {
+    final response = await _dioClient.get<dynamic>(
+      id == null ? '/v1/user/user/form-data/' : '/v1/user/user/$id/form-data/',
+    );
+    return _parseResponseData(response, (responseData) => UsersFormData.fromJson(responseData as Map<String, dynamic>));
   }
 
   Future<GroupList> getGroupList(GroupListRequest request) async {

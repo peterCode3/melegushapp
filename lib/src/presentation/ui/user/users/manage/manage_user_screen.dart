@@ -15,6 +15,7 @@ import 'package:melegush/src/presentation/ui/user/users/logic/users_event.dart';
 import 'package:melegush/src/utils/utils.dart';
 import 'package:ui_components/ui_components.dart';
 
+import '../widgets/groups_search_sheet.dart';
 import 'logic/manage_user_cubit.dart';
 import 'logic/manage_user_state.dart';
 
@@ -46,7 +47,7 @@ class ManageUserScreen extends StatelessWidget {
           loadingHandler: LoadingDialogHandler(context: context),
           photosPermissionHandler: PhotosPermissionHandler(context),
           userRepository: RepositoryProvider.of(context),
-        );
+        )..fetchFormData();
       },
       child: BlocListener<ManageUserCubit, ManageUserState>(
         listenWhen: (previous, current) => previous.status != current.status,
@@ -125,6 +126,20 @@ class _ManageUserFormState extends State<_ManageUserForm> {
     _phoneNumberController.dispose();
     _passwordController.dispose();
     super.dispose();
+  }
+
+  Future<void> _selectGroups() async {
+    final state = context.read<ManageUserCubit>().state;
+
+    final result = await showCommonBottomSheet<List<GroupData>>(
+      context: context,
+      builder: (context) {
+        return GroupsSearchSheet(groups: state.formData.data?.groups ?? [], selectedGroups: state.groups);
+      },
+    );
+    if (result != null && mounted) {
+      context.read<ManageUserCubit>().onGroupsSelected(result);
+    }
   }
 
   @override
@@ -239,6 +254,34 @@ class _ManageUserFormState extends State<_ManageUserForm> {
                   errorText: state.displayError?.getErrorMessage(context),
                   textInputAction: TextInputAction.done,
                   autofillHints: {AutofillHints.newPassword},
+                );
+              },
+            ),
+            BlocSelector<ManageUserCubit, ManageUserState, List<GroupData>>(
+              selector: (state) => state.groups,
+              builder: (context, groups) {
+                return Column(
+                  children: [
+                    TextFormField(
+                      readOnly: true,
+                      onTap: _selectGroups,
+                      textInputAction: TextInputAction.none,
+                      decoration: const InputDecoration(hintText: 'Groups', labelText: 'Groups'),
+                    ),
+                    SingleChildScrollView(
+                      child: Row(
+                        spacing: Spacing.small,
+                        children: List.generate(groups.length, (index) {
+                          final group = groups.elementAt(index);
+                          return Chip(
+                            label: Text(group.title),
+                            deleteIcon: const SvgIcon(SvgIcons.close),
+                            onDeleted: () => context.read<ManageUserCubit>().onGroupRemoved(group.id),
+                          );
+                        }),
+                      ),
+                    ),
+                  ],
                 );
               },
             ),

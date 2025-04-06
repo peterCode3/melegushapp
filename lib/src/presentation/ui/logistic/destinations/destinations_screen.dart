@@ -1,6 +1,7 @@
 import 'package:adaptive_layout/adaptive_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/data/model/logistic/destination_model.dart';
@@ -90,10 +91,10 @@ class _LogisticDestinationContentViewState extends State<_LogisticDestinationCon
               hintText: 'Search',
               onChanged:
                   (value) =>
-                      context.read<LogisticsDestinationBloc>().add(LogisticDestinationSearchQueryChanged(query: value)),
+                  context.read<LogisticsDestinationBloc>().add(LogisticDestinationSearchQueryChanged(query: value)),
               onSearch:
                   (value) =>
-                      context.read<LogisticsDestinationBloc>().add(LogisticDestinationSearchQueryChanged(query: value)),
+                  context.read<LogisticsDestinationBloc>().add(LogisticDestinationSearchQueryChanged(query: value)),
               onClear: () {
                 _searchController.clear();
                 _searchFocusNode.unfocus();
@@ -112,18 +113,28 @@ class _LogisticDestinationContentViewState extends State<_LogisticDestinationCon
                 return PaginationDataRow(
                   children: [
                     PaginationDataCell(child: Text(data[index].id.toString())),
-                    if (data[index].country != null)
-                      PaginationDataCell(label: data[index].country!.byLocale(languageCode)),
-                    if (data[index].city != null) PaginationDataCell(label: data[index].city!.byLocale(languageCode)),
+                    PaginationDataCell(label: data[index].country.byLocale(languageCode)),
+                    PaginationDataCell(label: data[index].city.byLocale(languageCode)),
                     PaginationDataCell(
-                      child: Padding(
-                        padding: const EdgeInsets.all(Spacing.small),
-                        child: NetworkImageBuilder(
-                          imageUrl: data[index].icon?.file,
-                          fit: BoxFit.cover,
-                          height: 32,
-                          placeholderBuilder: (context) => const CommonShimmer(child: Material()),
-                        ),
+                      child: Builder(
+                        builder: (context) {
+                          final fileUrl = data[index].icon?.file;
+
+                          if (fileUrl == null) {
+                            return const Text('-');
+                          }
+
+                          if (fileUrl.endsWith('svg')) {
+                            return SvgPicture.network(fileUrl, fit: BoxFit.cover, height: 32);
+                          }
+
+                          return NetworkImageBuilder(
+                            imageUrl: fileUrl,
+                            fit: BoxFit.cover,
+                            height: 32,
+                            placeholderBuilder: (context) => const CommonShimmer(child: Material()),
+                          );
+                        },
                       ),
                     ),
                     PaginationDataCell(
@@ -137,7 +148,10 @@ class _LogisticDestinationContentViewState extends State<_LogisticDestinationCon
                               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                             ),
                             onPressed: () {
-                              context.push('/logistic/destination/view/${data[index].id}', extra: {'destinationData': data[index]});
+                              context.push(
+                                '/logistic/destination/view/${data[index].id}',
+                                extra: {'destinationData': data[index]},
+                              );
                             },
                             icon: const SvgIcon(SvgIcons.eye),
                           ),

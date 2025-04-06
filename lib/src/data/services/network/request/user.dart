@@ -61,6 +61,7 @@ final class CreateUpdateUserRequest extends Equatable {
     required this.username,
     required this.email,
     required this.phone,
+    required this.groups,
     this.password,
     this.avatar,
     required this.isActive,
@@ -80,6 +81,7 @@ final class CreateUpdateUserRequest extends Equatable {
   final bool isActive;
   final bool isSuperuser;
   final bool isStaff;
+  final List<int> groups;
 
   @override
   List<Object?> get props => [
@@ -88,6 +90,7 @@ final class CreateUpdateUserRequest extends Equatable {
     username,
     email,
     phone,
+    groups,
     password,
     avatar,
     isActive,

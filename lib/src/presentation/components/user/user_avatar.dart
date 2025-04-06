@@ -5,7 +5,7 @@ import 'package:melegush/src/presentation/logic/user_profile.dart';
 import 'package:melegush/src/utils/utils.dart';
 
 class _UserAvatarPlaceholder extends StatelessWidget {
-  const _UserAvatarPlaceholder({super.key, required this.nameCharacter, required this.size});
+  const _UserAvatarPlaceholder({required this.nameCharacter, required this.size});
 
   final String nameCharacter;
   final double size;

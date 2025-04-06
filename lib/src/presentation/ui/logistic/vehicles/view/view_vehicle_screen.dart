@@ -56,8 +56,6 @@ class _VehicleInfoContentView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ThemeData(:colorScheme, :textTheme, :extension) = context.theme;
-    final statusColor = extension<StatusColor>()!;
     final languageCode = context.locale.languageCode;
     final vehicleData = context.select<VehicleDetailCubit, LogisticVehicleData?>((cubit) => cubit.state.data);
     if (vehicleData == null) {

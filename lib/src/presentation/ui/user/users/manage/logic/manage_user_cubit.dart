@@ -43,6 +43,17 @@ final class ManageUserCubit extends BaseCubit<ManageUserState> {
   final UserRepository userRepository;
   final ImagePicker _imagePicker = ImagePicker();
 
+  Future<void> fetchFormData() async {
+    final result = await processRequest(
+      () => userRepository.getUsersFormData(userId),
+      loadingHandler: (loading) => emit(state.copyWith(formData: state.formData.copyWith(loading: loading))),
+      errorHandler: (error, stackTrace) => emit(state.copyWith(formData: state.formData.copyWith(error: error))),
+    );
+    if (result != null) {
+      emit(state.copyWith(formData: DataState(data: result)));
+    }
+  }
+
   void onFirstNameChanged(String value) {
     emit(state.copyWith(firstNameInput: UserFirstNameInput.dirty(value)));
   }
@@ -79,6 +90,16 @@ final class ManageUserCubit extends BaseCubit<ManageUserState> {
     emit(state.copyWith(isStaff: value));
   }
 
+  void onGroupsSelected(List<GroupData> groups) {
+    emit(state.copyWith(groups: groups));
+  }
+
+  void onGroupRemoved(int groupId) {
+    final groups = [...state.groups];
+    groups.removeWhere((element) => element.id == groupId);
+    emit(state.copyWith(groups: groups));
+  }
+
   Future<void> chooseAvatar() async {
     final permissionResult = await _photosPermissionHandler.resolvePermission();
     if (permissionResult) {
@@ -87,7 +108,7 @@ final class ManageUserCubit extends BaseCubit<ManageUserState> {
         final fileSizeInBytes = await file.length();
         final fileSizeInMB = fileSizeInBytes / (1024 * 1024);
         if (fileSizeInMB > 3) {
-          addError(const RequestProcessingException(message: "File size should be less than 3 MB"));
+          addError(const RequestProcessingException(message: 'File size should be less than 3 MB'));
           return;
         }
 
@@ -122,6 +143,7 @@ final class ManageUserCubit extends BaseCubit<ManageUserState> {
           isStaff: state.isStaff,
           avatarFile: state.avatarFile.value,
           avatarId: state.avatar.value?.id,
+          groups: state.groups.map((e) => e.id).toList(),
         ),
         loadingHandler: _loadingHandler.handleLoading,
         throwOnError: true,

@@ -1,6 +1,7 @@
 import 'package:adaptive_layout/adaptive_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/model/logistic/destination_model.dart';
 import 'package:melegush/src/presentation/components/components.dart';
@@ -74,18 +75,29 @@ class _DestinationInfoContentView extends StatelessWidget {
         child: InfoTable(
           children: [
             InfoTableRow(label: const Text('Id'), child: Text(destinationData.id.toString())),
-            InfoTableRow(label: const Text('Country'), child: Text(destinationData.country!.byLocale(languageCode))),
-            InfoTableRow(label: const Text('City'), child: Text(destinationData.city!.byLocale(languageCode))),
+            InfoTableRow(label: const Text('Country'), child: Text(destinationData.country.byLocale(languageCode))),
+            InfoTableRow(label: const Text('City'), child: Text(destinationData.city.byLocale(languageCode))),
             InfoTableRow(
               label: const Text('Icon'),
-              child: Padding(
-                padding: const EdgeInsets.all(Spacing.small),
-                child: NetworkImageBuilder(
-                  imageUrl: destinationData.icon?.file,
-                  fit: BoxFit.cover,
-                  height: 32,
-                  placeholderBuilder: (context) => const CommonShimmer(child: Material()),
-                ),
+              child: Builder(
+                builder: (context) {
+                  final fileUrl = destinationData.icon?.file;
+
+                  if (fileUrl == null) {
+                    return const Text('-');
+                  }
+
+                  if (fileUrl.endsWith('svg')) {
+                    return SvgPicture.network(fileUrl, fit: BoxFit.cover, height: 32);
+                  }
+
+                  return NetworkImageBuilder(
+                    imageUrl: fileUrl,
+                    fit: BoxFit.cover,
+                    height: 32,
+                    placeholderBuilder: (context) => const CommonShimmer(child: Material()),
+                  );
+                },
               ),
             ),
           ],

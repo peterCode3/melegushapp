@@ -2,12 +2,10 @@ import 'package:adaptive_layout/adaptive_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/data/model/logistic/vehicle_task_model.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/components/svg_icon.dart';
 import 'package:melegush/src/presentation/resources/resources.dart';
-import 'package:melegush/src/utils/utils.dart';
 
 import 'logic/task_detail_cubit.dart';
 
@@ -21,8 +19,7 @@ class ViewTaskScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) {
-        return TaskDetailCubit(id: id, taskData: taskData, logisticRepository: RepositoryProvider.of(context))
-          ..fetch();
+        return TaskDetailCubit(id: id, taskData: taskData, logisticRepository: RepositoryProvider.of(context))..fetch();
       },
       child: const _TaskInfoView(),
     );

@@ -1,7 +1,6 @@
 import 'package:adaptive_layout/adaptive_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/data/model/logistic/customer_invoice_model.dart';
 import 'package:melegush/src/localization/localization.dart';
@@ -28,7 +27,6 @@ class LogisticCustomerInvoiceScreen extends StatelessWidget {
     );
   }
 }
-
 
 class _LogisticCustomerInvoiceView extends StatelessWidget {
   const _LogisticCustomerInvoiceView();
@@ -73,8 +71,9 @@ class _LogisticCustomerInvoiceContentViewState extends State<_LogisticCustomerIn
 
   @override
   Widget build(BuildContext context) {
-    final data = context.select<LogisticCustomerInvoiceBloc, List<LogisticCustomerInvoiceData>>((bloc) =>
-    bloc.state.data);
+    final data = context.select<LogisticCustomerInvoiceBloc, List<LogisticCustomerInvoiceData>>(
+      (bloc) => bloc.state.data,
+    );
     final loading = context.select<LogisticCustomerInvoiceBloc, bool>((bloc) => bloc.state.loading);
     final ThemeData(:colorScheme, :textTheme) = context.theme;
 
@@ -91,18 +90,19 @@ class _LogisticCustomerInvoiceContentViewState extends State<_LogisticCustomerIn
               focusNode: _searchFocusNode,
               hintText: 'Search',
               onChanged:
-                  (value) =>
-                  context.read<LogisticCustomerInvoiceBloc>().add(
-                      LogisticCustomerInvoiceSearchQueryChanged(query: value)),
+                  (value) => context.read<LogisticCustomerInvoiceBloc>().add(
+                    LogisticCustomerInvoiceSearchQueryChanged(query: value),
+                  ),
               onSearch:
-                  (value) =>
-                  context.read<LogisticCustomerInvoiceBloc>().add(
-                      LogisticCustomerInvoiceSearchQueryChanged(query: value)),
+                  (value) => context.read<LogisticCustomerInvoiceBloc>().add(
+                    LogisticCustomerInvoiceSearchQueryChanged(query: value),
+                  ),
               onClear: () {
                 _searchController.clear();
                 _searchFocusNode.unfocus();
                 context.read<LogisticCustomerInvoiceBloc>().add(
-                    const LogisticCustomerInvoiceSearchQueryChanged(query: ' '));
+                  const LogisticCustomerInvoiceSearchQueryChanged(query: ' '),
+                );
               },
             ),
             PaginationDataTable(

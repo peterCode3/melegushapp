@@ -125,8 +125,7 @@ class _LogisticInvoicesContentViewState extends State<_LogisticInvoicesContentVi
                               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                             ),
                             onPressed: () {
-                              ///TODO : Add Url Here and change icon in this
-                              showFullScreenNetworkPdf(context, "url here");
+                              showFullScreenNetworkPdf(context, 'url here');
                             },
                             icon: const SvgIcon(SvgIcons.eye),
                           ),
