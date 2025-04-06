@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:formz/formz.dart';
 
 enum UsernameInputError { required }
@@ -11,5 +12,13 @@ class UsernameInput extends FormzInput<String, UsernameInputError> {
   UsernameInputError? validator(String value) {
     if (value.isEmpty) return UsernameInputError.required;
     return null;
+  }
+}
+
+extension UsernameInputExtension on UsernameInputError {
+  String getErrorMessage(BuildContext context) {
+    return switch (this) {
+      UsernameInputError.required => 'Username is required!',
+    };
   }
 }
