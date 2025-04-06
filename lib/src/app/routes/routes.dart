@@ -2,7 +2,9 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/presentation/presentation.dart';
+import 'package:melegush/src/utils/utils.dart';
 
 class AppRoutes {
   AppRoutes({required this.navigatorKey, bool userAuthorized = false})
@@ -163,16 +165,90 @@ class AppRoutes {
               ),
 
               // user routes
-              GoRoute(
-                path: 'user/user',
-                builder: (context, state) {
-                  return const UsersScreen();
+              ShellRoute(
+                routes: [
+                  GoRoute(
+                    path: 'user/user',
+                    builder: (context, state) {
+                      return const UsersScreen();
+                    },
+                    routes: [
+                      GoRoute(
+                        path: 'create',
+                        builder: (context, state) {
+                          return const ManageUserScreen();
+                        },
+                      ),
+                      GoRoute(
+                        path: 'view/:id',
+                        builder: (context, state) {
+                          final id = state.pathParameters['id'].toInt();
+                          UserData? userData;
+                          if (state.extra case {'user': UserData data}) {
+                            userData = data;
+                          }
+                          return ViewUserScreen(id: id, userData: userData);
+                        },
+                      ),
+                      GoRoute(
+                        path: 'edit/:id',
+                        builder: (context, state) {
+                          final id = state.pathParameters['id'].toInt();
+                          UserData? userData;
+                          if (state.extra case {'user': UserData data}) {
+                            userData = data;
+                          }
+                          return ManageUserScreen(id: id, userData: userData);
+                        },
+                      ),
+                    ],
+                  ),
+                ],
+                builder: (context, state, child) {
+                  return UsersShellBuilder(child: child);
                 },
               ),
-              GoRoute(
-                path: 'user/group',
-                builder: (context, state) {
-                  return const UserGroupsScreen();
+              ShellRoute(
+                routes: [
+                  GoRoute(
+                    path: 'user/group',
+                    builder: (context, state) {
+                      return const UserGroupsScreen();
+                    },
+                    routes: [
+                      GoRoute(
+                        path: 'create',
+                        builder: (context, state) {
+                          return const ManageGroupScreen();
+                        },
+                      ),
+                      GoRoute(
+                        path: 'view/:id',
+                        builder: (context, state) {
+                          final id = state.pathParameters['id'].toInt();
+                          GroupData? groupData;
+                          if (state.extra case {'group': GroupData data}) {
+                            groupData = data;
+                          }
+                          return ViewGroupScreen(id: id, groupData: groupData);
+                        },
+                      ),
+                      GoRoute(
+                        path: 'edit/:id',
+                        builder: (context, state) {
+                          final id = state.pathParameters['id'].toInt();
+                          GroupData? groupData;
+                          if (state.extra case {'group': GroupData data}) {
+                            groupData = data;
+                          }
+                          return ManageGroupScreen(id: id, groupData: groupData);
+                        },
+                      ),
+                    ],
+                  ),
+                ],
+                builder: (context, state, child) {
+                  return GroupsShellBuilder(child: child);
                 },
               ),
 

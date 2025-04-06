@@ -16,20 +16,6 @@ class UserGroupsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) {
-        return UserGroupsBloc(userRepository: RepositoryProvider.of(context))..add(const UserGroupsFetch());
-      },
-      child: const _UserGroupsView(),
-    );
-  }
-}
-
-class _UserGroupsView extends StatelessWidget {
-  const _UserGroupsView();
-
-  @override
-  Widget build(BuildContext context) {
     final hasMetadata = context.select<UserGroupsBloc, bool>((bloc) => bloc.state.metadata.totalPages > 0);
 
     return Scaffold(

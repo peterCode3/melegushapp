@@ -16,22 +16,6 @@ import 'widgets/users_filter_sheet.dart';
 class UsersScreen extends StatelessWidget {
   const UsersScreen({super.key});
 
-  @override
-  Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) {
-        return UsersBloc(userRepository: RepositoryProvider.of(context))
-          ..add(const UsersFetch())
-          ..add(const UsersFilterFetch());
-      },
-      child: const _UsersView(),
-    );
-  }
-}
-
-class _UsersView extends StatelessWidget {
-  const _UsersView();
-
   Future<void> _showFilterSheet(BuildContext context) async {
     final usersState = context.read<UsersBloc>().state;
     final filterData = usersState.filterData.data;
