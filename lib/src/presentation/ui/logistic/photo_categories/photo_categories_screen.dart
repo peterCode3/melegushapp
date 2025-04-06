@@ -44,8 +44,30 @@ class _LogisticPhotoCategoriesView extends StatelessWidget {
   }
 }
 
-class _LogisticPhotoCategoriesContentView extends StatelessWidget {
+class _LogisticPhotoCategoriesContentView extends StatefulWidget {
   const _LogisticPhotoCategoriesContentView();
+
+  @override
+  State<_LogisticPhotoCategoriesContentView> createState() => _LogisticPhotoCategoriesContentViewState();
+}
+
+class _LogisticPhotoCategoriesContentViewState extends State<_LogisticPhotoCategoriesContentView> {
+  late final TextEditingController _searchController;
+  late final FocusNode _searchFocusNode;
+
+  @override
+  void initState() {
+    super.initState();
+    _searchController = TextEditingController();
+    _searchFocusNode = FocusNode();
+  }
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    _searchFocusNode.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -55,58 +77,79 @@ class _LogisticPhotoCategoriesContentView extends StatelessWidget {
     final languageCode = context.locale.languageCode;
     final ThemeData(:colorScheme, :textTheme) = context.theme;
 
-    return SafeArea(
-      minimum: const EdgeInsets.all(Spacing.small),
-      child: PaginationDataTable(
-        columns: [
-          const PaginationDataColumn(label: 'Id'),
-          const PaginationDataColumn(label: 'Name'),
-          const PaginationDataColumn(label: 'Actions'),
-        ],
-        rows: List.generate(data.length, (index) {
-          return PaginationDataRow(
-            children: [
-              PaginationDataCell(child: Text(data[index].id.toString())),
-              if (data[index].name != null)
-                PaginationDataCell(label: data[index].name!.byLocale(languageCode)),
-              PaginationDataCell(
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
+    return SingleChildScrollView(
+      child: SafeArea(
+        top: false,
+        bottom: false,
+        minimum: const EdgeInsets.all(Spacing.small),
+        child: Column(
+          spacing: Spacing.medium,
+          children: [
+            SearchInputField(
+              controller: _searchController,
+              focusNode: _searchFocusNode,
+              hintText: 'Search',
+              onChanged: (value) => context.read<LogisticPhotoCategoriesBloc>().add(LogisticPhotoCategoriesSearchQueryChanged(query: value)),
+              onSearch: (value) => context.read<LogisticPhotoCategoriesBloc>().add(LogisticPhotoCategoriesSearchQueryChanged(query: value)),
+              onClear: () {
+                _searchController.clear();
+                _searchFocusNode.unfocus();
+                context.read<LogisticPhotoCategoriesBloc>().add(const LogisticPhotoCategoriesSearchQueryChanged(query: ' '));
+              },
+            ),
+            PaginationDataTable(
+              columns: [
+                const PaginationDataColumn(label: 'Id'),
+                const PaginationDataColumn(label: 'Name'),
+                const PaginationDataColumn(label: 'Actions'),
+              ],
+              rows: List.generate(data.length, (index) {
+                return PaginationDataRow(
                   children: [
-                    IconButton(
-                      style: IconButton.styleFrom(
-                        foregroundColor: colorScheme.onPrimaryContainer,
-                        visualDensity: VisualDensity.compact,
-                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                    PaginationDataCell(child: Text(data[index].id.toString())),
+                    if (data[index].name != null)
+                      PaginationDataCell(label: data[index].name!.byLocale(languageCode)),
+                    PaginationDataCell(
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          IconButton(
+                            style: IconButton.styleFrom(
+                              foregroundColor: colorScheme.onPrimaryContainer,
+                              visualDensity: VisualDensity.compact,
+                              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                            ),
+                            onPressed: () {},
+                            icon: const SvgIcon(SvgIcons.eye),
+                          ),
+                          IconButton(
+                            style: IconButton.styleFrom(
+                              foregroundColor: colorScheme.secondary,
+                              visualDensity: VisualDensity.compact,
+                              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                            ),
+                            onPressed: () {},
+                            icon: const SvgIcon(SvgIcons.edit),
+                          ),
+                          IconButton(
+                            style: IconButton.styleFrom(
+                              foregroundColor: colorScheme.error,
+                              visualDensity: VisualDensity.compact,
+                              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                            ),
+                            onPressed: () {},
+                            icon: const SvgIcon(SvgIcons.delete),
+                          ),
+                        ],
                       ),
-                      onPressed: () {},
-                      icon: const SvgIcon(SvgIcons.eye),
-                    ),
-                    IconButton(
-                      style: IconButton.styleFrom(
-                        foregroundColor: colorScheme.secondary,
-                        visualDensity: VisualDensity.compact,
-                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                      ),
-                      onPressed: () {},
-                      icon: const SvgIcon(SvgIcons.edit),
-                    ),
-                    IconButton(
-                      style: IconButton.styleFrom(
-                        foregroundColor: colorScheme.error,
-                        visualDensity: VisualDensity.compact,
-                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                      ),
-                      onPressed: () {},
-                      icon: const SvgIcon(SvgIcons.delete),
                     ),
                   ],
-                ),
-              ),
-            ],
-          );
-        }),
-        loading: loading,
+                );
+              }),
+              loading: loading,
+            ),
+          ],
+        ),
       ),
     );
   }

@@ -22,3 +22,13 @@ class LogisticVehiclesPageChanged extends LogisticVehiclesEvent {
 
   final int page;
 }
+
+class LogisticVehicleSearchQueryChanged extends LogisticVehiclesEvent {
+  const LogisticVehicleSearchQueryChanged({required this.query});
+
+  final String query;
+}
+
+class LogisticVehicleRefresh extends LogisticVehiclesEvent {
+  const LogisticVehicleRefresh();
+}

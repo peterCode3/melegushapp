@@ -22,3 +22,13 @@ class LogisticsTasksPageChanged extends LogisticTasksEvent {
 
   final int page;
 }
+
+class LogisticTasksSearchQueryChanged extends LogisticTasksEvent {
+  const LogisticTasksSearchQueryChanged({required this.query});
+
+  final String query;
+}
+
+class LogisticTasksRefresh extends LogisticTasksEvent {
+  const LogisticTasksRefresh();
+}

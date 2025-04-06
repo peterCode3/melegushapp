@@ -1,8 +1,11 @@
+import 'dart:async';
+
 import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:melegush/src/core/core.dart';
 import 'package:melegush/src/data/data.dart';
+import 'package:stream_transform/stream_transform.dart';
 
 import 'my_tasks_event.dart';
 import 'my_tasks_state.dart';
@@ -13,6 +16,13 @@ final class LogisticMyVehicleTasksBloc extends BaseBloc<LogisticMyVehicleTasksEv
     on<LogisticsMyVehicleTasksNextPage>(_onNextPage, transformer: restartable());
     on<LogisticsMyVehicleTasksPreviousPage>(_onPreviousPage, transformer: restartable());
     on<LogisticsMyVehicleTasksPageChanged>(_onPageChanged, transformer: restartable());
+    on<LogisticMyVehicleTasksRefresh>(_onRefresh, transformer: restartable());
+    on<LogisticMyVehicleTasksSearchQueryChanged>(
+      _onSearchQueryChanged,
+      transformer: (events, mapper) {
+        return events.throttle(const Duration(milliseconds: 1000), trailing: true).switchMap(mapper);
+      },
+    );
   }
 
   @protected
@@ -20,7 +30,7 @@ final class LogisticMyVehicleTasksBloc extends BaseBloc<LogisticMyVehicleTasksEv
 
   Future<void> _onFetch(LogisticMyVehicleTasksFetch event, Emitter<LogisticMyVehicleTasksState> emit) async {
     final result = await processRequest(
-      () => logisticRepository.getMyVehicleTasks(page: state.currentPage),
+          () => logisticRepository.getMyVehicleTasks(page: state.currentPage, searchQuery: state.searchQuery),
       loadingHandler: (loading) => emit(state.copyWith(loading: loading)),
       errorHandler: (error, stackTrace) => emit(state.copyWith(error: error)),
     );
@@ -45,6 +55,24 @@ final class LogisticMyVehicleTasksBloc extends BaseBloc<LogisticMyVehicleTasksEv
 
   Future<void> _onPageChanged(LogisticsMyVehicleTasksPageChanged event, Emitter<LogisticMyVehicleTasksState> emit) async {
     emit(state.copyWith(currentPage: event.page));
+    add(const LogisticMyVehicleTasksFetch());
+  }
+
+  FutureOr<void> _onRefresh(LogisticMyVehicleTasksRefresh event, Emitter<LogisticMyVehicleTasksState> emit) {
+    emit(state.copyWith(data: []));
+    add(const LogisticMyVehicleTasksFetch());
+  }
+
+  void _onSearchQueryChanged(LogisticMyVehicleTasksSearchQueryChanged event,
+      Emitter<LogisticMyVehicleTasksState> emit) {
+    final searchQuery = event.query.trim();
+    if (searchQuery == state.searchQuery) return;
+
+    emit(state.copyWith(searchQuery: event.query, currentPage: 1));
+    if (searchQuery.isEmpty) {
+      add(const LogisticMyVehicleTasksRefresh());
+      return;
+    }
     add(const LogisticMyVehicleTasksFetch());
   }
 }

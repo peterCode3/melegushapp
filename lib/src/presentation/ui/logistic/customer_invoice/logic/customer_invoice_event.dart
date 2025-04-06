@@ -22,3 +22,13 @@ class LogisticsCustomerInvoicePageChanged extends LogisticCustomerInvoiceEvent {
 
   final int page;
 }
+
+class LogisticCustomerInvoiceSearchQueryChanged extends LogisticCustomerInvoiceEvent {
+  const LogisticCustomerInvoiceSearchQueryChanged({required this.query});
+
+  final String query;
+}
+
+class LogisticCustomerInvoiceRefresh extends LogisticCustomerInvoiceEvent {
+  const LogisticCustomerInvoiceRefresh();
+}

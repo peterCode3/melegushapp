@@ -22,3 +22,13 @@ class LogisticsDestinationPageChanged extends LogisticDestinationEvent {
 
   final int page;
 }
+
+class LogisticDestinationSearchQueryChanged extends LogisticDestinationEvent {
+  const LogisticDestinationSearchQueryChanged({required this.query});
+
+  final String query;
+}
+
+class LogisticDestinationRefresh extends LogisticDestinationEvent {
+  const LogisticDestinationRefresh();
+}

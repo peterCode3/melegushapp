@@ -46,8 +46,30 @@ class _LogisticInvoicesView extends StatelessWidget {
   }
 }
 
-class _LogisticInvoicesContentView extends StatelessWidget {
+class _LogisticInvoicesContentView extends StatefulWidget {
   const _LogisticInvoicesContentView();
+
+  @override
+  State<_LogisticInvoicesContentView> createState() => _LogisticInvoicesContentViewState();
+}
+
+class _LogisticInvoicesContentViewState extends State<_LogisticInvoicesContentView> {
+  late final TextEditingController _searchController;
+  late final FocusNode _searchFocusNode;
+
+  @override
+  void initState() {
+    super.initState();
+    _searchController = TextEditingController();
+    _searchFocusNode = FocusNode();
+  }
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    _searchFocusNode.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -55,61 +77,84 @@ class _LogisticInvoicesContentView extends StatelessWidget {
     final loading = context.select<LogisticInvoicesBloc, bool>((bloc) => bloc.state.loading);
     final ThemeData(:colorScheme, :textTheme) = context.theme;
 
-    return SafeArea(
-      minimum: const EdgeInsets.all(Spacing.small),
-      child: PaginationDataTable(
-        columns: [
-          const PaginationDataColumn(label: 'Id'),
-          const PaginationDataColumn(label: 'Name'),
-          const PaginationDataColumn(label: 'Vehicle Count'),
-          const PaginationDataColumn(label: 'Date And Time'),
-          const PaginationDataColumn(label: 'Actions'),
-        ],
-        rows: List.generate(data.length, (index) {
-          return PaginationDataRow(
-            children: [
-              PaginationDataCell(child: Text(data[index].id.toString())),
-              PaginationDataCell(label: data[index].name),
-              PaginationDataCell(label: '${data[index].count.toString()} pcs.'),
-              PaginationDataCell(label: data[index].datetime?.toLocalString(AppConstants.localDateTimeFormat)),
-              PaginationDataCell(
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
+    return SingleChildScrollView(
+      child: SafeArea(
+        top: false,
+        bottom: false,
+        minimum: const EdgeInsets.all(Spacing.small),
+        child: Column(
+          spacing: Spacing.medium,
+          children: [
+            SearchInputField(
+              controller: _searchController,
+              focusNode: _searchFocusNode,
+              hintText: 'Search',
+              onChanged:
+                  (value) => context.read<LogisticInvoicesBloc>().add(LogisticInvoicesSearchQueryChanged(query: value)),
+              onSearch:
+                  (value) => context.read<LogisticInvoicesBloc>().add(LogisticInvoicesSearchQueryChanged(query: value)),
+              onClear: () {
+                _searchController.clear();
+                _searchFocusNode.unfocus();
+                context.read<LogisticInvoicesBloc>().add(const LogisticInvoicesSearchQueryChanged(query: ' '));
+              },
+            ),
+            PaginationDataTable(
+              columns: [
+                const PaginationDataColumn(label: 'Id'),
+                const PaginationDataColumn(label: 'Name'),
+                const PaginationDataColumn(label: 'Vehicle Count'),
+                const PaginationDataColumn(label: 'Date And Time'),
+                const PaginationDataColumn(label: 'Actions'),
+              ],
+              rows: List.generate(data.length, (index) {
+                return PaginationDataRow(
                   children: [
-                    IconButton(
-                      style: IconButton.styleFrom(
-                        foregroundColor: colorScheme.onPrimaryContainer,
-                        visualDensity: VisualDensity.compact,
-                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                    PaginationDataCell(child: Text(data[index].id.toString())),
+                    PaginationDataCell(label: data[index].name),
+                    PaginationDataCell(label: '${data[index].count.toString()} pcs.'),
+                    PaginationDataCell(label: data[index].datetime?.toLocalString(AppConstants.localDateTimeFormat)),
+                    PaginationDataCell(
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          IconButton(
+                            style: IconButton.styleFrom(
+                              foregroundColor: colorScheme.onPrimaryContainer,
+                              visualDensity: VisualDensity.compact,
+                              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                            ),
+                            onPressed: () {},
+                            icon: const SvgIcon(SvgIcons.eye),
+                          ),
+                          IconButton(
+                            style: IconButton.styleFrom(
+                              foregroundColor: colorScheme.secondary,
+                              visualDensity: VisualDensity.compact,
+                              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                            ),
+                            onPressed: () {},
+                            icon: const SvgIcon(SvgIcons.edit),
+                          ),
+                          IconButton(
+                            style: IconButton.styleFrom(
+                              foregroundColor: colorScheme.error,
+                              visualDensity: VisualDensity.compact,
+                              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                            ),
+                            onPressed: () {},
+                            icon: const SvgIcon(SvgIcons.delete),
+                          ),
+                        ],
                       ),
-                      onPressed: () {},
-                      icon: const SvgIcon(SvgIcons.eye),
-                    ),
-                    IconButton(
-                      style: IconButton.styleFrom(
-                        foregroundColor: colorScheme.secondary,
-                        visualDensity: VisualDensity.compact,
-                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                      ),
-                      onPressed: () {},
-                      icon: const SvgIcon(SvgIcons.edit),
-                    ),
-                    IconButton(
-                      style: IconButton.styleFrom(
-                        foregroundColor: colorScheme.error,
-                        visualDensity: VisualDensity.compact,
-                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                      ),
-                      onPressed: () {},
-                      icon: const SvgIcon(SvgIcons.delete),
                     ),
                   ],
-                ),
-              ),
-            ],
-          );
-        }),
-        loading: loading,
+                );
+              }),
+              loading: loading,
+            ),
+          ],
+        ),
       ),
     );
   }

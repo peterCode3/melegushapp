@@ -7,7 +7,6 @@ import 'package:melegush/src/data/model/logistic/invoice_model.dart';
 import 'package:melegush/src/data/model/logistic/my_task_model.dart';
 import 'package:melegush/src/data/model/logistic/photo_category_model.dart';
 import 'package:melegush/src/data/model/logistic/vehicle_task_model.dart';
-import 'package:melegush/src/utils/constants.dart';
 
 import '../services/network/request/logistic.dart';
 
@@ -16,58 +15,104 @@ final class LogisticRepository extends BaseRepository {
 
   final ApiService _apiService;
 
-  Future<LogisticVehicleList> getVehicles({int page = 1, int pageSize = AppConstants.pageSize}) async {
+  Future<LogisticVehicleList> getVehicles({
+    int page = 1,
+    int pageSize = 10,
+    String? searchQuery,
+  }) async {
     final responseData = await _apiService.getLogisticVehicles(
-      LogisticVehicleListRequest(page: page, pageSize: pageSize),
+      LogisticVehicleListRequest(
+        page: page,
+        pageSize: pageSize,
+        search: searchQuery?.isEmpty ?? true ? null : searchQuery,
+      ),
     );
     return responseData;
   }
 
-  Future<LogisticDestinationList> getDestinations({int page = 1, int pageSize = AppConstants.pageSize}) async {
+  Future<LogisticDestinationList> getDestinations({ int page = 1,
+    int pageSize = 10,
+    String? searchQuery,}) async {
     final responseData = await _apiService.getLogisticDestination(
-      LogisticVehicleListRequest(page: page, pageSize: pageSize),
+      LogisticVehicleListRequest(page: page,
+        pageSize: pageSize,
+        search: searchQuery?.isEmpty ?? true ? null : searchQuery,
+      ),
     );
     return responseData;
   }
 
-  Future<LogisticDeliveryStatusList> getDeliveryStatuses({int page = 1, int pageSize = AppConstants.pageSize}) async {
+  Future<LogisticDeliveryStatusList> getDeliveryStatuses({ int page = 1,
+    int pageSize = 10,
+    String? searchQuery,}) async {
     final responseData = await _apiService.getLogisticDeliveryStatues(
-      LogisticVehicleListRequest(page: page, pageSize: pageSize),
+      LogisticVehicleListRequest(page: page,
+        pageSize: pageSize,
+        search: searchQuery?.isEmpty ?? true ? null : searchQuery,
+      ),
     );
     return responseData;
   }
 
-  Future<LogisticPhotoCategoryList> getPhotoCategories({int page = 1, int pageSize = AppConstants.pageSize}) async {
+  Future<LogisticPhotoCategoryList> getPhotoCategories({ int page = 1,
+    int pageSize = 10,
+    String? searchQuery,}) async {
     final responseData = await _apiService.getLogisticPhotoCategories(
-      LogisticVehicleListRequest(page: page, pageSize: pageSize),
+      LogisticVehicleListRequest(
+        page: page,
+        pageSize: pageSize,
+        search: searchQuery?.isEmpty ?? true ? null : searchQuery,
+      ),
     );
     return responseData;
   }
 
-  Future<LogisticInvoiceList> getInvoices({int page = 1, int pageSize = AppConstants.pageSize}) async {
+  Future<LogisticInvoiceList> getInvoices({ int page = 1,
+    int pageSize = 10,
+    String? searchQuery,}) async {
     final responseData = await _apiService.getLogisticInvoices(
-      LogisticVehicleListRequest(page: page, pageSize: pageSize),
+      LogisticVehicleListRequest(page: page,
+        pageSize: pageSize,
+        search: searchQuery?.isEmpty ?? true ? null : searchQuery,
+      ),
     );
     return responseData;
   }
 
-  Future<LogisticVehicleTaskList> getTasks({int page = 1, int pageSize = AppConstants.pageSize}) async {
+  Future<LogisticVehicleTaskList> getTasks({
+    int page = 1,
+    int pageSize = 10,
+    String? searchQuery,}) async {
     final responseData = await _apiService.getLogisticTasks(
-      LogisticVehicleListRequest(page: page, pageSize: pageSize),
+      LogisticVehicleListRequest(
+        page: page,
+        pageSize: pageSize,
+        search: searchQuery?.isEmpty ?? true ? null : searchQuery,
+      ),
     );
     return responseData;
   }
 
-  Future<LogisticMyVehicleTaskList> getMyVehicleTasks({int page = 1, int pageSize = AppConstants.pageSize}) async {
+  Future<LogisticMyVehicleTaskList> getMyVehicleTasks({ int page = 1,
+    int pageSize = 10,
+    String? searchQuery,}) async {
     final responseData = await _apiService.getLogisticMyVehicleTasks(
-      LogisticVehicleListRequest(page: page, pageSize: pageSize),
-    );
+      LogisticVehicleListRequest(
+        page: page,
+        pageSize: pageSize,
+        search: searchQuery?.isEmpty ?? true ? null : searchQuery,
+      ),);
     return responseData;
   }
 
-  Future<LogisticCustomerInvoiceList> getCustomerInvoice({int page = 1, int pageSize = AppConstants.pageSize}) async {
+  Future<LogisticCustomerInvoiceList> getCustomerInvoice({ int page = 1,
+    int pageSize = 10,
+    String? searchQuery,}) async {
     final responseData = await _apiService.getLogisticCustomerInvoice(
-      LogisticVehicleListRequest(page: page, pageSize: pageSize),
+      LogisticVehicleListRequest(page: page,
+        pageSize: pageSize,
+        search: searchQuery?.isEmpty ?? true ? null : searchQuery,
+      ),
     );
     return responseData;
   }

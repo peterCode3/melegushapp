@@ -1,8 +1,11 @@
+import 'dart:async';
+
 import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:melegush/src/core/core.dart';
 import 'package:melegush/src/data/data.dart';
+import 'package:stream_transform/stream_transform.dart';
 
 import 'photo_categories_event.dart';
 import 'photo_categories_state.dart';
@@ -13,6 +16,13 @@ final class LogisticPhotoCategoriesBloc extends BaseBloc<LogisticPhotoCategories
     on<LogisticsPhotoCategoriesNextPage>(_onNextPage, transformer: restartable());
     on<LogisticsPhotoCategoriesPreviousPage>(_onPreviousPage, transformer: restartable());
     on<LogisticsPhotoCategoriesPageChanged>(_onPageChanged, transformer: restartable());
+    on<LogisticPhotoCategoriesRefresh>(_onRefresh, transformer: restartable());
+    on<LogisticPhotoCategoriesSearchQueryChanged>(
+      _onSearchQueryChanged,
+      transformer: (events, mapper) {
+        return events.throttle(const Duration(milliseconds: 1000), trailing: true).switchMap(mapper);
+      },
+    );
   }
 
   @protected
@@ -20,7 +30,7 @@ final class LogisticPhotoCategoriesBloc extends BaseBloc<LogisticPhotoCategories
 
   Future<void> _onFetch(LogisticPhotoCategoriesFetch event, Emitter<LogisticPhotoCategoriesState> emit) async {
     final result = await processRequest(
-      () => logisticRepository.getPhotoCategories(page: state.currentPage),
+          () => logisticRepository.getPhotoCategories(page: state.currentPage, searchQuery: state.searchQuery),
       loadingHandler: (loading) => emit(state.copyWith(loading: loading)),
       errorHandler: (error, stackTrace) => emit(state.copyWith(error: error)),
     );
@@ -45,6 +55,24 @@ final class LogisticPhotoCategoriesBloc extends BaseBloc<LogisticPhotoCategories
 
   Future<void> _onPageChanged(LogisticsPhotoCategoriesPageChanged event, Emitter<LogisticPhotoCategoriesState> emit) async {
     emit(state.copyWith(currentPage: event.page));
+    add(const LogisticPhotoCategoriesFetch());
+  }
+
+  FutureOr<void> _onRefresh(LogisticPhotoCategoriesRefresh event, Emitter<LogisticPhotoCategoriesState> emit) {
+    emit(state.copyWith(data: []));
+    add(const LogisticPhotoCategoriesFetch());
+  }
+
+  void _onSearchQueryChanged(LogisticPhotoCategoriesSearchQueryChanged event,
+      Emitter<LogisticPhotoCategoriesState> emit) {
+    final searchQuery = event.query.trim();
+    if (searchQuery == state.searchQuery) return;
+
+    emit(state.copyWith(searchQuery: event.query, currentPage: 1));
+    if (searchQuery.isEmpty) {
+      add(const LogisticPhotoCategoriesRefresh());
+      return;
+    }
     add(const LogisticPhotoCategoriesFetch());
   }
 }
