@@ -82,7 +82,7 @@ class _DeliveryStatusInfoContentView extends StatelessWidget {
                 child: NetworkImageBuilder(
                   imageUrl: deliveryStatusData.icon?.file,
                   fit: BoxFit.cover,
-                  height: 48,
+                  height: 32,
                   placeholderBuilder: (context) => const CommonShimmer(child: Material()),
                 ),
               ),

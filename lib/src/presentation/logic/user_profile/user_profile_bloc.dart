@@ -23,7 +23,7 @@ final class UserProfileBloc extends BaseBloc<UserProfileEvent, UserProfileState>
     on<UserLoggedOut>(_onUserLoggedOut, transformer: droppable());
 
     addSubscription(
-      authRepository.userStream.listen((event) {
+      authRepository.userStream.distinct().listen((event) {
         add(UserProfileUpdated(event));
       }),
     );
