@@ -49,4 +49,47 @@ final class UserRepository extends BaseRepository {
     final responseData = await _apiService.getUsersFilter();
     return responseData;
   }
+
+  Future<GroupData> createUpdateGroup({int? id, required String title, required String name}) async {
+    final request = CreateUpdateGroupRequest(title: title, name: name);
+    GroupData responseData;
+    if (id == null) {
+      responseData = await _apiService.createGroup(request);
+    } else {
+      responseData = await _apiService.updateGroup(id, request);
+    }
+    return responseData;
+  }
+
+  Future<UserData> createUpdateUser({
+    required int? id,
+    required String firstName,
+    required String lastName,
+    required String username,
+    required String email,
+    required String phone,
+    String? password,
+    required bool isActive,
+    required bool isSuperuser,
+    required bool isStaff,
+  }) async {
+    final request = CreateUpdateUserRequest(
+      firstName: firstName,
+      lastName: lastName,
+      username: username,
+      email: email,
+      phone: phone,
+      password: password,
+      isActive: isActive,
+      isSuperuser: isSuperuser,
+      isStaff: isStaff,
+    );
+    UserData responseData;
+    if (id == null) {
+      responseData = await _apiService.createUser(request);
+    } else {
+      responseData = await _apiService.updateUser(id, request);
+    }
+    return responseData;
+  }
 }

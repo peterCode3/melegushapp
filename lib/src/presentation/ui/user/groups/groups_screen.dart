@@ -5,7 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/presentation.dart';
-import 'package:melegush/src/presentation/resources/assets.dart';
+import 'package:melegush/src/presentation/resources/resources.dart';
 import 'package:melegush/src/utils/utils.dart';
 import 'package:ui_components/ui_components.dart';
 
@@ -20,7 +20,7 @@ class UserGroupsScreen extends StatelessWidget {
     final hasMetadata = context.select<UserGroupsBloc, bool>((bloc) => bloc.state.metadata.totalPages > 0);
 
     return Scaffold(
-      appBar: const AppToolbar(leading: MainDrawerButton(), title: Text('Groups')),
+      appBar: const AppToolbar(leading: MainDrawerButton()),
       body: const _UserGroupsContentView(),
       bottomNavigationBar: hasMetadata ? const _BottomBar() : null,
     );
@@ -58,82 +58,100 @@ class _UserGroupsContentViewState extends State<_UserGroupsContentView> {
     final data = context.select<UserGroupsBloc, List<GroupData>>((bloc) => bloc.state.data);
     final loading = context.select<UserGroupsBloc, bool>((bloc) => bloc.state.loading);
 
-    return SingleChildScrollView(
-      child: SafeArea(
-        top: false,
-        bottom: false,
-        minimum: const EdgeInsets.all(Spacing.medium),
-        child: Column(
-          spacing: Spacing.medium,
-          children: [
-            SearchInputField(
-              controller: _searchController,
-              focusNode: _searchFocusNode,
-              hintText: 'Search',
-              onChanged: (value) => context.read<UserGroupsBloc>().add(UserGroupsSearchQueryChanged(query: value)),
-              onSearch: (value) => context.read<UserGroupsBloc>().add(UserGroupsSearchQueryChanged(query: value)),
-              onClear: () {
-                _searchController.clear();
-                _searchFocusNode.unfocus();
-                context.read<UserGroupsBloc>().add(const UserGroupsSearchQueryChanged(query: ''));
-              },
-            ),
-            PaginationDataTable(
-              columns: [
-                const PaginationDataColumn(label: 'Id'),
-                const PaginationDataColumn(label: 'Title'),
-                const PaginationDataColumn(label: 'Name'),
-                const PaginationDataColumn(label: 'Actions'),
-              ],
-              rows: List.generate(data.length, (index) {
-                return PaginationDataRow(
-                  children: [
-                    PaginationDataCell(child: Text(data[index].id.toString(), style: textTheme.titleSmall)),
-                    PaginationDataCell(label: data[index].title),
-                    PaginationDataCell(label: data[index].name),
-                    PaginationDataCell(
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
+    return Column(
+      children: [
+        ListTile(
+          contentPadding: const EdgeInsets.symmetric(horizontal: Spacing.medium),
+          titleTextStyle: textTheme.titleLarge,
+          title: const Text('Groups'),
+          trailing: ElevatedButton.icon(
+            style: ElevatedButtonSecondaryStyle(context, visualDensity: VisualDensity.comfortable, expanded: false),
+            onPressed: () => context.push('/user/group/create'),
+            icon: const SvgIcon(SvgIcons.add),
+            label: const Text('New Group'),
+          ),
+        ),
+        Expanded(
+          child: SingleChildScrollView(
+            child: SafeArea(
+              top: false,
+              bottom: false,
+              minimum: const EdgeInsets.all(Spacing.medium),
+              child: Column(
+                spacing: Spacing.medium,
+                children: [
+                  SearchInputField(
+                    controller: _searchController,
+                    focusNode: _searchFocusNode,
+                    hintText: 'Search',
+                    onChanged:
+                        (value) => context.read<UserGroupsBloc>().add(UserGroupsSearchQueryChanged(query: value)),
+                    onSearch: (value) => context.read<UserGroupsBloc>().add(UserGroupsSearchQueryChanged(query: value)),
+                    onClear: () {
+                      _searchController.clear();
+                      _searchFocusNode.unfocus();
+                      context.read<UserGroupsBloc>().add(const UserGroupsSearchQueryChanged(query: ''));
+                    },
+                  ),
+                  PaginationDataTable(
+                    columns: [
+                      const PaginationDataColumn(label: 'Id'),
+                      const PaginationDataColumn(label: 'Title'),
+                      const PaginationDataColumn(label: 'Name'),
+                      const PaginationDataColumn(label: 'Actions'),
+                    ],
+                    rows: List.generate(data.length, (index) {
+                      return PaginationDataRow(
                         children: [
-                          IconButton(
-                            style: IconButton.styleFrom(
-                              foregroundColor: colorScheme.onPrimaryContainer,
-                              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                          PaginationDataCell(child: Text(data[index].id.toString(), style: textTheme.titleSmall)),
+                          PaginationDataCell(label: data[index].title),
+                          PaginationDataCell(label: data[index].name),
+                          PaginationDataCell(
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                IconButton(
+                                  style: IconButton.styleFrom(
+                                    foregroundColor: colorScheme.onPrimaryContainer,
+                                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                                  ),
+                                  onPressed: () {
+                                    context.push('/user/group/view/${data[index].id}', extra: {'group': data[index]});
+                                  },
+                                  icon: const SvgIcon(SvgIcons.eye),
+                                ),
+                                IconButton(
+                                  style: IconButton.styleFrom(
+                                    foregroundColor: colorScheme.secondary,
+                                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                                  ),
+                                  onPressed: () {
+                                    context.push('/user/group/edit/${data[index].id}', extra: {'group': data[index]});
+                                  },
+                                  icon: const SvgIcon(SvgIcons.edit),
+                                ),
+                                IconButton(
+                                  style: IconButton.styleFrom(
+                                    foregroundColor: colorScheme.error,
+                                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                                  ),
+                                  onPressed: () {},
+                                  icon: const SvgIcon(SvgIcons.delete),
+                                ),
+                              ],
                             ),
-                            onPressed: () {
-                              context.push('/user/group/view/${data[index].id}', extra: {'group': data[index]});
-                            },
-                            icon: const SvgIcon(SvgIcons.eye),
-                          ),
-                          IconButton(
-                            style: IconButton.styleFrom(
-                              foregroundColor: colorScheme.secondary,
-                              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                            ),
-                            onPressed: () {
-                              context.push('/user/group/edit/${data[index].id}', extra: {'group': data[index]});
-                            },
-                            icon: const SvgIcon(SvgIcons.edit),
-                          ),
-                          IconButton(
-                            style: IconButton.styleFrom(
-                              foregroundColor: colorScheme.error,
-                              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                            ),
-                            onPressed: () {},
-                            icon: const SvgIcon(SvgIcons.delete),
                           ),
                         ],
-                      ),
-                    ),
-                  ],
-                );
-              }),
-              loading: loading,
+                      );
+                    }),
+                    loading: loading,
+                  ),
+                ],
+              ),
             ),
-          ],
+          ),
         ),
-      ),
+      ],
     );
   }
 }
