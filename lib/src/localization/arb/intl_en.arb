@@ -83,5 +83,9 @@
   "invoicesScreenTitle": "Invoices",
   "tasksScreenTitle": "Tasks",
   "myTasksScreenTitle": "My Tasks",
-  "customerInvoicesScreenTitle": "Customer Invoices"
+  "customerInvoicesScreenTitle": "Customer Invoices",
+  "shipmentScreenTitle": "Shipments",
+  "shipmentTypeScreenTitle": "Shipments Type",
+  "shipmentCompanyScreenTitle": "Shipments Company",
+  "vehicleTaskTypeScreenTitle": "Vehicle Task Types"
 }
