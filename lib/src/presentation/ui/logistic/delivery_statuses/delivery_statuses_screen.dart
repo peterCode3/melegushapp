@@ -35,10 +35,9 @@ class _LogisticDeliveryStatusView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final hasMetadata = context.select<LogisticDeliveryStatusBloc, bool>((bloc) => bloc.state.metadata.totalPages > 0);
-    final localizations = context.localizations;
 
     return Scaffold(
-      appBar: AppToolbar(leading: const MainDrawerButton(), title: Text(localizations.deliveryStatusScreenTitle)),
+      appBar: const AppToolbar(leading: MainDrawerButton()),
       body: const _LogisticDeliveryStatusContentView(),
       bottomNavigationBar: hasMetadata ? const _BottomBar() : null,
     );
@@ -77,117 +76,135 @@ class _LogisticDeliveryStatusContentViewState extends State<_LogisticDeliverySta
     );
     final loading = context.select<LogisticDeliveryStatusBloc, bool>((bloc) => bloc.state.loading);
     final languageCode = context.locale.languageCode;
+    final localizations = context.localizations;
     final ThemeData(:colorScheme, :textTheme) = context.theme;
 
-    return SingleChildScrollView(
-      child: SafeArea(
-        top: false,
-        bottom: false,
-        minimum: const EdgeInsets.all(Spacing.medium),
-        child: Column(
-          spacing: Spacing.medium,
-          children: [
-            SearchInputField(
-              controller: _searchController,
-              focusNode: _searchFocusNode,
-              hintText: 'Search',
-              onChanged:
-                  (value) => context.read<LogisticDeliveryStatusBloc>().add(
-                    LogisticDeliveryStatusSearchQueryChanged(query: value),
+    return Column(
+      children: [
+        ListTile(
+          contentPadding: const EdgeInsets.symmetric(horizontal: Spacing.medium),
+          titleTextStyle: textTheme.titleLarge,
+          title: Text(localizations.deliveryStatusScreenTitle),
+          trailing: ElevatedButton.icon(
+            style: ElevatedButtonSecondaryStyle(context, visualDensity: VisualDensity.comfortable, expanded: false),
+            onPressed: () => context.push('/logistic/delivery-status/create'),
+            icon: const SvgIcon(SvgIcons.add),
+            label: const Text('Add'),
+          ),
+        ),
+        Expanded(
+          child: SingleChildScrollView(
+            child: SafeArea(
+              top: false,
+              bottom: false,
+              minimum: const EdgeInsets.all(Spacing.medium),
+              child: Column(
+                spacing: Spacing.medium,
+                children: [
+                  SearchInputField(
+                    controller: _searchController,
+                    focusNode: _searchFocusNode,
+                    hintText: 'Search',
+                    onChanged:
+                        (value) => context.read<LogisticDeliveryStatusBloc>().add(
+                          LogisticDeliveryStatusSearchQueryChanged(query: value),
+                        ),
+                    onSearch:
+                        (value) => context.read<LogisticDeliveryStatusBloc>().add(
+                          LogisticDeliveryStatusSearchQueryChanged(query: value),
+                        ),
+                    onClear: () {
+                      _searchController.clear();
+                      _searchFocusNode.unfocus();
+                      context.read<LogisticDeliveryStatusBloc>().add(
+                        const LogisticDeliveryStatusSearchQueryChanged(query: ' '),
+                      );
+                    },
                   ),
-              onSearch:
-                  (value) => context.read<LogisticDeliveryStatusBloc>().add(
-                    LogisticDeliveryStatusSearchQueryChanged(query: value),
-                  ),
-              onClear: () {
-                _searchController.clear();
-                _searchFocusNode.unfocus();
-                context.read<LogisticDeliveryStatusBloc>().add(
-                  const LogisticDeliveryStatusSearchQueryChanged(query: ' '),
-                );
-              },
-            ),
-            PaginationDataTable(
-              columns: [
-                const PaginationDataColumn(label: 'Id'),
-                const PaginationDataColumn(label: 'Name'),
-                const PaginationDataColumn(label: 'Icon'),
-                const PaginationDataColumn(label: 'Actions'),
-              ],
-              rows: List.generate(data.length, (index) {
-                return PaginationDataRow(
-                  children: [
-                    PaginationDataCell(child: Text(data[index].id.toString())),
-                    PaginationDataCell(label: data[index].name.byLocale(languageCode)),
-                    PaginationDataCell(
-                      child: Builder(
-                        builder: (context) {
-                          final fileUrl = data[index].icon?.file;
-
-                          if (fileUrl == null) {
-                            return const Text('-');
-                          }
-
-                          if (fileUrl.endsWith('svg')) {
-                            return SvgPicture.network(fileUrl, fit: BoxFit.cover, height: 32);
-                          }
-
-                          return NetworkImageBuilder(
-                            imageUrl: fileUrl,
-                            fit: BoxFit.cover,
-                            height: 32,
-                            placeholderBuilder: (context) => const CommonShimmer(child: Material()),
-                          );
-                        },
-                      ),
-                    ),
-                    PaginationDataCell(
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
+                  PaginationDataTable(
+                    columns: [
+                      const PaginationDataColumn(label: 'Id'),
+                      const PaginationDataColumn(label: 'Name'),
+                      const PaginationDataColumn(label: 'Icon'),
+                      const PaginationDataColumn(label: 'Actions'),
+                    ],
+                    rows: List.generate(data.length, (index) {
+                      return PaginationDataRow(
                         children: [
-                          IconButton(
-                            style: IconButton.styleFrom(
-                              foregroundColor: colorScheme.onPrimaryContainer,
-                              visualDensity: VisualDensity.compact,
-                              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                          PaginationDataCell(child: Text(data[index].id.toString())),
+                          PaginationDataCell(label: data[index].name.byLocale(languageCode)),
+                          PaginationDataCell(
+                            child: Builder(
+                              builder: (context) {
+                                final fileUrl = data[index].icon?.file;
+
+                                if (fileUrl == null) {
+                                  return const Text('-');
+                                }
+
+                                if (fileUrl.endsWith('svg')) {
+                                  return SvgPicture.network(fileUrl, fit: BoxFit.cover, height: 32);
+                                }
+
+                                return NetworkImageBuilder(
+                                  imageUrl: fileUrl,
+                                  fit: BoxFit.cover,
+                                  height: 32,
+                                  placeholderBuilder: (context) => const CommonShimmer(child: Material()),
+                                );
+                              },
                             ),
-                            onPressed: () {
-                              context.push(
-                                '/logistic/delivery-status/view/${data[index].id}',
-                                extra: {'deliveryStatusData': data[index]},
-                              );
-                            },
-                            icon: const SvgIcon(SvgIcons.eye),
                           ),
-                          IconButton(
-                            style: IconButton.styleFrom(
-                              foregroundColor: colorScheme.secondary,
-                              visualDensity: VisualDensity.compact,
-                              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                          PaginationDataCell(
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                IconButton(
+                                  style: IconButton.styleFrom(
+                                    foregroundColor: colorScheme.onPrimaryContainer,
+                                    visualDensity: VisualDensity.compact,
+                                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                                  ),
+                                  onPressed: () {
+                                    context.push(
+                                      '/logistic/delivery-status/view/${data[index].id}',
+                                      extra: {'deliveryStatusData': data[index]},
+                                    );
+                                  },
+                                  icon: const SvgIcon(SvgIcons.eye),
+                                ),
+                                IconButton(
+                                  style: IconButton.styleFrom(
+                                    foregroundColor: colorScheme.secondary,
+                                    visualDensity: VisualDensity.compact,
+                                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                                  ),
+                                  onPressed: () {},
+                                  icon: const SvgIcon(SvgIcons.edit),
+                                ),
+                                IconButton(
+                                  style: IconButton.styleFrom(
+                                    foregroundColor: colorScheme.error,
+                                    visualDensity: VisualDensity.compact,
+                                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                                  ),
+                                  onPressed: () {},
+                                  icon: const SvgIcon(SvgIcons.delete),
+                                ),
+                              ],
                             ),
-                            onPressed: () {},
-                            icon: const SvgIcon(SvgIcons.edit),
-                          ),
-                          IconButton(
-                            style: IconButton.styleFrom(
-                              foregroundColor: colorScheme.error,
-                              visualDensity: VisualDensity.compact,
-                              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                            ),
-                            onPressed: () {},
-                            icon: const SvgIcon(SvgIcons.delete),
                           ),
                         ],
-                      ),
-                    ),
-                  ],
-                );
-              }),
-              loading: loading,
+                      );
+                    }),
+                    loading: loading,
+                  ),
+                ],
+              ),
             ),
-          ],
+          ),
         ),
-      ),
+      ],
     );
   }
 }

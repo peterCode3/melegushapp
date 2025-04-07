@@ -87,7 +87,7 @@ final class ManageUserCubit extends BaseCubit<ManageUserState> {
         final fileSizeInBytes = await file.length();
         final fileSizeInMB = fileSizeInBytes / (1024 * 1024);
         if (fileSizeInMB > 3) {
-          addError(const RequestProcessingException(message: "File size should be less than 3 MB"));
+          addError(const RequestProcessingException(message: 'File size should be less than 3 MB'));
           return;
         }
 
@@ -103,7 +103,7 @@ final class ManageUserCubit extends BaseCubit<ManageUserState> {
   Future<void> save() async {
     if (state.isNotValid) return;
 
-    try {
+    /*try {
       emit(state.copyWith(status: const ProgressStatus.processing()));
       final result = await processRequest(
         () => userRepository.createUpdateUser(
@@ -132,6 +132,6 @@ final class ManageUserCubit extends BaseCubit<ManageUserState> {
     } catch (error, stackTrace) {
       emit(state.copyWith(status: ProgressStatus.failed(error)));
       handleError(error, stackTrace);
-    }
+    }*/
   }
 }

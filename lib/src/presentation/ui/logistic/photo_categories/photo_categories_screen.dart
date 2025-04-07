@@ -28,17 +28,15 @@ class LogisticPhotoCategoriesScreen extends StatelessWidget {
   }
 }
 
-
 class _LogisticPhotoCategoriesView extends StatelessWidget {
   const _LogisticPhotoCategoriesView();
 
   @override
   Widget build(BuildContext context) {
     final hasMetadata = context.select<LogisticPhotoCategoriesBloc, bool>((bloc) => bloc.state.metadata.totalPages > 0);
-    final localizations = context.localizations;
 
     return Scaffold(
-      appBar: AppToolbar(leading: const MainDrawerButton(), title: Text(localizations.photoCategoriesScreenTitle)),
+      appBar: const AppToolbar(leading: MainDrawerButton()),
       body: const _LogisticPhotoCategoriesContentView(),
       bottomNavigationBar: hasMetadata ? const _BottomBar() : null,
     );
@@ -72,88 +70,118 @@ class _LogisticPhotoCategoriesContentViewState extends State<_LogisticPhotoCateg
 
   @override
   Widget build(BuildContext context) {
-    final data = context.select<LogisticPhotoCategoriesBloc, List<LogisticPhotoCategoryData>>((bloc) =>
-    bloc.state.data);
+    final data = context.select<LogisticPhotoCategoriesBloc, List<LogisticPhotoCategoryData>>(
+      (bloc) => bloc.state.data,
+    );
     final loading = context.select<LogisticPhotoCategoriesBloc, bool>((bloc) => bloc.state.loading);
     final languageCode = context.locale.languageCode;
+    final localizations = context.localizations;
     final ThemeData(:colorScheme, :textTheme) = context.theme;
 
-    return SingleChildScrollView(
-      child: SafeArea(
-        top: false,
-        bottom: false,
-        minimum: const EdgeInsets.all(Spacing.medium),
-        child: Column(
-          spacing: Spacing.medium,
-          children: [
-            SearchInputField(
-              controller: _searchController,
-              focusNode: _searchFocusNode,
-              hintText: 'Search',
-              onChanged: (value) => context.read<LogisticPhotoCategoriesBloc>().add(LogisticPhotoCategoriesSearchQueryChanged(query: value)),
-              onSearch: (value) => context.read<LogisticPhotoCategoriesBloc>().add(LogisticPhotoCategoriesSearchQueryChanged(query: value)),
-              onClear: () {
-                _searchController.clear();
-                _searchFocusNode.unfocus();
-                context.read<LogisticPhotoCategoriesBloc>().add(const LogisticPhotoCategoriesSearchQueryChanged(query: ' '));
-              },
-            ),
-            PaginationDataTable(
-              columns: [
-                const PaginationDataColumn(label: 'Id'),
-                const PaginationDataColumn(label: 'Name'),
-                const PaginationDataColumn(label: 'Actions'),
-              ],
-              rows: List.generate(data.length, (index) {
-                return PaginationDataRow(
-                  children: [
-                    PaginationDataCell(child: Text(data[index].id.toString())),
-                    if (data[index].name != null)
-                      PaginationDataCell(label: data[index].name!.byLocale(languageCode)),
-                    PaginationDataCell(
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
+    return Column(
+      children: [
+        ListTile(
+          contentPadding: const EdgeInsets.symmetric(horizontal: Spacing.medium),
+          titleTextStyle: textTheme.titleLarge,
+          title: Text(localizations.photoCategoriesScreenTitle),
+          trailing: ElevatedButton.icon(
+            style: ElevatedButtonSecondaryStyle(context, visualDensity: VisualDensity.comfortable, expanded: false),
+            onPressed: () => context.push('/logistic/vehicle-photo-category/create'),
+            icon: const SvgIcon(SvgIcons.add),
+            label: const Text('Add'),
+          ),
+        ),
+        Expanded(
+          child: SingleChildScrollView(
+            child: SafeArea(
+              top: false,
+              bottom: false,
+              minimum: const EdgeInsets.all(Spacing.medium),
+              child: Column(
+                spacing: Spacing.medium,
+                children: [
+                  SearchInputField(
+                    controller: _searchController,
+                    focusNode: _searchFocusNode,
+                    hintText: 'Search',
+                    onChanged:
+                        (value) => context.read<LogisticPhotoCategoriesBloc>().add(
+                          LogisticPhotoCategoriesSearchQueryChanged(query: value),
+                        ),
+                    onSearch:
+                        (value) => context.read<LogisticPhotoCategoriesBloc>().add(
+                          LogisticPhotoCategoriesSearchQueryChanged(query: value),
+                        ),
+                    onClear: () {
+                      _searchController.clear();
+                      _searchFocusNode.unfocus();
+                      context.read<LogisticPhotoCategoriesBloc>().add(
+                        const LogisticPhotoCategoriesSearchQueryChanged(query: ' '),
+                      );
+                    },
+                  ),
+                  PaginationDataTable(
+                    columns: [
+                      const PaginationDataColumn(label: 'Id'),
+                      const PaginationDataColumn(label: 'Name'),
+                      const PaginationDataColumn(label: 'Actions'),
+                    ],
+                    rows: List.generate(data.length, (index) {
+                      return PaginationDataRow(
                         children: [
-                          IconButton(
-                            style: IconButton.styleFrom(
-                              foregroundColor: colorScheme.onPrimaryContainer,
-                              visualDensity: VisualDensity.compact,
-                              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                          PaginationDataCell(child: Text(data[index].id.toString())),
+                          if (data[index].name != null)
+                            PaginationDataCell(label: data[index].name!.byLocale(languageCode)),
+                          PaginationDataCell(
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                IconButton(
+                                  style: IconButton.styleFrom(
+                                    foregroundColor: colorScheme.onPrimaryContainer,
+                                    visualDensity: VisualDensity.compact,
+                                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                                  ),
+                                  onPressed: () {
+                                    context.push(
+                                      '/logistic/vehicle-photo-category/view/${data[index].id}',
+                                      extra: {'photoCategoryData': data[index]},
+                                    );
+                                  },
+                                  icon: const SvgIcon(SvgIcons.eye),
+                                ),
+                                IconButton(
+                                  style: IconButton.styleFrom(
+                                    foregroundColor: colorScheme.secondary,
+                                    visualDensity: VisualDensity.compact,
+                                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                                  ),
+                                  onPressed: () {},
+                                  icon: const SvgIcon(SvgIcons.edit),
+                                ),
+                                IconButton(
+                                  style: IconButton.styleFrom(
+                                    foregroundColor: colorScheme.error,
+                                    visualDensity: VisualDensity.compact,
+                                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                                  ),
+                                  onPressed: () {},
+                                  icon: const SvgIcon(SvgIcons.delete),
+                                ),
+                              ],
                             ),
-                            onPressed: () {
-                              context.push('/logistic/vehicle-photo-category/view/${data[index].id}', extra: {'photoCategoryData': data[index]});
-                            },
-                            icon: const SvgIcon(SvgIcons.eye),
-                          ),
-                          IconButton(
-                            style: IconButton.styleFrom(
-                              foregroundColor: colorScheme.secondary,
-                              visualDensity: VisualDensity.compact,
-                              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                            ),
-                            onPressed: () {},
-                            icon: const SvgIcon(SvgIcons.edit),
-                          ),
-                          IconButton(
-                            style: IconButton.styleFrom(
-                              foregroundColor: colorScheme.error,
-                              visualDensity: VisualDensity.compact,
-                              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                            ),
-                            onPressed: () {},
-                            icon: const SvgIcon(SvgIcons.delete),
                           ),
                         ],
-                      ),
-                    ),
-                  ],
-                );
-              }),
-              loading: loading,
+                      );
+                    }),
+                    loading: loading,
+                  ),
+                ],
+              ),
             ),
-          ],
+          ),
         ),
-      ),
+      ],
     );
   }
 }

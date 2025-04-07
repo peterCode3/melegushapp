@@ -35,6 +35,20 @@ class _GroupInfoView extends StatelessWidget {
       appBar: AppToolbar(
         title: const Text('Group Info'),
         actions: [
+          BlocSelector<GroupDetailCubit, GroupDetailState, GroupData?>(
+            selector: (state) => state.data,
+            builder: (context, groupData) {
+              return Visibility(
+                visible: groupData != null,
+                child: IconButton(
+                  onPressed: () {
+                    context.push('/user/group/edit/${groupData!.id}', extra: {'group': groupData});
+                  },
+                  icon: const SvgIcon(SvgIcons.edit),
+                ),
+              );
+            },
+          ),
           IconButton(
             onPressed: () {
               final groupId = context.read<GroupDetailCubit>().id;

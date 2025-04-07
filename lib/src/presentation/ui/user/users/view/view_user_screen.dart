@@ -36,12 +36,19 @@ class _UserInfoView extends StatelessWidget {
       appBar: AppToolbar(
         title: const Text('User Info'),
         actions: [
-          IconButton(
-            onPressed: () {
-              final userId = context.read<UserDetailCubit>().id;
-              context.push('/user/user/edit/$userId');
+          BlocSelector<UserDetailCubit, UserDetailState, UserData?>(
+            selector: (state) => state.data,
+            builder: (context, userData) {
+              return Visibility(
+                visible: userData != null,
+                child: IconButton(
+                  onPressed: () {
+                    context.push('/user/user/edit/${userData!.id}', extra: {'user': userData});
+                  },
+                  icon: const SvgIcon(SvgIcons.edit),
+                ),
+              );
             },
-            icon: const SvgIcon(SvgIcons.edit),
           ),
         ],
       ),
