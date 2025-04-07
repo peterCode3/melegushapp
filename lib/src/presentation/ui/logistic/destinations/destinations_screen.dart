@@ -83,12 +83,7 @@ class _LogisticDestinationContentViewState extends State<_LogisticDestinationCon
           contentPadding: const EdgeInsets.symmetric(horizontal: Spacing.medium),
           titleTextStyle: textTheme.titleLarge,
           title: Text(localizations.destinationsScreenTitle),
-          trailing: ElevatedButton.icon(
-            style: ElevatedButtonSecondaryStyle(context, visualDensity: VisualDensity.comfortable, expanded: false),
-            onPressed: () => context.push('/logistic/destination/create'),
-            icon: const SvgIcon(SvgIcons.add),
-            label: const Text('Add'),
-          ),
+          trailing: AddButton(onPressed: () => context.push('/logistic/destination/create')),
         ),
         Expanded(
           child: SingleChildScrollView(

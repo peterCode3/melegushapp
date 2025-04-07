@@ -64,12 +64,7 @@ class _UserGroupsContentViewState extends State<_UserGroupsContentView> {
           contentPadding: const EdgeInsets.symmetric(horizontal: Spacing.medium),
           titleTextStyle: textTheme.titleLarge,
           title: const Text('Groups'),
-          trailing: ElevatedButton.icon(
-            style: ElevatedButtonSecondaryStyle(context, visualDensity: VisualDensity.comfortable, expanded: false),
-            onPressed: () => context.push('/user/group/create'),
-            icon: const SvgIcon(SvgIcons.add),
-            label: const Text('New Group'),
-          ),
+          trailing: AddButton(onPressed: () => context.push('/user/group/create'), label: 'New Group'),
         ),
         Expanded(
           child: SingleChildScrollView(

@@ -84,12 +84,7 @@ class _LogisticPhotoCategoriesContentViewState extends State<_LogisticPhotoCateg
           contentPadding: const EdgeInsets.symmetric(horizontal: Spacing.medium),
           titleTextStyle: textTheme.titleLarge,
           title: Text(localizations.photoCategoriesScreenTitle),
-          trailing: ElevatedButton.icon(
-            style: ElevatedButtonSecondaryStyle(context, visualDensity: VisualDensity.comfortable, expanded: false),
-            onPressed: () => context.push('/logistic/vehicle-photo-category/create'),
-            icon: const SvgIcon(SvgIcons.add),
-            label: const Text('Add'),
-          ),
+          trailing: AddButton(onPressed: () => context.push('/logistic/vehicle-photo-category/create')),
         ),
         Expanded(
           child: SingleChildScrollView(

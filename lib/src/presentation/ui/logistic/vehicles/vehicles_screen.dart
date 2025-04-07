@@ -82,12 +82,7 @@ class _LogisticVehiclesContentViewState extends State<_LogisticVehiclesContentVi
           contentPadding: const EdgeInsets.symmetric(horizontal: Spacing.medium),
           titleTextStyle: textTheme.titleLarge,
           title: Text(localizations.vehiclesScreenTitle),
-          trailing: ElevatedButton.icon(
-            style: ElevatedButtonSecondaryStyle(context, visualDensity: VisualDensity.comfortable, expanded: false),
-            onPressed: () => context.push('/logistic/vehicle/create'),
-            icon: const SvgIcon(SvgIcons.add),
-            label: const Text('Add'),
-          ),
+          trailing: AddButton(onPressed: () => context.push('/logistic/vehicle/create')),
         ),
         Expanded(
           child: SingleChildScrollView(

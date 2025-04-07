@@ -1,6 +1,7 @@
 import 'package:adaptive_layout/adaptive_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:melegush/src/presentation/resources/assets.dart';
+import 'package:melegush/src/presentation/resources/resources.dart';
 import 'package:melegush/src/utils/utils.dart';
 import 'package:ui_components/ui_components.dart';
 
@@ -59,6 +60,32 @@ class FilterIconButton extends StatelessWidget {
         backgroundColor: context.theme.colorScheme.onPrimaryContainer,
         child: const SvgIcon(SvgIcons.filter),
       ),
+    );
+  }
+}
+
+class AddButton extends StatelessWidget {
+  const AddButton({super.key, required this.onPressed, this.label});
+
+  final VoidCallback onPressed;
+  final String? label;
+
+  @override
+  Widget build(BuildContext context) {
+    final ThemeData(:colorScheme, :textTheme) = context.theme;
+
+    return FilledButton.icon(
+      style: FilledButton.styleFrom(
+        backgroundColor: colorScheme.secondary,
+        foregroundColor: colorScheme.onSecondary,
+        iconColor: colorScheme.onSecondary,
+        minimumSize: const Size(84, 40),
+        shape: const StadiumBorder(),
+        padding: const EdgeInsets.symmetric(horizontal: Spacing.medium, vertical: Spacing.small),
+      ),
+      onPressed: onPressed,
+      icon: const SvgIcon(SvgIcons.add),
+      label: Text(label ?? 'Add'),
     );
   }
 }

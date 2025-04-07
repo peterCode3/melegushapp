@@ -102,12 +102,7 @@ class _UsersContentViewState extends State<_UsersContentView> {
           contentPadding: const EdgeInsets.symmetric(horizontal: Spacing.medium),
           titleTextStyle: textTheme.titleLarge,
           title: const Text('Users'),
-          trailing: ElevatedButton.icon(
-            style: ElevatedButtonSecondaryStyle(context, visualDensity: VisualDensity.comfortable, expanded: false),
-            onPressed: () => context.push('/user/user/create'),
-            icon: const SvgIcon(SvgIcons.add),
-            label: const Text('New User'),
-          ),
+          trailing: AddButton(onPressed: () => context.push('/user/user/create'), label: 'New User'),
         ),
         Expanded(
           child: SingleChildScrollView(

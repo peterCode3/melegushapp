@@ -84,12 +84,7 @@ class _LogisticCustomerInvoiceContentViewState extends State<_LogisticCustomerIn
           contentPadding: const EdgeInsets.symmetric(horizontal: Spacing.medium),
           titleTextStyle: textTheme.titleLarge,
           title: Text(localizations.customerInvoicesScreenTitle),
-          trailing: ElevatedButton.icon(
-            style: ElevatedButtonSecondaryStyle(context, visualDensity: VisualDensity.comfortable, expanded: false),
-            onPressed: () => context.push('/logistic/pricing/create'),
-            icon: const SvgIcon(SvgIcons.add),
-            label: const Text('Add'),
-          ),
+          trailing: AddButton(onPressed: () => context.push('/logistic/pricing/create')),
         ),
         Expanded(
           child: SingleChildScrollView(
