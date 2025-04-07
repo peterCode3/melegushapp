@@ -3,12 +3,14 @@ import 'package:intl/intl.dart';
 import 'package:json_annotation/json_annotation.dart';
 import 'package:melegush/src/utils/utils.dart';
 
-const dateField = JsonKey(fromJson: parseUtcDateTime, toJson: toUtcDateTimeString);
-const dateFieldNullable = JsonKey(fromJson: parseUtcDateTimeNullable, toJson: toUtcDateTimeStringNullable);
+const dateTimeField = JsonKey(fromJson: parseUtcDateTime, toJson: toUtcDateTimeString);
+const dateTimeFieldNullable = JsonKey(fromJson: parseUtcDateTimeNullable, toJson: toUtcDateTimeStringNullable);
+const dateField = JsonKey(fromJson: parseDate, toJson: toDateString);
 const createdAtField = JsonKey(name: 'createdAt', fromJson: parseUtcDateTime, toJson: toUtcDateTimeString);
 const updatedAtField = JsonKey(name: 'updatedAt', fromJson: parseUtcDateTime, toJson: toUtcDateTimeString);
 
 final _utcDateTimeFormat = DateFormat('yyyy-MM-dd HH:mm:ss');
+final _dateFormat = DateFormat('yyyy-MM-dd');
 
 double parseDouble(String value) {
   return value.toDouble();
@@ -20,6 +22,14 @@ DateTime parseUtcDateTime(String value) {
 
 String toUtcDateTimeString(DateTime value) {
   return _utcDateTimeFormat.format(value);
+}
+
+DateTime parseDate(String value) {
+  return _dateFormat.parseUtc(value);
+}
+
+String toDateString(DateTime value) {
+  return _dateFormat.format(value);
 }
 
 DateTime? parseUtcDateTimeNullable(String? value) {

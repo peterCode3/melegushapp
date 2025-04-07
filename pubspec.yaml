@@ -59,6 +59,7 @@ dependencies:
   device_info_plus: ^11.3.3
   url_launcher: ^6.3.1
   image_picker: ^1.1.2
+  file_picker: ^10.0.0
 
   carousel_slider_plus: ^7.1.0
   shimmer: ^3.0.0
@@ -77,6 +78,7 @@ dependency_overrides:
     git:
       url: "https://github.com/ScerIO/packages.flutter.git"
       path: "packages/pdfx"
+      ref: "a1e4ff9adf7e43444f3cf1b8b1f8af2213fd2a60"
 
 dev_dependencies:
   flutter_lints: ^5.0.0

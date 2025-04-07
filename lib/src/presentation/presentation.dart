@@ -9,6 +9,8 @@ export 'ui/dashboard/dashboard_screen.dart';
 export 'ui/finance/customer_invoice/customer_invoice_screen.dart';
 export 'ui/finance/my_invoice/my_invoice_screen.dart';
 export 'ui/logistic/customer_invoice/customer_invoice_screen.dart';
+export 'ui/logistic/customer_invoice/customer_invoice_shell_builder.dart';
+export 'ui/logistic/customer_invoice/manage/manage_customer_invoice_screen.dart';
 export 'ui/logistic/delivery_statuses/delivery_statuses_screen.dart';
 export 'ui/logistic/destinations/destinations_screen.dart';
 export 'ui/logistic/invoices/invoices_screen.dart';

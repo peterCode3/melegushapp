@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/data.dart';
+import 'package:melegush/src/data/model/logistic/customer_invoice_model.dart';
 import 'package:melegush/src/data/model/logistic/delivery_status_model.dart';
 import 'package:melegush/src/data/model/logistic/destination_model.dart';
 import 'package:melegush/src/data/model/logistic/my_task_model.dart';
@@ -194,10 +195,36 @@ class AppRoutes {
                   return ViewMyTaskScreen(id: id, myTaskData: myTaskData);
                 },
               ),
-              GoRoute(
-                path: 'logistic/pricing',
-                builder: (context, state) {
-                  return const LogisticCustomerInvoiceScreen();
+              ShellRoute(
+                routes: [
+                  GoRoute(
+                    path: 'logistic/pricing',
+                    builder: (context, state) {
+                      return const LogisticCustomerInvoiceScreen();
+                    },
+                    routes: [
+                      GoRoute(
+                        path: 'create',
+                        builder: (context, state) {
+                          return const ManageLogisticCustomerInvoiceScreen();
+                        },
+                      ),
+                      GoRoute(
+                        path: 'edit/:id',
+                        builder: (context, state) {
+                          final id = state.pathParameters['id'].toInt();
+                          LogisticCustomerInvoiceData? invoiceData;
+                          if (state.extra case {'invoice': LogisticCustomerInvoiceData data}) {
+                            invoiceData = data;
+                          }
+                          return ManageLogisticCustomerInvoiceScreen(id: id, invoiceData: invoiceData);
+                        },
+                      ),
+                    ],
+                  ),
+                ],
+                builder: (context, state, child) {
+                  return LogisticCustomerInvoiceShellBuilder(child: child);
                 },
               ),
 

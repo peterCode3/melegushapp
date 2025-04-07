@@ -19,21 +19,6 @@ class LogisticCustomerInvoiceScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) {
-        return LogisticCustomerInvoiceBloc(logisticRepository: RepositoryProvider.of(context))
-          ..add(const LogisticCustomerInvoiceFetch());
-      },
-      child: const _LogisticCustomerInvoiceView(),
-    );
-  }
-}
-
-class _LogisticCustomerInvoiceView extends StatelessWidget {
-  const _LogisticCustomerInvoiceView();
-
-  @override
-  Widget build(BuildContext context) {
     final hasMetadata = context.select<LogisticCustomerInvoiceBloc, bool>((bloc) => bloc.state.metadata.totalPages > 0);
 
     return Scaffold(
@@ -138,7 +123,12 @@ class _LogisticCustomerInvoiceContentViewState extends State<_LogisticCustomerIn
                                     visualDensity: VisualDensity.compact,
                                     tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                                   ),
-                                  onPressed: () {},
+                                  onPressed: () {
+                                    context.push(
+                                      '/logistic/pricing/edit/${data[index].id}',
+                                      extra: {'invoice': data[index]},
+                                    );
+                                  },
                                   icon: const SvgIcon(SvgIcons.edit),
                                 ),
                                 IconButton(

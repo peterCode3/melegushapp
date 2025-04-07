@@ -7,47 +7,62 @@ part 'customer_invoice_model.g.dart';
 
 @JsonSerializable()
 class LogisticCustomerInvoiceList extends Equatable {
-  const LogisticCustomerInvoiceList({required this.page, required this.results});
-
-  final PageMetadata? page;
-  final List<LogisticCustomerInvoiceData>? results;
+  const LogisticCustomerInvoiceList({required this.page, this.results = const []});
 
   factory LogisticCustomerInvoiceList.fromJson(Map<String, dynamic> json) =>
       _$LogisticCustomerInvoiceListFromJson(json);
 
-  Map<String, dynamic> toJson() => _$LogisticCustomerInvoiceListToJson(this);
+  final PageMetadata page;
+  final List<LogisticCustomerInvoiceData> results;
 
   @override
   List<Object?> get props => [page, results];
+
+  Map<String, dynamic> toJson() => _$LogisticCustomerInvoiceListToJson(this);
 }
 
 @JsonSerializable()
 final class LogisticCustomerInvoiceData extends BaseEntity {
   const LogisticCustomerInvoiceData({required super.id, required this.type, required this.date, required this.file});
 
-  final Type? type;
-  final DateTime? date;
-  final FileAttachment? file;
-
   factory LogisticCustomerInvoiceData.fromJson(Map<String, dynamic> json) =>
       _$LogisticCustomerInvoiceDataFromJson(json);
 
-  Map<String, dynamic> toJson() => _$LogisticCustomerInvoiceDataToJson(this);
+  final CustomerInvoiceType type;
+  @dateField
+  final DateTime date;
+  final FileAttachment file;
 
   @override
   List<Object?> get props => [id, type, date, file];
+
+  Map<String, dynamic> toJson() => _$LogisticCustomerInvoiceDataToJson(this);
 }
 
 @JsonSerializable()
-final class Type extends BaseEntity {
-  const Type({required super.id, required this.name});
+final class CustomerInvoiceType extends BaseEntity {
+  const CustomerInvoiceType({required super.id, required this.name});
+
+  factory CustomerInvoiceType.fromJson(Map<String, dynamic> json) => _$CustomerInvoiceTypeFromJson(json);
 
   final String name;
 
-  factory Type.fromJson(Map<String, dynamic> json) => _$TypeFromJson(json);
-
-  Map<String, dynamic> toJson() => _$TypeToJson(this);
-
   @override
   List<Object?> get props => [id, name];
+
+  Map<String, dynamic> toJson() => _$CustomerInvoiceTypeToJson(this);
+}
+
+@JsonSerializable()
+class LogisticCustomerInvoiceFormData extends Equatable {
+  const LogisticCustomerInvoiceFormData({this.type = const []});
+
+  factory LogisticCustomerInvoiceFormData.fromJson(Map<String, dynamic> json) => _$LogisticCustomerInvoiceFormDataFromJson(json);
+
+  final List<CustomerInvoiceType> type;
+
+  @override
+  List<Object?> get props => [type];
+
+  Map<String, dynamic> toJson() => _$LogisticCustomerInvoiceFormDataToJson(this);
 }

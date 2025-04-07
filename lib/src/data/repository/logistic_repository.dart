@@ -1,3 +1,4 @@
+import 'package:cross_file/cross_file.dart';
 import 'package:melegush/src/core/core.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/data/model/logistic/customer_invoice_model.dart';
@@ -7,6 +8,7 @@ import 'package:melegush/src/data/model/logistic/invoice_model.dart';
 import 'package:melegush/src/data/model/logistic/my_task_model.dart';
 import 'package:melegush/src/data/model/logistic/photo_category_model.dart';
 import 'package:melegush/src/data/model/logistic/vehicle_task_model.dart';
+import 'package:melegush/src/utils/utils.dart';
 
 import '../services/network/request/logistic.dart';
 
@@ -15,11 +17,7 @@ final class LogisticRepository extends BaseRepository {
 
   final ApiService _apiService;
 
-  Future<LogisticVehicleList> getVehicles({
-    int page = 1,
-    int pageSize = 10,
-    String? searchQuery,
-  }) async {
+  Future<LogisticVehicleList> getVehicles({int page = 1, int pageSize = 10, String? searchQuery}) async {
     final responseData = await _apiService.getLogisticVehicles(
       LogisticVehicleListRequest(
         page: page,
@@ -35,11 +33,10 @@ final class LogisticRepository extends BaseRepository {
     return responseData;
   }
 
-  Future<LogisticDestinationList> getDestinations({ int page = 1,
-    int pageSize = 10,
-    String? searchQuery,}) async {
+  Future<LogisticDestinationList> getDestinations({int page = 1, int pageSize = 10, String? searchQuery}) async {
     final responseData = await _apiService.getLogisticDestination(
-      LogisticVehicleListRequest(page: page,
+      LogisticVehicleListRequest(
+        page: page,
         pageSize: pageSize,
         search: searchQuery?.isEmpty ?? true ? null : searchQuery,
       ),
@@ -52,11 +49,10 @@ final class LogisticRepository extends BaseRepository {
     return responseData;
   }
 
-  Future<LogisticDeliveryStatusList> getDeliveryStatuses({ int page = 1,
-    int pageSize = 10,
-    String? searchQuery,}) async {
+  Future<LogisticDeliveryStatusList> getDeliveryStatuses({int page = 1, int pageSize = 10, String? searchQuery}) async {
     final responseData = await _apiService.getLogisticDeliveryStatues(
-      LogisticVehicleListRequest(page: page,
+      LogisticVehicleListRequest(
+        page: page,
         pageSize: pageSize,
         search: searchQuery?.isEmpty ?? true ? null : searchQuery,
       ),
@@ -69,9 +65,7 @@ final class LogisticRepository extends BaseRepository {
     return responseData;
   }
 
-  Future<LogisticPhotoCategoryList> getPhotoCategories({ int page = 1,
-    int pageSize = 10,
-    String? searchQuery,}) async {
+  Future<LogisticPhotoCategoryList> getPhotoCategories({int page = 1, int pageSize = 10, String? searchQuery}) async {
     final responseData = await _apiService.getLogisticPhotoCategories(
       LogisticVehicleListRequest(
         page: page,
@@ -87,11 +81,10 @@ final class LogisticRepository extends BaseRepository {
     return responseData;
   }
 
-  Future<LogisticInvoiceList> getInvoices({ int page = 1,
-    int pageSize = 10,
-    String? searchQuery,}) async {
+  Future<LogisticInvoiceList> getInvoices({int page = 1, int pageSize = 10, String? searchQuery}) async {
     final responseData = await _apiService.getLogisticInvoices(
-      LogisticVehicleListRequest(page: page,
+      LogisticVehicleListRequest(
+        page: page,
         pageSize: pageSize,
         search: searchQuery?.isEmpty ?? true ? null : searchQuery,
       ),
@@ -104,10 +97,7 @@ final class LogisticRepository extends BaseRepository {
     return responseData;
   }
 
-  Future<LogisticVehicleTaskList> getVehicleTasks({
-    int page = 1,
-    int pageSize = 10,
-    String? searchQuery,}) async {
+  Future<LogisticVehicleTaskList> getVehicleTasks({int page = 1, int pageSize = 10, String? searchQuery}) async {
     final responseData = await _apiService.getLogisticTasks(
       LogisticVehicleListRequest(
         page: page,
@@ -123,15 +113,14 @@ final class LogisticRepository extends BaseRepository {
     return responseData;
   }
 
-  Future<LogisticMyVehicleTaskList> getMyVehicleTasks({ int page = 1,
-    int pageSize = 10,
-    String? searchQuery,}) async {
+  Future<LogisticMyVehicleTaskList> getMyVehicleTasks({int page = 1, int pageSize = 10, String? searchQuery}) async {
     final responseData = await _apiService.getLogisticMyVehicleTasks(
       LogisticVehicleListRequest(
         page: page,
         pageSize: pageSize,
         search: searchQuery?.isEmpty ?? true ? null : searchQuery,
-      ),);
+      ),
+    );
     return responseData;
   }
 
@@ -140,11 +129,10 @@ final class LogisticRepository extends BaseRepository {
     return responseData;
   }
 
-  Future<LogisticCustomerInvoiceList> getCustomerInvoice({ int page = 1,
-    int pageSize = 10,
-    String? searchQuery,}) async {
+  Future<LogisticCustomerInvoiceList> getCustomerInvoice({int page = 1, int pageSize = 10, String? searchQuery}) async {
     final responseData = await _apiService.getLogisticCustomerInvoice(
-      LogisticVehicleListRequest(page: page,
+      LogisticVehicleListRequest(
+        page: page,
         pageSize: pageSize,
         search: searchQuery?.isEmpty ?? true ? null : searchQuery,
       ),
@@ -157,4 +145,34 @@ final class LogisticRepository extends BaseRepository {
     return responseData;
   }
 
+  Future<LogisticCustomerInvoiceFormData> getCustomerInvoiceFormData(int? invoiceId) {
+    final responseData = _apiService.getLogisticCustomerInvoiceFormData(invoiceId);
+    return responseData;
+  }
+
+  Future<LogisticCustomerInvoiceData> createUpdateCustomerInvoice({
+    int? id,
+    required int type,
+    required DateTime date,
+    required int? fileId,
+    required XFile? file,
+  }) async {
+    if (file != null) {
+      final attachment = await _apiService.uploadFile('pricing', file);
+      fileId = attachment.id;
+    }
+    final request = CreateUpdateLogisticCustomerInvoiceRequest(
+      id: id,
+      type: type,
+      date: date.toLocalString(AppConstants.serverDateFormat),
+      file: fileId!,
+    );
+    LogisticCustomerInvoiceData responseData;
+    if (id == null) {
+      responseData = await _apiService.createLogisticCustomerInvoice(request);
+    } else {
+      responseData = await _apiService.updateLogisticCustomerInvoice(id, request);
+    }
+    return responseData;
+  }
 }

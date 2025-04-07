@@ -5,8 +5,14 @@ part 'logistic.g.dart';
 
 @JsonSerializable()
 final class LogisticVehicleListRequest extends Equatable {
-  const LogisticVehicleListRequest(
-      {required this.page, required this.pageSize, this.search, this.type, this.status, this.groups});
+  const LogisticVehicleListRequest({
+    required this.page,
+    required this.pageSize,
+    this.search,
+    this.type,
+    this.status,
+    this.groups,
+  });
 
   factory LogisticVehicleListRequest.fromJson(Map<String, dynamic> json) => _$LogisticVehicleListRequestFromJson(json);
 
@@ -21,4 +27,27 @@ final class LogisticVehicleListRequest extends Equatable {
   List<Object?> get props => [page, pageSize, search, status, groups, type];
 
   Map<String, dynamic> toJson() => _$LogisticVehicleListRequestToJson(this);
+}
+
+@JsonSerializable()
+final class CreateUpdateLogisticCustomerInvoiceRequest extends Equatable {
+  const CreateUpdateLogisticCustomerInvoiceRequest({
+    this.id,
+    required this.type,
+    required this.file,
+    required this.date,
+  });
+
+  factory CreateUpdateLogisticCustomerInvoiceRequest.fromJson(Map<String, dynamic> json) =>
+      _$CreateUpdateLogisticCustomerInvoiceRequestFromJson(json);
+
+  final int? id;
+  final int type;
+  final int file;
+  final String date;
+
+  @override
+  List<Object?> get props => [id, type, file, date];
+
+  Map<String, dynamic> toJson() => _$CreateUpdateLogisticCustomerInvoiceRequestToJson(this);
 }

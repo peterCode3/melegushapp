@@ -99,7 +99,7 @@ final class LogisticVehicleStatus extends BaseEntity {
   final int? shipment;
   final int? vehicle;
   final StatusData? status;
-  @dateFieldNullable
+  @dateTimeFieldNullable
   final DateTime? datetime;
 
   factory LogisticVehicleStatus.fromJson(Map<String, dynamic> json) => _$LogisticVehicleStatusFromJson(json);

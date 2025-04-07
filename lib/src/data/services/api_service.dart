@@ -236,6 +236,37 @@ class ApiService {
     );
   }
 
+  Future<LogisticCustomerInvoiceFormData> getLogisticCustomerInvoiceFormData(int? id) async {
+    final response = await _dioClient.get<dynamic>(
+      id == null ? '/v1/logistic/pricing/form-data/' : '/v1/logistic/pricing/$id/form-data/',
+    );
+    return _parseResponseData(
+      response,
+      (responseData) => LogisticCustomerInvoiceFormData.fromJson(responseData as Map<String, dynamic>),
+    );
+  }
+
+  Future<LogisticCustomerInvoiceData> createLogisticCustomerInvoice(
+    CreateUpdateLogisticCustomerInvoiceRequest request,
+  ) async {
+    final response = await _dioClient.post<dynamic>('/v1/logistic/pricing/', data: request.toJson());
+    return _parseResponseData(
+      response,
+      (responseData) => LogisticCustomerInvoiceData.fromJson(responseData as Map<String, dynamic>),
+    );
+  }
+
+  Future<LogisticCustomerInvoiceData> updateLogisticCustomerInvoice(
+    int id,
+    CreateUpdateLogisticCustomerInvoiceRequest request,
+  ) async {
+    final response = await _dioClient.put<dynamic>('/v1/logistic/pricing/$id/', data: request.toJson());
+    return _parseResponseData(
+      response,
+      (responseData) => LogisticCustomerInvoiceData.fromJson(responseData as Map<String, dynamic>),
+    );
+  }
+
   //endregion ---------------------------------------- Logistic ----------------------------------------
 
   //region ---------------------------------------- Users ----------------------------------------
