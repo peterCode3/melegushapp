@@ -8,6 +8,7 @@ import 'package:melegush/src/data/model/logistic/destination_model.dart';
 import 'package:melegush/src/data/model/logistic/my_task_model.dart';
 import 'package:melegush/src/data/model/logistic/photo_category_model.dart';
 import 'package:melegush/src/data/model/logistic/vehicle_task_model.dart';
+import 'package:melegush/src/data/model/shipment/shipment_company_model.dart';
 import 'package:melegush/src/data/model/shipment/shipment_model.dart';
 import 'package:melegush/src/data/model/shipment/shipment_type_model.dart';
 import 'package:melegush/src/presentation/presentation.dart';
@@ -17,6 +18,7 @@ import 'package:melegush/src/presentation/ui/logistic/my_tasks/view/view_my_task
 import 'package:melegush/src/presentation/ui/logistic/photo_categories/view/view_photo_category_screen.dart';
 import 'package:melegush/src/presentation/ui/logistic/tasks/view/view_task_screen.dart';
 import 'package:melegush/src/presentation/ui/logistic/vehicles/view/view_vehicle_screen.dart';
+import 'package:melegush/src/presentation/ui/shipment/shipment_companies/view/view_shipment_company_screen.dart';
 import 'package:melegush/src/presentation/ui/shipment/shipments/view/view_shipment_screen.dart';
 import 'package:melegush/src/utils/utils.dart';
 
@@ -244,7 +246,18 @@ class AppRoutes {
               GoRoute(
                 path: 'shipment/shipment-company',
                 builder: (context, state) {
-                  return const ShipmentCompaniesScreen();
+                  return const ShipmentCompanyScreen();
+                },
+              ),
+              GoRoute(
+                path: 'shipment/shipment-company/view/:id',
+                builder: (context, state) {
+                  final id = state.pathParameters['id'].toInt();
+                  ShipmentCompanyData? shipmentCompanyData;
+                  if (state.extra case {'shipmentCompanyData': ShipmentCompanyData data}) {
+                    shipmentCompanyData = data;
+                  }
+                  return ViewShipmentCompanyScreen(id: id, shipmentCompanyData: shipmentCompanyData);
                 },
               ),
               GoRoute(
