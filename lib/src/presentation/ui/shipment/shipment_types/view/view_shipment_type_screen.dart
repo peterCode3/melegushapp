@@ -3,12 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/presentation/components/components.dart';
-import 'package:melegush/src/presentation/components/svg_icon.dart';
 import 'package:melegush/src/presentation/resources/resources.dart';
-import 'package:melegush/src/utils/utils.dart';
+import 'package:ui_components/ui_components.dart';
 
-import '../../../../../data/model/shipment/shipment_type_model.dart';
 import 'logic/shipment_type_detail_cubit.dart';
 
 class ViewShipmentTypeScreen extends StatelessWidget {
@@ -60,7 +59,6 @@ class _ShipmentTypeInfoContentView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final languageCode = context.locale.languageCode;
     final shipmentTypeData = context.select<ShipmentTypeDetailCubit, ShipmentTypeData?>((cubit) => cubit.state.data);
     if (shipmentTypeData == null) {
       final loading = context.select<ShipmentTypeDetailCubit, bool>((cubit) => cubit.state.loading);
@@ -73,7 +71,7 @@ class _ShipmentTypeInfoContentView extends StatelessWidget {
         child: InfoTable(
           children: [
             InfoTableRow(label: const Text('Id'), child: Text(shipmentTypeData.id.toString())),
-            InfoTableRow(label: const Text('Name'), child: Text(shipmentTypeData.name?.defaultValue ?? '')),
+            InfoTableRow(label: const Text('Name'), child: Text(shipmentTypeData.name.defaultValue)),
             InfoTableRow(
               label: const Text('Icon'),
               child: Builder(

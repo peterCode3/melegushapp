@@ -4,7 +4,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/data.dart';
-import 'package:melegush/src/data/model/shipment/shipment_type_model.dart';
 import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/presentation.dart';
@@ -118,7 +117,7 @@ class _ShipmentTypeContentViewState extends State<_ShipmentTypeContentView> {
                       return PaginationDataRow(
                         children: [
                           PaginationDataCell(child: Text(data[index].id.toString(), style: textTheme.titleSmall)),
-                          PaginationDataCell(label: data[index].name?.defaultValue),
+                          PaginationDataCell(label: data[index].name.defaultValue),
                           PaginationDataCell(
                             child: Builder(
                               builder: (context) {

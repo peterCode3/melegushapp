@@ -7,10 +7,10 @@ part 'vehicle_task_model.g.dart';
 
 @JsonSerializable()
 class LogisticVehicleTaskList extends Equatable {
-  const LogisticVehicleTaskList({required this.page, required this.results});
+  const LogisticVehicleTaskList({required this.page, this.results = const []});
 
-  final PageMetadata? page;
-  final List<LogisticVehicleTaskData>? results;
+  final PageMetadata page;
+  final List<LogisticVehicleTaskData> results;
 
   factory LogisticVehicleTaskList.fromJson(Map<String, dynamic> json) => _$LogisticVehicleTaskListFromJson(json);
 
@@ -22,12 +22,7 @@ class LogisticVehicleTaskList extends Equatable {
 
 @JsonSerializable()
 final class LogisticVehicleTaskData extends BaseEntity {
-  const LogisticVehicleTaskData({
-    required super.id,
-    required this.taskType,
-    required this.vehicle,
-    required this.note,
-  });
+  const LogisticVehicleTaskData({required super.id, required this.taskType, required this.vehicle, required this.note});
 
   factory LogisticVehicleTaskData.fromJson(Map<String, dynamic> json) => _$LogisticVehicleTaskDataFromJson(json);
 

@@ -7,10 +7,10 @@ part 'photo_category_model.g.dart';
 
 @JsonSerializable()
 class LogisticPhotoCategoryList extends Equatable {
-  const LogisticPhotoCategoryList({required this.page, required this.results});
+  const LogisticPhotoCategoryList({required this.page, this.results = const []});
 
-  final PageMetadata? page;
-  final List<LogisticPhotoCategoryData>? results;
+  final PageMetadata page;
+  final List<LogisticPhotoCategoryData> results;
 
   factory LogisticPhotoCategoryList.fromJson(Map<String, dynamic> json) => _$LogisticPhotoCategoryListFromJson(json);
 

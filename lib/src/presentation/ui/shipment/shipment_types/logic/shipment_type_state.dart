@@ -1,7 +1,4 @@
-import 'package:equatable/equatable.dart';
 import 'package:melegush/src/data/data.dart';
-import 'package:melegush/src/data/model/shipment/shipment_model.dart';
-import 'package:melegush/src/data/model/shipment/shipment_type_model.dart';
 import 'package:melegush/src/presentation/logic/pagination.dart';
 
 final class ShipmentTypeState extends PaginationState<ShipmentTypeData> {
@@ -13,7 +10,6 @@ final class ShipmentTypeState extends PaginationState<ShipmentTypeData> {
     super.currentPage = 1,
     super.searchQuery = '',
   });
-
 
   @override
   List<Object?> get props => super.props..addAll([metadata, currentPage, searchQuery]);

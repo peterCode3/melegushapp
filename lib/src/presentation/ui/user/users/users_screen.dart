@@ -4,11 +4,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/presentation/components/components.dart';
-import 'package:melegush/src/presentation/components/svg_icon.dart';
 import 'package:melegush/src/presentation/presentation.dart';
 import 'package:melegush/src/presentation/resources/resources.dart';
 import 'package:melegush/src/presentation/ui/user/users/logic/users_state.dart';
 import 'package:melegush/src/utils/utils.dart';
+import 'package:ui_components/ui_components.dart';
 
 import 'logic/users_bloc.dart';
 import 'logic/users_event.dart';

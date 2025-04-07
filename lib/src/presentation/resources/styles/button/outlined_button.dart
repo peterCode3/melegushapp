@@ -6,7 +6,7 @@ class OutlinedButtonDefaultStyle extends ButtonStyle {
   final ColorScheme colorScheme;
 
   @override
-  WidgetStateProperty<OutlinedBorder?>? get shape => const WidgetStatePropertyAll(Shapes.medium);
+  WidgetStateProperty<OutlinedBorder?>? get shape => const WidgetStatePropertyAll(Shapes.small);
 
   @override
   WidgetStateProperty<Size?>? get minimumSize => const WidgetStatePropertyAll(LayoutConstants.minimumButtonSize);

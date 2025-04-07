@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/data.dart';
-import 'package:melegush/src/data/model/shipment/shipment_model.dart';
 import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/presentation.dart';
@@ -20,8 +19,7 @@ class ShipmentsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) {
-        return ShipmentsBloc(shipmentRepository: RepositoryProvider.of(context))
-          ..add(const ShipmentFetch());
+        return ShipmentsBloc(shipmentRepository: RepositoryProvider.of(context))..add(const ShipmentFetch());
       },
       child: const _ShipmentsView(),
     );
@@ -70,7 +68,8 @@ class _ShipmentsContentViewState extends State<_ShipmentsContentView> {
 
   @override
   Widget build(BuildContext context) {
-    final ThemeData(:colorScheme, :textTheme) = context.theme;
+    final ThemeData(:colorScheme, :textTheme, :extension) = context.theme;
+    final statusColor = extension<StatusColor>()!;
     final data = context.select<ShipmentsBloc, List<ShipmentData>>((bloc) => bloc.state.data);
     final loading = context.select<ShipmentsBloc, bool>((bloc) => bloc.state.loading);
     final localizations = context.localizations;
@@ -117,14 +116,20 @@ class _ShipmentsContentViewState extends State<_ShipmentsContentView> {
                       return PaginationDataRow(
                         children: [
                           PaginationDataCell(child: Text(data[index].id.toString(), style: textTheme.titleSmall)),
-                          PaginationDataCell(label: '${data[index].shipmentType?.name?.defaultValue}'),
-                          PaginationDataCell(label: data[index].company?.name ?? ''),
+                          PaginationDataCell(label: data[index].shipmentType.name.defaultValue),
+                          PaginationDataCell(label: data[index].company?.name),
                           PaginationDataCell(
-                              label: data[index].datetime?.toLocalString(AppConstants.localDateTimeFormat)
+                            label: data[index].datetime.toLocalString(AppConstants.localDateTimeFormat),
                           ),
                           PaginationDataCell(
-                            child: Icon((data[index].completed ? Icons.done : Icons.close),
-                                color: data[index].completed ? Colors.green : Colors.red),
+                            child: Center(
+                              child: CircleAvatar(
+                                radius: 12,
+                                backgroundColor: data[index].completed ? statusColor.success : statusColor.inProgress,
+                                foregroundColor: Colors.white,
+                                child: SvgIcon(data[index].completed ? SvgIcons.check : SvgIcons.close, size: 16),
+                              ),
+                            ),
                           ),
                           PaginationDataCell(
                             child: Row(

@@ -1,5 +1,4 @@
 import 'package:melegush/src/data/data.dart';
-import 'package:melegush/src/data/model/shipment/shipment_company_model.dart';
 import 'package:melegush/src/presentation/logic/pagination.dart';
 
 final class ShipmentCompanyState extends PaginationState<ShipmentCompanyData> {

@@ -4,9 +4,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/model/shipment/shipment_model.dart';
 import 'package:melegush/src/presentation/components/components.dart';
-import 'package:melegush/src/presentation/components/svg_icon.dart';
 import 'package:melegush/src/presentation/resources/resources.dart';
 import 'package:melegush/src/utils/utils.dart';
+import 'package:ui_components/ui_components.dart';
 
 import 'logic/shipment_detail_cubit.dart';
 
@@ -59,7 +59,8 @@ class _ShipmentInfoContentView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final languageCode = context.locale.languageCode;
+    final ThemeData(:colorScheme, :textTheme, :extension) = context.theme;
+    final statusColor = extension<StatusColor>()!;
     final shipmentData = context.select<ShipmentDetailCubit, ShipmentData?>((cubit) => cubit.state.data);
     if (shipmentData == null) {
       final loading = context.select<ShipmentDetailCubit, bool>((cubit) => cubit.state.loading);
@@ -72,20 +73,19 @@ class _ShipmentInfoContentView extends StatelessWidget {
         child: InfoTable(
           children: [
             InfoTableRow(label: const Text('Id'), child: Text(shipmentData.id.toString())),
-            InfoTableRow(
-              label: const Text('Shipment Type'),
-              child: Text(shipmentData.shipmentType?.name?.defaultValue ?? ''),
-            ),
-            InfoTableRow(label: const Text('Transport Company'), child: Text(shipmentData.company?.name ?? '')),
+            InfoTableRow(label: const Text('Shipment Type'), child: Text(shipmentData.shipmentType.name.defaultValue)),
+            InfoTableRow(label: const Text('Transport Company'), child: Text(shipmentData.company?.name ?? '-')),
             InfoTableRow(
               label: const Text('Date and Time'),
-              child: Text(shipmentData.datetime?.toLocalString(AppConstants.localDateTimeFormat) ?? ''),
+              child: Text(shipmentData.datetime.toLocalString(AppConstants.localDateTimeFormat)),
             ),
             InfoTableRow(
               label: const Text('Completed'),
-              child: Icon(
-                (shipmentData.completed ? Icons.done : Icons.close),
-                color: shipmentData.completed ? Colors.green : Colors.red,
+              child: CircleAvatar(
+                radius: 12,
+                backgroundColor: shipmentData.completed ? statusColor.success : statusColor.inProgress,
+                foregroundColor: Colors.white,
+                child: SvgIcon(shipmentData.completed ? SvgIcons.check : SvgIcons.close, size: 16),
               ),
             ),
           ],

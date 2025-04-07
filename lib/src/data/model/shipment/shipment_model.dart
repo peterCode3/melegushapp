@@ -6,10 +6,10 @@ part 'shipment_model.g.dart';
 
 @JsonSerializable()
 class ShipmentDataList extends Equatable {
-  const ShipmentDataList({required this.page, required this.results});
+  const ShipmentDataList({required this.page, this.results = const []});
 
   final PageMetadata page;
-  final List<ShipmentData>? results;
+  final List<ShipmentData> results;
 
   factory ShipmentDataList.fromJson(Map<String, dynamic> json) => _$ShipmentDataListFromJson(json);
 
@@ -27,25 +27,18 @@ class ShipmentData extends Equatable {
     required this.shipmentType,
     required this.datetime,
     required this.completeDatetime,
-    required this.completed,
-    required this.extraData,
+    this.completed = false,
     required this.note,
     required this.vehicles,
   });
 
   final int id;
-  final Company? company;
-
-  @JsonKey(name: 'shipment_type')
-  final ShipmentType? shipmentType;
-  final DateTime? datetime;
-
-  @JsonKey(name: 'complete_datetime')
+  final ShipmentCompanyData? company;
+  final ShipmentTypeData shipmentType;
+  final DateTime datetime;
   final DateTime? completeDatetime;
   final bool completed;
 
-  @JsonKey(name: 'extra_data')
-  final dynamic extraData;
   final String? note;
   final List<dynamic>? vehicles;
 
@@ -54,47 +47,5 @@ class ShipmentData extends Equatable {
   Map<String, dynamic> toJson() => _$ShipmentDataToJson(this);
 
   @override
-  List<Object?> get props => [
-    id,
-    company,
-    shipmentType,
-    datetime,
-    completeDatetime,
-    completed,
-    extraData,
-    note,
-    vehicles,
-  ];
-}
-
-@JsonSerializable()
-class Company extends Equatable {
-  const Company({required this.id, required this.name, required this.icon});
-
-  final int id;
-  final String name;
-  final dynamic icon;
-
-  factory Company.fromJson(Map<String, dynamic> json) => _$CompanyFromJson(json);
-
-  Map<String, dynamic> toJson() => _$CompanyToJson(this);
-
-  @override
-  List<Object?> get props => [id, name, icon];
-}
-
-@JsonSerializable()
-class ShipmentType extends Equatable {
-  const ShipmentType({required this.id, required this.name, required this.icon});
-
-  final int id;
-  final LocalizedValue? name;
-  final dynamic icon;
-
-  factory ShipmentType.fromJson(Map<String, dynamic> json) => _$ShipmentTypeFromJson(json);
-
-  Map<String, dynamic> toJson() => _$ShipmentTypeToJson(this);
-
-  @override
-  List<Object?> get props => [id, name, icon];
+  List<Object?> get props => [id, company, shipmentType, datetime, completeDatetime, completed, note, vehicles];
 }

@@ -1,9 +1,5 @@
 import 'package:melegush/src/core/core.dart';
 import 'package:melegush/src/data/data.dart';
-import 'package:melegush/src/data/model/shipment/shipment_company_model.dart';
-import 'package:melegush/src/data/model/shipment/shipment_model.dart';
-import 'package:melegush/src/data/model/shipment/shipment_type_model.dart';
-import 'package:melegush/src/data/model/shipment/vehicle_task_type_model.dart';
 
 import '../services/network/request/logistic.dart';
 

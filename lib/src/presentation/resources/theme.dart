@@ -184,7 +184,7 @@ class MelegushAppTheme {
   InputDecorationTheme _inputDecorationTheme(ColorScheme colorScheme) {
     final border = WidgetStateInputBorder.resolveWith((states) {
       final defaultBorder = OutlineInputBorder(
-        borderRadius: ShapeBorderRadius.medium,
+        borderRadius: ShapeBorderRadius.small,
         borderSide: BorderSide(color: colorScheme.outline),
       );
 

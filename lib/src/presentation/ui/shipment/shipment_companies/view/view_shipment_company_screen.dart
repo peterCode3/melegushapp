@@ -3,12 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/presentation/components/components.dart';
-import 'package:melegush/src/presentation/components/svg_icon.dart';
 import 'package:melegush/src/presentation/resources/resources.dart';
-import 'package:melegush/src/utils/utils.dart';
+import 'package:ui_components/ui_components.dart';
 
-import '../../../../../data/model/shipment/shipment_company_model.dart';
 import 'logic/shipment_company_detail_cubit.dart';
 
 class ViewShipmentCompanyScreen extends StatelessWidget {
@@ -60,8 +59,9 @@ class _ShipmentCompanyInfoContentView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final languageCode = context.locale.languageCode;
-    final shipmentCompanyData = context.select<ShipmentCompanyDetailCubit, ShipmentCompanyData?>((cubit) => cubit.state.data);
+    final shipmentCompanyData = context.select<ShipmentCompanyDetailCubit, ShipmentCompanyData?>(
+      (cubit) => cubit.state.data,
+    );
     if (shipmentCompanyData == null) {
       final loading = context.select<ShipmentCompanyDetailCubit, bool>((cubit) => cubit.state.loading);
       return Visibility(visible: loading, child: const LoadingIndicator());

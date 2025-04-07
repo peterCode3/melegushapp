@@ -7,10 +7,10 @@ part 'delivery_status_model.g.dart';
 
 @JsonSerializable()
 class LogisticDeliveryStatusList extends Equatable {
-  const LogisticDeliveryStatusList({required this.page, required this.results});
+  const LogisticDeliveryStatusList({required this.page, this.results = const []});
 
-  final PageMetadata? page;
-  final List<LogisticDeliveryStatusData>? results;
+  final PageMetadata page;
+  final List<LogisticDeliveryStatusData> results;
 
   factory LogisticDeliveryStatusList.fromJson(Map<String, dynamic> json) =>
       _$LogisticDeliveryStatusListFromJson(json);

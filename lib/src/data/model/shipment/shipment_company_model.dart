@@ -6,10 +6,10 @@ part 'shipment_company_model.g.dart';
 
 @JsonSerializable()
 class ShipmentCompanyDataList extends Equatable {
-  const ShipmentCompanyDataList({required this.page, required this.results});
+  const ShipmentCompanyDataList({required this.page, this.results = const []});
 
-  final PageMetadata? page;
-  final List<ShipmentCompanyData>? results;
+  final PageMetadata page;
+  final List<ShipmentCompanyData> results;
 
   factory ShipmentCompanyDataList.fromJson(Map<String, dynamic> json) => _$ShipmentCompanyDataListFromJson(json);
 
@@ -21,14 +21,12 @@ class ShipmentCompanyDataList extends Equatable {
 
 @JsonSerializable()
 class ShipmentCompanyData extends Equatable {
-  const ShipmentCompanyData({required this.id, required this.name, required this.shipmentType, required this.icon});
+  const ShipmentCompanyData({required this.id, required this.name, this.shipmentType = const [], required this.icon});
 
   final int id;
   final String name;
-
-  @JsonKey(name: 'shipment_type')
-  final List<int>? shipmentType;
-  final dynamic icon;
+  final List<int> shipmentType;
+  final FileAttachment? icon;
 
   factory ShipmentCompanyData.fromJson(Map<String, dynamic> json) => _$ShipmentCompanyDataFromJson(json);
 

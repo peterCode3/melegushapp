@@ -7,10 +7,10 @@ part 'my_task_model.g.dart';
 
 @JsonSerializable()
 class LogisticMyVehicleTaskList extends Equatable {
-  const LogisticMyVehicleTaskList({required this.page, required this.results});
+  const LogisticMyVehicleTaskList({required this.page, this.results = const []});
 
-  final PageMetadata? page;
-  final List<LogisticMyVehicleTaskData>? results;
+  final PageMetadata page;
+  final List<LogisticMyVehicleTaskData> results;
 
   factory LogisticMyVehicleTaskList.fromJson(Map<String, dynamic> json) => _$LogisticMyVehicleTaskListFromJson(json);
 

@@ -4,17 +4,15 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/data.dart';
-import 'package:melegush/src/data/model/shipment/shipment_company_model.dart';
 import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/presentation.dart';
 import 'package:melegush/src/presentation/resources/resources.dart';
-import 'package:melegush/src/presentation/ui/shipment/shipment_companies/logic/shipment_company_event.dart';
 import 'package:melegush/src/utils/utils.dart';
 import 'package:ui_components/ui_components.dart';
 
 import 'logic/shipment_company_bloc.dart';
-
+import 'logic/shipment_company_event.dart';
 
 class ShipmentCompanyScreen extends StatelessWidget {
   const ShipmentCompanyScreen({super.key});
@@ -23,7 +21,8 @@ class ShipmentCompanyScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) {
-        return ShipmentCompanyBloc(shipmentRepository: RepositoryProvider.of(context))..add(const ShipmentCompanyFetch());
+        return ShipmentCompanyBloc(shipmentRepository: RepositoryProvider.of(context))
+          ..add(const ShipmentCompanyFetch());
       },
       child: const _ShipmentCompanyView(),
     );
@@ -99,9 +98,11 @@ class _ShipmentCompanyContentViewState extends State<_ShipmentCompanyContentView
                     focusNode: _searchFocusNode,
                     hintText: 'Search',
                     onChanged:
-                        (value) => context.read<ShipmentCompanyBloc>().add(ShipmentCompanySearchQueryChanged(query: value)),
+                        (value) =>
+                            context.read<ShipmentCompanyBloc>().add(ShipmentCompanySearchQueryChanged(query: value)),
                     onSearch:
-                        (value) => context.read<ShipmentCompanyBloc>().add(ShipmentCompanySearchQueryChanged(query: value)),
+                        (value) =>
+                            context.read<ShipmentCompanyBloc>().add(ShipmentCompanySearchQueryChanged(query: value)),
                     onClear: () {
                       _searchController.clear();
                       _searchFocusNode.unfocus();

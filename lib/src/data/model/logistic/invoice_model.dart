@@ -7,10 +7,10 @@ part 'invoice_model.g.dart';
 
 @JsonSerializable()
 class LogisticInvoiceList extends Equatable {
-  const LogisticInvoiceList({required this.page, required this.results});
+  const LogisticInvoiceList({required this.page,  this.results = const []});
 
-  final PageMetadata? page;
-  final List<LogisticInvoiceData>? results;
+  final PageMetadata page;
+  final List<LogisticInvoiceData> results;
 
   factory LogisticInvoiceList.fromJson(Map<String, dynamic> json) => _$LogisticInvoiceListFromJson(json);
 
