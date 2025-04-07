@@ -1,8 +1,6 @@
-import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:melegush/src/core/core.dart';
 import 'package:melegush/src/data/data.dart';
-import 'package:melegush/src/data/model/logistic/customer_invoice_model.dart';
 
 import 'create_invoice_state.dart';
 
@@ -40,10 +38,8 @@ final class CreateLogisticInvoiceCubit extends BaseCubit<CreateLogisticInvoiceSt
     try {
       emit(state.copyWith(status: const ProgressStatus.processing()));
       final result = await processRequest(
-        () => logisticRepository.createInvoice(
-          name: state.nameInput.value.trim(),
-          template: state.templateInput.value!,
-        ),
+        () =>
+            logisticRepository.createInvoice(name: state.nameInput.value.trim(), template: state.templateInput.value!),
         loadingHandler: _loadingHandler.handleLoading,
         throwOnError: true,
       );

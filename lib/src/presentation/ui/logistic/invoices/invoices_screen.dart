@@ -110,7 +110,7 @@ class _LogisticInvoicesContentViewState extends State<_LogisticInvoicesContentVi
                           PaginationDataCell(label: data[index].name),
                           PaginationDataCell(label: '${data[index].count.toString()} pcs.'),
                           PaginationDataCell(
-                            label: data[index].datetime?.toLocalString(AppConstants.localDateTimeFormat),
+                            label: data[index].datetime.toLocalString(AppConstants.localDateTimeFormat),
                           ),
                           PaginationDataCell(
                             child: Row(
@@ -165,23 +165,6 @@ class _LogisticInvoicesContentViewState extends State<_LogisticInvoicesContentVi
         ),
       ],
     );
-  }
-}
-
-class _LogisticInvoicesEmptyView extends StatelessWidget {
-  const _LogisticInvoicesEmptyView();
-
-  @override
-  Widget build(BuildContext context) {
-    final bool loading = context.select<LogisticInvoicesBloc, bool>((bloc) => bloc.state.loading);
-    if (loading) {
-      return const Center(child: LoadingIndicator());
-    }
-
-    final error = context.select<LogisticInvoicesBloc, Object?>((bloc) => bloc.state.error);
-    if (error != null) {}
-
-    return const SizedBox.shrink();
   }
 }
 
