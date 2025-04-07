@@ -26,12 +26,12 @@ class LogisticInvoiceData extends Equatable {
     required this.name,
     required this.datetime,
     required this.template,
-    required this.count,
+    this.count = 0,
   });
 
   final int id;
   final String name;
-  final DateTime? datetime;
+  final DateTime datetime;
   final String template;
   final int count;
 

@@ -81,8 +81,8 @@ final class ManageLogisticDestinationCubit extends BaseCubit<ManageLogisticDesti
       final result = await processRequest(
         () => logisticRepository.createUpdateDestination(
           id: id,
-          country: LocalizedValue(en: state.englishCountryInput.value, ru: state.russianCountryInput.value),
-          city: LocalizedValue(en: state.englishCityInput.value, ru: state.russianCityInput.value),
+          country: LocalizedValue(en: state.englishCountryInput.value.trim(), ru: state.russianCountryInput.value.trim()),
+          city: LocalizedValue(en: state.englishCityInput.value.trim(), ru: state.russianCityInput.value.trim()),
           icon: state.attachmentFile.value,
           iconId: state.attachment.value?.id,
         ),

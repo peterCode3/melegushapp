@@ -6,13 +6,6 @@ import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:http_parser/http_parser.dart';
 import 'package:melegush/src/data/data.dart';
-import 'package:melegush/src/data/model/logistic/customer_invoice_model.dart';
-import 'package:melegush/src/data/model/logistic/delivery_status_model.dart';
-import 'package:melegush/src/data/model/logistic/destination_model.dart';
-import 'package:melegush/src/data/model/logistic/invoice_model.dart';
-import 'package:melegush/src/data/model/logistic/my_task_model.dart';
-import 'package:melegush/src/data/model/logistic/photo_category_model.dart';
-import 'package:melegush/src/data/model/logistic/vehicle_task_model.dart';
 import 'package:melegush/src/utils/log.dart';
 import 'package:mime/mime.dart' as mime;
 
@@ -246,6 +239,16 @@ class ApiService {
     );
   }
 
+  Future<LogisticInvoiceFormData> getLogisticInvoiceFormData(int? id) async {
+    final response = await _dioClient.get<dynamic>(
+      id == null ? '/v1/logistic/invoice/form-data/' : '/v1/logistic/invoice/$id/form-data/',
+    );
+    return _parseResponseData(
+      response,
+      (responseData) => LogisticInvoiceFormData.fromJson(responseData as Map<String, dynamic>),
+    );
+  }
+
   Future<LogisticCustomerInvoiceData> createLogisticCustomerInvoice(
     CreateUpdateLogisticCustomerInvoiceRequest request,
   ) async {
@@ -264,6 +267,14 @@ class ApiService {
     return _parseResponseData(
       response,
       (responseData) => LogisticCustomerInvoiceData.fromJson(responseData as Map<String, dynamic>),
+    );
+  }
+
+  Future<LogisticInvoiceData> createLogisticInvoice(CreateLogisticInvoiceRequest request) async {
+    final response = await _dioClient.post<dynamic>('/v1/logistic/invoice/', data: request.toJson());
+    return _parseResponseData(
+      response,
+      (responseData) => LogisticInvoiceData.fromJson(responseData as Map<String, dynamic>),
     );
   }
 
@@ -309,9 +320,7 @@ class ApiService {
     );
   }
 
-  Future<LogisticDestinationData> createLogisticDestination(
-    CreateUpdateLogisticDestinationRequest request,
-  ) async {
+  Future<LogisticDestinationData> createLogisticDestination(CreateUpdateLogisticDestinationRequest request) async {
     final response = await _dioClient.post<dynamic>('/v1/logistic/destination/', data: request.toJson());
     return _parseResponseData(
       response,

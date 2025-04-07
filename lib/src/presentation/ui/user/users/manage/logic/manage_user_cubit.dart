@@ -129,15 +129,15 @@ final class ManageUserCubit extends BaseCubit<ManageUserState> {
       final result = await processRequest(
         () => userRepository.createUpdateUser(
           id: userId,
-          firstName: state.firstNameInput.value,
-          lastName: state.lastNameInput.value,
-          username: state.usernameInput.value,
-          email: state.emailAddressInput.value,
-          phone: state.phoneNumberInput.value,
+          firstName: state.firstNameInput.value.trim(),
+          lastName: state.lastNameInput.value.trim(),
+          username: state.usernameInput.value.trim(),
+          email: state.emailAddressInput.value.trim(),
+          phone: state.phoneNumberInput.value.trim(),
           password:
               state.isEdit
-                  ? (state.passwordInput.isValid ? state.passwordInput.value : null)
-                  : state.passwordInput.value,
+                  ? (state.passwordInput.isValid ? state.passwordInput.value.trim() : null)
+                  : state.passwordInput.value.trim(),
           isActive: state.isActive,
           isSuperuser: state.isSuperuser,
           isStaff: state.isStaff,

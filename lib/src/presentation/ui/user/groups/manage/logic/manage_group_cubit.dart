@@ -35,7 +35,11 @@ final class ManageGroupCubit extends BaseCubit<ManageGroupState> {
     try {
       emit(state.copyWith(status: const ProgressStatus.processing()));
       final result = await processRequest(
-        () => userRepository.createUpdateGroup(id: groupId, title: state.titleInput.value, name: state.nameInput.value),
+        () => userRepository.createUpdateGroup(
+          id: groupId,
+          title: state.titleInput.value.trim(),
+          name: state.nameInput.value.trim(),
+        ),
         loadingHandler: _loadingHandler.handleLoading,
         throwOnError: true,
       );

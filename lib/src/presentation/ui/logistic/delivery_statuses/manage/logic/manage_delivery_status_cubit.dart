@@ -65,7 +65,7 @@ final class ManageLogisticDeliveryStatusCubit extends BaseCubit<ManageLogisticDe
       final result = await processRequest(
         () => logisticRepository.createUpdateDeliveryStatus(
           id: id,
-          name: LocalizedValue(en: state.englishNameInput.value, ru: state.russianNameInput.value),
+          name: LocalizedValue(en: state.englishNameInput.value.trim(), ru: state.russianNameInput.value.trim()),
           icon: state.attachmentFile.value,
           iconId: state.attachment.value?.id,
         ),

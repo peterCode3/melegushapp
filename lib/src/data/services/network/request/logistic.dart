@@ -54,6 +54,23 @@ final class CreateUpdateLogisticCustomerInvoiceRequest extends Equatable {
 }
 
 @JsonSerializable()
+final class CreateLogisticInvoiceRequest extends Equatable {
+  const CreateLogisticInvoiceRequest({required this.name, required this.template, required this.datetime});
+
+  factory CreateLogisticInvoiceRequest.fromJson(Map<String, dynamic> json) =>
+      _$CreateLogisticInvoiceRequestFromJson(json);
+
+  final String name;
+  final String template;
+  final String datetime;
+
+  @override
+  List<Object?> get props => [name, template, datetime];
+
+  Map<String, dynamic> toJson() => _$CreateLogisticInvoiceRequestToJson(this);
+}
+
+@JsonSerializable()
 final class CreateUpdateLogisticPhotoCategoryRequest extends Equatable {
   const CreateUpdateLogisticPhotoCategoryRequest({this.id, required this.name});
 

@@ -143,6 +143,11 @@ final class LogisticRepository extends BaseRepository {
     return responseData;
   }
 
+  Future<LogisticInvoiceFormData> getInvoiceFormData(int? invoiceId) {
+    final responseData = _apiService.getLogisticInvoiceFormData(invoiceId);
+    return responseData;
+  }
+
   Future<LogisticCustomerInvoiceData> createUpdateCustomerInvoice({
     int? id,
     required int type,
@@ -229,6 +234,13 @@ final class LogisticRepository extends BaseRepository {
     } else {
       responseData = await _apiService.updateLogisticDestination(id, request);
     }
+    return responseData;
+  }
+
+  Future<LogisticInvoiceData> createInvoice({required String name, required String template}) {
+    final responseData = _apiService.createLogisticInvoice(
+      CreateLogisticInvoiceRequest(name: name, template: template, datetime: DateTime.now().toUtc().toIso8601String()),
+    );
     return responseData;
   }
 }
