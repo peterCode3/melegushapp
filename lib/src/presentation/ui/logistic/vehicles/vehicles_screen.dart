@@ -18,21 +18,6 @@ class LogisticVehiclesScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) {
-        return LogisticVehiclesBloc(logisticRepository: RepositoryProvider.of(context))
-          ..add(const LogisticVehiclesFetch());
-      },
-      child: const _LogisticVehiclesView(),
-    );
-  }
-}
-
-class _LogisticVehiclesView extends StatelessWidget {
-  const _LogisticVehiclesView();
-
-  @override
-  Widget build(BuildContext context) {
     final hasMetadata = context.select<LogisticVehiclesBloc, bool>((bloc) => bloc.state.metadata.totalPages > 0);
 
     return Scaffold(

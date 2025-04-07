@@ -68,6 +68,12 @@ Future<void> bootstrap(AsyncAppBuilder builder) async {
               },
               dispose: (value) => value.dispose(),
             ),
+            RepositoryProvider(
+              create: (context) {
+                return FinanceRepository(apiService: dependencyHelper.get());
+              },
+              dispose: (value) => value.dispose(),
+            ),
           ],
           child: MultiBlocProvider(
             providers: [

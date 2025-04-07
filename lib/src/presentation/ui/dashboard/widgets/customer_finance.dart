@@ -8,7 +8,7 @@ class CustomerFinanceView extends StatelessWidget {
   const CustomerFinanceView({super.key, required this.data, required this.currency});
 
   final List<CustomerFinance> data;
-  final PrimaryCurrency currency;
+  final CurrencyData currency;
 
   @override
   Widget build(BuildContext context) {

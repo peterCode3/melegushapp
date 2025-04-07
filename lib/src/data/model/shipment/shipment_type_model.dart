@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:json_annotation/json_annotation.dart';
+import 'package:melegush/src/core/core.dart';
 import 'package:melegush/src/data/data.dart';
 
 part 'shipment_type_model.g.dart';
@@ -20,10 +21,9 @@ class ShipmentTypeDataList extends Equatable {
 }
 
 @JsonSerializable()
-class ShipmentTypeData extends Equatable {
-  const ShipmentTypeData({required this.id, required this.name, required this.icon});
+final class ShipmentTypeData extends BaseEntity {
+  const ShipmentTypeData({required super.id, required this.name, required this.icon});
 
-  final int id;
   final LocalizedValue name;
   final FileAttachment? icon;
 

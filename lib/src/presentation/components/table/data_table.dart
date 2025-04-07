@@ -146,7 +146,7 @@ class _PaginationDataTableState extends State<PaginationDataTable> {
             ],
           );
         } else {
-          effectiveChild = SelectableText(cell.label ?? '');
+          effectiveChild = SelectableText(cell.label ?? '-');
         }
 
         return DataCell(

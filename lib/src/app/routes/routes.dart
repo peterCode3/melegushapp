@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/presentation/presentation.dart';
-
 import 'package:melegush/src/utils/utils.dart';
 
 class AppRoutes {
@@ -76,23 +75,33 @@ class AppRoutes {
             },
             routes: [
               // logistic routes
-              GoRoute(
-                path: 'logistic/vehicle',
-                builder: (context, state) {
-                  return const LogisticVehiclesScreen();
+              ShellRoute(
+                routes: [
+                  GoRoute(
+                    path: 'logistic/vehicle',
+                    builder: (context, state) {
+                      return const LogisticVehiclesScreen();
+                    },
+                    routes: [
+                      GoRoute(
+                        path: 'view/:id',
+                        builder: (context, state) {
+                          final id = state.pathParameters['id'].toInt();
+                          LogisticVehicleData? vehicleData;
+                          if (state.extra case {'vehicle': LogisticVehicleData data}) {
+                            vehicleData = data;
+                          }
+                          return ViewVehicleScreen(id: id, vehicleData: vehicleData);
+                        },
+                      ),
+                    ],
+                  ),
+                ],
+                builder: (context, state, child) {
+                  return LogisticVehiclesShellBuilder(child: child);
                 },
               ),
-              GoRoute(
-                path: 'logistic/vehicle/view/:id',
-                builder: (context, state) {
-                  final id = state.pathParameters['id'].toInt();
-                  LogisticVehicleData? vehicleData;
-                  if (state.extra case {'vehicleData': LogisticVehicleData data}) {
-                    vehicleData = data;
-                  }
-                  return ViewVehicleScreen(id: id, vehicleData: vehicleData);
-                },
-              ),
+
               ShellRoute(
                 routes: [
                   GoRoute(
@@ -337,52 +346,61 @@ class AppRoutes {
                 builder: (context, state) {
                   return const ShipmentsScreen();
                 },
+                routes: [
+                  GoRoute(
+                    path: 'view/:id',
+                    builder: (context, state) {
+                      final id = state.pathParameters['id'].toInt();
+                      ShipmentData? shipmentData;
+                      if (state.extra case {'shipmentData': ShipmentData data}) {
+                        shipmentData = data;
+                      }
+                      return ViewShipmentScreen(id: id, shipmentData: shipmentData);
+                    },
+                  ),
+                ],
               ),
-              GoRoute(
-                path: 'shipment/shipment/view/:id',
-                builder: (context, state) {
-                  final id = state.pathParameters['id'].toInt();
-                  ShipmentData? shipmentData;
-                  if (state.extra case {'shipmentData': ShipmentData data}) {
-                    shipmentData = data;
-                  }
-                  return ViewShipmentScreen(id: id, shipmentData: shipmentData);
-                },
-              ),
+
               GoRoute(
                 path: 'shipment/shipment-type',
                 builder: (context, state) {
                   return const ShipmentTypesScreen();
                 },
+                routes: [
+                  GoRoute(
+                    path: 'view/:id',
+                    builder: (context, state) {
+                      final id = state.pathParameters['id'].toInt();
+                      ShipmentTypeData? shipmentTypeData;
+                      if (state.extra case {'shipmentTypeData': ShipmentTypeData data}) {
+                        shipmentTypeData = data;
+                      }
+                      return ViewShipmentTypeScreen(id: id, shipmentTypeData: shipmentTypeData);
+                    },
+                  ),
+                ],
               ),
-              GoRoute(
-                path: 'shipment/shipment-type/view/:id',
-                builder: (context, state) {
-                  final id = state.pathParameters['id'].toInt();
-                  ShipmentTypeData? shipmentTypeData;
-                  if (state.extra case {'shipmentTypeData': ShipmentTypeData data}) {
-                    shipmentTypeData = data;
-                  }
-                  return ViewShipmentTypeScreen(id: id, shipmentTypeData: shipmentTypeData);
-                },
-              ),
+
               GoRoute(
                 path: 'shipment/shipment-company',
                 builder: (context, state) {
                   return const ShipmentCompanyScreen();
                 },
+                routes: [
+                  GoRoute(
+                    path: 'view/:id',
+                    builder: (context, state) {
+                      final id = state.pathParameters['id'].toInt();
+                      ShipmentCompanyData? shipmentCompanyData;
+                      if (state.extra case {'shipmentCompanyData': ShipmentCompanyData data}) {
+                        shipmentCompanyData = data;
+                      }
+                      return ViewShipmentCompanyScreen(id: id, shipmentCompanyData: shipmentCompanyData);
+                    },
+                  ),
+                ],
               ),
-              GoRoute(
-                path: 'shipment/shipment-company/view/:id',
-                builder: (context, state) {
-                  final id = state.pathParameters['id'].toInt();
-                  ShipmentCompanyData? shipmentCompanyData;
-                  if (state.extra case {'shipmentCompanyData': ShipmentCompanyData data}) {
-                    shipmentCompanyData = data;
-                  }
-                  return ViewShipmentCompanyScreen(id: id, shipmentCompanyData: shipmentCompanyData);
-                },
-              ),
+
               GoRoute(
                 path: 'shipment/vehicle-task-type',
                 builder: (context, state) {

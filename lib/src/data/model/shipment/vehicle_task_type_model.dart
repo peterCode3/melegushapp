@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:json_annotation/json_annotation.dart';
+import 'package:melegush/src/core/core.dart';
 import 'package:melegush/src/data/data.dart';
 
 part 'vehicle_task_type_model.g.dart';
@@ -20,10 +21,9 @@ class VehicleTaskTypeDataList extends Equatable {
 }
 
 @JsonSerializable()
-class VehicleTaskTypeData extends Equatable {
-  const VehicleTaskTypeData({required this.id, required this.name, this.assignedTo = const [], required this.icon});
+final class VehicleTaskTypeData extends BaseEntity {
+  const VehicleTaskTypeData({required super.id, required this.name, this.assignedTo = const [], required this.icon});
 
-  final int id;
   final LocalizedValue name;
   final List<CustomerData> assignedTo;
   final FileAttachment? icon;

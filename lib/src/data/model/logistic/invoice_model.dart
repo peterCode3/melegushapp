@@ -7,7 +7,7 @@ part 'invoice_model.g.dart';
 
 @JsonSerializable()
 class LogisticInvoiceList extends Equatable {
-  const LogisticInvoiceList({required this.page,  this.results = const []});
+  const LogisticInvoiceList({required this.page, this.results = const []});
 
   final PageMetadata page;
   final List<LogisticInvoiceData> results;
@@ -21,9 +21,9 @@ class LogisticInvoiceList extends Equatable {
 }
 
 @JsonSerializable()
-class LogisticInvoiceData extends Equatable {
+final class LogisticInvoiceData extends BaseEntity {
   const LogisticInvoiceData({
-    required this.id,
+    required super.id,
     required this.name,
     required this.datetime,
     required this.template,
@@ -32,8 +32,8 @@ class LogisticInvoiceData extends Equatable {
     this.data,
   });
 
-  final int id;
   final String name;
+  @dateTimeField
   final DateTime datetime;
   final String template;
   final List<LogisticInvoiceVehicleData> vehicles;

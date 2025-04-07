@@ -57,13 +57,9 @@ final class AuthRepository extends BaseRepository {
   }
 
   Future<UserProfileData> getProfile() async {
-    try {
-      final responseData = await _apiService.getUserProfile();
-      _updateUserData(responseData);
-      return responseData;
-    } catch (error, stackTrace) {
-      throw transformError(error, stackTrace);
-    }
+    final responseData = await _apiService.getUserProfile();
+    _updateUserData(responseData);
+    return responseData;
   }
 
   Future<void> userUnauthorized() async {

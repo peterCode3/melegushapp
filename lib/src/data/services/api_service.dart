@@ -10,6 +10,7 @@ import 'package:melegush/src/utils/log.dart';
 import 'package:mime/mime.dart' as mime;
 
 import 'network/request/auth.dart';
+import 'network/request/finance.dart';
 import 'network/request/logistic.dart';
 import 'network/request/user.dart';
 import 'network/response/auth.dart';
@@ -417,6 +418,40 @@ class ApiService {
   }
 
   //endregion ---------------------------------------- Shipment ----------------------------------------
+
+  //region ---------------------------------------- Finance ----------------------------------------
+
+  Future<FinanceInvoiceList> getFinanceCustomerInvoiceList(FinanceCustomerInvoiceListRequest request) async {
+    final response = await _dioClient.get<dynamic>('/v1/finance/customer-invoice/', queryParameters: request.toJson());
+    return _parseResponseData(
+      response,
+      (responseData) => FinanceInvoiceList.fromJson(responseData as Map<String, dynamic>),
+    );
+  }
+
+  Future<FinanceInvoiceList> getFinanceMyInvoiceList(FinanceMyInvoiceListRequest request) async {
+    final response = await _dioClient.get<dynamic>(
+      '/v1/finance/customer-invoice/my/',
+      queryParameters: request.toJson(),
+    );
+    return _parseResponseData(
+      response,
+      (responseData) => FinanceInvoiceList.fromJson(responseData as Map<String, dynamic>),
+    );
+  }
+
+  Future<FinanceInvoiceTemplateList> getFinanceInvoiceTemplateList(FinanceTemplateListRequest request) async {
+    final response = await _dioClient.get<dynamic>(
+      '/v1/finance/customer-invoice-detail-template/',
+      queryParameters: request.toJson(),
+    );
+    return _parseResponseData(
+      response,
+      (responseData) => FinanceInvoiceTemplateList.fromJson(responseData as Map<String, dynamic>),
+    );
+  }
+
+  //endregion ---------------------------------------- Finance ----------------------------------------
 
   //region ---------------------------------------- Users ----------------------------------------
   Future<UserList> getUsersList(UserListRequest request) async {

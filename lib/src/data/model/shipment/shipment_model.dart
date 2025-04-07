@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:json_annotation/json_annotation.dart';
+import 'package:melegush/src/core/core.dart';
 import 'package:melegush/src/data/data.dart';
 
 part 'shipment_model.g.dart';
@@ -20,9 +21,9 @@ class ShipmentDataList extends Equatable {
 }
 
 @JsonSerializable()
-class ShipmentData extends Equatable {
+final class ShipmentData extends BaseEntity {
   const ShipmentData({
-    required this.id,
+    required super.id,
     required this.company,
     required this.shipmentType,
     required this.datetime,
@@ -32,7 +33,6 @@ class ShipmentData extends Equatable {
     required this.vehicles,
   });
 
-  final int id;
   final ShipmentCompanyData? company;
   final ShipmentTypeData shipmentType;
   final DateTime datetime;

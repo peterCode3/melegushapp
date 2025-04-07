@@ -4,6 +4,7 @@ import 'package:melegush/src/core/base/base_entity.dart';
 
 import 'common/file_attachment_model.dart';
 import 'common/localization_model.dart';
+import 'currency_model.dart';
 import 'customer_model.dart';
 
 part 'dashboard_model.g.dart';
@@ -21,7 +22,7 @@ class DashboardData extends Equatable {
     required this.vehiclesByDestination,
   });
 
-  final PrimaryCurrency primaryCurrency;
+  final CurrencyData primaryCurrency;
   final int totalVehicles;
   final int totalShipments;
   final int totalCustomers;
@@ -45,22 +46,6 @@ class DashboardData extends Equatable {
     userFinances,
     vehiclesByDestination,
   ];
-}
-
-@JsonSerializable()
-final class PrimaryCurrency extends BaseEntity {
-  const PrimaryCurrency({required super.id, required this.name, required this.code, required this.icon});
-
-  final String name;
-  final String code;
-  final FileAttachment? icon;
-
-  factory PrimaryCurrency.fromJson(Map<String, dynamic> json) => _$PrimaryCurrencyFromJson(json);
-
-  Map<String, dynamic> toJson() => _$PrimaryCurrencyToJson(this);
-
-  @override
-  List<Object?> get props => [id, name, code, icon];
 }
 
 @JsonSerializable()
