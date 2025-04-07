@@ -13,6 +13,10 @@ import 'package:melegush/src/data/model/logistic/invoice_model.dart';
 import 'package:melegush/src/data/model/logistic/my_task_model.dart';
 import 'package:melegush/src/data/model/logistic/photo_category_model.dart';
 import 'package:melegush/src/data/model/logistic/vehicle_task_model.dart';
+import 'package:melegush/src/data/model/shipment/shipment_company_model.dart';
+import 'package:melegush/src/data/model/shipment/shipment_model.dart';
+import 'package:melegush/src/data/model/shipment/shipment_type_model.dart';
+import 'package:melegush/src/data/model/shipment/vehicle_task_type_model.dart';
 import 'package:melegush/src/utils/log.dart';
 import 'package:mime/mime.dart' as mime;
 
@@ -237,6 +241,54 @@ class ApiService {
   }
 
   //endregion ---------------------------------------- Logistic ----------------------------------------
+
+  //region ---------------------------------------- Shipment ----------------------------------------
+
+  Future<ShipmentDataList> getShipmentList(LogisticVehicleListRequest request) async {
+    final response = await _dioClient.get<dynamic>('/v1/logistic/shipment/', queryParameters: request.toJson());
+    return _parseResponseData(
+        response, (responseData) => ShipmentDataList.fromJson(responseData as Map<String, dynamic>));
+  }
+
+  Future<ShipmentData> getShipmentData(int id) async {
+    final response = await _dioClient.get<dynamic>('/v1/logistic/shipment/$id');
+    return _parseResponseData(response, (responseData) => ShipmentData.fromJson(responseData as Map<String, dynamic>));
+  }
+
+  Future<ShipmentTypeDataList> getShipmentTypeList(LogisticVehicleListRequest request) async {
+    final response = await _dioClient.get<dynamic>('/v1/logistic/shipment-type', queryParameters: request.toJson());
+    return _parseResponseData(
+        response, (responseData) => ShipmentTypeDataList.fromJson(responseData as Map<String, dynamic>));
+  }
+
+  Future<ShipmentTypeData> getShipmentTypeData(int id) async {
+    final response = await _dioClient.get<dynamic>('/v1/logistic/shipment-type/$id');
+    return _parseResponseData(response, (responseData) => ShipmentTypeData.fromJson(responseData as Map<String, dynamic>));
+  }
+
+  Future<ShipmentCompanyDataList> getShipmentCompanyList(LogisticVehicleListRequest request) async {
+    final response = await _dioClient.get<dynamic>('/v1/logistic/shipment-company/', queryParameters: request.toJson());
+    return _parseResponseData(
+        response, (responseData) => ShipmentCompanyDataList.fromJson(responseData as Map<String, dynamic>));
+  }
+
+  Future<ShipmentCompanyData> getShipmentCompanyData(int id) async {
+    final response = await _dioClient.get<dynamic>('/v1/logistic/shipment-company/$id');
+    return _parseResponseData(response, (responseData) => ShipmentCompanyData.fromJson(responseData as Map<String, dynamic>));
+  }
+
+  Future<VehicleTaskTypeDataList> getVehicleTaskTypeList(LogisticVehicleListRequest request) async {
+    final response = await _dioClient.get<dynamic>('/v1/logistic/vehicle-task-type/', queryParameters: request.toJson());
+    return _parseResponseData(
+        response, (responseData) => VehicleTaskTypeDataList.fromJson(responseData as Map<String, dynamic>));
+  }
+
+  Future<VehicleTaskTypeData> getVehicleTaskTypeData(int id) async {
+    final response = await _dioClient.get<dynamic>('/v1/logistic/vehicle-task-type//$id');
+    return _parseResponseData(response, (responseData) => VehicleTaskTypeData.fromJson(responseData as Map<String, dynamic>));
+  }
+
+  //endregion ---------------------------------------- Shipment ----------------------------------------
 
   //region ---------------------------------------- Users ----------------------------------------
   Future<UserList> getUsersList(UserListRequest request) async {

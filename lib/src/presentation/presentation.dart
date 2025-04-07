@@ -20,7 +20,7 @@ export 'ui/main/main_route_shell.dart';
 export 'ui/profile/profile_screen.dart';
 export 'ui/settings/settings_screen.dart';
 export 'ui/shipment/shipment_companies/shipment_companies_screen.dart';
-export 'ui/shipment/shipment_types/shipment_types_screen.dart';
+export 'ui/shipment/shipment_types/shipment_type_screen.dart';
 export 'ui/shipment/shipments/shipments_screen.dart';
 export 'ui/shipment/vehicle_task_types/vehicle_task_types_screen.dart';
 export 'ui/user/groups/groups_screen.dart';

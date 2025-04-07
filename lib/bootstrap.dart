@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
 import 'package:melegush/src/data/data.dart';
+import 'package:melegush/src/data/repository/shipment_repository.dart';
 import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/presentation.dart';
 import 'package:melegush/src/presentation/resources/resources.dart';
@@ -61,6 +62,12 @@ Future<void> bootstrap(AsyncAppBuilder builder) async {
             RepositoryProvider(
               create: (context) {
                 return UserRepository(apiService: dependencyHelper.get());
+              },
+              dispose: (value) => value.dispose(),
+            ),
+            RepositoryProvider(
+              create: (context) {
+                return ShipmentRepository(apiService: dependencyHelper.get());
               },
               dispose: (value) => value.dispose(),
             ),

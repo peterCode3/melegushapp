@@ -1,0 +1,105 @@
+import 'package:adaptive_layout/adaptive_layout.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:go_router/go_router.dart';
+import 'package:melegush/src/presentation/components/components.dart';
+import 'package:melegush/src/presentation/components/svg_icon.dart';
+import 'package:melegush/src/presentation/resources/resources.dart';
+import 'package:melegush/src/utils/utils.dart';
+
+import '../../../../../data/model/shipment/shipment_type_model.dart';
+import 'logic/shipment_type_detail_cubit.dart';
+
+class ViewShipmentTypeScreen extends StatelessWidget {
+  const ViewShipmentTypeScreen({super.key, required this.id, this.shipmentTypeData});
+
+  final int id;
+  final ShipmentTypeData? shipmentTypeData;
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocProvider(
+      create: (context) {
+        return ShipmentTypeDetailCubit(
+          id: id,
+          shipmentTypeData: shipmentTypeData,
+          shipmentRepository: RepositoryProvider.of(context),
+        )..fetch();
+      },
+      child: const _ShipmentTypeInfoView(),
+    );
+  }
+}
+
+class _ShipmentTypeInfoView extends StatelessWidget {
+  const _ShipmentTypeInfoView();
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppToolbar(
+        title: const Text('Shipment Type Info'),
+        actions: [
+          IconButton(
+            onPressed: () {
+              final shipmentTypeId = context.read<ShipmentTypeDetailCubit>().id;
+              context.push('/ShipmentType/ShipmentType/edit/$shipmentTypeId');
+            },
+            icon: const SvgIcon(SvgIcons.edit),
+          ),
+        ],
+      ),
+      body: const _ShipmentTypeInfoContentView(),
+    );
+  }
+}
+
+class _ShipmentTypeInfoContentView extends StatelessWidget {
+  const _ShipmentTypeInfoContentView();
+
+  @override
+  Widget build(BuildContext context) {
+    final languageCode = context.locale.languageCode;
+    final shipmentTypeData = context.select<ShipmentTypeDetailCubit, ShipmentTypeData?>((cubit) => cubit.state.data);
+    if (shipmentTypeData == null) {
+      final loading = context.select<ShipmentTypeDetailCubit, bool>((cubit) => cubit.state.loading);
+      return Visibility(visible: loading, child: const LoadingIndicator());
+    }
+
+    return SingleChildScrollView(
+      child: SafeArea(
+        minimum: const EdgeInsets.all(Spacing.medium),
+        child: InfoTable(
+          children: [
+            InfoTableRow(label: const Text('Id'), child: Text(shipmentTypeData.id.toString())),
+            InfoTableRow(label: const Text('Name'), child: Text(shipmentTypeData.name?.defaultValue ?? '')),
+            InfoTableRow(
+              label: const Text('Icon'),
+              child: Builder(
+                builder: (context) {
+                  final fileUrl = shipmentTypeData.icon?.file;
+
+                  if (fileUrl == null) {
+                    return const Text('-');
+                  }
+
+                  if (fileUrl.toString().endsWith('svg')) {
+                    return SvgPicture.network(fileUrl.toString(), fit: BoxFit.cover, height: 32);
+                  }
+
+                  return NetworkImageBuilder(
+                    imageUrl: fileUrl.toString(),
+                    fit: BoxFit.cover,
+                    height: 32,
+                    placeholderBuilder: (context) => const CommonShimmer(child: Material()),
+                  );
+                },
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

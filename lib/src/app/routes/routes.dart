@@ -8,6 +8,8 @@ import 'package:melegush/src/data/model/logistic/destination_model.dart';
 import 'package:melegush/src/data/model/logistic/my_task_model.dart';
 import 'package:melegush/src/data/model/logistic/photo_category_model.dart';
 import 'package:melegush/src/data/model/logistic/vehicle_task_model.dart';
+import 'package:melegush/src/data/model/shipment/shipment_model.dart';
+import 'package:melegush/src/data/model/shipment/shipment_type_model.dart';
 import 'package:melegush/src/presentation/presentation.dart';
 import 'package:melegush/src/presentation/ui/logistic/delivery_statuses/view/view_delivery_status_screen.dart';
 import 'package:melegush/src/presentation/ui/logistic/destinations/view/view_destination_screen.dart';
@@ -15,7 +17,10 @@ import 'package:melegush/src/presentation/ui/logistic/my_tasks/view/view_my_task
 import 'package:melegush/src/presentation/ui/logistic/photo_categories/view/view_photo_category_screen.dart';
 import 'package:melegush/src/presentation/ui/logistic/tasks/view/view_task_screen.dart';
 import 'package:melegush/src/presentation/ui/logistic/vehicles/view/view_vehicle_screen.dart';
+import 'package:melegush/src/presentation/ui/shipment/shipments/view/view_shipment_screen.dart';
 import 'package:melegush/src/utils/utils.dart';
+
+import '../../presentation/ui/shipment/shipment_types/view/view_shipment_type_screen.dart';
 
 class AppRoutes {
   AppRoutes({required this.navigatorKey, bool userAuthorized = false})
@@ -209,9 +214,31 @@ class AppRoutes {
                 },
               ),
               GoRoute(
+                path: 'shipment/shipment/view/:id',
+                builder: (context, state) {
+                  final id = state.pathParameters['id'].toInt();
+                  ShipmentData? shipmentData;
+                  if (state.extra case {'shipmentData': ShipmentData data}) {
+                    shipmentData = data;
+                  }
+                  return ViewShipmentScreen(id: id, shipmentData: shipmentData);
+                },
+              ),
+              GoRoute(
                 path: 'shipment/shipment-type',
                 builder: (context, state) {
                   return const ShipmentTypesScreen();
+                },
+              ),
+              GoRoute(
+                path: 'shipment/shipment-type/view/:id',
+                builder: (context, state) {
+                  final id = state.pathParameters['id'].toInt();
+                  ShipmentTypeData? shipmentTypeData;
+                  if (state.extra case {'shipmentTypeData': ShipmentTypeData data}) {
+                    shipmentTypeData = data;
+                  }
+                  return ViewShipmentTypeScreen(id: id, shipmentTypeData: shipmentTypeData);
                 },
               ),
               GoRoute(
