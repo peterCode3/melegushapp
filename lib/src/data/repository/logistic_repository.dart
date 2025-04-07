@@ -1,13 +1,6 @@
 import 'package:cross_file/cross_file.dart';
 import 'package:melegush/src/core/core.dart';
 import 'package:melegush/src/data/data.dart';
-import 'package:melegush/src/data/model/logistic/customer_invoice_model.dart';
-import 'package:melegush/src/data/model/logistic/delivery_status_model.dart';
-import 'package:melegush/src/data/model/logistic/destination_model.dart';
-import 'package:melegush/src/data/model/logistic/invoice_model.dart';
-import 'package:melegush/src/data/model/logistic/my_task_model.dart';
-import 'package:melegush/src/data/model/logistic/photo_category_model.dart';
-import 'package:melegush/src/data/model/logistic/vehicle_task_model.dart';
 import 'package:melegush/src/utils/utils.dart';
 
 import '../services/network/request/logistic.dart';
@@ -180,9 +173,34 @@ final class LogisticRepository extends BaseRepository {
     final request = CreateUpdateLogisticPhotoCategoryRequest(id: id, name: name);
     LogisticPhotoCategoryData responseData;
     if (id == null) {
-      responseData = await  _apiService.createLogisticPhotoCategory(request);
-    }else {
-      responseData = await  _apiService.updateLogisticPhotoCategory(id, request);
+      responseData = await _apiService.createLogisticPhotoCategory(request);
+    } else {
+      responseData = await _apiService.updateLogisticPhotoCategory(id, request);
+    }
+    return responseData;
+  }
+
+  Future<LogisticDeliveryStatusData> createUpdateDeliveryStatus({
+    int? id,
+    required LocalizedValue name,
+    required int? iconId,
+    required XFile? icon,
+  }) async {
+    if (icon != null) {
+      final attachment = await _apiService.uploadFile('destination_icon', icon);
+      iconId = attachment.id;
+    }
+    final request = CreateUpdateLogisticDeliveryStatusRequest(
+      id: id,
+      name: name,
+      icon: iconId!,
+      datetime: DateTime.now().toUtc().toIso8601String(),
+    );
+    LogisticDeliveryStatusData responseData;
+    if (id == null) {
+      responseData = await _apiService.createLogisticDeliveryStatus(request);
+    } else {
+      responseData = await _apiService.updateLogisticDeliveryStatus(id, request);
     }
     return responseData;
   }

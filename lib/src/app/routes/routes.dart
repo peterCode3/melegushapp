@@ -112,25 +112,48 @@ class AppRoutes {
                 ],
               ),
 
-              GoRoute(
-                path: 'logistic/delivery-status',
-                builder: (context, state) {
-                  return const LogisticDeliveryStatusesScreen();
-                },
-                routes: [
-                  GoRoute(
-                    path: 'view/:id',
-                    builder: (context, state) {
-                      final id = state.pathParameters['id'].toInt();
-                      LogisticDeliveryStatusData? deliveryStatusData;
-                      if (state.extra case {'deliveryStatusData': LogisticDeliveryStatusData data}) {
-                        deliveryStatusData = data;
-                      }
-                      return ViewDeliveryStatusScreen(id: id, deliveryStatusData: deliveryStatusData);
-                    },
-                  ),
-                ],
-              ),
+              ShellRoute(routes: [
+                GoRoute(
+                  path: 'logistic/delivery-status',
+                  builder: (context, state) {
+                    return const LogisticDeliveryStatusesScreen();
+                  },
+                  routes: [
+                    GoRoute(
+                      path: 'view/:id',
+                      builder: (context, state) {
+                        final id = state.pathParameters['id'].toInt();
+                        LogisticDeliveryStatusData? deliveryStatusData;
+                        if (state.extra case {'deliveryStatus': LogisticDeliveryStatusData data}) {
+                          deliveryStatusData = data;
+                        }
+                        return ViewDeliveryStatusScreen(id: id, deliveryStatusData: deliveryStatusData);
+                      },
+                    ),
+                    GoRoute(
+                      path: 'create',
+                      builder: (context, state) {
+                        return const ManageLogisticDeliveryStatusScreen();
+                      },
+                    ),
+                    GoRoute(
+                      path: 'edit/:id',
+                      builder: (context, state) {
+                        final id = state.pathParameters['id'].toInt();
+                        LogisticDeliveryStatusData? deliveryStatusData;
+                        if (state.extra case {'deliveryStatus': LogisticDeliveryStatusData data}) {
+                          deliveryStatusData = data;
+                        }
+                        return ManageLogisticDeliveryStatusScreen(id: id, data: deliveryStatusData);
+                      },
+                    ),
+
+                  ],
+                ),
+              ], builder: (context, state, child) {
+                return LogisticDeliveryStatusShellBuilder(child: child);
+              },),
+
 
               ShellRoute(
                 routes: [

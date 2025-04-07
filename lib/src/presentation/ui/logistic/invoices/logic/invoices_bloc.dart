@@ -42,20 +42,20 @@ final class LogisticInvoicesBloc extends BaseBloc<LogisticInvoicesEvent, Logisti
   Future<void> _onNextPage(LogisticsInvoicesNextPage event, Emitter<LogisticInvoicesState> emit) async {
     if (state.currentPage < state.metadata.totalPages) {
       emit(state.copyWith(currentPage: state.currentPage + 1));
-      add(const LogisticInvoicesFetch());
+      add(const LogisticInvoicesRefresh());
     }
   }
 
   Future<void> _onPreviousPage(LogisticsInvoicesPreviousPage event, Emitter<LogisticInvoicesState> emit) async {
     if (state.currentPage > 1) {
       emit(state.copyWith(currentPage: state.currentPage - 1));
-      add(const LogisticInvoicesFetch());
+      add(const LogisticInvoicesRefresh());
     }
   }
 
   Future<void> _onPageChanged(LogisticsInvoicesPageChanged event, Emitter<LogisticInvoicesState> emit) async {
     emit(state.copyWith(currentPage: event.page));
-    add(const LogisticInvoicesFetch());
+    add(const LogisticInvoicesRefresh());
   }
 
   FutureOr<void> _onRefresh(LogisticInvoicesRefresh event, Emitter<LogisticInvoicesState> emit) {

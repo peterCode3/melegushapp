@@ -42,20 +42,20 @@ final class LogisticMyVehicleTasksBloc extends BaseBloc<LogisticMyVehicleTasksEv
   Future<void> _onNextPage(LogisticsMyVehicleTasksNextPage event, Emitter<LogisticMyVehicleTasksState> emit) async {
     if (state.currentPage < state.metadata.totalPages) {
       emit(state.copyWith(currentPage: state.currentPage + 1));
-      add(const LogisticMyVehicleTasksFetch());
+      add(const LogisticMyVehicleTasksRefresh());
     }
   }
 
   Future<void> _onPreviousPage(LogisticsMyVehicleTasksPreviousPage event, Emitter<LogisticMyVehicleTasksState> emit) async {
     if (state.currentPage > 1) {
       emit(state.copyWith(currentPage: state.currentPage - 1));
-      add(const LogisticMyVehicleTasksFetch());
+      add(const LogisticMyVehicleTasksRefresh());
     }
   }
 
   Future<void> _onPageChanged(LogisticsMyVehicleTasksPageChanged event, Emitter<LogisticMyVehicleTasksState> emit) async {
     emit(state.copyWith(currentPage: event.page));
-    add(const LogisticMyVehicleTasksFetch());
+    add(const LogisticMyVehicleTasksRefresh());
   }
 
   FutureOr<void> _onRefresh(LogisticMyVehicleTasksRefresh event, Emitter<LogisticMyVehicleTasksState> emit) {

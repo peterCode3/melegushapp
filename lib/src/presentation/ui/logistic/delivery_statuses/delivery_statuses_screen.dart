@@ -4,7 +4,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/data.dart';
-import 'package:melegush/src/data/model/logistic/delivery_status_model.dart';
 import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/presentation.dart';
@@ -16,21 +15,6 @@ import 'package:ui_components/ui_components.dart';
 
 class LogisticDeliveryStatusesScreen extends StatelessWidget {
   const LogisticDeliveryStatusesScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) {
-        return LogisticDeliveryStatusBloc(logisticRepository: RepositoryProvider.of(context))
-          ..add(const LogisticDeliveryStatusFetch());
-      },
-      child: const _LogisticDeliveryStatusView(),
-    );
-  }
-}
-
-class _LogisticDeliveryStatusView extends StatelessWidget {
-  const _LogisticDeliveryStatusView();
 
   @override
   Widget build(BuildContext context) {
@@ -163,7 +147,7 @@ class _LogisticDeliveryStatusContentViewState extends State<_LogisticDeliverySta
                                   onPressed: () {
                                     context.push(
                                       '/logistic/delivery-status/view/${data[index].id}',
-                                      extra: {'deliveryStatusData': data[index]},
+                                      extra: {'deliveryStatus': data[index]},
                                     );
                                   },
                                   icon: const SvgIcon(SvgIcons.eye),
@@ -174,7 +158,12 @@ class _LogisticDeliveryStatusContentViewState extends State<_LogisticDeliverySta
                                     visualDensity: VisualDensity.compact,
                                     tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                                   ),
-                                  onPressed: () {},
+                                  onPressed: () {
+                                    context.push(
+                                      '/logistic/delivery-status/edit/${data[index].id}',
+                                      extra: {'deliveryStatus': data[index]},
+                                    );
+                                  },
                                   icon: const SvgIcon(SvgIcons.edit),
                                 ),
                                 IconButton(

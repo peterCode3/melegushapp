@@ -42,20 +42,20 @@ final class LogisticPhotoCategoriesBloc extends BaseBloc<LogisticPhotoCategories
   Future<void> _onNextPage(LogisticsPhotoCategoriesNextPage event, Emitter<LogisticPhotoCategoriesState> emit) async {
     if (state.currentPage < state.metadata.totalPages) {
       emit(state.copyWith(currentPage: state.currentPage + 1));
-      add(const LogisticPhotoCategoriesFetch());
+      add(const LogisticPhotoCategoriesRefresh());
     }
   }
 
   Future<void> _onPreviousPage(LogisticsPhotoCategoriesPreviousPage event, Emitter<LogisticPhotoCategoriesState> emit) async {
     if (state.currentPage > 1) {
       emit(state.copyWith(currentPage: state.currentPage - 1));
-      add(const LogisticPhotoCategoriesFetch());
+      add(const LogisticPhotoCategoriesRefresh());
     }
   }
 
   Future<void> _onPageChanged(LogisticsPhotoCategoriesPageChanged event, Emitter<LogisticPhotoCategoriesState> emit) async {
     emit(state.copyWith(currentPage: event.page));
-    add(const LogisticPhotoCategoriesFetch());
+    add(const LogisticPhotoCategoriesRefresh());
   }
 
   FutureOr<void> _onRefresh(LogisticPhotoCategoriesRefresh event, Emitter<LogisticPhotoCategoriesState> emit) {

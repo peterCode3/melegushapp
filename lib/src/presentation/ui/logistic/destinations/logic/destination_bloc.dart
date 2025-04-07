@@ -42,20 +42,20 @@ final class LogisticsDestinationBloc extends BaseBloc<LogisticDestinationEvent, 
   Future<void> _onNextPage(LogisticsDestinationNextPage event, Emitter<LogisticDestinationState> emit) async {
     if (state.currentPage < state.metadata.totalPages) {
       emit(state.copyWith(currentPage: state.currentPage + 1));
-      add(const LogisticDestinationFetch());
+      add(const LogisticDestinationRefresh());
     }
   }
 
   Future<void> _onPreviousPage(LogisticsDestinationPreviousPage event, Emitter<LogisticDestinationState> emit) async {
     if (state.currentPage > 1) {
       emit(state.copyWith(currentPage: state.currentPage - 1));
-      add(const LogisticDestinationFetch());
+      add(const LogisticDestinationRefresh());
     }
   }
 
   Future<void> _onPageChanged(LogisticsDestinationPageChanged event, Emitter<LogisticDestinationState> emit) async {
     emit(state.copyWith(currentPage: event.page));
-    add(const LogisticDestinationFetch());
+    add(const LogisticDestinationRefresh());
   }
 
   FutureOr<void> _onRefresh(LogisticDestinationRefresh event, Emitter<LogisticDestinationState> emit) {

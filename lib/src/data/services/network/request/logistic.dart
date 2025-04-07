@@ -68,3 +68,27 @@ final class CreateUpdateLogisticPhotoCategoryRequest extends Equatable {
 
   Map<String, dynamic> toJson() => _$CreateUpdateLogisticPhotoCategoryRequestToJson(this);
 }
+
+@JsonSerializable()
+final class CreateUpdateLogisticDeliveryStatusRequest extends Equatable {
+  const CreateUpdateLogisticDeliveryStatusRequest({
+    this.id,
+    required this.name,
+    required this.icon,
+    required this.datetime,
+  });
+
+  factory CreateUpdateLogisticDeliveryStatusRequest.fromJson(Map<String, dynamic> json) =>
+      _$CreateUpdateLogisticDeliveryStatusRequestFromJson(json);
+
+  final int? id;
+  final LocalizedValue name;
+  final int icon;
+  final String datetime;
+
+  @override
+  List<Object?> get props => [id, name, icon, datetime];
+
+  Map<String, dynamic> toJson() => _$CreateUpdateLogisticDeliveryStatusRequestToJson(this);
+
+}

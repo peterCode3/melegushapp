@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:melegush/src/core/base/progress_status.dart';
 import 'package:melegush/src/data/data.dart';
-import 'package:melegush/src/data/model/logistic/customer_invoice_model.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/helpers/loading_dialog_handler.dart';
 import 'package:melegush/src/presentation/resources/resources.dart';
@@ -188,7 +187,7 @@ class _ManageLogisticCustomerInvoiceFormState extends State<_ManageLogisticCusto
             ),
             Builder(
               builder: (context) {
-                return _FileInputArea(
+                return FileInputField(
                   attachment: context.select<ManageLogisticCustomerInvoiceCubit, FileAttachment?>(
                     (cubit) => cubit.state.attachment.value,
                   ),
@@ -203,44 +202,6 @@ class _ManageLogisticCustomerInvoiceFormState extends State<_ManageLogisticCusto
           ],
         ),
       ),
-    );
-  }
-}
-
-class _FileInputArea extends StatelessWidget {
-  const _FileInputArea({this.attachment, this.file, required this.onSelectFile, required this.onRemoveFile});
-
-  final FileAttachment? attachment;
-  final XFile? file;
-  final VoidCallback onSelectFile;
-  final VoidCallback onRemoveFile;
-
-  @override
-  Widget build(BuildContext context) {
-    Widget? child;
-    if (file != null) {
-      child = Text(file!.name);
-    } else if (attachment != null) {
-      child = Text(attachment!.name);
-    }
-
-    return InputDecorator(
-      isEmpty: attachment == null && file == null,
-      decoration: InputDecoration(
-        hintText: 'Select File',
-        labelText: 'File',
-        suffixIcon: IconButton(
-          onPressed: () {
-            if (attachment != null || file != null) {
-              onRemoveFile();
-            } else {
-              onSelectFile();
-            }
-          },
-          icon: SvgIcon(attachment == null && file == null ? SvgIcons.upload : SvgIcons.close),
-        ),
-      ),
-      child: child,
     );
   }
 }

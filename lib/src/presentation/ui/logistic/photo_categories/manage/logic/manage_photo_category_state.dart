@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:formz/formz.dart';
 import 'package:melegush/src/core/core.dart';
-import 'package:melegush/src/data/model/logistic/photo_category_model.dart';
+import 'package:melegush/src/data/data.dart';
 
 class ManageLogisticPhotoCategoryState extends Equatable with FormzMixin {
   const ManageLogisticPhotoCategoryState({

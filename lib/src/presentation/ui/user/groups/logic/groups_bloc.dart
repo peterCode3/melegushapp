@@ -57,19 +57,19 @@ final class UserGroupsBloc extends BaseBloc<UserGroupsEvent, UserGroupsState> {
   Future<void> _onNextPage(UserGroupsNextPage event, Emitter<UserGroupsState> emit) async {
     if (state.currentPage < state.metadata.totalPages) {
       emit(state.copyWith(currentPage: state.currentPage + 1));
-      add(const UserGroupsFetch());
+      add(const UserGroupsRefresh());
     }
   }
 
   Future<void> _onPreviousPage(UserGroupsPreviousPage event, Emitter<UserGroupsState> emit) async {
     if (state.currentPage > 1) {
       emit(state.copyWith(currentPage: state.currentPage - 1));
-      add(const UserGroupsFetch());
+      add(const UserGroupsRefresh());
     }
   }
 
   Future<void> _onPageChanged(UserGroupsPageChanged event, Emitter<UserGroupsState> emit) async {
     emit(state.copyWith(currentPage: event.page));
-    add(const UserGroupsFetch());
+    add(const UserGroupsRefresh());
   }
 }

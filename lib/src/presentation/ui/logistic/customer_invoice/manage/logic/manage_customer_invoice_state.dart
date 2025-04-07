@@ -3,7 +3,6 @@ import 'package:equatable/equatable.dart';
 import 'package:formz/formz.dart';
 import 'package:melegush/src/core/core.dart';
 import 'package:melegush/src/data/data.dart';
-import 'package:melegush/src/data/model/logistic/customer_invoice_model.dart';
 
 class ManageLogisticCustomerInvoiceState extends Equatable with FormzMixin {
   const ManageLogisticCustomerInvoiceState({

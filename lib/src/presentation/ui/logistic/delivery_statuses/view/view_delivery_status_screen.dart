@@ -41,12 +41,16 @@ class _DeliveryStatusInfoView extends StatelessWidget {
       appBar: AppToolbar(
         title: const Text('Delivery Status Info'),
         actions: [
-          IconButton(
-            onPressed: () {
-              final taskID = context.read<DeliveryStatusDetailCubit>().id;
-              context.push('/logistic/Task/edit/$taskID');
+          BlocSelector<DeliveryStatusDetailCubit, DeliveryStatusDetailState, LogisticDeliveryStatusData?>(
+            selector: (state) => state.data,
+            builder: (context, data) {
+              return IconButton(
+                onPressed: () {
+                  context.push('/logistic/delivery-status/edit/${data!.id}', extra: {'deliveryStatus': data});
+                },
+                icon: const SvgIcon(SvgIcons.edit),
+              );
             },
-            icon: const SvgIcon(SvgIcons.edit),
           ),
         ],
       ),

@@ -1,5 +1,7 @@
+import 'package:cross_file/cross_file.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/presentation/resources/assets.dart';
 import 'package:ui_components/ui_components.dart';
 
@@ -75,7 +77,6 @@ class _PasswordTextFieldState extends State<PasswordTextField> {
   }
 }
 
-
 class SearchInputField extends StatelessWidget {
   const SearchInputField({
     super.key,
@@ -140,3 +141,49 @@ class SearchInputField extends StatelessWidget {
   }
 }
 
+class FileInputField extends StatelessWidget {
+  const FileInputField({
+    super.key,
+    this.attachment,
+    this.file,
+    required this.onSelectFile,
+    required this.onRemoveFile,
+    this.label,
+  });
+
+  final String? label;
+
+  final FileAttachment? attachment;
+  final XFile? file;
+  final VoidCallback onSelectFile;
+  final VoidCallback onRemoveFile;
+
+  @override
+  Widget build(BuildContext context) {
+    Widget? child;
+    if (file != null) {
+      child = Text(file!.name);
+    } else if (attachment != null) {
+      child = Text(attachment!.name);
+    }
+
+    return InputDecorator(
+      isEmpty: attachment == null && file == null,
+      decoration: InputDecoration(
+        hintText: 'Select File',
+        labelText: label ?? 'File',
+        suffixIcon: IconButton(
+          onPressed: () {
+            if (attachment != null || file != null) {
+              onRemoveFile();
+            } else {
+              onSelectFile();
+            }
+          },
+          icon: SvgIcon(attachment == null && file == null ? SvgIcons.upload : SvgIcons.close),
+        ),
+      ),
+      child: child,
+    );
+  }
+}
