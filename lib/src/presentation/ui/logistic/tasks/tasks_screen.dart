@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/data.dart';
-import 'package:melegush/src/data/model/logistic/vehicle_task_model.dart';
 import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/presentation.dart';
@@ -171,23 +170,6 @@ class _LogisticTasksContentViewState extends State<_LogisticTasksContentView> {
         ),
       ],
     );
-  }
-}
-
-class _LogisticTasksEmptyView extends StatelessWidget {
-  const _LogisticTasksEmptyView();
-
-  @override
-  Widget build(BuildContext context) {
-    final bool loading = context.select<LogisticTasksBloc, bool>((bloc) => bloc.state.loading);
-    if (loading) {
-      return const Center(child: LoadingIndicator());
-    }
-
-    final error = context.select<LogisticTasksBloc, Object?>((bloc) => bloc.state.error);
-    if (error != null) {}
-
-    return const SizedBox.shrink();
   }
 }
 

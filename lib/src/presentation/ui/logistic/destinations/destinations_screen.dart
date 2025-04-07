@@ -208,23 +208,6 @@ class _LogisticDestinationContentViewState extends State<_LogisticDestinationCon
   }
 }
 
-class _LogisticDestinationEmptyView extends StatelessWidget {
-  const _LogisticDestinationEmptyView();
-
-  @override
-  Widget build(BuildContext context) {
-    final bool loading = context.select<LogisticDestinationBloc, bool>((bloc) => bloc.state.loading);
-    if (loading) {
-      return const Center(child: LoadingIndicator());
-    }
-
-    final error = context.select<LogisticDestinationBloc, Object?>((bloc) => bloc.state.error);
-    if (error != null) {}
-
-    return const SizedBox.shrink();
-  }
-}
-
 class _BottomBar extends StatelessWidget {
   const _BottomBar();
 

@@ -1,7 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:melegush/src/core/core.dart';
 import 'package:melegush/src/data/data.dart';
-import 'package:melegush/src/data/model/logistic/photo_category_model.dart';
 
 import 'manage_photo_category_state.dart';
 

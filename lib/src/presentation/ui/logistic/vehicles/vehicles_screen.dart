@@ -134,7 +134,7 @@ class _LogisticVehiclesContentViewState extends State<_LogisticVehiclesContentVi
                               ],
                             ),
                           ),
-                          PaginationDataCell(child: Text(data[index].vin)),
+                          PaginationDataCell(label: data[index].vin),
                           if (data[index].destination != null)
                             PaginationDataCell(
                               label:

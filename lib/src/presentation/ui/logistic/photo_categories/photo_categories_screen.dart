@@ -169,22 +169,6 @@ class _LogisticPhotoCategoriesContentViewState extends State<_LogisticPhotoCateg
   }
 }
 
-class _LogisticPhotoCategoriesEmptyView extends StatelessWidget {
-  const _LogisticPhotoCategoriesEmptyView();
-
-  @override
-  Widget build(BuildContext context) {
-    final bool loading = context.select<LogisticPhotoCategoriesBloc, bool>((bloc) => bloc.state.loading);
-    if (loading) {
-      return const Center(child: LoadingIndicator());
-    }
-
-    final error = context.select<LogisticPhotoCategoriesBloc, Object?>((bloc) => bloc.state.error);
-    if (error != null) {}
-
-    return const SizedBox.shrink();
-  }
-}
 
 class _BottomBar extends StatelessWidget {
   const _BottomBar();

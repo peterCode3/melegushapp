@@ -1,13 +1,15 @@
 import 'package:flutter/foundation.dart';
 import 'package:melegush/src/core/core.dart';
 import 'package:melegush/src/data/data.dart';
-import 'package:melegush/src/data/model/logistic/delivery_status_model.dart';
 
 typedef DeliveryStatusDetailState = DataState<LogisticDeliveryStatusData>;
 
 final class DeliveryStatusDetailCubit extends BaseCubit<DeliveryStatusDetailState> {
-  DeliveryStatusDetailCubit({required this.id, required this.logisticRepository, LogisticDeliveryStatusData? deliveryStatusData})
-    : super(DeliveryStatusDetailState(data: deliveryStatusData));
+  DeliveryStatusDetailCubit({
+    required this.id,
+    required this.logisticRepository,
+    LogisticDeliveryStatusData? deliveryStatusData,
+  }) : super(DeliveryStatusDetailState(data: deliveryStatusData));
 
   final int id;
   @protected

@@ -1,6 +1,5 @@
 import 'package:equatable/equatable.dart';
 import 'package:melegush/src/data/data.dart';
-import 'package:melegush/src/data/model/logistic/my_task_model.dart';
 import 'package:melegush/src/presentation/logic/pagination.dart';
 
 final class LogisticMyVehicleTasksState extends PaginationState<LogisticMyVehicleTaskData> {

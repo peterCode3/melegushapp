@@ -1,7 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:melegush/src/core/core.dart';
 import 'package:melegush/src/data/data.dart';
-import 'package:melegush/src/data/model/logistic/destination_model.dart';
 
 typedef DestinationDetailState = DataState<LogisticDestinationData>;
 

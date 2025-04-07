@@ -1,6 +1,5 @@
 import 'package:equatable/equatable.dart';
 import 'package:melegush/src/data/data.dart';
-import 'package:melegush/src/data/model/logistic/photo_category_model.dart';
 import 'package:melegush/src/presentation/logic/pagination.dart';
 
 final class LogisticPhotoCategoriesState extends PaginationState<LogisticPhotoCategoryData> {

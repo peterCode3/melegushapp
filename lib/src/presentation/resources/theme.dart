@@ -221,6 +221,8 @@ class MelegushAppTheme {
       helperMaxLines: 3,
       suffixIconColor: iconColor,
       prefixIconColor: iconColor,
+      floatingLabelAlignment: FloatingLabelAlignment.start,
+      floatingLabelBehavior: FloatingLabelBehavior.always,
       filled: false,
     );
   }

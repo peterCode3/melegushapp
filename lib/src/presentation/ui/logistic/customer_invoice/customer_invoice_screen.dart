@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/data.dart';
-import 'package:melegush/src/data/model/logistic/customer_invoice_model.dart';
 import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/presentation.dart';
@@ -111,8 +110,8 @@ class _LogisticCustomerInvoiceContentViewState extends State<_LogisticCustomerIn
                       return PaginationDataRow(
                         children: [
                           PaginationDataCell(child: Text(data[index].id.toString())),
-                          PaginationDataCell(label: data[index].type?.name),
-                          PaginationDataCell(label: data[index].date?.toLocalString(AppConstants.localDateFormat)),
+                          PaginationDataCell(label: data[index].type.name),
+                          PaginationDataCell(label: data[index].date.toLocalString(AppConstants.localDateFormat)),
                           PaginationDataCell(
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
@@ -155,23 +154,6 @@ class _LogisticCustomerInvoiceContentViewState extends State<_LogisticCustomerIn
         ),
       ],
     );
-  }
-}
-
-class _LogisticCustomerInvoiceEmptyView extends StatelessWidget {
-  const _LogisticCustomerInvoiceEmptyView();
-
-  @override
-  Widget build(BuildContext context) {
-    final bool loading = context.select<LogisticCustomerInvoiceBloc, bool>((bloc) => bloc.state.loading);
-    if (loading) {
-      return const Center(child: LoadingIndicator());
-    }
-
-    final error = context.select<LogisticCustomerInvoiceBloc, Object?>((bloc) => bloc.state.error);
-    if (error != null) {}
-
-    return const SizedBox.shrink();
   }
 }
 
