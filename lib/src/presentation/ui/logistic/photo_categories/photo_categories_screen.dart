@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/data.dart';
-import 'package:melegush/src/data/model/logistic/photo_category_model.dart';
 import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/presentation.dart';
@@ -15,21 +14,6 @@ import 'package:ui_components/ui_components.dart';
 
 class LogisticPhotoCategoriesScreen extends StatelessWidget {
   const LogisticPhotoCategoriesScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) {
-        return LogisticPhotoCategoriesBloc(logisticRepository: RepositoryProvider.of(context))
-          ..add(const LogisticPhotoCategoriesFetch());
-      },
-      child: const _LogisticPhotoCategoriesView(),
-    );
-  }
-}
-
-class _LogisticPhotoCategoriesView extends StatelessWidget {
-  const _LogisticPhotoCategoriesView();
 
   @override
   Widget build(BuildContext context) {
@@ -125,8 +109,7 @@ class _LogisticPhotoCategoriesContentViewState extends State<_LogisticPhotoCateg
                       return PaginationDataRow(
                         children: [
                           PaginationDataCell(child: Text(data[index].id.toString())),
-                          if (data[index].name != null)
-                            PaginationDataCell(label: data[index].name!.byLocale(languageCode)),
+                          PaginationDataCell(label: data[index].name.byLocale(languageCode)),
                           PaginationDataCell(
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
@@ -140,7 +123,7 @@ class _LogisticPhotoCategoriesContentViewState extends State<_LogisticPhotoCateg
                                   onPressed: () {
                                     context.push(
                                       '/logistic/vehicle-photo-category/view/${data[index].id}',
-                                      extra: {'photoCategoryData': data[index]},
+                                      extra: {'photoCategory': data[index]},
                                     );
                                   },
                                   icon: const SvgIcon(SvgIcons.eye),
@@ -151,7 +134,12 @@ class _LogisticPhotoCategoriesContentViewState extends State<_LogisticPhotoCateg
                                     visualDensity: VisualDensity.compact,
                                     tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                                   ),
-                                  onPressed: () {},
+                                  onPressed: () {
+                                    context.push(
+                                      '/logistic/vehicle-photo-category/edit/${data[index].id}',
+                                      extra: {'photoCategory': data[index]},
+                                    );
+                                  },
                                   icon: const SvgIcon(SvgIcons.edit),
                                 ),
                                 IconButton(

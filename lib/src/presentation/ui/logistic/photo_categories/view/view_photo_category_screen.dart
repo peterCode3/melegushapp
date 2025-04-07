@@ -40,12 +40,16 @@ class _PhotoCategoryInfoView extends StatelessWidget {
       appBar: AppToolbar(
         title: const Text('Photo Category Info'),
         actions: [
-          IconButton(
-            onPressed: () {
-              final photoCategoryId = context.read<PhotoCategoryCubit>().id;
-              context.push('/PhotoCategory/PhotoCategory/edit/$photoCategoryId');
+          BlocSelector<PhotoCategoryCubit, PhotoCategoryState, LogisticPhotoCategoryData?>(
+            selector: (state) => state.data,
+            builder: (context, data) {
+              return IconButton(
+                onPressed: () {
+                  context.push('/logistic/vehicle-photo-category/edit/$data!.id', extra: {'photoCategory': data});
+                },
+                icon: const SvgIcon(SvgIcons.edit),
+              );
             },
-            icon: const SvgIcon(SvgIcons.edit),
           ),
         ],
       ),

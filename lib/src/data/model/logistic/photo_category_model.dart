@@ -24,7 +24,7 @@ class LogisticPhotoCategoryList extends Equatable {
 final class LogisticPhotoCategoryData extends BaseEntity {
   const LogisticPhotoCategoryData({required super.id, required this.name});
 
-  final LocalizedValue? name;
+  final LocalizedValue name;
 
   factory LogisticPhotoCategoryData.fromJson(Map<String, dynamic> json) => _$LogisticPhotoCategoryDataFromJson(json);
 

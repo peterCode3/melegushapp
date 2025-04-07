@@ -3,19 +3,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/data.dart';
-import 'package:melegush/src/data/model/logistic/customer_invoice_model.dart';
-import 'package:melegush/src/data/model/logistic/delivery_status_model.dart';
-import 'package:melegush/src/data/model/logistic/destination_model.dart';
-import 'package:melegush/src/data/model/logistic/my_task_model.dart';
-import 'package:melegush/src/data/model/logistic/photo_category_model.dart';
-import 'package:melegush/src/data/model/logistic/vehicle_task_model.dart';
 import 'package:melegush/src/presentation/presentation.dart';
-import 'package:melegush/src/presentation/ui/logistic/delivery_statuses/view/view_delivery_status_screen.dart';
-import 'package:melegush/src/presentation/ui/logistic/destinations/view/view_destination_screen.dart';
-import 'package:melegush/src/presentation/ui/logistic/my_tasks/view/view_my_task_screen.dart';
-import 'package:melegush/src/presentation/ui/logistic/photo_categories/view/view_photo_category_screen.dart';
-import 'package:melegush/src/presentation/ui/logistic/tasks/view/view_task_screen.dart';
-import 'package:melegush/src/presentation/ui/logistic/vehicles/view/view_vehicle_screen.dart';
+import 'package:melegush/src/presentation/ui/logistic/photo_categories/photo_categories_shell_builder.dart';
 import 'package:melegush/src/utils/utils.dart';
 
 class AppRoutes {
@@ -138,23 +127,51 @@ class AppRoutes {
                   return ViewDeliveryStatusScreen(id: id, deliveryStatusData: deliveryStatusData);
                 },
               ),
-              GoRoute(
-                path: 'logistic/vehicle-photo-category',
-                builder: (context, state) {
-                  return const LogisticPhotoCategoriesScreen();
+
+              ShellRoute(
+                routes: [
+                  GoRoute(
+                    path: 'logistic/vehicle-photo-category',
+                    builder: (context, state) {
+                      return const LogisticPhotoCategoriesScreen();
+                    },
+                    routes: [
+                      GoRoute(
+                        path: 'logistic/vehicle-photo-category/view/:id',
+                        builder: (context, state) {
+                          final id = state.pathParameters['id'].toInt();
+                          LogisticPhotoCategoryData? taskData;
+                          if (state.extra case {'photoCategory': LogisticPhotoCategoryData data}) {
+                            taskData = data;
+                          }
+                          return ViewPhotoCategoryScreen(id: id, photoCategoryData: taskData);
+                        },
+                      ),
+                      GoRoute(
+                        path: 'create',
+                        builder: (context, state) {
+                          return const ManageLogisticPhotoCategoryScreen();
+                        },
+                      ),
+                      GoRoute(
+                        path: 'edit/:id',
+                        builder: (context, state) {
+                          final id = state.pathParameters['id'].toInt();
+                          LogisticPhotoCategoryData? categoryData;
+                          if (state.extra case {'photoCategory': LogisticPhotoCategoryData data}) {
+                            categoryData = data;
+                          }
+                          return ManageLogisticPhotoCategoryScreen(id: id, data: categoryData);
+                        },
+                      ),
+                    ],
+                  ),
+                ],
+                builder: (context, state, child) {
+                  return LogisticPhotoCategoryShellBuilder(child: child);
                 },
               ),
-              GoRoute(
-                path: 'logistic/vehicle-photo-category/view/:id',
-                builder: (context, state) {
-                  final id = state.pathParameters['id'].toInt();
-                  LogisticPhotoCategoryData? taskData;
-                  if (state.extra case {'photoCategoryData': LogisticPhotoCategoryData data}) {
-                    taskData = data;
-                  }
-                  return ViewPhotoCategoryScreen(id: id, photoCategoryData: taskData);
-                },
-              ),
+
               GoRoute(
                 path: 'logistic/invoice',
                 builder: (context, state) {

@@ -267,6 +267,27 @@ class ApiService {
     );
   }
 
+  Future<LogisticPhotoCategoryData> createLogisticPhotoCategory(
+    CreateUpdateLogisticPhotoCategoryRequest request,
+  ) async {
+    final response = await _dioClient.post<dynamic>('/v1/logistic/vehicle-photo-category/', data: request.toJson());
+    return _parseResponseData(
+      response,
+      (responseData) => LogisticPhotoCategoryData.fromJson(responseData as Map<String, dynamic>),
+    );
+  }
+
+  Future<LogisticPhotoCategoryData> updateLogisticPhotoCategory(
+    int id,
+    CreateUpdateLogisticPhotoCategoryRequest request,
+  ) async {
+    final response = await _dioClient.put<dynamic>('/v1/logistic/vehicle-photo-category/$id/', data: request.toJson());
+    return _parseResponseData(
+      response,
+      (responseData) => LogisticPhotoCategoryData.fromJson(responseData as Map<String, dynamic>),
+    );
+  }
+
   //endregion ---------------------------------------- Logistic ----------------------------------------
 
   //region ---------------------------------------- Users ----------------------------------------

@@ -175,4 +175,15 @@ final class LogisticRepository extends BaseRepository {
     }
     return responseData;
   }
+
+  Future<LogisticPhotoCategoryData> createUpdatePhotoCategory({int? id, required LocalizedValue name}) async {
+    final request = CreateUpdateLogisticPhotoCategoryRequest(id: id, name: name);
+    LogisticPhotoCategoryData responseData;
+    if (id == null) {
+      responseData = await  _apiService.createLogisticPhotoCategory(request);
+    }else {
+      responseData = await  _apiService.updateLogisticPhotoCategory(id, request);
+    }
+    return responseData;
+  }
 }

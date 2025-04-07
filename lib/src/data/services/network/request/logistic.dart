@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:json_annotation/json_annotation.dart';
+import 'package:melegush/src/data/data.dart';
 
 part 'logistic.g.dart';
 
@@ -50,4 +51,20 @@ final class CreateUpdateLogisticCustomerInvoiceRequest extends Equatable {
   List<Object?> get props => [id, type, file, date];
 
   Map<String, dynamic> toJson() => _$CreateUpdateLogisticCustomerInvoiceRequestToJson(this);
+}
+
+@JsonSerializable()
+final class CreateUpdateLogisticPhotoCategoryRequest extends Equatable {
+  const CreateUpdateLogisticPhotoCategoryRequest({this.id, required this.name});
+
+  factory CreateUpdateLogisticPhotoCategoryRequest.fromJson(Map<String, dynamic> json) =>
+      _$CreateUpdateLogisticPhotoCategoryRequestFromJson(json);
+
+  final int? id;
+  final LocalizedValue name;
+
+  @override
+  List<Object?> get props => [id, name];
+
+  Map<String, dynamic> toJson() => _$CreateUpdateLogisticPhotoCategoryRequestToJson(this);
 }
