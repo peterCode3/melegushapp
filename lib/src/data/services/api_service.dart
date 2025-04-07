@@ -278,6 +278,10 @@ class ApiService {
     );
   }
 
+  Future<void> updateLogisticInvoice(int id, UpdateLogisticInvoiceRequest request) async {
+    await _dioClient.put<dynamic>('/v1/logistic/invoice/$id/', data: request.toJson());
+  }
+
   Future<LogisticPhotoCategoryData> createLogisticPhotoCategory(
     CreateUpdateLogisticPhotoCategoryRequest request,
   ) async {
@@ -337,6 +341,11 @@ class ApiService {
       response,
       (responseData) => LogisticDestinationData.fromJson(responseData as Map<String, dynamic>),
     );
+  }
+
+  Future<List<LogisticVehicleData>> searchLogisticVehicles(String query) async {
+    final response = await _dioClient.post<dynamic>('/v1/logistic/invoice/13/search-vehicle/', data: {'vin': query});
+    return _parseResponseData(response, (responseData) => _parseList(responseData, LogisticVehicleData.fromJson));
   }
 
   //endregion ---------------------------------------- Logistic ----------------------------------------

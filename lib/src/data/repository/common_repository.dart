@@ -7,12 +7,9 @@ import 'package:melegush/src/utils/constants.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
 final class CommonRepository extends BaseRepository {
-  CommonRepository({required LocalStorageService localStorageService, required ApiService apiService})
-    : _localStorageService = localStorageService,
-      _apiService = apiService;
+  CommonRepository({required LocalStorageService localStorageService}) : _localStorageService = localStorageService;
 
   final LocalStorageService _localStorageService;
-  final ApiService _apiService;
 
   String? getLanguageCode() {
     return _localStorageService.languageCode;

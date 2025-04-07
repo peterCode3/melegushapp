@@ -138,13 +138,13 @@ final class LogisticRepository extends BaseRepository {
     return responseData;
   }
 
-  Future<LogisticCustomerInvoiceFormData> getCustomerInvoiceFormData(int? invoiceId) {
-    final responseData = _apiService.getLogisticCustomerInvoiceFormData(invoiceId);
+  Future<LogisticCustomerInvoiceFormData> getCustomerInvoiceFormData(int? invoiceId) async {
+    final responseData = await _apiService.getLogisticCustomerInvoiceFormData(invoiceId);
     return responseData;
   }
 
-  Future<LogisticInvoiceFormData> getInvoiceFormData(int? invoiceId) {
-    final responseData = _apiService.getLogisticInvoiceFormData(invoiceId);
+  Future<LogisticInvoiceFormData> getInvoiceFormData(int? invoiceId) async {
+    final responseData = await _apiService.getLogisticInvoiceFormData(invoiceId);
     return responseData;
   }
 
@@ -237,10 +237,40 @@ final class LogisticRepository extends BaseRepository {
     return responseData;
   }
 
-  Future<LogisticInvoiceData> createInvoice({required String name, required String template}) {
-    final responseData = _apiService.createLogisticInvoice(
+  Future<LogisticInvoiceData> createInvoice({required String name, required String template}) async {
+    final responseData = await _apiService.createLogisticInvoice(
       CreateLogisticInvoiceRequest(name: name, template: template, datetime: DateTime.now().toUtc().toIso8601String()),
     );
+    return responseData;
+  }
+
+  Future<bool> updateInvoice({
+    required int id,
+    required String name,
+    required String template,
+    required String datetime,
+    required String consignee,
+    required String destination,
+    required String header,
+    required String footer,
+    required List<int> vehicles,
+  }) async {
+    await _apiService.updateLogisticInvoice(
+      id,
+      UpdateLogisticInvoiceRequest(
+        id: id,
+        name: name,
+        template: template,
+        datetime: datetime,
+        data: LogisticInvoiceDetails(consignee: consignee, destination: destination, header: header, footer: footer),
+        vehicles: vehicles.map((e) => VehicleInfo(vehicle: e)).toList(growable: false),
+      ),
+    );
+    return true;
+  }
+
+  Future<List<LogisticVehicleData>> searchVehicles(String vin) async {
+    final responseData = await _apiService.searchLogisticVehicles(vin);
     return responseData;
   }
 }

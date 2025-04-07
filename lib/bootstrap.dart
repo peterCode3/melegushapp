@@ -51,10 +51,7 @@ Future<void> bootstrap(AsyncAppBuilder builder) async {
             ),
             RepositoryProvider(
               create: (context) {
-                return CommonRepository(
-                  localStorageService: dependencyHelper.get(),
-                  apiService: dependencyHelper.get(),
-                );
+                return CommonRepository(localStorageService: dependencyHelper.get());
               },
               dispose: (value) => value.dispose(),
             ),

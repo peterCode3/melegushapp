@@ -67,17 +67,3 @@ class LogisticCustomerInvoiceFormData extends Equatable {
 
   Map<String, dynamic> toJson() => _$LogisticCustomerInvoiceFormDataToJson(this);
 }
-
-@JsonSerializable()
-class LogisticInvoiceFormData extends Equatable {
-  const LogisticInvoiceFormData({this.templates = const []});
-
-  final List<String> templates;
-
-  factory LogisticInvoiceFormData.fromJson(Map<String, dynamic> json) => _$LogisticInvoiceFormDataFromJson(json);
-
-  Map<String, dynamic> toJson() => _$LogisticInvoiceFormDataToJson(this);
-
-  @override
-  List<Object?> get props => [templates];
-}
