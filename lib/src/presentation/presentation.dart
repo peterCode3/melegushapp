@@ -16,6 +16,8 @@ export 'ui/logistic/delivery_statuses/delivery_statuses_screen.dart';
 export 'ui/logistic/delivery_statuses/manage/manage_delivery_status_screen.dart';
 export 'ui/logistic/delivery_statuses/view/view_delivery_status_screen.dart';
 export 'ui/logistic/destinations/destinations_screen.dart';
+export 'ui/logistic/destinations/destinations_shell_builder.dart';
+export 'ui/logistic/destinations/manage/manage_destination_screen.dart';
 export 'ui/logistic/destinations/view/view_destination_screen.dart';
 export 'ui/logistic/invoices/invoices_screen.dart';
 export 'ui/logistic/my_tasks/my_tasks_screen.dart';

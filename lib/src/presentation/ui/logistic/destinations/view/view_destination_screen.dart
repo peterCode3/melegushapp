@@ -41,12 +41,19 @@ class _DestinationInfoView extends StatelessWidget {
       appBar: AppToolbar(
         title: const Text('Destination Info'),
         actions: [
-          IconButton(
-            onPressed: () {
-              final taskID = context.read<DestinationDetailCubit>().id;
-              context.push('/logistic/Task/edit/$taskID');
+          BlocSelector<DestinationDetailCubit, DestinationDetailState, LogisticDestinationData?>(
+            selector: (state) => state.data,
+            builder: (context, data) {
+              return IconButton(
+                onPressed: () {
+                  context.push(
+                    '/logistic/destination/edit/${context.read<DestinationDetailCubit>().id}',
+                    extra: {'destination': data},
+                  );
+                },
+                icon: const SvgIcon(SvgIcons.edit),
+              );
             },
-            icon: const SvgIcon(SvgIcons.edit),
           ),
         ],
       ),

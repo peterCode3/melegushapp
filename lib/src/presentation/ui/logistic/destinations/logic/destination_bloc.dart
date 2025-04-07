@@ -10,8 +10,8 @@ import 'package:stream_transform/stream_transform.dart';
 import 'destination_event.dart';
 import 'destination_state.dart';
 
-final class LogisticsDestinationBloc extends BaseBloc<LogisticDestinationEvent, LogisticDestinationState> {
-  LogisticsDestinationBloc({required this.logisticRepository}) : super(const LogisticDestinationState()) {
+final class LogisticDestinationBloc extends BaseBloc<LogisticDestinationEvent, LogisticDestinationState> {
+  LogisticDestinationBloc({required this.logisticRepository}) : super(const LogisticDestinationState()) {
     on<LogisticDestinationFetch>(_onFetch, transformer: restartable());
     on<LogisticsDestinationNextPage>(_onNextPage, transformer: restartable());
     on<LogisticsDestinationPreviousPage>(_onPreviousPage, transformer: restartable());

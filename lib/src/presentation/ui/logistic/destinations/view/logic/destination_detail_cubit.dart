@@ -3,11 +3,11 @@ import 'package:melegush/src/core/core.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/data/model/logistic/destination_model.dart';
 
-typedef DestinationState = DataState<LogisticDestinationData>;
+typedef DestinationDetailState = DataState<LogisticDestinationData>;
 
-final class DestinationDetailCubit extends BaseCubit<DestinationState> {
+final class DestinationDetailCubit extends BaseCubit<DestinationDetailState> {
   DestinationDetailCubit({required this.id, required this.logisticRepository, LogisticDestinationData? destinationData})
-    : super(DestinationState(data: destinationData));
+    : super(DestinationDetailState(data: destinationData));
 
   final int id;
   @protected

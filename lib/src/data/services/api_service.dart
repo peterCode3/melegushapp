@@ -309,6 +309,27 @@ class ApiService {
     );
   }
 
+  Future<LogisticDestinationData> createLogisticDestination(
+    CreateUpdateLogisticDestinationRequest request,
+  ) async {
+    final response = await _dioClient.post<dynamic>('/v1/logistic/destination/', data: request.toJson());
+    return _parseResponseData(
+      response,
+      (responseData) => LogisticDestinationData.fromJson(responseData as Map<String, dynamic>),
+    );
+  }
+
+  Future<LogisticDestinationData> updateLogisticDestination(
+    int id,
+    CreateUpdateLogisticDestinationRequest request,
+  ) async {
+    final response = await _dioClient.put<dynamic>('/v1/logistic/destination/$id/', data: request.toJson());
+    return _parseResponseData(
+      response,
+      (responseData) => LogisticDestinationData.fromJson(responseData as Map<String, dynamic>),
+    );
+  }
+
   //endregion ---------------------------------------- Logistic ----------------------------------------
 
   //region ---------------------------------------- Users ----------------------------------------

@@ -4,7 +4,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/data.dart';
-import 'package:melegush/src/data/model/logistic/destination_model.dart';
 import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/presentation.dart';
@@ -21,7 +20,7 @@ class LogisticDestinationsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) {
-        return LogisticsDestinationBloc(logisticRepository: RepositoryProvider.of(context))
+        return LogisticDestinationBloc(logisticRepository: RepositoryProvider.of(context))
           ..add(const LogisticDestinationFetch());
       },
       child: const _LogisticDestinationsView(),
@@ -34,7 +33,7 @@ class _LogisticDestinationsView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final hasMetadata = context.select<LogisticsDestinationBloc, bool>((bloc) => bloc.state.metadata.totalPages > 0);
+    final hasMetadata = context.select<LogisticDestinationBloc, bool>((bloc) => bloc.state.metadata.totalPages > 0);
 
     return Scaffold(
       appBar: const AppToolbar(leading: MainDrawerButton()),
@@ -71,8 +70,8 @@ class _LogisticDestinationContentViewState extends State<_LogisticDestinationCon
 
   @override
   Widget build(BuildContext context) {
-    final data = context.select<LogisticsDestinationBloc, List<LogisticDestinationData>>((bloc) => bloc.state.data);
-    final loading = context.select<LogisticsDestinationBloc, bool>((bloc) => bloc.state.loading);
+    final data = context.select<LogisticDestinationBloc, List<LogisticDestinationData>>((bloc) => bloc.state.data);
+    final loading = context.select<LogisticDestinationBloc, bool>((bloc) => bloc.state.loading);
     final languageCode = context.locale.languageCode;
     final localizations = context.localizations;
     final ThemeData(:colorScheme, :textTheme) = context.theme;
@@ -99,17 +98,17 @@ class _LogisticDestinationContentViewState extends State<_LogisticDestinationCon
                     focusNode: _searchFocusNode,
                     hintText: 'Search',
                     onChanged:
-                        (value) => context.read<LogisticsDestinationBloc>().add(
+                        (value) => context.read<LogisticDestinationBloc>().add(
                           LogisticDestinationSearchQueryChanged(query: value),
                         ),
                     onSearch:
-                        (value) => context.read<LogisticsDestinationBloc>().add(
+                        (value) => context.read<LogisticDestinationBloc>().add(
                           LogisticDestinationSearchQueryChanged(query: value),
                         ),
                     onClear: () {
                       _searchController.clear();
                       _searchFocusNode.unfocus();
-                      context.read<LogisticsDestinationBloc>().add(
+                      context.read<LogisticDestinationBloc>().add(
                         const LogisticDestinationSearchQueryChanged(query: ' '),
                       );
                     },
@@ -163,7 +162,7 @@ class _LogisticDestinationContentViewState extends State<_LogisticDestinationCon
                                   onPressed: () {
                                     context.push(
                                       '/logistic/destination/view/${data[index].id}',
-                                      extra: {'destinationData': data[index]},
+                                      extra: {'destination': data[index]},
                                     );
                                   },
                                   icon: const SvgIcon(SvgIcons.eye),
@@ -174,7 +173,12 @@ class _LogisticDestinationContentViewState extends State<_LogisticDestinationCon
                                     visualDensity: VisualDensity.compact,
                                     tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                                   ),
-                                  onPressed: () {},
+                                  onPressed: () {
+                                    context.push(
+                                      '/logistic/destination/edit/${data[index].id}',
+                                      extra: {'destination': data[index]},
+                                    );
+                                  },
                                   icon: const SvgIcon(SvgIcons.edit),
                                 ),
                                 IconButton(
@@ -209,12 +213,12 @@ class _LogisticDestinationEmptyView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bool loading = context.select<LogisticsDestinationBloc, bool>((bloc) => bloc.state.loading);
+    final bool loading = context.select<LogisticDestinationBloc, bool>((bloc) => bloc.state.loading);
     if (loading) {
       return const Center(child: LoadingIndicator());
     }
 
-    final error = context.select<LogisticsDestinationBloc, Object?>((bloc) => bloc.state.error);
+    final error = context.select<LogisticDestinationBloc, Object?>((bloc) => bloc.state.error);
     if (error != null) {}
 
     return const SizedBox.shrink();
@@ -226,20 +230,20 @@ class _BottomBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final metadata = context.select<LogisticsDestinationBloc, PageMetadata>((bloc) => bloc.state.metadata);
-    final currentPage = context.select<LogisticsDestinationBloc, int>((bloc) => bloc.state.currentPage);
+    final metadata = context.select<LogisticDestinationBloc, PageMetadata>((bloc) => bloc.state.metadata);
+    final currentPage = context.select<LogisticDestinationBloc, int>((bloc) => bloc.state.currentPage);
 
     return PaginationDataTableFooter(
       totalPages: metadata.totalPages,
       currentPage: currentPage,
       onPageChanged: (page) {
-        context.read<LogisticsDestinationBloc>().add(LogisticsDestinationPageChanged(page: page));
+        context.read<LogisticDestinationBloc>().add(LogisticsDestinationPageChanged(page: page));
       },
       onPreviousPage: () {
-        context.read<LogisticsDestinationBloc>().add(const LogisticsDestinationPreviousPage());
+        context.read<LogisticDestinationBloc>().add(const LogisticsDestinationPreviousPage());
       },
       onNextPage: () {
-        context.read<LogisticsDestinationBloc>().add(const LogisticsDestinationNextPage());
+        context.read<LogisticDestinationBloc>().add(const LogisticsDestinationNextPage());
       },
     );
   }

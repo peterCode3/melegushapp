@@ -204,4 +204,31 @@ final class LogisticRepository extends BaseRepository {
     }
     return responseData;
   }
+
+  Future<LogisticDestinationData> createUpdateDestination({
+    int? id,
+    required LocalizedValue country,
+    required LocalizedValue city,
+    required int? iconId,
+    required XFile? icon,
+  }) async {
+    if (icon != null) {
+      final attachment = await _apiService.uploadFile('destination_icon', icon);
+      iconId = attachment.id;
+    }
+    final request = CreateUpdateLogisticDestinationRequest(
+      id: id,
+      country: country,
+      city: city,
+      icon: iconId!,
+      datetime: DateTime.now().toUtc().toIso8601String(),
+    );
+    LogisticDestinationData responseData;
+    if (id == null) {
+      responseData = await _apiService.createLogisticDestination(request);
+    } else {
+      responseData = await _apiService.updateLogisticDestination(id, request);
+    }
+    return responseData;
+  }
 }
