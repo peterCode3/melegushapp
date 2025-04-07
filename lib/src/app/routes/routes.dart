@@ -224,12 +224,39 @@ class AppRoutes {
                 },
               ),
 
-              GoRoute(
-                path: 'logistic/invoice',
-                builder: (context, state) {
-                  return const LogisticInvoicesScreen();
+              ShellRoute(
+                routes: [
+                  GoRoute(
+                    path: 'logistic/invoice',
+                    builder: (context, state) {
+                      return const LogisticInvoicesScreen();
+                    },
+                    routes: [
+                      GoRoute(
+                        path: 'create',
+                        builder: (context, state) {
+                          return const CreateLogisticInvoiceScreen();
+                        },
+                      ),
+                      GoRoute(
+                        path: 'edit/:id',
+                        builder: (context, state) {
+                          final id = state.pathParameters['id'].toInt();
+                          LogisticInvoiceData? invoiceData;
+                          if (state.extra case {'invoice': LogisticInvoiceData data}) {
+                            invoiceData = data;
+                          }
+                          return EditLogisticInvoiceScreen(id: id, data: invoiceData);
+                        },
+                      ),
+                    ],
+                  ),
+                ],
+                builder: (context, state, child) {
+                  return LogisticInvoicesShellBuilder(child: child);
                 },
               ),
+
               GoRoute(
                 path: 'logistic/vehicle-task',
                 builder: (context, state) {

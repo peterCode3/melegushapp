@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/data.dart';
-import 'package:melegush/src/data/model/logistic/invoice_model.dart';
 import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/presentation.dart';
@@ -18,21 +17,6 @@ import 'logic/invoices_event.dart';
 
 class LogisticInvoicesScreen extends StatelessWidget {
   const LogisticInvoicesScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) {
-        return LogisticInvoicesBloc(logisticRepository: RepositoryProvider.of(context))
-          ..add(const LogisticInvoicesFetch());
-      },
-      child: const _LogisticInvoicesView(),
-    );
-  }
-}
-
-class _LogisticInvoicesView extends StatelessWidget {
-  const _LogisticInvoicesView();
 
   @override
   Widget build(BuildContext context) {
@@ -149,7 +133,12 @@ class _LogisticInvoicesContentViewState extends State<_LogisticInvoicesContentVi
                                     visualDensity: VisualDensity.compact,
                                     tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                                   ),
-                                  onPressed: () {},
+                                  onPressed: () {
+                                    context.push(
+                                      '/logistic/invoice/edit/${data[index].id}',
+                                      extra: {'invoice': data[index]},
+                                    );
+                                  },
                                   icon: const SvgIcon(SvgIcons.edit),
                                 ),
                                 IconButton(
