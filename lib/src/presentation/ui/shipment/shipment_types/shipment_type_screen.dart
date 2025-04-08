@@ -19,20 +19,6 @@ class ShipmentTypesScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) {
-        return ShipmentTypeBloc(shipmentRepository: RepositoryProvider.of(context))..add(const ShipmentTypeFetch());
-      },
-      child: const _ShipmentTypeView(),
-    );
-  }
-}
-
-class _ShipmentTypeView extends StatelessWidget {
-  const _ShipmentTypeView();
-
-  @override
-  Widget build(BuildContext context) {
     final hasMetadata = context.select<ShipmentTypeBloc, bool>((bloc) => bloc.state.metadata.totalPages > 0);
 
     return Scaffold(
@@ -81,7 +67,7 @@ class _ShipmentTypeContentViewState extends State<_ShipmentTypeContentView> {
           contentPadding: const EdgeInsets.symmetric(horizontal: Spacing.medium),
           titleTextStyle: textTheme.titleLarge,
           title: Text(localizations.shipmentTypeScreenTitle),
-          trailing: AddButton(onPressed: () => context.push('/logistic/vehicle/create')),
+          trailing: AddButton(onPressed: () => context.push('/shipment/shipment-type/create')),
         ),
         Expanded(
           child: SingleChildScrollView(

@@ -41,7 +41,9 @@ export 'ui/shipment/shipment_companies/manage/manage_shipment_company_screen.dar
 export 'ui/shipment/shipment_companies/shipment_companies_screen.dart';
 export 'ui/shipment/shipment_companies/shipment_companies_shell_builder.dart';
 export 'ui/shipment/shipment_companies/view/view_shipment_company_screen.dart';
+export 'ui/shipment/shipment_types/manage/manage_shipment_type_screen.dart';
 export 'ui/shipment/shipment_types/shipment_type_screen.dart';
+export 'ui/shipment/shipment_types/shipment_types_shell_builder.dart';
 export 'ui/shipment/shipment_types/view/view_shipment_type_screen.dart';
 export 'ui/shipment/shipments/shipments_screen.dart';
 export 'ui/shipment/shipments/view/view_shipment_screen.dart';

@@ -361,24 +361,48 @@ class AppRoutes {
                 ],
               ),
 
-              GoRoute(
-                path: 'shipment/shipment-type',
-                builder: (context, state) {
-                  return const ShipmentTypesScreen();
-                },
+              ShellRoute(
                 routes: [
                   GoRoute(
-                    path: 'view/:id',
+                    path: 'shipment/shipment-type',
                     builder: (context, state) {
-                      final id = state.pathParameters['id'].toInt();
-                      ShipmentTypeData? shipmentTypeData;
-                      if (state.extra case {'shipmentTypeData': ShipmentTypeData data}) {
-                        shipmentTypeData = data;
-                      }
-                      return ViewShipmentTypeScreen(id: id, shipmentTypeData: shipmentTypeData);
+                      return const ShipmentTypesScreen();
                     },
+                    routes: [
+                      GoRoute(
+                        path: 'view/:id',
+                        builder: (context, state) {
+                          final id = state.pathParameters['id'].toInt();
+                          ShipmentTypeData? shipmentTypeData;
+                          if (state.extra case {'shipmentTypeData': ShipmentTypeData data}) {
+                            shipmentTypeData = data;
+                          }
+                          return ViewShipmentTypeScreen(id: id, shipmentTypeData: shipmentTypeData);
+                        },
+                      ),
+                      GoRoute(
+                        path: 'create',
+                        builder: (context, state) {
+                          return const ManageShipmentTypeScreen();
+                        },
+                      ),
+                      GoRoute(
+                        path: 'edit/:id',
+                        builder: (context, state) {
+                          final id = state.pathParameters['id'].toInt();
+                          ShipmentTypeData? shipmentTypeData;
+                          if (state.extra case {'shipmentTypeData': ShipmentTypeData data}) {
+                            shipmentTypeData = data;
+                          }
+                          return ManageShipmentTypeScreen(id: id, data: shipmentTypeData);
+                        },
+                      ),
+                    ],
                   ),
                 ],
+                builder: (context, state, child) {
+                  return ShipmentTypesShellBuilder(child: child);
+                },
               ),
 
               ShellRoute(
