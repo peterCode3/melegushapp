@@ -6,6 +6,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:http_parser/http_parser.dart';
 import 'package:melegush/src/data/data.dart';
+import 'package:melegush/src/data/model/finance/customer_invoice_model.dart';
 import 'package:melegush/src/utils/log.dart';
 import 'package:mime/mime.dart' as mime;
 
@@ -515,11 +516,11 @@ class ApiService {
 
   //region ---------------------------------------- Finance ----------------------------------------
 
-  Future<FinanceInvoiceList> getFinanceCustomerInvoiceList(FinanceCustomerInvoiceListRequest request) async {
+  Future<FinanceCustomerInvoiceList> getFinanceCustomerInvoiceList(FinanceCustomerInvoiceListRequest request) async {
     final response = await _dioClient.get<dynamic>('/v1/finance/customer-invoice/', queryParameters: request.toJson());
     return _parseResponseData(
       response,
-      (responseData) => FinanceInvoiceList.fromJson(responseData as Map<String, dynamic>),
+      (responseData) => FinanceCustomerInvoiceList.fromJson(responseData as Map<String, dynamic>),
     );
   }
 

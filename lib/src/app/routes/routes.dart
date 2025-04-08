@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/presentation/presentation.dart';
+import 'package:melegush/src/presentation/ui/finance/customer_invoice/customer_invoice_shell_builder.dart';
+import 'package:melegush/src/presentation/ui/finance/my_invoice/my_invoice_shell_builder.dart';
 import 'package:melegush/src/utils/utils.dart';
 
 class AppRoutes {
@@ -518,16 +520,68 @@ class AppRoutes {
               ),
 
               // finance routes
-              GoRoute(
-                path: 'finance/customer-invoice',
-                builder: (context, state) {
-                  return const FinanceCustomerInvoiceScreen();
+              ShellRoute(
+                routes: [
+                  GoRoute(
+                    path: 'finance/customer-invoice',
+                    builder: (context, state) {
+                      return const FinanceCustomerInvoiceScreen();
+                    },
+                    routes: [
+                      GoRoute(
+                        path: 'create',
+                        builder: (context, state) {
+                          return const ManageLogisticCustomerInvoiceScreen();
+                        },
+                      ),
+                      GoRoute(
+                        path: 'edit/:id',
+                        builder: (context, state) {
+                          final id = state.pathParameters['id'].toInt();
+                          LogisticCustomerInvoiceData? invoiceData;
+                          if (state.extra case {'invoice': LogisticCustomerInvoiceData data}) {
+                            invoiceData = data;
+                          }
+                          return ManageLogisticCustomerInvoiceScreen(id: id, invoiceData: invoiceData);
+                        },
+                      ),
+                    ],
+                  ),
+                ],
+                builder: (context, state, child) {
+                  return FinanceCustomerInvoiceShellBuilder(child: child);
                 },
               ),
-              GoRoute(
-                path: 'finance/my-invoice',
-                builder: (context, state) {
-                  return const FinanceMyInvoiceScreen();
+              ShellRoute(
+                routes: [
+                  GoRoute(
+                    path: 'finance/my-invoice',
+                    builder: (context, state) {
+                      return const FinanceMyInvoiceScreen();
+                    },
+                    routes: [
+                      GoRoute(
+                        path: 'create',
+                        builder: (context, state) {
+                          return const ManageLogisticCustomerInvoiceScreen();
+                        },
+                      ),
+                      GoRoute(
+                        path: 'edit/:id',
+                        builder: (context, state) {
+                          final id = state.pathParameters['id'].toInt();
+                          LogisticCustomerInvoiceData? invoiceData;
+                          if (state.extra case {'invoice': LogisticCustomerInvoiceData data}) {
+                            invoiceData = data;
+                          }
+                          return ManageLogisticCustomerInvoiceScreen(id: id, invoiceData: invoiceData);
+                        },
+                      ),
+                    ],
+                  ),
+                ],
+                builder: (context, state, child) {
+                  return FinanceMyInvoiceShellBuilder(child: child);
                 },
               ),
 
