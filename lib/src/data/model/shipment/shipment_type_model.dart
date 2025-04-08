@@ -31,8 +31,8 @@ final class ShipmentTypeData extends BaseEntity {
   });
 
   final LocalizedValue name;
-  final int initialStatus;
-  final int completeStatus;
+  final int? initialStatus;
+  final int? completeStatus;
 
   final FileAttachment? icon;
 

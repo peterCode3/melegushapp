@@ -381,24 +381,48 @@ class AppRoutes {
                 ],
               ),
 
-              GoRoute(
-                path: 'shipment/shipment-company',
-                builder: (context, state) {
-                  return const ShipmentCompanyScreen();
-                },
+              ShellRoute(
                 routes: [
                   GoRoute(
-                    path: 'view/:id',
+                    path: 'shipment/shipment-company',
                     builder: (context, state) {
-                      final id = state.pathParameters['id'].toInt();
-                      ShipmentCompanyData? shipmentCompanyData;
-                      if (state.extra case {'shipmentCompanyData': ShipmentCompanyData data}) {
-                        shipmentCompanyData = data;
-                      }
-                      return ViewShipmentCompanyScreen(id: id, shipmentCompanyData: shipmentCompanyData);
+                      return const ShipmentCompanyScreen();
                     },
+                    routes: [
+                      GoRoute(
+                        path: 'view/:id',
+                        builder: (context, state) {
+                          final id = state.pathParameters['id'].toInt();
+                          ShipmentCompanyData? shipmentCompanyData;
+                          if (state.extra case {'shipmentCompanyData': ShipmentCompanyData data}) {
+                            shipmentCompanyData = data;
+                          }
+                          return ViewShipmentCompanyScreen(id: id, shipmentCompanyData: shipmentCompanyData);
+                        },
+                      ),
+                      GoRoute(
+                        path: 'create',
+                        builder: (context, state) {
+                          return const ManageShipmentCompanyScreen();
+                        },
+                      ),
+                      GoRoute(
+                        path: 'edit/:id',
+                        builder: (context, state) {
+                          final id = state.pathParameters['id'].toInt();
+                          ShipmentCompanyData? shipmentCompanyData;
+                          if (state.extra case {'shipmentCompanyData': ShipmentCompanyData data}) {
+                            shipmentCompanyData = data;
+                          }
+                          return ManageShipmentCompanyScreen(id: id, data: shipmentCompanyData);
+                        },
+                      ),
+                    ],
                   ),
                 ],
+                builder: (context, state, child) {
+                  return ShipmentCompaniesShellBuilder(child: child);
+                },
               ),
 
               GoRoute(

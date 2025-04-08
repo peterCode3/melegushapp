@@ -19,21 +19,6 @@ class ShipmentCompanyScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) {
-        return ShipmentCompanyBloc(shipmentRepository: RepositoryProvider.of(context))
-          ..add(const ShipmentCompanyFetch());
-      },
-      child: const _ShipmentCompanyView(),
-    );
-  }
-}
-
-class _ShipmentCompanyView extends StatelessWidget {
-  const _ShipmentCompanyView();
-
-  @override
-  Widget build(BuildContext context) {
     final hasMetadata = context.select<ShipmentCompanyBloc, bool>((bloc) => bloc.state.metadata.totalPages > 0);
 
     return Scaffold(
@@ -82,7 +67,7 @@ class _ShipmentCompanyContentViewState extends State<_ShipmentCompanyContentView
           contentPadding: const EdgeInsets.symmetric(horizontal: Spacing.medium),
           titleTextStyle: textTheme.titleLarge,
           title: Text(localizations.shipmentCompanyScreenTitle),
-          trailing: AddButton(onPressed: () => context.push('/logistic/vehicle/create')),
+          trailing: AddButton(onPressed: () => context.push('/shipment/shipment-company/create')),
         ),
         Expanded(
           child: SingleChildScrollView(

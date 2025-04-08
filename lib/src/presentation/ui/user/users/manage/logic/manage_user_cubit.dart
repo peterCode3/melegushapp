@@ -28,6 +28,7 @@ final class ManageUserCubit extends BaseCubit<ManageUserState> {
                userData == null ? const EmailAddressInput.pure() : EmailAddressInput.dirty(userData.email),
            phoneNumberInput: userData == null ? const PhoneNumberInput.pure() : PhoneNumberInput.dirty(userData.phone),
            passwordInput: const PasswordInput.pure(),
+           groups: userData?.groups ?? [],
            isActive: userData?.isActive ?? true,
            isSuperuser: userData?.isSuperuser ?? false,
            isStaff: userData?.isStaff ?? false,
