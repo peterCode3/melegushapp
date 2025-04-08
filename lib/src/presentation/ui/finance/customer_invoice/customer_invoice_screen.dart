@@ -113,7 +113,10 @@ class _FinanceCustomerInvoiceContentViewState extends State<_FinanceCustomerInvo
                       const PaginationDataColumn(label: 'Name'),
                       const PaginationDataColumn(label: 'Customer'),
                       const PaginationDataColumn(label: 'Template'),
-                      const PaginationDataColumn(label: 'Finance'),
+                      const PaginationDataColumn(label: 'Status'),
+                      const PaginationDataColumn(label: 'Amount'),
+                      const PaginationDataColumn(label: 'Paid'),
+                      const PaginationDataColumn(label: 'Balance'),
                       const PaginationDataColumn(label: 'Date and Time'),
                       const PaginationDataColumn(label: 'Actions'),
                     ],
@@ -124,30 +127,11 @@ class _FinanceCustomerInvoiceContentViewState extends State<_FinanceCustomerInvo
                           PaginationDataCell(label: data[index].name),
                           PaginationDataCell(label: data[index].customer?.fullName),
                           PaginationDataCell(label: data[index].template),
-                          PaginationDataCell(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Row(children: [const Text('Status :'), Text(data[index].status)]),
-                                Row(
-                                  children: [
-                                    const Text('Amount :'),
-                                    Text(
-                                      '${data[index].items?[index].amountInCurrency ?? ''} ${data[index].items?[index].currency}',
-                                    ),
-                                  ],
-                                ),
-                                Row(
-                                  children: [
-                                    const Text('Paid :'),
-                                    Text('${data[index].paidInDefault ?? ''} ${data[index].items?[index].currency}'),
-                                  ],
-                                ),
-                                Row(children: [const Text('Balance :'), Text(data[index].balance.toString())]),
-                              ],
-                            ),
-                          ),
-                          PaginationDataCell(label: data[index].datetime?.toLocalString(AppConstants.localDateFormat)),
+                          PaginationDataCell(label: data[index].status.capitalize),
+                          PaginationDataCell(label: '${data[index].totalAmountInDefault} ${data[index].currency.code}'),
+                          PaginationDataCell(label: '${data[index].paidInDefault} ${data[index].currency.code}'),
+                          PaginationDataCell(label: data[index].balance.toString()),
+                          PaginationDataCell(label: data[index].datetime.toLocalString(AppConstants.localDateFormat)),
                           PaginationDataCell(
                             child: Row(
                               mainAxisSize: MainAxisSize.min,

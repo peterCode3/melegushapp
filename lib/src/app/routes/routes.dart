@@ -570,27 +570,8 @@ class AppRoutes {
                   GoRoute(
                     path: 'finance/my-invoice',
                     builder: (context, state) {
-                      return const FinanceInvoiceTemplateScreen();
+                      return const FinanceMyInvoiceScreen();
                     },
-                    routes: [
-                      GoRoute(
-                        path: 'create',
-                        builder: (context, state) {
-                          return const ManageLogisticCustomerInvoiceScreen();
-                        },
-                      ),
-                      GoRoute(
-                        path: 'edit/:id',
-                        builder: (context, state) {
-                          final id = state.pathParameters['id'].toInt();
-                          LogisticCustomerInvoiceData? invoiceData;
-                          if (state.extra case {'invoice': LogisticCustomerInvoiceData data}) {
-                            invoiceData = data;
-                          }
-                          return ManageLogisticCustomerInvoiceScreen(id: id, invoiceData: invoiceData);
-                        },
-                      ),
-                    ],
                   ),
                 ],
                 builder: (context, state, child) {

@@ -14,6 +14,7 @@ import '../logic/shipment_bloc.dart';
 import '../logic/shipment_event.dart';
 import 'logic/edit_shipment_cubit.dart';
 import 'logic/edit_shipment_state.dart';
+import 'widgets/search_vehicle_sheet.dart';
 
 class EditShipmentScreen extends StatelessWidget {
   const EditShipmentScreen({super.key, required this.id, this.data});
@@ -164,7 +165,18 @@ class _EditShipmentFormState extends State<_EditShipmentForm> {
     }
   }
 
-  void _addVehicle() {}
+  Future<void> _addVehicle() async {
+    final cubit = context.read<EditShipmentCubit>();
+    final result = await showCommonBottomSheet<LogisticVehicleData>(
+      context: context,
+      builder: (context) {
+        return ShipmentSearchVehicleSheet(shipmentId: cubit.id, shipmentTypeId: cubit.state.typeInput.value!);
+      },
+    );
+    if (result != null && mounted) {
+      cubit.onVehicleAdded(result);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {

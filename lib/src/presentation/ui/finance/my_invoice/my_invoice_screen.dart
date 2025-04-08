@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/data.dart';
-import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/presentation.dart';
 import 'package:melegush/src/presentation/resources/resources.dart';
@@ -55,20 +54,16 @@ class _FinanceInvoiceContentViewState extends State<_FinanceInvoiceContentView> 
 
   @override
   Widget build(BuildContext context) {
-    final data = context.select<FinanceInvoiceBloc, List<FinanceInvoiceData>>(
-          (bloc) => bloc.state.data,
-    );
+    final data = context.select<FinanceInvoiceBloc, List<FinanceInvoiceData>>((bloc) => bloc.state.data);
     final loading = context.select<FinanceInvoiceBloc, bool>((bloc) => bloc.state.loading);
     final ThemeData(:colorScheme, :textTheme) = context.theme;
-    final localizations = context.localizations;
 
     return Column(
       children: [
         ListTile(
           contentPadding: const EdgeInsets.symmetric(horizontal: Spacing.medium),
           titleTextStyle: textTheme.titleLarge,
-          title: Text(localizations.invoicesScreenTitle),
-          trailing: AddButton(onPressed: () => context.push('/Finance/pricing/create')),
+          title: const Text('My Invoices'),
         ),
         Expanded(
           child: SingleChildScrollView(
@@ -85,20 +80,14 @@ class _FinanceInvoiceContentViewState extends State<_FinanceInvoiceContentView> 
                     hintText: 'Search',
                     onChanged:
                         (value) =>
-                        context.read<FinanceInvoiceBloc>().add(
-                          FinanceInvoiceSearchQueryChanged(query: value),
-                        ),
+                            context.read<FinanceInvoiceBloc>().add(FinanceInvoiceSearchQueryChanged(query: value)),
                     onSearch:
                         (value) =>
-                        context.read<FinanceInvoiceBloc>().add(
-                          FinanceInvoiceSearchQueryChanged(query: value),
-                        ),
+                            context.read<FinanceInvoiceBloc>().add(FinanceInvoiceSearchQueryChanged(query: value)),
                     onClear: () {
                       _searchController.clear();
                       _searchFocusNode.unfocus();
-                      context.read<FinanceInvoiceBloc>().add(
-                        const FinanceInvoiceSearchQueryChanged(query: ' '),
-                      );
+                      context.read<FinanceInvoiceBloc>().add(const FinanceInvoiceSearchQueryChanged(query: ' '));
                     },
                   ),
                   PaginationDataTable(
@@ -106,7 +95,9 @@ class _FinanceInvoiceContentViewState extends State<_FinanceInvoiceContentView> 
                       const PaginationDataColumn(label: 'Id'),
                       const PaginationDataColumn(label: 'Name'),
                       const PaginationDataColumn(label: 'Status'),
-                      const PaginationDataColumn(label: 'Finance'),
+                      const PaginationDataColumn(label: 'Amount'),
+                      const PaginationDataColumn(label: 'Paid'),
+                      const PaginationDataColumn(label: 'Balance'),
                       const PaginationDataColumn(label: 'Date and Time'),
                       const PaginationDataColumn(label: 'Actions'),
                     ],
@@ -116,23 +107,9 @@ class _FinanceInvoiceContentViewState extends State<_FinanceInvoiceContentView> 
                           PaginationDataCell(child: Text(data[index].id.toString())),
                           PaginationDataCell(label: data[index].name),
                           PaginationDataCell(label: data[index].status),
-                          PaginationDataCell(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Row(children: [
-                                  const Text('Amount :'),
-                                  Text('${data[index].items?[index].amountInCurrency ?? ''} ${data[index].items?[index]
-                                      .currency}')
-                                ]),
-                                Row(children: [
-                                  const Text('Paid :'),
-                                  Text('${data[index].paidInDefault ?? ''} ${data[index].items?[index].currency}')
-                                ]),
-                                Row(children: [const Text('Balance :'), Text(data[index].balance.toString())]),
-                              ],
-                            ),
-                          ),
+                          PaginationDataCell(label: '${data[index].totalAmountInDefault} ${data[index].currency.code}'),
+                          PaginationDataCell(label: '${data[index].paidInDefault} ${data[index].currency.code}'),
+                          PaginationDataCell(label: data[index].balance.toString()),
                           PaginationDataCell(label: data[index].datetime.toLocalString(AppConstants.localDateFormat)),
                           PaginationDataCell(
                             child: Row(

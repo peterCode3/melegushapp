@@ -40,7 +40,7 @@ final class FinanceInvoiceData extends BaseEntity {
   factory FinanceInvoiceData.fromJson(Map<String, dynamic> json) => _$FinanceInvoiceDataFromJson(json);
 
   final String name;
-  final String template;
+  final String? template;
   final CustomerData? customer;
   @dateTimeField
   final DateTime datetime;
@@ -49,7 +49,7 @@ final class FinanceInvoiceData extends BaseEntity {
   @JsonKey(fromJson: parseDouble)
   final double paidInDefault;
   final double balance;
-  final CurrencyData? currency;
+  final CurrencyData currency;
   final String status;
   final List<FinanceInvoiceItem>? items;
   final List<FinanceInvoiceItem>? payments;
@@ -87,7 +87,7 @@ final class FinanceInvoiceItem extends BaseEntity {
   });
 
   final int invoice;
-  final String description;
+  final String? description;
   final String currency;
   @JsonKey(fromJson: parseDouble)
   final double exchangeRate;

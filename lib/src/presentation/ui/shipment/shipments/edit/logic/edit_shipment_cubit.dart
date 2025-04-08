@@ -13,19 +13,7 @@ final class EditShipmentCubit extends BaseCubit<EditShipmentState> {
     required LoadingHandler loadingHandler,
     required this.shipmentRepository,
   }) : _loadingHandler = loadingHandler,
-       super(
-         EditShipmentState(
-           /*nameInput: data == null ? const LogisticInvoiceNameInput.pure() : LogisticInvoiceNameInput.dirty(data.name),
-           templateInput:
-               data == null
-                   ? const LogisticInvoiceTemplateInput.pure()
-                   : LogisticInvoiceTemplateInput.dirty(data.template),
-           dateTimeInput:
-               data == null
-                   ? const LogisticInvoiceDateTimeInput.pure()
-                   : LogisticInvoiceDateTimeInput.dirty(data.datetime),*/
-         ),
-       ) {
+       super(const EditShipmentState()) {
     Timer.run(fetchFormData);
   }
 
@@ -48,9 +36,16 @@ final class EditShipmentCubit extends BaseCubit<EditShipmentState> {
         final shipmentData = result.data!;
         updatedState = updatedState.copyWith(
           typeInput: ShipmentTypeInput.dirty(shipmentData.shipmentType),
-          companyInput: ShipmentCompanyInput.dirty(shipmentData.company),
+          companyInput:
+              shipmentData.company == null
+                  ? const ShipmentCompanyInput.pure()
+                  : ShipmentCompanyInput.dirty(shipmentData.company),
           dateTimeInput: ShipmentDateTimeInput.dirty(shipmentData.datetime),
-          completeDateTimeInput: ShipmentDateTimeInput.dirty(shipmentData.completeDatetime),
+          completeDateTimeInput:
+              shipmentData.completeDatetime == null
+                  ? const ShipmentDateTimeInput.pure()
+                  : ShipmentDateTimeInput.dirty(shipmentData.completeDatetime),
+          completed: shipmentData.completed,
         );
       }
 

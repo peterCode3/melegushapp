@@ -39,6 +39,7 @@ class _SearchVehicleSheetState extends State<_SearchVehicleSheet> {
   late final TextEditingController _controller;
   late final FocusNode _focusNode;
   bool _hasSearched = false;
+  bool _withoutShipmentType = false;
 
   @override
   void initState() {
@@ -59,7 +60,7 @@ class _SearchVehicleSheetState extends State<_SearchVehicleSheet> {
     setState(() {
       _hasSearched = true;
     });
-    // context.read<ShipmentSearchVehicleCubit>().search(value);
+    context.read<ShipmentSearchVehicleCubit>().search(value, _withoutShipmentType);
   }
 
   void _onClear() {
@@ -70,6 +71,7 @@ class _SearchVehicleSheetState extends State<_SearchVehicleSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final ThemeData(:colorScheme, :textTheme) = context.theme;
     final languageCode = context.locale.languageCode;
 
     return BottomSheetLayout(
@@ -80,12 +82,29 @@ class _SearchVehicleSheetState extends State<_SearchVehicleSheet> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: Spacing.small,
           children: [
-            SearchInputField(
-              controller: _controller,
-              focusNode: _focusNode,
-              hintText: 'Search VIN',
-              onSearch: _onSearch,
-              onClear: _onClear,
+            Column(
+              children: [
+                SearchInputField(
+                  controller: _controller,
+                  focusNode: _focusNode,
+                  hintText: 'Search VIN',
+                  onSearch: _onSearch,
+                  onClear: _onClear,
+                ),
+                SwitchListTile(
+                  controlAffinity: ListTileControlAffinity.trailing,
+                  contentPadding: EdgeInsets.zero,
+                  visualDensity: VisualDensity.compact,
+                  inactiveThumbColor: colorScheme.onSurfaceVariant,
+                  title: Text('Vehicles without current Shipment Type', style: textTheme.bodyMedium),
+                  value: _withoutShipmentType,
+                  onChanged: (value) {
+                    setState(() {
+                      _withoutShipmentType = value;
+                    });
+                  },
+                ),
+              ],
             ),
             if (_hasSearched)
               Expanded(

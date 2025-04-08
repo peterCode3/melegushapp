@@ -1,3 +1,4 @@
+import 'package:cross_file/cross_file.dart';
 import 'package:equatable/equatable.dart';
 import 'package:formz/formz.dart';
 import 'package:melegush/src/core/core.dart';
@@ -106,6 +107,41 @@ class ShipmentDateTimeInput extends FormzInput<DateTime?, ShipmentDateTimeInputE
   @override
   ShipmentDateTimeInputError? validator(DateTime? value) {
     if (value == null) return ShipmentDateTimeInputError.required;
+    return null;
+  }
+}
+
+class ShipmentDocumentForm extends Equatable with FormzMixin {
+  const ShipmentDocumentForm({
+    this.nameInput = const ShipmentDocumentNameInput.pure(),
+    this.attachmentFile = const Optional.empty(),
+    this.attachment = const Optional.empty(),
+  });
+
+  final ShipmentDocumentNameInput nameInput;
+  final Optional<XFile> attachmentFile;
+  final Optional<FileAttachment> attachment;
+
+  @override
+  List<Object?> get props => [nameInput, attachmentFile, attachment];
+
+  @override
+  List<FormzInput<Object?, Object?>> get inputs => [nameInput];
+
+  @override
+  bool get isValid => super.isValid && (attachmentFile.value != null || attachment.value != null);
+}
+
+enum ShipmentDocumentNameInputError { required }
+
+class ShipmentDocumentNameInput extends FormzInput<String, ShipmentDocumentNameInputError> {
+  const ShipmentDocumentNameInput.pure() : super.pure('');
+
+  const ShipmentDocumentNameInput.dirty(super.value) : super.dirty();
+
+  @override
+  ShipmentDocumentNameInputError? validator(String value) {
+    if (value.trim().isEmpty) return ShipmentDocumentNameInputError.required;
     return null;
   }
 }

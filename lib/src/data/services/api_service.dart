@@ -385,6 +385,14 @@ class ApiService {
     );
   }
 
+  Future<PartialShipmentData> updateShipment(int id, UpdateShipmentRequestData request) async {
+    final response = await _dioClient.put<dynamic>('/v1/logistic/shipment/$id/', data: request.toJson());
+    return _parseResponseData(
+      response,
+      (responseData) => PartialShipmentData.fromJson(responseData as Map<String, dynamic>),
+    );
+  }
+
   Future<void> deleteShipment(int id) async {
     await _dioClient.delete<dynamic>('/v1/logistic/shipment/$id/');
   }
