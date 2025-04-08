@@ -445,6 +445,22 @@ class ApiService {
     );
   }
 
+  Future<ShipmentCompanyData> createShipmentCompany(CreateUpdateShipmentCompanyRequestData request) async {
+    final response = await _dioClient.post<dynamic>('/v1/logistic/shipment-company/', data: request.toJson());
+    return _parseResponseData(
+      response,
+      (responseData) => ShipmentCompanyData.fromJson(responseData as Map<String, dynamic>),
+    );
+  }
+
+  Future<ShipmentCompanyData> updateShipmentCompany(int id, CreateUpdateShipmentCompanyRequestData request) async {
+    final response = await _dioClient.put<dynamic>('/v1/logistic/shipment-company/$id/', data: request.toJson());
+    return _parseResponseData(
+      response,
+      (responseData) => ShipmentCompanyData.fromJson(responseData as Map<String, dynamic>),
+    );
+  }
+
   Future<VehicleTaskTypeDataList> getVehicleTaskTypeList(ShipmentListRequest request) async {
     final response = await _dioClient.get<dynamic>(
       '/v1/logistic/vehicle-task-type/',

@@ -21,6 +21,29 @@ final class ShipmentListRequest extends Equatable {
 }
 
 @JsonSerializable()
+class CreateUpdateShipmentCompanyRequestData extends Equatable {
+  const CreateUpdateShipmentCompanyRequestData({
+    required this.id,
+    required this.name,
+    required this.shipmentType,
+    required this.icon,
+  });
+
+  final int? id;
+  final String name;
+  final List<int> shipmentType;
+  final int icon;
+
+  factory CreateUpdateShipmentCompanyRequestData.fromJson(Map<String, dynamic> json) =>
+      _$CreateUpdateShipmentCompanyRequestDataFromJson(json);
+
+  Map<String, dynamic> toJson() => _$CreateUpdateShipmentCompanyRequestDataToJson(this);
+
+  @override
+  List<Object?> get props => [id, name, shipmentType, icon];
+}
+
+@JsonSerializable()
 class CreateUpdateShipmentTypeRequestData extends Equatable {
   const CreateUpdateShipmentTypeRequestData({
     required this.initialStatus,

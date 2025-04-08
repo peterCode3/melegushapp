@@ -1,3 +1,4 @@
+import 'package:cross_file/cross_file.dart';
 import 'package:melegush/src/core/core.dart';
 import 'package:melegush/src/data/data.dart';
 
@@ -73,6 +74,32 @@ final class ShipmentRepository extends BaseRepository {
 
   Future<VehicleTaskTypeFormData> getVehicleTaskTypeFormData(int? id) async {
     final responseData = await _apiService.getVehicleTaskTypeFormData(id);
+    return responseData;
+  }
+
+  Future<ShipmentCompanyData> createUpdateShipmentCompany({
+    int? id,
+    required String name,
+    required List<int> shipmentType,
+    XFile? icon,
+    int? iconId,
+  }) async {
+    if (icon != null) {
+      final attachment = await _apiService.uploadFile('destination_icon', icon);
+      iconId = attachment.id;
+    }
+    final request = CreateUpdateShipmentCompanyRequestData(
+      id: id,
+      icon: iconId!,
+      name: name,
+      shipmentType: shipmentType,
+    );
+    ShipmentCompanyData responseData;
+    if (id == null) {
+      responseData = await _apiService.createShipmentCompany(request);
+    } else {
+      responseData = await _apiService.updateShipmentCompany(id, request);
+    }
     return responseData;
   }
 }
