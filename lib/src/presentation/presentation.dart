@@ -44,6 +44,7 @@ export 'ui/shipment/shipment_types/view/view_shipment_type_screen.dart';
 export 'ui/shipment/shipments/shipments_screen.dart';
 export 'ui/shipment/shipments/view/view_shipment_screen.dart';
 export 'ui/shipment/vehicle_task_types/vehicle_task_types_screen.dart';
+export 'ui/shipment/vehicle_task_types/view/view_vehicle_task_type_screen.dart';
 export 'ui/user/groups/groups_screen.dart';
 export 'ui/user/groups/groups_shell_builder.dart';
 export 'ui/user/groups/manage/manage_group_screen.dart';

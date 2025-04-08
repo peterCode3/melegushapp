@@ -3,12 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/presentation/components/components.dart';
-import 'package:melegush/src/presentation/components/svg_icon.dart';
 import 'package:melegush/src/presentation/resources/resources.dart';
-import 'package:melegush/src/utils/utils.dart';
+import 'package:ui_components/ui_components.dart';
 
-import '../../../../../data/model/shipment/vehicle_task_type_model.dart';
 import 'logic/vehicle_task_type_detail_cubit.dart';
 
 class ViewVehicleTaskTypeScreen extends StatelessWidget {
@@ -43,8 +42,8 @@ class _VehicleTaskTypeInfoView extends StatelessWidget {
         actions: [
           IconButton(
             onPressed: () {
-              final VehicleTaskTypeId = context.read<VehicleTaskTypeDetailCubit>().id;
-              context.push('/VehicleTaskType/VehicleTaskType/edit/$VehicleTaskTypeId');
+              final vehicleTaskTypeId = context.read<VehicleTaskTypeDetailCubit>().id;
+              context.push('/VehicleTaskType/VehicleTaskType/edit/$vehicleTaskTypeId');
             },
             icon: const SvgIcon(SvgIcons.edit),
           ),
@@ -60,7 +59,6 @@ class _VehicleTaskTypeInfoContentView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final languageCode = context.locale.languageCode;
     final vehicleTaskTypeData = context.select<VehicleTaskTypeDetailCubit, VehicleTaskTypeData?>(
       (cubit) => cubit.state.data,
     );
@@ -75,7 +73,7 @@ class _VehicleTaskTypeInfoContentView extends StatelessWidget {
         child: InfoTable(
           children: [
             InfoTableRow(label: const Text('Id'), child: Text(vehicleTaskTypeData.id.toString())),
-            InfoTableRow(label: const Text('Name'), child: Text(vehicleTaskTypeData.name?.defaultValue ?? '')),
+            InfoTableRow(label: const Text('Name'), child: Text(vehicleTaskTypeData.name.defaultValue ?? '')),
             InfoTableRow(
               label: const Text('Icon'),
               child: Builder(

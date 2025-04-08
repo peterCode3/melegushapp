@@ -26,6 +26,7 @@ export 'repository/common_repository.dart';
 export 'repository/dashboard_repository.dart';
 export 'repository/finance_repository.dart';
 export 'repository/logistic_repository.dart';
+export 'repository/shipment_repository.dart';
 export 'repository/user_repository.dart';
 export 'services/api_service.dart';
 export 'services/local_storage_service.dart';
