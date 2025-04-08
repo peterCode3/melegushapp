@@ -168,6 +168,9 @@ class _EditShipmentFormState extends State<_EditShipmentForm> {
 
   @override
   Widget build(BuildContext context) {
+    final ThemeData(:colorScheme, :textTheme) = context.theme;
+    final languageCode = context.locale.languageCode;
+
     return BlocListener<EditShipmentCubit, EditShipmentState>(
       listenWhen: (previous, current) => previous.formData.data != current.formData.data,
       listener: _onFormDataUpdated,
@@ -183,6 +186,76 @@ class _EditShipmentFormState extends State<_EditShipmentForm> {
                   child: Column(
                     spacing: Spacing.normal,
                     children: [
+                      Builder(
+                        builder: (context) {
+                          final shipmentTypes = context.select<EditShipmentCubit, List<ShipmentTypeData>>(
+                            (cubit) => cubit.state.formData.data?.shipmentType ?? [],
+                          );
+                          final typeInput = context.select<EditShipmentCubit, ShipmentTypeInput>(
+                            (cubit) => cubit.state.typeInput,
+                          );
+
+                          return DropdownButtonFormField<int>(
+                            value: shipmentTypes.isEmpty ? null : typeInput.value,
+                            items: List.generate(shipmentTypes.length, (index) {
+                              final type = shipmentTypes[index];
+                              return DropdownMenuItem(
+                                value: type.id,
+                                child: Text(
+                                  type.name.byLocale(languageCode),
+                                  softWrap: false,
+                                  overflow: TextOverflow.fade,
+                                ),
+                              );
+                            }),
+                            onChanged: null,
+                            isExpanded: true,
+                            decoration: InputDecoration(
+                              hintText: 'Shipment Type',
+                              labelText: 'Shipment Type',
+                              errorText: switch (typeInput.displayError) {
+                                ShipmentTypeInputError.required => 'Shipment company is required!',
+                                null => null,
+                              },
+                            ),
+                          );
+                        },
+                      ),
+                      Builder(
+                        builder: (context) {
+                          final companies = context.select<EditShipmentCubit, List<ShipmentCompanyData>>(
+                            (cubit) => cubit.state.formData.data?.company ?? [],
+                          );
+                          final companyInput = context.select<EditShipmentCubit, ShipmentCompanyInput>(
+                            (cubit) => cubit.state.companyInput,
+                          );
+
+                          return DropdownButtonFormField<int>(
+                            value: companies.isEmpty ? null : companyInput.value,
+                            items: List.generate(companies.length, (index) {
+                              final company = companies[index];
+                              return DropdownMenuItem(
+                                value: company.id,
+                                child: Text(company.name, softWrap: false, overflow: TextOverflow.fade),
+                              );
+                            }),
+                            onChanged: (value) {
+                              if (value != null) {
+                                context.read<EditShipmentCubit>().onCompanyChanged(value);
+                              }
+                            },
+                            isExpanded: true,
+                            decoration: InputDecoration(
+                              hintText: 'Transport Company',
+                              labelText: 'Transport Company',
+                              errorText: switch (companyInput.displayError) {
+                                ShipmentCompanyInputError.required => 'Transport company is required!',
+                                null => null,
+                              },
+                            ),
+                          );
+                        },
+                      ),
                       BlocSelector<EditShipmentCubit, EditShipmentState, ShipmentDateTimeInput>(
                         selector: (state) => state.dateTimeInput,
                         builder: (context, dateTimeInput) {
@@ -205,7 +278,6 @@ class _EditShipmentFormState extends State<_EditShipmentForm> {
                           );
                         },
                       ),
-
                       BlocSelector<EditShipmentCubit, EditShipmentState, ShipmentDateTimeInput>(
                         selector: (state) => state.dateTimeInput,
                         builder: (context, dateTimeInput) {
@@ -225,6 +297,20 @@ class _EditShipmentFormState extends State<_EditShipmentForm> {
                                 icon: const SvgIcon(SvgIcons.calendar),
                               ),
                             ),
+                          );
+                        },
+                      ),
+                      BlocSelector<EditShipmentCubit, EditShipmentState, bool>(
+                        selector: (state) => state.completed,
+                        builder: (context, completed) {
+                          return SwitchListTile(
+                            contentPadding: EdgeInsets.zero,
+                            inactiveThumbColor: colorScheme.onSurfaceVariant,
+                            visualDensity: VisualDensity.compact,
+                            controlAffinity: ListTileControlAffinity.trailing,
+                            value: completed,
+                            onChanged: (value) => context.read<EditShipmentCubit>().onCompleteChanged(value),
+                            title: const Text('Completed'),
                           );
                         },
                       ),

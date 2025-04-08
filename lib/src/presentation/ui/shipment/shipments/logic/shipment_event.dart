@@ -29,6 +29,12 @@ class ShipmentSearchQueryChanged extends ShipmentsEvent {
   final String query;
 }
 
-class ShipmentsRefresh extends ShipmentsEvent {
-  const ShipmentsRefresh();
+class ShipmentRefresh extends ShipmentsEvent {
+  const ShipmentRefresh();
+}
+
+class ShipmentDeleted extends ShipmentsEvent {
+  const ShipmentDeleted(this.id);
+
+  final int id;
 }

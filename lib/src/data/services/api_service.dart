@@ -342,8 +342,11 @@ class ApiService {
     );
   }
 
-  Future<List<LogisticVehicleData>> searchLogisticVehicles(String query) async {
-    final response = await _dioClient.post<dynamic>('/v1/logistic/invoice/13/search-vehicle/', data: {'vin': query});
+  Future<List<LogisticVehicleData>> searchLogisticVehicles(int invoiceId, String query) async {
+    final response = await _dioClient.post<dynamic>(
+      '/v1/logistic/invoice/$invoiceId/search-vehicle/',
+      data: {'vin': query},
+    );
     return _parseResponseData(response, (responseData) => _parseList(responseData, LogisticVehicleData.fromJson));
   }
 
@@ -380,6 +383,10 @@ class ApiService {
       response,
       (responseData) => PartialShipmentData.fromJson(responseData as Map<String, dynamic>),
     );
+  }
+
+  Future<void> deleteShipment(int id) async {
+    await _dioClient.delete<dynamic>('/v1/logistic/shipment/$id/');
   }
 
   Future<ShipmentTypeDataList> getShipmentTypeList(ShipmentListRequest request) async {
@@ -509,6 +516,23 @@ class ApiService {
       response,
       (responseData) => VehicleTaskTypeData.fromJson(responseData as Map<String, dynamic>),
     );
+  }
+
+  Future<List<LogisticVehicleData>> searchShipmentVehicles(
+    int shipmentId,
+    String query, {
+    required int shipmentTypeId,
+    bool withoutShipmentType = false,
+  }) async {
+    final response = await _dioClient.post<dynamic>(
+      '/v1/logistic/shipment/$shipmentId/search-vehicle/',
+      data: {
+        'vin': query,
+        'shipment_type': shipmentTypeId,
+        'vehicle_without_current_shipment_type': withoutShipmentType,
+      },
+    );
+    return _parseResponseData(response, (responseData) => _parseList(responseData, LogisticVehicleData.fromJson));
   }
 
   //endregion ---------------------------------------- Shipment ----------------------------------------

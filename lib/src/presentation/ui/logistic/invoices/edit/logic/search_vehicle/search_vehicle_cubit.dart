@@ -5,14 +5,15 @@ import 'package:melegush/src/data/data.dart';
 typedef SearchVehicleState = ListState<LogisticVehicleData>;
 
 final class SearchVehicleCubit extends BaseCubit<SearchVehicleState> {
-  SearchVehicleCubit({required this.logisticRepository}) : super(const SearchVehicleState());
+  SearchVehicleCubit({required this.logisticRepository, required this.invoiceId}) : super(const SearchVehicleState());
 
+  final int invoiceId;
   @protected
   final LogisticRepository logisticRepository;
 
   Future<void> search(String query) async {
     final result = await processRequest(
-      () => logisticRepository.searchVehicles(query),
+      () => logisticRepository.searchVehicles(invoiceId, query),
       loadingHandler: (loading) => emit(state.copyWith(loading: loading)),
       errorHandler: (error, stackTrace) => emit(state.copyWith(error: error)),
     );

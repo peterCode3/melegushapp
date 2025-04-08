@@ -8,13 +8,17 @@ import 'package:melegush/src/utils/utils.dart';
 import '../logic/search_vehicle/search_vehicle_cubit.dart';
 
 class SearchVehicleSheet extends StatelessWidget {
-  const SearchVehicleSheet({super.key});
+  const SearchVehicleSheet({super.key, required this.invoiceId});
+
+  final int invoiceId;
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) {
-        return SearchVehicleCubit(logisticRepository: RepositoryProvider.of(context));
+        return SearchVehicleCubit(
+            invoiceId: invoiceId,
+            logisticRepository: RepositoryProvider.of(context));
       },
       child: const _SearchVehicleSheet(),
     );

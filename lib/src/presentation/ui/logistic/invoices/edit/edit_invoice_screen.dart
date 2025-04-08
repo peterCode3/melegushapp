@@ -155,9 +155,10 @@ class _EditLogisticInvoiceFormState extends State<_EditLogisticInvoiceForm> {
   }
 
   Future<void> _addVehicle() async {
+    final id = context.read<EditLogisticInvoiceCubit>().id;
     final result = await showCommonBottomSheet<LogisticVehicleData>(
       context: context,
-      builder: (context) => const SearchVehicleSheet(),
+      builder: (context) => SearchVehicleSheet(invoiceId: id),
     );
     if (result != null && mounted) {
       context.read<EditLogisticInvoiceCubit>().onVehicleAdded(result);

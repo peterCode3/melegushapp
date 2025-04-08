@@ -269,8 +269,8 @@ final class LogisticRepository extends BaseRepository {
     return true;
   }
 
-  Future<List<LogisticVehicleData>> searchVehicles(String vin) async {
-    final responseData = await _apiService.searchLogisticVehicles(vin);
+  Future<List<LogisticVehicleData>> searchVehicles(int invoiceId, String vin) async {
+    final responseData = await _apiService.searchLogisticVehicles(invoiceId, vin);
     return responseData;
   }
 }

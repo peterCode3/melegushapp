@@ -11,12 +11,13 @@ import 'shipment_event.dart';
 import 'shipment_state.dart';
 
 final class ShipmentsBloc extends BaseBloc<ShipmentsEvent, ShipmentsState> {
-  ShipmentsBloc({required this.shipmentRepository}) : super(const ShipmentsState()) {
+  ShipmentsBloc({required this.shipmentRepository, required this.loadingHandler}) : super(const ShipmentsState()) {
     on<ShipmentFetch>(_onFetch, transformer: restartable());
     on<ShipmentNextPage>(_onNextPage, transformer: restartable());
     on<ShipmentPreviousPage>(_onPreviousPage, transformer: restartable());
     on<ShipmentPageChanged>(_onPageChanged, transformer: restartable());
-    on<ShipmentsRefresh>(_onRefresh, transformer: restartable());
+    on<ShipmentRefresh>(_onRefresh, transformer: restartable());
+    on<ShipmentDeleted>(_onDeleted, transformer: sequential());
     on<ShipmentSearchQueryChanged>(
       _onSearchQueryChanged,
       transformer: (events, mapper) {
@@ -27,6 +28,7 @@ final class ShipmentsBloc extends BaseBloc<ShipmentsEvent, ShipmentsState> {
 
   @protected
   final ShipmentRepository shipmentRepository;
+  final LoadingHandler loadingHandler;
 
   Future<void> _onFetch(ShipmentFetch event, Emitter<ShipmentsState> emit) async {
     emit(state.copyWith(data: []));
@@ -43,20 +45,20 @@ final class ShipmentsBloc extends BaseBloc<ShipmentsEvent, ShipmentsState> {
   Future<void> _onNextPage(ShipmentNextPage event, Emitter<ShipmentsState> emit) async {
     if (state.currentPage < state.metadata.totalPages) {
       emit(state.copyWith(currentPage: state.currentPage + 1));
-      add(const ShipmentsRefresh());
+      add(const ShipmentRefresh());
     }
   }
 
   Future<void> _onPreviousPage(ShipmentPreviousPage event, Emitter<ShipmentsState> emit) async {
     if (state.currentPage > 1) {
       emit(state.copyWith(currentPage: state.currentPage - 1));
-      add(const ShipmentsRefresh());
+      add(const ShipmentRefresh());
     }
   }
 
   Future<void> _onPageChanged(ShipmentPageChanged event, Emitter<ShipmentsState> emit) async {
     emit(state.copyWith(currentPage: event.page));
-    add(const ShipmentsRefresh());
+    add(const ShipmentRefresh());
   }
 
   void _onSearchQueryChanged(ShipmentSearchQueryChanged event, Emitter<ShipmentsState> emit) {
@@ -65,14 +67,23 @@ final class ShipmentsBloc extends BaseBloc<ShipmentsEvent, ShipmentsState> {
 
     emit(state.copyWith(searchQuery: event.query, currentPage: 1));
     if (searchQuery.isEmpty) {
-      add(const ShipmentsRefresh());
+      add(const ShipmentRefresh());
       return;
     }
     add(const ShipmentFetch());
   }
 
-  FutureOr<void> _onRefresh(ShipmentsRefresh event, Emitter<ShipmentsState> emit) {
+  FutureOr<void> _onRefresh(ShipmentRefresh event, Emitter<ShipmentsState> emit) {
     emit(state.copyWith(data: []));
     add(const ShipmentFetch());
+  }
+
+  Future<void> _onDeleted(ShipmentDeleted event, Emitter<ShipmentsState> emit) async {
+    await processRequest(
+      () => shipmentRepository.deleteShipment(event.id),
+      loadingHandler: loadingHandler.handleLoading,
+      throwOnError: true,
+    );
+    add(const ShipmentRefresh());
   }
 }

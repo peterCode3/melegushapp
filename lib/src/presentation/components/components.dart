@@ -11,6 +11,7 @@ export 'load_more_listener.dart';
 export 'loading_indicator.dart';
 export 'menu_tile.dart';
 export 'modals/alert_dialog.dart';
+export 'modals/delete_sheet.dart';
 export 'modals/permission_alert_sheet.dart';
 export 'pdf_viewer.dart';
 export 'shimmer.dart';

@@ -160,4 +160,24 @@ final class ShipmentRepository extends BaseRepository {
     final responseData = await _apiService.createShipment(request);
     return responseData;
   }
+
+
+  Future<void> deleteShipment(int id) async {
+    await _apiService.deleteShipment(id);
+  }
+
+  Future<List<LogisticVehicleData>> searchVehicles(
+    int shipmentId,
+    String vin, {
+    required int shipmentTypeId,
+    bool withoutShipmentType = false,
+  }) async {
+    final responseData = await _apiService.searchShipmentVehicles(
+      shipmentId,
+      vin,
+      shipmentTypeId: shipmentTypeId,
+      withoutShipmentType: withoutShipmentType,
+    );
+    return responseData;
+  }
 }
