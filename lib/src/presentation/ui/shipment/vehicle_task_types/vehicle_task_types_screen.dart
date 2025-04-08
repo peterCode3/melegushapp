@@ -83,7 +83,7 @@ class _VehicleTaskTypeTypeContentViewState extends State<_VehicleTaskTypeTypeCon
           contentPadding: const EdgeInsets.symmetric(horizontal: Spacing.medium),
           titleTextStyle: textTheme.titleLarge,
           title: Text(localizations.vehicleTaskTypeScreenTitle),
-          trailing: AddButton(onPressed: () => context.push('/logistic/vehicle/create')),
+          trailing: AddButton(onPressed: () => context.push('/shipment/vehicle-task-type/create')),
         ),
         Expanded(
           child: SingleChildScrollView(

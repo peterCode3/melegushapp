@@ -449,24 +449,48 @@ class AppRoutes {
                 },
               ),
 
-              GoRoute(
-                path: 'shipment/vehicle-task-type',
-                builder: (context, state) {
-                  return const ShipmentVehicleTaskTypesScreen();
-                },
+              ShellRoute(
                 routes: [
                   GoRoute(
-                    path: 'view/:id',
+                    path: 'shipment/vehicle-task-type',
                     builder: (context, state) {
-                      final id = state.pathParameters['id'].toInt();
-                      VehicleTaskTypeData? vehicleTaskTypeData;
-                      if (state.extra case {'vehicleTaskTypeData': VehicleTaskTypeData data}) {
-                        vehicleTaskTypeData = data;
-                      }
-                      return ViewVehicleTaskTypeScreen(id: id, vehicleTaskTypeData: vehicleTaskTypeData);
+                      return const ShipmentVehicleTaskTypesScreen();
                     },
+                    routes: [
+                      GoRoute(
+                        path: 'view/:id',
+                        builder: (context, state) {
+                          final id = state.pathParameters['id'].toInt();
+                          VehicleTaskTypeData? vehicleTaskTypeData;
+                          if (state.extra case {'vehicleTaskTypeData': VehicleTaskTypeData data}) {
+                            vehicleTaskTypeData = data;
+                          }
+                          return ViewVehicleTaskTypeScreen(id: id, vehicleTaskTypeData: vehicleTaskTypeData);
+                        },
+                      ),
+                      GoRoute(
+                        path: 'create',
+                        builder: (context, state) {
+                          return const ManageShipmentVehicleTaskTypeScreen();
+                        },
+                      ),
+                      GoRoute(
+                        path: 'edit/:id',
+                        builder: (context, state) {
+                          final id = state.pathParameters['id'].toInt();
+                          VehicleTaskTypeData? vehicleTaskTypeData;
+                          if (state.extra case {'vehicleTaskTypeData': VehicleTaskTypeData data}) {
+                            vehicleTaskTypeData = data;
+                          }
+                          return ManageShipmentVehicleTaskTypeScreen(id: id, data: vehicleTaskTypeData);
+                        },
+                      ),
+                    ],
                   ),
                 ],
+                builder: (context, state, child) {
+                  return ShipmentVehicleTaskTypesShellBuilder(child: child);
+                },
               ),
 
               // finance routes

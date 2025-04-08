@@ -112,7 +112,7 @@ final class ShipmentRepository extends BaseRepository {
     int? iconId,
   }) async {
     if (icon != null) {
-      final attachment = await _apiService.uploadFile('icon', icon);
+      final attachment = await _apiService.uploadFile('destination_icon', icon);
       iconId = attachment.id;
     }
     final request = CreateUpdateShipmentTypeRequestData(
@@ -127,6 +127,27 @@ final class ShipmentRepository extends BaseRepository {
       responseData = await _apiService.createShipmentType(request);
     } else {
       responseData = await _apiService.updateShipmentType(id, request);
+    }
+    return responseData;
+  }
+
+  Future<VehicleTaskTypeData> createUpdateVehicleTaskType({
+    int? id,
+    required LocalizedValue name,
+    XFile? icon,
+    required List<int> assignedTo,
+    int? iconId,
+  }) async {
+    if (icon != null) {
+      final attachment = await _apiService.uploadFile('vehicle_task_icon', icon);
+      iconId = attachment.id;
+    }
+    final request = CreateUpdateVehicleTaskTypeRequestData(id: id, icon: iconId, name: name, assignedTo: assignedTo);
+    VehicleTaskTypeData responseData;
+    if (id == null) {
+      responseData = await _apiService.createVehicleTaskType(request);
+    } else {
+      responseData = await _apiService.updateVehicleTaskType(id, request);
     }
     return responseData;
   }

@@ -28,10 +28,25 @@ class ManageShipmentTypeState extends Equatable with FormzMixin {
   final DataState<ShipmentTypeFormData> formData;
 
   @override
-  List<Object?> get props => [isEdit, englishNameInput, russianNameInput, initialStatusInput, completeStatusInput, iconFile, icon, status, formData];
+  List<Object?> get props => [
+    isEdit,
+    englishNameInput,
+    russianNameInput,
+    initialStatusInput,
+    completeStatusInput,
+    iconFile,
+    icon,
+    status,
+    formData,
+  ];
 
   @override
-  List<FormzInput<Object?, Object?>> get inputs => [englishNameInput, russianNameInput];
+  List<FormzInput<Object?, Object?>> get inputs => [
+    englishNameInput,
+    russianNameInput,
+    initialStatusInput,
+    completeStatusInput,
+  ];
 
   ManageShipmentTypeState copyWith({
     ShipmentTypeNameInput? englishNameInput,
