@@ -4,7 +4,7 @@ import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:melegush/src/core/core.dart';
-import 'package:melegush/src/data/repository/shipment_repository.dart';
+import 'package:melegush/src/data/data.dart';
 import 'package:stream_transform/stream_transform.dart';
 
 import 'shipment_company_event.dart';

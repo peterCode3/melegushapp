@@ -1,9 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:melegush/src/core/core.dart';
-import 'package:melegush/src/data/model/shipment/shipment_model.dart';
-import 'package:melegush/src/data/repository/shipment_repository.dart';
-
-import '../../../../../../data/model/shipment/shipment_type_model.dart';
+import 'package:melegush/src/data/data.dart';
 
 typedef ShipmentTypeDetailState = DataState<ShipmentTypeData>;
 
