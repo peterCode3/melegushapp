@@ -32,7 +32,7 @@ class CreateUpdateShipmentCompanyRequestData extends Equatable {
   final int? id;
   final String name;
   final List<int> shipmentType;
-  final int icon;
+  final int? icon;
 
   factory CreateUpdateShipmentCompanyRequestData.fromJson(Map<String, dynamic> json) =>
       _$CreateUpdateShipmentCompanyRequestDataFromJson(json);

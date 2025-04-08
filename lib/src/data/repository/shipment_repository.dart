@@ -90,7 +90,7 @@ final class ShipmentRepository extends BaseRepository {
     }
     final request = CreateUpdateShipmentCompanyRequestData(
       id: id,
-      icon: iconId!,
+      icon: iconId,
       name: name,
       shipmentType: shipmentType,
     );
@@ -98,7 +98,7 @@ final class ShipmentRepository extends BaseRepository {
     if (id == null) {
       responseData = await _apiService.createShipmentCompany(request);
     } else {
-      responseData = await _apiService.updateShipmentCompany(id, request);
+      responseData = await _apiService.updateShipmentCompany(id, request, icon == null && iconId == null);
     }
     return responseData;
   }

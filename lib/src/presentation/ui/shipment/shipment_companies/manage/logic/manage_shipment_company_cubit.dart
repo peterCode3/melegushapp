@@ -80,7 +80,7 @@ final class ManageShipmentCompanyCubit extends BaseCubit<ManageShipmentCompanySt
   }
 
   Future<void> save() async {
-    if (state.isNotValid || (state.iconFile.value == null && state.icon.value == null)) return;
+    if (state.isNotValid) return;
 
     try {
       emit(state.copyWith(status: const ProgressStatus.processing()));

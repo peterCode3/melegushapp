@@ -99,12 +99,11 @@ final class UserRepository extends BaseRepository {
       avatar: avatarId,
       groups: groups,
     );
-    final removeAvatar = avatarId == null && avatarFile == null;
     UserData responseData;
     if (id == null) {
-      responseData = await _apiService.createUser(request, removeAvatar);
+      responseData = await _apiService.createUser(request);
     } else {
-      responseData = await _apiService.updateUser(id, request, removeAvatar);
+      responseData = await _apiService.updateUser(id, request, avatarId == null && avatarFile == null);
     }
     return responseData;
   }

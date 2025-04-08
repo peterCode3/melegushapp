@@ -69,9 +69,7 @@ class _ManageShipmentCompanyView extends StatelessWidget {
         child: BottomPersistenceBar(
           children: [
             BlocSelector<ManageShipmentCompanyCubit, ManageShipmentCompanyState, bool>(
-              selector: (state) {
-                return !state.isPure && state.isValid && (state.icon.hasValue || state.iconFile.hasValue);
-              },
+              selector: (state) => !state.isPure && state.isValid,
               builder: (context, isValid) {
                 return ElevatedButton(
                   style: ElevatedButtonPrimaryStyle(context),
@@ -187,7 +185,6 @@ class _ManageShipmentCompanyFormState extends State<_ManageShipmentCompanyForm> 
                       }),
                     ),
                   ),
-
                 );
               },
             ),
