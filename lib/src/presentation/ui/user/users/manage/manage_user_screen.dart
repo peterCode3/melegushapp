@@ -260,28 +260,30 @@ class _ManageUserFormState extends State<_ManageUserForm> {
             BlocSelector<ManageUserCubit, ManageUserState, List<GroupData>>(
               selector: (state) => state.groups,
               builder: (context, groups) {
-                return Column(
-                  children: [
-                    TextFormField(
-                      readOnly: true,
-                      onTap: _selectGroups,
-                      textInputAction: TextInputAction.none,
-                      decoration: const InputDecoration(hintText: 'Groups', labelText: 'Groups'),
+                return GestureDetector(
+                  onTap: _selectGroups,
+                  child: InputDecorator(
+                    isEmpty: groups.isEmpty,
+                    decoration: const InputDecoration(
+                      hintText: 'Groups',
+                      labelText: 'Groups',
+                      floatingLabelBehavior: FloatingLabelBehavior.always,
                     ),
-                    SingleChildScrollView(
-                      child: Row(
-                        spacing: Spacing.small,
-                        children: List.generate(groups.length, (index) {
-                          final group = groups.elementAt(index);
-                          return Chip(
-                            label: Text(group.title),
-                            deleteIcon: const SvgIcon(SvgIcons.close),
-                            onDeleted: () => context.read<ManageUserCubit>().onGroupRemoved(group.id),
-                          );
-                        }),
-                      ),
+                    child: Wrap(
+                      spacing: Spacing.small,
+                      runSpacing: Spacing.small,
+                      children: List.generate(groups.length, (index) {
+                        final group = groups.elementAt(index);
+                        return Chip(
+                          clipBehavior: Clip.antiAlias,
+                          materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                          label: Text(group.title),
+                          deleteIcon: const SvgIcon(SvgIcons.close),
+                          onDeleted: () => context.read<ManageUserCubit>().onGroupRemoved(group.id),
+                        );
+                      }),
                     ),
-                  ],
+                  ),
                 );
               },
             ),

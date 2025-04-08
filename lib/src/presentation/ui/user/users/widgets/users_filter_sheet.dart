@@ -176,6 +176,7 @@ class _UsersFilterSheetState extends State<UsersFilterSheet> {
                       if (selectedGroups.isEmpty) return const SizedBox.shrink();
 
                       return SingleChildScrollView(
+                        scrollDirection: Axis.horizontal,
                         child: Row(
                           spacing: Spacing.small,
                           children: List.generate(selectedGroups.length, (index) {
