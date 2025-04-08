@@ -360,6 +360,23 @@ class AppRoutes {
                           return ViewShipmentScreen(id: id, shipmentData: shipmentData);
                         },
                       ),
+                      GoRoute(
+                        path: 'create',
+                        builder: (context, state) {
+                          return const CreateShipmentScreen();
+                        },
+                      ),
+                      GoRoute(
+                        path: 'edit/:id',
+                        builder: (context, state) {
+                          final id = state.pathParameters['id'].toInt();
+                          ShipmentData? shipmentData;
+                          if (state.extra case {'shipmentData': ShipmentData data}) {
+                            shipmentData = data;
+                          }
+                          return EditShipmentScreen(id: id, data: shipmentData);
+                        },
+                      ),
                     ],
                   ),
                 ],

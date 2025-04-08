@@ -26,9 +26,9 @@ class ManageShipmentVehicleTaskTypeScreen extends StatelessWidget {
   Future<void> _onStatusChanged(BuildContext context, ManageShipmentVehicleTaskTypeState state) async {
     if (state.status case ProgressStatusSuccess<VehicleTaskTypeData>()) {
       if (state.isEdit) {
-        showSuccessMessage(context: context, content: 'Shipment type updated successfully!');
+        showSuccessMessage(context: context, content: 'Vehicle task type updated successfully!');
       } else {
-        showSuccessMessage(context: context, content: 'Shipment type created successfully!');
+        showSuccessMessage(context: context, content: 'Vehicle task type created successfully!');
       }
       context.read<VehicleTaskTypeBloc>().add(const VehicleTaskTypePageChanged(page: 1));
       context.navigator.pop();
@@ -64,7 +64,7 @@ class _ManageShipmentVehicleTaskTypeView extends StatelessWidget {
     final bool isEdit = context.select<ManageShipmentVehicleTaskTypeCubit, bool>((cubit) => cubit.state.isEdit);
 
     return Scaffold(
-      appBar: AppToolbar(title: Text(isEdit ? 'Edit Shipment Type' : 'New Shipment Type')),
+      appBar: AppToolbar(title: Text(isEdit ? 'Edit Vehicle Task Type' : 'New Vehicle Task Type')),
       bottomNavigationBar: Material(
         color: colorScheme.surfaceContainer,
         child: BottomPersistenceBar(

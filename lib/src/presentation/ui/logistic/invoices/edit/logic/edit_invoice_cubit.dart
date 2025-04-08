@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:melegush/src/core/core.dart';
 import 'package:melegush/src/data/data.dart';
-import 'package:melegush/src/utils/log.dart';
 
 import 'edit_invoice_state.dart';
 
@@ -43,11 +42,7 @@ final class EditLogisticInvoiceCubit extends BaseCubit<EditLogisticInvoiceState>
     final result = await processRequest(
       () => logisticRepository.getInvoiceFormData(id),
       loadingHandler: _loadingHandler.handleLoading,
-      errorHandler: (error, stackTrace) {
-        Log.debug(error);
-        Log.debug(stackTrace);
-        emit(state.copyWith(formData: state.formData.copyWith(error: error)));
-      },
+      errorHandler: (error, stackTrace) => emit(state.copyWith(formData: state.formData.copyWith(error: error))),
     );
 
     if (result != null) {

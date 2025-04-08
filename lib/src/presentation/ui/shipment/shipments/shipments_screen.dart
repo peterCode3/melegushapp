@@ -67,7 +67,7 @@ class _ShipmentsContentViewState extends State<_ShipmentsContentView> {
           contentPadding: const EdgeInsets.symmetric(horizontal: Spacing.medium),
           titleTextStyle: textTheme.titleLarge,
           title: Text(localizations.shipmentScreenTitle),
-          trailing: AddButton(onPressed: () => context.push('/logistic/vehicle/create')),
+          trailing: AddButton(onPressed: () => context.push('/shipment/shipment/create')),
         ),
         Expanded(
           child: SingleChildScrollView(

@@ -152,8 +152,11 @@ final class ShipmentRepository extends BaseRepository {
     return responseData;
   }
 
-  Future<ShipmentData> createShipment({required int shipmentType, required String datetime}) async {
-    final request = CreateShipmentRequestData(shipmentType: shipmentType, datetime: datetime);
+  Future<PartialShipmentData> createShipment({required int shipmentType}) async {
+    final request = CreateShipmentRequestData(
+      shipmentType: shipmentType,
+      datetime: DateTime.now().toUtc().toIso8601String(),
+    );
     final responseData = await _apiService.createShipment(request);
     return responseData;
   }

@@ -45,6 +45,8 @@ export 'ui/shipment/shipment_types/manage/manage_shipment_type_screen.dart';
 export 'ui/shipment/shipment_types/shipment_type_screen.dart';
 export 'ui/shipment/shipment_types/shipment_types_shell_builder.dart';
 export 'ui/shipment/shipment_types/view/view_shipment_type_screen.dart';
+export 'ui/shipment/shipments/create/create_shipment_screen.dart';
+export 'ui/shipment/shipments/edit/edit_shipment_screen.dart';
 export 'ui/shipment/shipments/shipments_screen.dart';
 export 'ui/shipment/shipments/shipments_shell_builder.dart';
 export 'ui/shipment/shipments/view/view_shipment_screen.dart';

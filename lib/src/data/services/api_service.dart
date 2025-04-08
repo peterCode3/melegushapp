@@ -374,9 +374,12 @@ class ApiService {
     );
   }
 
-  Future<ShipmentData> createShipment(CreateShipmentRequestData request) async {
+  Future<PartialShipmentData> createShipment(CreateShipmentRequestData request) async {
     final response = await _dioClient.post<dynamic>('/v1/logistic/shipment/', data: request.toJson());
-    return _parseResponseData(response, (responseData) => ShipmentData.fromJson(responseData as Map<String, dynamic>));
+    return _parseResponseData(
+      response,
+      (responseData) => PartialShipmentData.fromJson(responseData as Map<String, dynamic>),
+    );
   }
 
   Future<ShipmentTypeDataList> getShipmentTypeList(ShipmentListRequest request) async {
