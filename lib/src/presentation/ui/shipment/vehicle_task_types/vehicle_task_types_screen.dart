@@ -19,21 +19,6 @@ class ShipmentVehicleTaskTypesScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) {
-        return VehicleTaskTypeBloc(shipmentRepository: RepositoryProvider.of(context))
-          ..add(const VehicleTaskTypeFetch());
-      },
-      child: const _VehicleTaskTypeTypeView(),
-    );
-  }
-}
-
-class _VehicleTaskTypeTypeView extends StatelessWidget {
-  const _VehicleTaskTypeTypeView();
-
-  @override
-  Widget build(BuildContext context) {
     final hasMetadata = context.select<VehicleTaskTypeBloc, bool>((bloc) => bloc.state.metadata.totalPages > 0);
 
     return Scaffold(

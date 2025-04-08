@@ -374,6 +374,11 @@ class ApiService {
     );
   }
 
+  Future<ShipmentData> createShipment(CreateShipmentRequestData request) async {
+    final response = await _dioClient.post<dynamic>('/v1/logistic/shipment/', data: request.toJson());
+    return _parseResponseData(response, (responseData) => ShipmentData.fromJson(responseData as Map<String, dynamic>));
+  }
+
   Future<ShipmentTypeDataList> getShipmentTypeList(ShipmentListRequest request) async {
     final response = await _dioClient.get<dynamic>('/v1/logistic/shipment-type', queryParameters: request.toJson());
     return _parseResponseData(

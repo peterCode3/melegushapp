@@ -341,24 +341,31 @@ class AppRoutes {
               ),
 
               // shipment routes
-              GoRoute(
-                path: 'shipment/shipment',
-                builder: (context, state) {
-                  return const ShipmentsScreen();
-                },
+              ShellRoute(
                 routes: [
                   GoRoute(
-                    path: 'view/:id',
+                    path: 'shipment/shipment',
                     builder: (context, state) {
-                      final id = state.pathParameters['id'].toInt();
-                      ShipmentData? shipmentData;
-                      if (state.extra case {'shipmentData': ShipmentData data}) {
-                        shipmentData = data;
-                      }
-                      return ViewShipmentScreen(id: id, shipmentData: shipmentData);
+                      return const ShipmentsScreen();
                     },
+                    routes: [
+                      GoRoute(
+                        path: 'view/:id',
+                        builder: (context, state) {
+                          final id = state.pathParameters['id'].toInt();
+                          ShipmentData? shipmentData;
+                          if (state.extra case {'shipmentData': ShipmentData data}) {
+                            shipmentData = data;
+                          }
+                          return ViewShipmentScreen(id: id, shipmentData: shipmentData);
+                        },
+                      ),
+                    ],
                   ),
                 ],
+                builder: (context, state, child) {
+                  return ShipmentsShellBuilder(child: child);
+                },
               ),
 
               ShellRoute(

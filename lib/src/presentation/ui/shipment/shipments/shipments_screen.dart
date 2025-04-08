@@ -7,27 +7,14 @@ import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/presentation.dart';
 import 'package:melegush/src/presentation/resources/resources.dart';
-import 'package:melegush/src/presentation/ui/shipment/shipments/logic/shipment_bloc.dart';
-import 'package:melegush/src/presentation/ui/shipment/shipments/logic/shipment_event.dart';
 import 'package:melegush/src/utils/utils.dart';
 import 'package:ui_components/ui_components.dart';
 
+import 'logic/shipment_bloc.dart';
+import 'logic/shipment_event.dart';
+
 class ShipmentsScreen extends StatelessWidget {
   const ShipmentsScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) {
-        return ShipmentsBloc(shipmentRepository: RepositoryProvider.of(context))..add(const ShipmentFetch());
-      },
-      child: const _ShipmentsView(),
-    );
-  }
-}
-
-class _ShipmentsView extends StatelessWidget {
-  const _ShipmentsView();
 
   @override
   Widget build(BuildContext context) {

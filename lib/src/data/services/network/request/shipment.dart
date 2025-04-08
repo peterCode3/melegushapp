@@ -90,3 +90,18 @@ class CreateUpdateVehicleTaskTypeRequestData extends Equatable {
   @override
   List<Object?> get props => [id, name, assignedTo, icon];
 }
+
+@JsonSerializable(includeIfNull: true)
+class CreateShipmentRequestData extends Equatable {
+  const CreateShipmentRequestData({required this.shipmentType, required this.datetime});
+
+  final int shipmentType;
+  final String datetime;
+
+  factory CreateShipmentRequestData.fromJson(Map<String, dynamic> json) => _$CreateShipmentRequestDataFromJson(json);
+
+  Map<String, dynamic> toJson() => _$CreateShipmentRequestDataToJson(this);
+
+  @override
+  List<Object?> get props => [shipmentType, datetime];
+}
