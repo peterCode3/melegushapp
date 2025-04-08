@@ -11,12 +11,14 @@ import 'finance_invoice_template_event.dart';
 import 'finance_invoice_template_state.dart';
 
 final class FinanceInvoiceTemplateBloc extends BaseBloc<FinanceInvoiceTemplateEvent, FinanceInvoiceTemplateState> {
-  FinanceInvoiceTemplateBloc({required this.financeRepository}) : super(const FinanceInvoiceTemplateState()) {
+  FinanceInvoiceTemplateBloc({required this.financeRepository, required this.loadingHandler})
+    : super(const FinanceInvoiceTemplateState()) {
     on<FinanceInvoiceTemplateFetch>(_onFetch, transformer: restartable());
     on<FinanceInvoiceTemplateNextPage>(_onNextPage, transformer: restartable());
     on<FinanceInvoiceTemplatePreviousPage>(_onPreviousPage, transformer: restartable());
     on<FinanceInvoiceTemplatePageChanged>(_onPageChanged, transformer: restartable());
     on<FinanceInvoiceTemplateRefresh>(_onRefresh, transformer: restartable());
+    on<FinanceInvoiceTemplateDelete>(_onDelete, transformer: restartable());
     on<FinanceInvoiceTemplateSearchQueryChanged>(
       _onSearchQueryChanged,
       transformer: (events, mapper) {
@@ -27,6 +29,7 @@ final class FinanceInvoiceTemplateBloc extends BaseBloc<FinanceInvoiceTemplateEv
 
   @protected
   final FinanceRepository financeRepository;
+  final LoadingHandler loadingHandler;
 
   Future<void> _onFetch(FinanceInvoiceTemplateFetch event, Emitter<FinanceInvoiceTemplateState> emit) async {
     final result = await processRequest(
@@ -82,5 +85,14 @@ final class FinanceInvoiceTemplateBloc extends BaseBloc<FinanceInvoiceTemplateEv
       return;
     }
     add(const FinanceInvoiceTemplateFetch());
+  }
+
+  Future<void> _onDelete(FinanceInvoiceTemplateDelete event, Emitter<FinanceInvoiceTemplateState> emit) async {
+    await processRequest(
+      () => financeRepository.deleteFinanceInvoiceTemplate(event.id),
+      loadingHandler: loadingHandler.handleLoading,
+      throwOnError: true,
+    );
+    add(const FinanceInvoiceTemplateRefresh());
   }
 }

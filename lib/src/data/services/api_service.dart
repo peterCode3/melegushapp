@@ -581,6 +581,14 @@ class ApiService {
     );
   }
 
+  Future<void> deleteFinanceCustomerInvoice(int id) async {
+    await _dioClient.delete<dynamic>('/v1/finance/customer-invoice/$id/');
+  }
+
+  Future<void> deleteFinanceInvoiceTemplate(int id) async {
+    await _dioClient.delete<dynamic>('/v1/finance/customer-invoice-detail-template/$id/');
+  }
+
   //endregion ---------------------------------------- Finance ----------------------------------------
 
   //region ---------------------------------------- Users ----------------------------------------

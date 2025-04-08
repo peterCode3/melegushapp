@@ -32,3 +32,9 @@ class FinanceCustomerInvoiceSearchQueryChanged extends FinanceCustomerInvoiceEve
 class FinanceCustomerInvoiceRefresh extends FinanceCustomerInvoiceEvent {
   const FinanceCustomerInvoiceRefresh();
 }
+
+class FinanceCustomerInvoiceDelete extends FinanceCustomerInvoiceEvent {
+  const FinanceCustomerInvoiceDelete(this.id);
+
+  final int id;
+}
