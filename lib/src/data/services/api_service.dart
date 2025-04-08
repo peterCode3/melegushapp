@@ -77,11 +77,8 @@ class ApiService {
     await _dioClient.post<dynamic>('/v1/user/user/change-password/', data: request.toJson());
   }
 
-  Future<void> updateProfile(UpdateProfileRequest request, [bool removeAvatar = false]) async {
-    await _dioClient.post<dynamic>(
-      '/v1/user/user/change-profile/',
-      data: {...request.toJson(), if (removeAvatar) 'avatar': null},
-    );
+  Future<void> updateProfile(UpdateProfileRequest request) async {
+    await _dioClient.post<dynamic>('/v1/user/user/change-profile/', data: request.toJson());
   }
 
   Future<DashboardData> getDashboardData() async {
@@ -453,15 +450,8 @@ class ApiService {
     );
   }
 
-  Future<ShipmentCompanyData> updateShipmentCompany(
-    int id,
-    CreateUpdateShipmentCompanyRequestData request, [
-    bool removeIcon = false,
-  ]) async {
-    final response = await _dioClient.put<dynamic>(
-      '/v1/logistic/shipment-company/$id/',
-      data: {...request.toJson(), if (removeIcon) 'icon': null},
-    );
+  Future<ShipmentCompanyData> updateShipmentCompany(int id, CreateUpdateShipmentCompanyRequestData request) async {
+    final response = await _dioClient.put<dynamic>('/v1/logistic/shipment-company/$id/', data: request.toJson());
     return _parseResponseData(
       response,
       (responseData) => ShipmentCompanyData.fromJson(responseData as Map<String, dynamic>),
@@ -596,18 +586,12 @@ class ApiService {
   }
 
   Future<UserData> createUser(CreateUpdateUserRequest request) async {
-    final response = await _dioClient.post<dynamic>(
-      '/v1/user/user/',
-      data: request.toJson(),
-    );
+    final response = await _dioClient.post<dynamic>('/v1/user/user/', data: request.toJson());
     return _parseResponseData(response, (responseData) => UserData.fromJson(responseData as Map<String, dynamic>));
   }
 
-  Future<UserData> updateUser(int id, CreateUpdateUserRequest request, [bool removeAvatar = false]) async {
-    final response = await _dioClient.put<dynamic>(
-      '/v1/user/user/$id/',
-      data: {...request.toJson(), if (removeAvatar) 'avatar': null},
-    );
+  Future<UserData> updateUser(int id, CreateUpdateUserRequest request) async {
+    final response = await _dioClient.put<dynamic>('/v1/user/user/$id/', data: request.toJson());
     return _parseResponseData(response, (responseData) => UserData.fromJson(responseData as Map<String, dynamic>));
   }
 

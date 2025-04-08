@@ -98,7 +98,35 @@ final class ShipmentRepository extends BaseRepository {
     if (id == null) {
       responseData = await _apiService.createShipmentCompany(request);
     } else {
-      responseData = await _apiService.updateShipmentCompany(id, request, icon == null && iconId == null);
+      responseData = await _apiService.updateShipmentCompany(id, request);
+    }
+    return responseData;
+  }
+
+  Future<ShipmentTypeData> createUpdateShipmentType({
+    int? id,
+    required LocalizedValue name,
+    int? initialStatus,
+    int? completeStatus,
+    XFile? icon,
+    int? iconId,
+  }) async {
+    if (icon != null) {
+      final attachment = await _apiService.uploadFile('icon', icon);
+      iconId = attachment.id;
+    }
+    final request = CreateUpdateShipmentTypeRequestData(
+      id: id,
+      icon: iconId,
+      name: name,
+      completeStatus: completeStatus,
+      initialStatus: initialStatus,
+    );
+    ShipmentTypeData responseData;
+    if (id == null) {
+      responseData = await _apiService.createShipmentType(request);
+    } else {
+      responseData = await _apiService.updateShipmentType(id, request);
     }
     return responseData;
   }

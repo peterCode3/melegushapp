@@ -30,7 +30,7 @@ final class LogisticVehicleListRequest extends Equatable {
   Map<String, dynamic> toJson() => _$LogisticVehicleListRequestToJson(this);
 }
 
-@JsonSerializable()
+@JsonSerializable(includeIfNull: true)
 final class CreateUpdateLogisticCustomerInvoiceRequest extends Equatable {
   const CreateUpdateLogisticCustomerInvoiceRequest({
     this.id,
@@ -53,7 +53,7 @@ final class CreateUpdateLogisticCustomerInvoiceRequest extends Equatable {
   Map<String, dynamic> toJson() => _$CreateUpdateLogisticCustomerInvoiceRequestToJson(this);
 }
 
-@JsonSerializable()
+@JsonSerializable(includeIfNull: true)
 final class CreateLogisticInvoiceRequest extends Equatable {
   const CreateLogisticInvoiceRequest({required this.name, required this.template, required this.datetime});
 
@@ -70,7 +70,7 @@ final class CreateLogisticInvoiceRequest extends Equatable {
   Map<String, dynamic> toJson() => _$CreateLogisticInvoiceRequestToJson(this);
 }
 
-@JsonSerializable()
+@JsonSerializable(includeIfNull: true)
 final class CreateUpdateLogisticPhotoCategoryRequest extends Equatable {
   const CreateUpdateLogisticPhotoCategoryRequest({this.id, required this.name});
 
@@ -86,7 +86,7 @@ final class CreateUpdateLogisticPhotoCategoryRequest extends Equatable {
   Map<String, dynamic> toJson() => _$CreateUpdateLogisticPhotoCategoryRequestToJson(this);
 }
 
-@JsonSerializable()
+@JsonSerializable(includeIfNull: true)
 final class CreateUpdateLogisticDeliveryStatusRequest extends Equatable {
   const CreateUpdateLogisticDeliveryStatusRequest({
     this.id,
@@ -109,7 +109,7 @@ final class CreateUpdateLogisticDeliveryStatusRequest extends Equatable {
   Map<String, dynamic> toJson() => _$CreateUpdateLogisticDeliveryStatusRequestToJson(this);
 }
 
-@JsonSerializable()
+@JsonSerializable(includeIfNull: true)
 final class CreateUpdateLogisticDestinationRequest extends Equatable {
   const CreateUpdateLogisticDestinationRequest({
     this.id,
@@ -134,7 +134,7 @@ final class CreateUpdateLogisticDestinationRequest extends Equatable {
   Map<String, dynamic> toJson() => _$CreateUpdateLogisticDestinationRequestToJson(this);
 }
 
-@JsonSerializable()
+@JsonSerializable(includeIfNull: true)
 final class UpdateLogisticInvoiceRequest extends Equatable {
   const UpdateLogisticInvoiceRequest({
     required this.id,

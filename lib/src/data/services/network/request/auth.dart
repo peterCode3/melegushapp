@@ -34,7 +34,7 @@ final class ChangePasswordRequest extends Equatable {
   Map<String, dynamic> toJson() => _$ChangePasswordRequestToJson(this);
 }
 
-@JsonSerializable()
+@JsonSerializable(includeIfNull: true)
 final class UpdateProfileRequest extends Equatable {
   const UpdateProfileRequest({
     required this.id,

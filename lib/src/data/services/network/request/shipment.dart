@@ -20,7 +20,7 @@ final class ShipmentListRequest extends Equatable {
   Map<String, dynamic> toJson() => _$ShipmentListRequestToJson(this);
 }
 
-@JsonSerializable()
+@JsonSerializable(includeIfNull: true)
 class CreateUpdateShipmentCompanyRequestData extends Equatable {
   const CreateUpdateShipmentCompanyRequestData({
     required this.id,
@@ -43,7 +43,7 @@ class CreateUpdateShipmentCompanyRequestData extends Equatable {
   List<Object?> get props => [id, name, shipmentType, icon];
 }
 
-@JsonSerializable()
+@JsonSerializable(includeIfNull: true)
 class CreateUpdateShipmentTypeRequestData extends Equatable {
   const CreateUpdateShipmentTypeRequestData({
     required this.initialStatus,
@@ -55,9 +55,9 @@ class CreateUpdateShipmentTypeRequestData extends Equatable {
 
   final int? id;
   final LocalizedValue? name;
-  final int initialStatus;
-  final int completeStatus;
-  final int icon;
+  final int? initialStatus;
+  final int? completeStatus;
+  final int? icon;
 
   factory CreateUpdateShipmentTypeRequestData.fromJson(Map<String, dynamic> json) =>
       _$CreateUpdateShipmentTypeRequestDataFromJson(json);
@@ -68,7 +68,7 @@ class CreateUpdateShipmentTypeRequestData extends Equatable {
   List<Object?> get props => [id, name, initialStatus, completeStatus, icon];
 }
 
-@JsonSerializable()
+@JsonSerializable(includeIfNull: true)
 class CreateUpdateVehicleTaskTypeRequestData extends Equatable {
   const CreateUpdateVehicleTaskTypeRequestData({
     required this.id,
@@ -80,7 +80,7 @@ class CreateUpdateVehicleTaskTypeRequestData extends Equatable {
   final int? id;
   final LocalizedValue name;
   final List<int> assignedTo;
-  final int icon;
+  final int? icon;
 
   factory CreateUpdateVehicleTaskTypeRequestData.fromJson(Map<String, dynamic> json) =>
       _$CreateUpdateVehicleTaskTypeRequestDataFromJson(json);

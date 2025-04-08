@@ -101,7 +101,6 @@ final class AuthRepository extends BaseRepository {
         phone: phone,
         avatar: avatarId,
       ),
-      avatarId == null && avatarFile == null,
     );
   }
 }

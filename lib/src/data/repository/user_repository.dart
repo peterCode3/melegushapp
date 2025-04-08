@@ -103,7 +103,7 @@ final class UserRepository extends BaseRepository {
     if (id == null) {
       responseData = await _apiService.createUser(request);
     } else {
-      responseData = await _apiService.updateUser(id, request, avatarId == null && avatarFile == null);
+      responseData = await _apiService.updateUser(id, request);
     }
     return responseData;
   }
