@@ -11,6 +11,7 @@ import 'package:melegush/src/data/model/logistic/vehicle_task_model.dart';
 import 'package:melegush/src/data/model/shipment/shipment_company_model.dart';
 import 'package:melegush/src/data/model/shipment/shipment_model.dart';
 import 'package:melegush/src/data/model/shipment/shipment_type_model.dart';
+import 'package:melegush/src/data/model/shipment/vehicle_task_type_model.dart';
 import 'package:melegush/src/presentation/presentation.dart';
 import 'package:melegush/src/presentation/ui/logistic/delivery_statuses/view/view_delivery_status_screen.dart';
 import 'package:melegush/src/presentation/ui/logistic/destinations/view/view_destination_screen.dart';
@@ -20,6 +21,7 @@ import 'package:melegush/src/presentation/ui/logistic/tasks/view/view_task_scree
 import 'package:melegush/src/presentation/ui/logistic/vehicles/view/view_vehicle_screen.dart';
 import 'package:melegush/src/presentation/ui/shipment/shipment_companies/view/view_shipment_company_screen.dart';
 import 'package:melegush/src/presentation/ui/shipment/shipments/view/view_shipment_screen.dart';
+import 'package:melegush/src/presentation/ui/shipment/vehicle_task_types/view/view_vehicle_task_type_screen.dart';
 import 'package:melegush/src/utils/utils.dart';
 
 import '../../presentation/ui/shipment/shipment_types/view/view_shipment_type_screen.dart';
@@ -266,7 +268,17 @@ class AppRoutes {
                   return const ShipmentVehicleTaskTypesScreen();
                 },
               ),
-
+              GoRoute(
+                path: 'shipment/vehicle-task-type/view/:id',
+                builder: (context, state) {
+                  final id = state.pathParameters['id'].toInt();
+                  VehicleTaskTypeData? vehicleTaskTypeData;
+                  if (state.extra case {'vehicleTaskTypeData': VehicleTaskTypeData data}) {
+                    vehicleTaskTypeData = data;
+                  }
+                  return ViewVehicleTaskTypeScreen(id: id, vehicleTaskTypeData: vehicleTaskTypeData);
+                },
+              ),
               // finance routes
               GoRoute(
                 path: 'finance/customer-invoice',
