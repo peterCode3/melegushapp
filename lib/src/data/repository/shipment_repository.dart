@@ -26,6 +26,10 @@ final class ShipmentRepository extends BaseRepository {
     return responseData;
   }
 
+  Future<void> deleteShipment(int id) async {
+    await _apiService.deleteShipment(id);
+  }
+
   Future<ShipmentTypeDataList> getShipmentsTypes({int page = 1, int pageSize = 10, String? searchQuery}) async {
     final responseData = await _apiService.getShipmentTypeList(
       ShipmentListRequest(page: page, pageSize: pageSize, search: searchQuery?.isEmpty ?? true ? null : searchQuery),
@@ -41,6 +45,10 @@ final class ShipmentRepository extends BaseRepository {
   Future<ShipmentTypeFormData> getShipmentTypeFormData(int? id) async {
     final responseData = await _apiService.getShipmentTypeFormData(id);
     return responseData;
+  }
+
+  Future<void> deleteShipmentType(int id) async {
+    await _apiService.deleteShipmentType(id);
   }
 
   Future<ShipmentCompanyDataList> getShipmentsCompany({int page = 1, int pageSize = 10, String? searchQuery}) async {
@@ -60,6 +68,10 @@ final class ShipmentRepository extends BaseRepository {
     return responseData;
   }
 
+  Future<void> deleteShipmentCompany(int id) async {
+    await _apiService.deleteShipmentCompany(id);
+  }
+
   Future<VehicleTaskTypeDataList> getVehicleTaskTypes({int page = 1, int pageSize = 10, String? searchQuery}) async {
     final responseData = await _apiService.getVehicleTaskTypeList(
       ShipmentListRequest(page: page, pageSize: pageSize, search: searchQuery?.isEmpty ?? true ? null : searchQuery),
@@ -75,6 +87,10 @@ final class ShipmentRepository extends BaseRepository {
   Future<VehicleTaskTypeFormData> getVehicleTaskTypeFormData(int? id) async {
     final responseData = await _apiService.getVehicleTaskTypeFormData(id);
     return responseData;
+  }
+
+  Future<void> deleteTaskType(int id) async {
+    await _apiService.deleteVehicleTaskType(id);
   }
 
   Future<ShipmentCompanyData> createUpdateShipmentCompany({
@@ -159,11 +175,6 @@ final class ShipmentRepository extends BaseRepository {
     );
     final responseData = await _apiService.createShipment(request);
     return responseData;
-  }
-
-
-  Future<void> deleteShipment(int id) async {
-    await _apiService.deleteShipment(id);
   }
 
   Future<List<LogisticVehicleData>> searchVehicles(

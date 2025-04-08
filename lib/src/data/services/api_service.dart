@@ -389,6 +389,18 @@ class ApiService {
     await _dioClient.delete<dynamic>('/v1/logistic/shipment/$id/');
   }
 
+  Future<void> deleteShipmentType(int id) async {
+    await _dioClient.delete<dynamic>('/v1/logistic/shipment-type/$id/');
+  }
+
+  Future<void> deleteShipmentCompany(int id) async {
+    await _dioClient.delete<dynamic>('/v1/logistic/shipment-company/$id/');
+  }
+
+  Future<void> deleteVehicleTaskType(int id) async {
+    await _dioClient.delete<dynamic>('/v1/logistic/vehicle-task-type/$id/');
+  }
+
   Future<ShipmentTypeDataList> getShipmentTypeList(ShipmentListRequest request) async {
     final response = await _dioClient.get<dynamic>('/v1/logistic/shipment-type', queryParameters: request.toJson());
     return _parseResponseData(

@@ -11,12 +11,14 @@ import 'vehicle_task_type_event.dart';
 import 'vehicle_task_type_state.dart';
 
 final class VehicleTaskTypeBloc extends BaseBloc<VehicleTaskTypeEvent, VehicleTaskTypeState> {
-  VehicleTaskTypeBloc({required this.shipmentRepository}) : super(const VehicleTaskTypeState()) {
+  VehicleTaskTypeBloc({required this.shipmentRepository, required this.loadingHandler,})
+      : super(const VehicleTaskTypeState()) {
     on<VehicleTaskTypeFetch>(_onFetch, transformer: restartable());
     on<VehicleTaskTypeNextPage>(_onNextPage, transformer: restartable());
     on<VehicleTaskTypePreviousPage>(_onPreviousPage, transformer: restartable());
     on<VehicleTaskTypePageChanged>(_onPageChanged, transformer: restartable());
     on<VehicleTaskTypeRefresh>(_onRefresh, transformer: restartable());
+    on<VehicleTaskTypeDelete>(_onDelete, transformer: restartable());
     on<VehicleTaskTypeSearchQueryChanged>(
       _onSearchQueryChanged,
       transformer: (events, mapper) {
@@ -27,6 +29,7 @@ final class VehicleTaskTypeBloc extends BaseBloc<VehicleTaskTypeEvent, VehicleTa
 
   @protected
   final ShipmentRepository shipmentRepository;
+  final LoadingHandler loadingHandler;
 
   Future<void> _onFetch(VehicleTaskTypeFetch event, Emitter<VehicleTaskTypeState> emit) async {
     emit(state.copyWith(data: []));
@@ -74,5 +77,14 @@ final class VehicleTaskTypeBloc extends BaseBloc<VehicleTaskTypeEvent, VehicleTa
   FutureOr<void> _onRefresh(VehicleTaskTypeRefresh event, Emitter<VehicleTaskTypeState> emit) {
     emit(state.copyWith(data: []));
     add(const VehicleTaskTypeFetch());
+  }
+
+  Future<void> _onDelete(VehicleTaskTypeDelete event, Emitter<VehicleTaskTypeState> emit) async {
+    await processRequest(
+          () => shipmentRepository.deleteTaskType(event.id),
+      loadingHandler: loadingHandler.handleLoading,
+      throwOnError: true,
+    );
+    add(const VehicleTaskTypeRefresh());
   }
 }

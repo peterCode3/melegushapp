@@ -32,3 +32,9 @@ class ShipmentCompanySearchQueryChanged extends ShipmentCompanyEvent {
 class ShipmentCompanyRefresh extends ShipmentCompanyEvent {
   const ShipmentCompanyRefresh();
 }
+
+class ShipmentCompanyDelete extends ShipmentCompanyEvent {
+  const ShipmentCompanyDelete(this.id);
+
+  final int id;
+}

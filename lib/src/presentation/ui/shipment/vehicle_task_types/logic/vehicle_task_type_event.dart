@@ -32,3 +32,9 @@ class VehicleTaskTypeSearchQueryChanged extends VehicleTaskTypeEvent {
 class VehicleTaskTypeRefresh extends VehicleTaskTypeEvent {
   const VehicleTaskTypeRefresh();
 }
+
+class VehicleTaskTypeDelete extends VehicleTaskTypeEvent {
+  const VehicleTaskTypeDelete(this.id);
+
+  final int id;
+}
