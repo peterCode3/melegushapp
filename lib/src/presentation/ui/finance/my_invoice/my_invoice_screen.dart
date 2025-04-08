@@ -99,7 +99,6 @@ class _FinanceInvoiceContentViewState extends State<_FinanceInvoiceContentView> 
                       const PaginationDataColumn(label: 'Paid'),
                       const PaginationDataColumn(label: 'Balance'),
                       const PaginationDataColumn(label: 'Date and Time'),
-                      const PaginationDataColumn(label: 'Actions'),
                     ],
                     rows: List.generate(data.length, (index) {
                       return PaginationDataRow(
@@ -111,36 +110,6 @@ class _FinanceInvoiceContentViewState extends State<_FinanceInvoiceContentView> 
                           PaginationDataCell(label: '${data[index].paidInDefault} ${data[index].currency.code}'),
                           PaginationDataCell(label: data[index].balance.toString()),
                           PaginationDataCell(label: data[index].datetime.toLocalString(AppConstants.localDateFormat)),
-                          PaginationDataCell(
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                IconButton(
-                                  style: IconButton.styleFrom(
-                                    foregroundColor: colorScheme.secondary,
-                                    visualDensity: VisualDensity.compact,
-                                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                                  ),
-                                  onPressed: () {
-                                    context.push(
-                                      '/Finance/pricing/edit/${data[index].id}',
-                                      extra: {'invoice': data[index]},
-                                    );
-                                  },
-                                  icon: const SvgIcon(SvgIcons.edit),
-                                ),
-                                IconButton(
-                                  style: IconButton.styleFrom(
-                                    foregroundColor: colorScheme.error,
-                                    visualDensity: VisualDensity.compact,
-                                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                                  ),
-                                  onPressed: () {},
-                                  icon: const SvgIcon(SvgIcons.delete),
-                                ),
-                              ],
-                            ),
-                          ),
                         ],
                       );
                     }),
