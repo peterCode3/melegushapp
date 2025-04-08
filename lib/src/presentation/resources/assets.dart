@@ -28,6 +28,7 @@ abstract interface class SvgIcons {
   static const String camera = '${_path}camera.svg';
   static const String calendar = '${_path}calendar.svg';
   static const String upload = '${_path}upload.svg';
+  static const String template = '${_path}template.svg';
 }
 
 abstract interface class AppImages {

@@ -545,6 +545,19 @@ class AppRoutes {
                           return ManageLogisticCustomerInvoiceScreen(id: id, invoiceData: invoiceData);
                         },
                       ),
+                      ShellRoute(
+                        routes: [
+                          GoRoute(
+                            path: 'detail-template',
+                            builder: (context, state) {
+                              return const FinanceInvoiceTemplateScreen();
+                            },
+                          ),
+                        ],
+                        builder: (context, state, child) {
+                          return FinanceInvoiceTemplateShellBuilder(child: child);
+                        },
+                      ),
                     ],
                   ),
                 ],
@@ -557,7 +570,7 @@ class AppRoutes {
                   GoRoute(
                     path: 'finance/my-invoice',
                     builder: (context, state) {
-                      return const FinanceMyInvoiceScreen();
+                      return const FinanceInvoiceTemplateScreen();
                     },
                     routes: [
                       GoRoute(

@@ -10,7 +10,6 @@ import 'package:melegush/src/presentation/resources/resources.dart';
 import 'package:melegush/src/utils/utils.dart';
 import 'package:ui_components/ui_components.dart';
 
-import '../../../../data/model/finance/customer_invoice_model.dart';
 import 'logic/customer_invoice_bloc.dart';
 import 'logic/customer_invoice_event.dart';
 
@@ -22,7 +21,17 @@ class FinanceCustomerInvoiceScreen extends StatelessWidget {
     final hasMetadata = context.select<FinanceCustomerInvoiceBloc, bool>((bloc) => bloc.state.metadata.totalPages > 0);
 
     return Scaffold(
-      appBar: const AppToolbar(leading: MainDrawerButton()),
+      appBar: AppToolbar(
+        leading: const MainDrawerButton(),
+        actions: [
+          IconButton(
+            onPressed: () {
+              context.push('/finance/customer-invoice/detail-template');
+            },
+            icon: const SvgIcon(SvgIcons.template),
+          ),
+        ],
+      ),
       body: const _FinanceCustomerInvoiceContentView(),
       bottomNavigationBar: hasMetadata ? const _BottomBar() : null,
     );
@@ -56,9 +65,7 @@ class _FinanceCustomerInvoiceContentViewState extends State<_FinanceCustomerInvo
 
   @override
   Widget build(BuildContext context) {
-    final data = context.select<FinanceCustomerInvoiceBloc, List<FinanceCustomerInvoiceData>>(
-          (bloc) => bloc.state.data,
-    );
+    final data = context.select<FinanceCustomerInvoiceBloc, List<FinanceInvoiceData>>((bloc) => bloc.state.data);
     final loading = context.select<FinanceCustomerInvoiceBloc, bool>((bloc) => bloc.state.loading);
     final ThemeData(:colorScheme, :textTheme) = context.theme;
     final localizations = context.localizations;
@@ -85,13 +92,11 @@ class _FinanceCustomerInvoiceContentViewState extends State<_FinanceCustomerInvo
                     focusNode: _searchFocusNode,
                     hintText: 'Search',
                     onChanged:
-                        (value) =>
-                        context.read<FinanceCustomerInvoiceBloc>().add(
+                        (value) => context.read<FinanceCustomerInvoiceBloc>().add(
                           FinanceCustomerInvoiceSearchQueryChanged(query: value),
                         ),
                     onSearch:
-                        (value) =>
-                        context.read<FinanceCustomerInvoiceBloc>().add(
+                        (value) => context.read<FinanceCustomerInvoiceBloc>().add(
                           FinanceCustomerInvoiceSearchQueryChanged(query: value),
                         ),
                     onClear: () {
@@ -124,15 +129,20 @@ class _FinanceCustomerInvoiceContentViewState extends State<_FinanceCustomerInvo
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Row(children: [const Text('Status :'), Text(data[index].status)]),
-                                Row(children: [
-                                  const Text('Amount :'),
-                                  Text('${data[index].items?[index].amountInCurrency ?? ''} ${data[index].items?[index]
-                                      .currency}')
-                                ]),
-                                Row(children: [
-                                  const Text('Paid :'),
-                                  Text('${data[index].paidInDefault ?? ''} ${data[index].items?[index].currency}')
-                                ]),
+                                Row(
+                                  children: [
+                                    const Text('Amount :'),
+                                    Text(
+                                      '${data[index].items?[index].amountInCurrency ?? ''} ${data[index].items?[index].currency}',
+                                    ),
+                                  ],
+                                ),
+                                Row(
+                                  children: [
+                                    const Text('Paid :'),
+                                    Text('${data[index].paidInDefault ?? ''} ${data[index].items?[index].currency}'),
+                                  ],
+                                ),
                                 Row(children: [const Text('Balance :'), Text(data[index].balance.toString())]),
                               ],
                             ),

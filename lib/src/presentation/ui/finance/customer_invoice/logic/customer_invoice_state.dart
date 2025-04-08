@@ -1,9 +1,8 @@
 import 'package:equatable/equatable.dart';
 import 'package:melegush/src/data/data.dart';
-import 'package:melegush/src/data/model/finance/customer_invoice_model.dart';
 import 'package:melegush/src/presentation/logic/pagination.dart';
 
-final class FinanceCustomerInvoiceState extends PaginationState<FinanceCustomerInvoiceData> {
+final class FinanceCustomerInvoiceState extends PaginationState<FinanceInvoiceData> {
   const FinanceCustomerInvoiceState({
     super.loading,
     super.error,
@@ -22,7 +21,7 @@ final class FinanceCustomerInvoiceState extends PaginationState<FinanceCustomerI
   @override
   FinanceCustomerInvoiceState copyWith({
     bool? loading,
-    List<FinanceCustomerInvoiceData>? data,
+    List<FinanceInvoiceData>? data,
     Object? error,
     PageMetadata? metadata,
     int? currentPage,

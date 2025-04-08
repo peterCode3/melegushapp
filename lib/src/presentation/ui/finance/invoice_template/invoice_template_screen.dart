@@ -13,8 +13,8 @@ import 'package:ui_components/ui_components.dart';
 import 'logic/finance_invoice_template_bloc.dart';
 import 'logic/finance_invoice_template_event.dart';
 
-class FinanceMyInvoiceScreen extends StatelessWidget {
-  const FinanceMyInvoiceScreen({super.key});
+class FinanceInvoiceTemplateScreen extends StatelessWidget {
+  const FinanceInvoiceTemplateScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -67,8 +67,8 @@ class FinanceInvoiceTemplateContentViewState extends State<FinanceInvoiceTemplat
         ListTile(
           contentPadding: const EdgeInsets.symmetric(horizontal: Spacing.medium),
           titleTextStyle: textTheme.titleLarge,
-          title: Text(localizations.invoicesScreenTitle),
-          trailing: AddButton(onPressed: () => context.push('/Finance/pricing/create')),
+          title: const Text("Templates"),
+          trailing: AddButton(onPressed: () => context.push('/finance/customer-invoice/detail-template/create')),
         ),
         Expanded(
           child: SingleChildScrollView(
