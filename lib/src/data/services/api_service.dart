@@ -12,6 +12,7 @@ import 'package:mime/mime.dart' as mime;
 import 'network/request/auth.dart';
 import 'network/request/finance.dart';
 import 'network/request/logistic.dart';
+import 'network/request/shipment.dart';
 import 'network/request/user.dart';
 import 'network/response/auth.dart';
 
@@ -353,7 +354,7 @@ class ApiService {
 
   //region ---------------------------------------- Shipment ----------------------------------------
 
-  Future<ShipmentDataList> getShipmentList(LogisticVehicleListRequest request) async {
+  Future<ShipmentDataList> getShipmentList(ShipmentListRequest request) async {
     final response = await _dioClient.get<dynamic>('/v1/logistic/shipment/', queryParameters: request.toJson());
     return _parseResponseData(
       response,
@@ -366,7 +367,17 @@ class ApiService {
     return _parseResponseData(response, (responseData) => ShipmentData.fromJson(responseData as Map<String, dynamic>));
   }
 
-  Future<ShipmentTypeDataList> getShipmentTypeList(LogisticVehicleListRequest request) async {
+  Future<ShipmentFormData> getShipmentFormData(int? id) async {
+    final response = await _dioClient.get<dynamic>(
+      id == null ? '/v1/logistic/shipment/form-data/' : '/v1/logistic/shipment/$id/form-data/',
+    );
+    return _parseResponseData(
+      response,
+      (responseData) => ShipmentFormData.fromJson(responseData as Map<String, dynamic>),
+    );
+  }
+
+  Future<ShipmentTypeDataList> getShipmentTypeList(ShipmentListRequest request) async {
     final response = await _dioClient.get<dynamic>('/v1/logistic/shipment-type', queryParameters: request.toJson());
     return _parseResponseData(
       response,
@@ -375,14 +386,40 @@ class ApiService {
   }
 
   Future<ShipmentTypeData> getShipmentTypeData(int id) async {
-    final response = await _dioClient.get<dynamic>('/v1/logistic/shipment-type/$id');
+    final response = await _dioClient.get<dynamic>('/v1/logistic/shipment-type/$id/');
     return _parseResponseData(
       response,
       (responseData) => ShipmentTypeData.fromJson(responseData as Map<String, dynamic>),
     );
   }
 
-  Future<ShipmentCompanyDataList> getShipmentCompanyList(LogisticVehicleListRequest request) async {
+  Future<ShipmentTypeFormData> getShipmentTypeFormData(int? id) async {
+    final response = await _dioClient.get<dynamic>(
+      id == null ? '/v1/logistic/shipment-type/form-data/' : '/v1/logistic/shipment-type/$id/form-data/',
+    );
+    return _parseResponseData(
+      response,
+      (responseData) => ShipmentTypeFormData.fromJson(responseData as Map<String, dynamic>),
+    );
+  }
+
+  Future<ShipmentTypeData> createShipmentType(CreateUpdateShipmentTypeRequestData request) async {
+    final response = await _dioClient.post<dynamic>('/v1/logistic/shipment-type/', data: request.toJson());
+    return _parseResponseData(
+      response,
+      (responseData) => ShipmentTypeData.fromJson(responseData as Map<String, dynamic>),
+    );
+  }
+
+  Future<ShipmentTypeData> updateShipmentType(int id, CreateUpdateShipmentTypeRequestData request) async {
+    final response = await _dioClient.put<dynamic>('/v1/logistic/shipment-type/$id/', data: request.toJson());
+    return _parseResponseData(
+      response,
+      (responseData) => ShipmentTypeData.fromJson(responseData as Map<String, dynamic>),
+    );
+  }
+
+  Future<ShipmentCompanyDataList> getShipmentCompanyList(ShipmentListRequest request) async {
     final response = await _dioClient.get<dynamic>('/v1/logistic/shipment-company/', queryParameters: request.toJson());
     return _parseResponseData(
       response,
@@ -391,14 +428,24 @@ class ApiService {
   }
 
   Future<ShipmentCompanyData> getShipmentCompanyData(int id) async {
-    final response = await _dioClient.get<dynamic>('/v1/logistic/shipment-company/$id');
+    final response = await _dioClient.get<dynamic>('/v1/logistic/shipment-company/$id/');
     return _parseResponseData(
       response,
       (responseData) => ShipmentCompanyData.fromJson(responseData as Map<String, dynamic>),
     );
   }
 
-  Future<VehicleTaskTypeDataList> getVehicleTaskTypeList(LogisticVehicleListRequest request) async {
+  Future<ShipmentCompanyFormData> getShipmentCompanyFormData(int? id) async {
+    final response = await _dioClient.get<dynamic>(
+      id == null ? '/v1/logistic/shipment-company/form-data/' : '/v1/logistic/shipment-company/$id/form-data/',
+    );
+    return _parseResponseData(
+      response,
+      (responseData) => ShipmentCompanyFormData.fromJson(responseData as Map<String, dynamic>),
+    );
+  }
+
+  Future<VehicleTaskTypeDataList> getVehicleTaskTypeList(ShipmentListRequest request) async {
     final response = await _dioClient.get<dynamic>(
       '/v1/logistic/vehicle-task-type/',
       queryParameters: request.toJson(),
@@ -410,7 +457,33 @@ class ApiService {
   }
 
   Future<VehicleTaskTypeData> getVehicleTaskTypeData(int id) async {
-    final response = await _dioClient.get<dynamic>('/v1/logistic/vehicle-task-type//$id');
+    final response = await _dioClient.get<dynamic>('/v1/logistic/vehicle-task-type/$id/');
+    return _parseResponseData(
+      response,
+      (responseData) => VehicleTaskTypeData.fromJson(responseData as Map<String, dynamic>),
+    );
+  }
+
+  Future<VehicleTaskTypeFormData> getVehicleTaskTypeFormData(int? id) async {
+    final response = await _dioClient.get<dynamic>(
+      id == null ? '/v1/logistic/vehicle-task-type/form-data/' : '/v1/logistic/vehicle-task-type/$id/form-data/',
+    );
+    return _parseResponseData(
+      response,
+      (responseData) => VehicleTaskTypeFormData.fromJson(responseData as Map<String, dynamic>),
+    );
+  }
+
+  Future<VehicleTaskTypeData> createVehicleTaskType(CreateUpdateVehicleTaskTypeRequestData request) async {
+    final response = await _dioClient.post<dynamic>('/v1/logistic/vehicle-task-type/', data: request.toJson());
+    return _parseResponseData(
+      response,
+      (responseData) => VehicleTaskTypeData.fromJson(responseData as Map<String, dynamic>),
+    );
+  }
+
+  Future<VehicleTaskTypeData> updateVehicleTaskType(int id, CreateUpdateVehicleTaskTypeRequestData request) async {
+    final response = await _dioClient.put<dynamic>('/v1/logistic/vehicle-task-type/$id/', data: request.toJson());
     return _parseResponseData(
       response,
       (responseData) => VehicleTaskTypeData.fromJson(responseData as Map<String, dynamic>),

@@ -38,7 +38,6 @@ final class ShipmentData extends BaseEntity {
   final DateTime datetime;
   final DateTime? completeDatetime;
   final bool completed;
-
   final String? note;
   final List<dynamic>? vehicles;
 
@@ -48,4 +47,20 @@ final class ShipmentData extends BaseEntity {
 
   @override
   List<Object?> get props => [id, company, shipmentType, datetime, completeDatetime, completed, note, vehicles];
+}
+
+@JsonSerializable()
+class ShipmentFormData extends Equatable {
+  const ShipmentFormData({required this.data, this.shipmentType = const [], this.company = const []});
+
+  final ShipmentData? data;
+  final List<ShipmentTypeData> shipmentType;
+  final List<ShipmentCompanyData> company;
+
+  factory ShipmentFormData.fromJson(Map<String, dynamic> json) => _$ShipmentFormDataFromJson(json);
+
+  Map<String, dynamic> toJson() => _$ShipmentFormDataToJson(this);
+
+  @override
+  List<Object?> get props => [data, shipmentType, company];
 }

@@ -21,6 +21,7 @@ export 'model/shipment/vehicle_task_type_model.dart';
 export 'model/user/group_model.dart';
 export 'model/user/user_model.dart';
 export 'model/user_model.dart';
+export 'model/status_model.dart';
 export 'repository/auth_repository.dart';
 export 'repository/common_repository.dart';
 export 'repository/dashboard_repository.dart';

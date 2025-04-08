@@ -1,7 +1,7 @@
 import 'package:melegush/src/core/core.dart';
 import 'package:melegush/src/data/data.dart';
 
-import '../services/network/request/logistic.dart';
+import '../services/network/request/shipment.dart';
 
 final class ShipmentRepository extends BaseRepository {
   ShipmentRepository({required ApiService apiService}) : _apiService = apiService;
@@ -10,11 +10,7 @@ final class ShipmentRepository extends BaseRepository {
 
   Future<ShipmentDataList> getShipments({int page = 1, int pageSize = 10, String? searchQuery}) async {
     final responseData = await _apiService.getShipmentList(
-      LogisticVehicleListRequest(
-        page: page,
-        pageSize: pageSize,
-        search: searchQuery?.isEmpty ?? true ? null : searchQuery,
-      ),
+      ShipmentListRequest(page: page, pageSize: pageSize, search: searchQuery?.isEmpty ?? true ? null : searchQuery),
     );
     return responseData;
   }
@@ -24,13 +20,14 @@ final class ShipmentRepository extends BaseRepository {
     return responseData;
   }
 
+  Future<ShipmentFormData> getShipmentFormData(int? id) async {
+    final responseData = await _apiService.getShipmentFormData(id);
+    return responseData;
+  }
+
   Future<ShipmentTypeDataList> getShipmentsTypes({int page = 1, int pageSize = 10, String? searchQuery}) async {
     final responseData = await _apiService.getShipmentTypeList(
-      LogisticVehicleListRequest(
-        page: page,
-        pageSize: pageSize,
-        search: searchQuery?.isEmpty ?? true ? null : searchQuery,
-      ),
+      ShipmentListRequest(page: page, pageSize: pageSize, search: searchQuery?.isEmpty ?? true ? null : searchQuery),
     );
     return responseData;
   }
@@ -40,13 +37,14 @@ final class ShipmentRepository extends BaseRepository {
     return responseData;
   }
 
+  Future<ShipmentTypeFormData> getShipmentTypeFormData(int? id) async {
+    final responseData = await _apiService.getShipmentTypeFormData(id);
+    return responseData;
+  }
+
   Future<ShipmentCompanyDataList> getShipmentsCompany({int page = 1, int pageSize = 10, String? searchQuery}) async {
     final responseData = await _apiService.getShipmentCompanyList(
-      LogisticVehicleListRequest(
-        page: page,
-        pageSize: pageSize,
-        search: searchQuery?.isEmpty ?? true ? null : searchQuery,
-      ),
+      ShipmentListRequest(page: page, pageSize: pageSize, search: searchQuery?.isEmpty ?? true ? null : searchQuery),
     );
     return responseData;
   }
@@ -56,19 +54,25 @@ final class ShipmentRepository extends BaseRepository {
     return responseData;
   }
 
+  Future<ShipmentCompanyFormData> getShipmentCompanyFormData(int? id) async {
+    final responseData = await _apiService.getShipmentCompanyFormData(id);
+    return responseData;
+  }
+
   Future<VehicleTaskTypeDataList> getVehicleTaskTypes({int page = 1, int pageSize = 10, String? searchQuery}) async {
     final responseData = await _apiService.getVehicleTaskTypeList(
-      LogisticVehicleListRequest(
-        page: page,
-        pageSize: pageSize,
-        search: searchQuery?.isEmpty ?? true ? null : searchQuery,
-      ),
+      ShipmentListRequest(page: page, pageSize: pageSize, search: searchQuery?.isEmpty ?? true ? null : searchQuery),
     );
     return responseData;
   }
 
   Future<VehicleTaskTypeData> getVehicleTaskTypesData(int id) async {
     final responseData = await _apiService.getVehicleTaskTypeData(id);
+    return responseData;
+  }
+
+  Future<VehicleTaskTypeFormData> getVehicleTaskTypeFormData(int? id) async {
+    final responseData = await _apiService.getVehicleTaskTypeFormData(id);
     return responseData;
   }
 }

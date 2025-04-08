@@ -22,9 +22,18 @@ class ShipmentTypeDataList extends Equatable {
 
 @JsonSerializable()
 final class ShipmentTypeData extends BaseEntity {
-  const ShipmentTypeData({required super.id, required this.name, required this.icon});
+  const ShipmentTypeData({
+    required super.id,
+    required this.name,
+    required this.initialStatus,
+    required this.completeStatus,
+    required this.icon,
+  });
 
   final LocalizedValue name;
+  final int initialStatus;
+  final int completeStatus;
+
   final FileAttachment? icon;
 
   factory ShipmentTypeData.fromJson(Map<String, dynamic> json) => _$ShipmentTypeDataFromJson(json);
@@ -32,5 +41,20 @@ final class ShipmentTypeData extends BaseEntity {
   Map<String, dynamic> toJson() => _$ShipmentTypeDataToJson(this);
 
   @override
-  List<Object?> get props => [id, name, icon];
+  List<Object?> get props => [id, name, initialStatus, completeStatus, icon];
+}
+
+@JsonSerializable()
+class ShipmentTypeFormData extends Equatable {
+  const ShipmentTypeFormData({required this.data, this.status = const []});
+
+  final ShipmentTypeData? data;
+  final List<StatusData> status;
+
+  factory ShipmentTypeFormData.fromJson(Map<String, dynamic> json) => _$ShipmentTypeFormDataFromJson(json);
+
+  Map<String, dynamic> toJson() => _$ShipmentTypeFormDataToJson(this);
+
+  @override
+  List<Object?> get props => [data, status];
 }

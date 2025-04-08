@@ -35,3 +35,18 @@ final class ShipmentCompanyData extends BaseEntity {
   @override
   List<Object?> get props => [id, name, shipmentType, icon];
 }
+
+@JsonSerializable()
+class ShipmentCompanyFormData extends Equatable {
+  const ShipmentCompanyFormData({this.data, required this.shipmentType});
+
+  final ShipmentCompanyData? data;
+  final List<ShipmentTypeData> shipmentType;
+
+  factory ShipmentCompanyFormData.fromJson(Map<String, dynamic> json) => _$ShipmentCompanyFormDataFromJson(json);
+
+  Map<String, dynamic> toJson() => _$ShipmentCompanyFormDataToJson(this);
+
+  @override
+  List<Object?> get props => [data, shipmentType];
+}

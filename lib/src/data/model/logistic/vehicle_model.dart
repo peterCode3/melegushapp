@@ -6,6 +6,7 @@ import '../common/file_attachment_model.dart';
 import '../common/localization_model.dart';
 import '../common/page_metadata_model.dart';
 import '../customer_model.dart';
+import '../status_model.dart';
 
 part 'vehicle_model.g.dart';
 
@@ -108,19 +109,4 @@ final class LogisticVehicleStatus extends BaseEntity {
 
   @override
   List<Object?> get props => [id, shipment, vehicle, status, datetime];
-}
-
-@JsonSerializable()
-final class StatusData extends BaseEntity {
-  const StatusData({required super.id, required this.name, required this.icon});
-
-  factory StatusData.fromJson(Map<String, dynamic> json) => _$StatusDataFromJson(json);
-
-  final LocalizedValue name;
-  final FileAttachment? icon;
-
-  Map<String, dynamic> toJson() => _$StatusDataToJson(this);
-
-  @override
-  List<Object?> get props => [id, name, icon];
 }

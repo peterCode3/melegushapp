@@ -1,0 +1,69 @@
+import 'package:equatable/equatable.dart';
+import 'package:json_annotation/json_annotation.dart';
+import 'package:melegush/src/data/data.dart';
+
+part 'shipment.g.dart';
+
+@JsonSerializable()
+final class ShipmentListRequest extends Equatable {
+  const ShipmentListRequest({required this.page, required this.pageSize, this.search});
+
+  factory ShipmentListRequest.fromJson(Map<String, dynamic> json) => _$ShipmentListRequestFromJson(json);
+
+  final int page;
+  final int pageSize;
+  final String? search;
+
+  @override
+  List<Object?> get props => [page, pageSize, search];
+
+  Map<String, dynamic> toJson() => _$ShipmentListRequestToJson(this);
+}
+
+@JsonSerializable()
+class CreateUpdateShipmentTypeRequestData extends Equatable {
+  const CreateUpdateShipmentTypeRequestData({
+    required this.initialStatus,
+    required this.name,
+    required this.id,
+    required this.completeStatus,
+    required this.icon,
+  });
+
+  final int? id;
+  final LocalizedValue? name;
+  final int initialStatus;
+  final int completeStatus;
+  final int icon;
+
+  factory CreateUpdateShipmentTypeRequestData.fromJson(Map<String, dynamic> json) =>
+      _$CreateUpdateShipmentTypeRequestDataFromJson(json);
+
+  Map<String, dynamic> toJson() => _$CreateUpdateShipmentTypeRequestDataToJson(this);
+
+  @override
+  List<Object?> get props => [id, name, initialStatus, completeStatus, icon];
+}
+
+@JsonSerializable()
+class CreateUpdateVehicleTaskTypeRequestData extends Equatable {
+  const CreateUpdateVehicleTaskTypeRequestData({
+    required this.id,
+    required this.name,
+    required this.assignedTo,
+    required this.icon,
+  });
+
+  final int? id;
+  final LocalizedValue name;
+  final List<int> assignedTo;
+  final int icon;
+
+  factory CreateUpdateVehicleTaskTypeRequestData.fromJson(Map<String, dynamic> json) =>
+      _$CreateUpdateVehicleTaskTypeRequestDataFromJson(json);
+
+  Map<String, dynamic> toJson() => _$CreateUpdateVehicleTaskTypeRequestDataToJson(this);
+
+  @override
+  List<Object?> get props => [id, name, assignedTo, icon];
+}

@@ -35,3 +35,19 @@ final class VehicleTaskTypeData extends BaseEntity {
   @override
   List<Object?> get props => [id, name, assignedTo, icon];
 }
+
+@JsonSerializable()
+class VehicleTaskTypeFormData extends Equatable {
+  const VehicleTaskTypeFormData({this.data, this.employees = const []});
+
+  final VehicleTaskTypeData? data;
+  final List<CustomerData> employees;
+
+  factory VehicleTaskTypeFormData.fromJson(Map<String, dynamic> json) =>
+      _$VehicleTaskTypeFormDataFromJson(json);
+
+  Map<String, dynamic> toJson() => _$VehicleTaskTypeFormDataToJson(this);
+
+  @override
+  List<Object?> get props => [data, employees];
+}
