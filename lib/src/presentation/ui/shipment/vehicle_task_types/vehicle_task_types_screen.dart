@@ -12,7 +12,6 @@ import 'package:melegush/src/presentation/ui/shipment/vehicle_task_types/logic/v
 import 'package:melegush/src/utils/utils.dart';
 import 'package:ui_components/ui_components.dart';
 
-import '../../../../data/model/shipment/vehicle_task_type_model.dart';
 import 'logic/vehicle_task_type_bloc.dart';
 
 class ShipmentVehicleTaskTypesScreen extends StatelessWidget {
@@ -76,6 +75,7 @@ class _VehicleTaskTypeTypeContentViewState extends State<_VehicleTaskTypeTypeCon
     final data = context.select<VehicleTaskTypeBloc, List<VehicleTaskTypeData>>((bloc) => bloc.state.data);
     final loading = context.select<VehicleTaskTypeBloc, bool>((bloc) => bloc.state.loading);
     final localizations = context.localizations;
+    final languageCode = context.locale.languageCode;
 
     return Column(
       children: [
@@ -121,7 +121,7 @@ class _VehicleTaskTypeTypeContentViewState extends State<_VehicleTaskTypeTypeCon
                       return PaginationDataRow(
                         children: [
                           PaginationDataCell(child: Text(data[index].id.toString(), style: textTheme.titleSmall)),
-                          PaginationDataCell(label: data[index].name?.defaultValue),
+                          PaginationDataCell(label: data[index].name.byLocale(languageCode)),
                           PaginationDataCell(
                             child: Builder(
                               builder: (context) {
@@ -168,7 +168,12 @@ class _VehicleTaskTypeTypeContentViewState extends State<_VehicleTaskTypeTypeCon
                                     visualDensity: VisualDensity.compact,
                                     tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                                   ),
-                                  onPressed: () {},
+                                  onPressed: () {
+                                    context.push(
+                                      '/shipment/vehicle-task-type/edit/${data[index].id}',
+                                      extra: {'vehicleTaskTypeData': data[index]},
+                                    );
+                                  },
                                   icon: const SvgIcon(SvgIcons.edit),
                                 ),
                                 IconButton(

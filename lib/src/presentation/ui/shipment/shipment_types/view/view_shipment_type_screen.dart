@@ -40,12 +40,16 @@ class _ShipmentTypeInfoView extends StatelessWidget {
       appBar: AppToolbar(
         title: const Text('Shipment Type Info'),
         actions: [
-          IconButton(
-            onPressed: () {
-              final shipmentTypeId = context.read<ShipmentTypeDetailCubit>().id;
-              context.push('/ShipmentType/ShipmentType/edit/$shipmentTypeId');
+          BlocSelector<ShipmentTypeDetailCubit, ShipmentTypeDetailState, ShipmentTypeData?>(
+            selector: (state) => state.data,
+            builder: (context, data) {
+              return IconButton(
+                onPressed: () {
+                  context.push('/shipment/shipment-type/edit/${data!.id}', extra: {'shipmentTypeData': data});
+                },
+                icon: const SvgIcon(SvgIcons.edit),
+              );
             },
-            icon: const SvgIcon(SvgIcons.edit),
           ),
         ],
       ),

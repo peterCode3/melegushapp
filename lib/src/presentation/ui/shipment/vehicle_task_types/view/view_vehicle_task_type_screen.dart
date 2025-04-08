@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/resources/resources.dart';
+import 'package:melegush/src/utils/utils.dart';
 import 'package:ui_components/ui_components.dart';
 
 import 'logic/vehicle_task_type_detail_cubit.dart';
@@ -40,12 +41,16 @@ class _VehicleTaskTypeInfoView extends StatelessWidget {
       appBar: AppToolbar(
         title: const Text('VehicleTask Type Info'),
         actions: [
-          IconButton(
-            onPressed: () {
-              final vehicleTaskTypeId = context.read<VehicleTaskTypeDetailCubit>().id;
-              context.push('/VehicleTaskType/VehicleTaskType/edit/$vehicleTaskTypeId');
+          BlocSelector<VehicleTaskTypeDetailCubit, VehicleTaskTypeDetailState, VehicleTaskTypeData?>(
+            selector: (state) => state.data,
+            builder: (context, data) {
+              return IconButton(
+                onPressed: () {
+                  context.push('/shipment/vehicle-task-type/edit/${data?.id}', extra: {'vehicleTaskTypeData': data});
+                },
+                icon: const SvgIcon(SvgIcons.edit),
+              );
             },
-            icon: const SvgIcon(SvgIcons.edit),
           ),
         ],
       ),
@@ -59,6 +64,8 @@ class _VehicleTaskTypeInfoContentView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final languageCode = context.locale.languageCode;
+
     final vehicleTaskTypeData = context.select<VehicleTaskTypeDetailCubit, VehicleTaskTypeData?>(
       (cubit) => cubit.state.data,
     );
@@ -73,7 +80,7 @@ class _VehicleTaskTypeInfoContentView extends StatelessWidget {
         child: InfoTable(
           children: [
             InfoTableRow(label: const Text('Id'), child: Text(vehicleTaskTypeData.id.toString())),
-            InfoTableRow(label: const Text('Name'), child: Text(vehicleTaskTypeData.name.defaultValue ?? '')),
+            InfoTableRow(label: const Text('Name'), child: Text(vehicleTaskTypeData.name.byLocale(languageCode))),
             InfoTableRow(
               label: const Text('Icon'),
               child: Builder(

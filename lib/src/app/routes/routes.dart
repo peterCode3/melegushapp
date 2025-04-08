@@ -406,18 +406,21 @@ class AppRoutes {
                 builder: (context, state) {
                   return const ShipmentVehicleTaskTypesScreen();
                 },
+                routes: [
+                  GoRoute(
+                    path: 'view/:id',
+                    builder: (context, state) {
+                      final id = state.pathParameters['id'].toInt();
+                      VehicleTaskTypeData? vehicleTaskTypeData;
+                      if (state.extra case {'vehicleTaskTypeData': VehicleTaskTypeData data}) {
+                        vehicleTaskTypeData = data;
+                      }
+                      return ViewVehicleTaskTypeScreen(id: id, vehicleTaskTypeData: vehicleTaskTypeData);
+                    },
+                  ),
+                ],
               ),
-              GoRoute(
-                path: 'shipment/vehicle-task-type/view/:id',
-                builder: (context, state) {
-                  final id = state.pathParameters['id'].toInt();
-                  VehicleTaskTypeData? vehicleTaskTypeData;
-                  if (state.extra case {'vehicleTaskTypeData': VehicleTaskTypeData data}) {
-                    vehicleTaskTypeData = data;
-                  }
-                  return ViewVehicleTaskTypeScreen(id: id, vehicleTaskTypeData: vehicleTaskTypeData);
-                },
-              ),
+
               // finance routes
               GoRoute(
                 path: 'finance/customer-invoice',

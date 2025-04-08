@@ -167,7 +167,12 @@ class _ShipmentCompanyContentViewState extends State<_ShipmentCompanyContentView
                                     visualDensity: VisualDensity.compact,
                                     tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                                   ),
-                                  onPressed: () {},
+                                  onPressed: () {
+                                    context.push(
+                                      '/shipment/shipment-company/edit/${data[index].id}',
+                                      extra: {'shipmentCompanyData': data[index]},
+                                    );
+                                  },
                                   icon: const SvgIcon(SvgIcons.edit),
                                 ),
                                 IconButton(

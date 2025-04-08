@@ -155,7 +155,12 @@ class _ShipmentsContentViewState extends State<_ShipmentsContentView> {
                                     visualDensity: VisualDensity.compact,
                                     tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                                   ),
-                                  onPressed: () {},
+                                  onPressed: () {
+                                    context.push(
+                                      '/shipment/shipment/edit/${data[index].id}',
+                                      extra: {'shipmentData': data[index]},
+                                    );
+                                  },
                                   icon: const SvgIcon(SvgIcons.edit),
                                 ),
                                 IconButton(
