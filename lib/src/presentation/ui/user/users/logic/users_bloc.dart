@@ -9,7 +9,7 @@ import 'users_event.dart';
 import 'users_state.dart';
 
 final class UsersBloc extends BaseBloc<UsersEvent, UsersState> {
-  UsersBloc({required this.userRepository}) : super(const UsersState()) {
+  UsersBloc({required this.userRepository, required this.loadingHandler}) : super(const UsersState()) {
     on<UsersFetch>(_onFetch, transformer: restartable());
     on<UsersFilterFetch>(_onFilterFetch, transformer: restartable());
     on<UsersRefresh>(_onRefresh, transformer: restartable());
@@ -23,10 +23,12 @@ final class UsersBloc extends BaseBloc<UsersEvent, UsersState> {
       },
     );
     on<UsersFilterChanged>(_onFilterChanged, transformer: restartable());
+    on<UsersDeleted>(_onDeleted, transformer: restartable());
   }
 
   @protected
   final UserRepository userRepository;
+  final LoadingHandler loadingHandler;
 
   Future<void> _onFetch(UsersFetch event, Emitter<UsersState> emit) async {
     final result = await processRequest(
@@ -97,5 +99,14 @@ final class UsersBloc extends BaseBloc<UsersEvent, UsersState> {
 
     emit(state.copyWith(filter: event.filter, currentPage: 1, data: []));
     add(const UsersFetch());
+  }
+
+  Future<void> _onDeleted(UsersDeleted event, Emitter<UsersState> emit) async {
+    await processRequest(
+      () => userRepository.deleteUser(event.id),
+      loadingHandler: loadingHandler.handleLoading,
+      throwOnError: true,
+    );
+    add(const UsersRefresh());
   }
 }

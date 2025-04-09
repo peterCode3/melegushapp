@@ -107,4 +107,12 @@ final class UserRepository extends BaseRepository {
     }
     return responseData;
   }
+
+  Future<void> deleteUser(int id) async {
+    await _apiService.deleteUser(id);
+  }
+
+  Future<void> deleteGroup(int id) async {
+    await _apiService.deleteGroup(id);
+  }
 }

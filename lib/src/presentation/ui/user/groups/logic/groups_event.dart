@@ -32,3 +32,9 @@ class UserGroupsPageChanged extends UserGroupsEvent {
 
   final int page;
 }
+
+class UserGroupsDeleted extends UserGroupsEvent {
+  const UserGroupsDeleted(this.id);
+
+  final int id;
+}

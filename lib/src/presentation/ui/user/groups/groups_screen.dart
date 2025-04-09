@@ -50,6 +50,17 @@ class _UserGroupsContentViewState extends State<_UserGroupsContentView> {
     super.dispose();
   }
 
+  Future<void> _delete(BuildContext context, int id) async {
+    final result = await showCommonBottomSheet<bool>(
+      context: context,
+      isScrollControlled: false,
+      builder: (context) => const DeleteSheet(),
+    );
+    if ((result ?? false) && context.mounted) {
+      context.read<UserGroupsBloc>().add(UserGroupsDeleted(id));
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final ThemeData(:colorScheme, :textTheme) = context.theme;
@@ -113,7 +124,7 @@ class _UserGroupsContentViewState extends State<_UserGroupsContentView> {
                                     context.push('/user/group/edit/${data[index].id}', extra: {'group': data[index]});
                                   },
                                 ),
-                                DeleteIconButton(onPressed: () {}),
+                                DeleteIconButton(onPressed: () => _delete(context, data[index].id)),
                               ],
                             ),
                           ),

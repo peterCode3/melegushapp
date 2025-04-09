@@ -86,6 +86,17 @@ class _UsersContentViewState extends State<_UsersContentView> {
     super.dispose();
   }
 
+  Future<void> _delete(BuildContext context, int id) async {
+    final result = await showCommonBottomSheet<bool>(
+      context: context,
+      isScrollControlled: false,
+      builder: (context) => const DeleteSheet(),
+    );
+    if ((result ?? false) && context.mounted) {
+      context.read<UsersBloc>().add(UsersDeleted(id));
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final ThemeData(:colorScheme, :textTheme, :extension) = context.theme;
@@ -166,7 +177,7 @@ class _UsersContentViewState extends State<_UsersContentView> {
                                     context.push('/user/user/edit/${data[index].id}', extra: {'user': data[index]});
                                   },
                                 ),
-                                DeleteIconButton(onPressed: () {}),
+                                DeleteIconButton(onPressed: () => _delete(context, data[index].id)),
                               ],
                             ),
                           ),

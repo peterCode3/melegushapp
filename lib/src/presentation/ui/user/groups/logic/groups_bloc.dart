@@ -9,7 +9,7 @@ import 'groups_event.dart';
 import 'groups_state.dart';
 
 final class UserGroupsBloc extends BaseBloc<UserGroupsEvent, UserGroupsState> {
-  UserGroupsBloc({required this.userRepository}) : super(const UserGroupsState()) {
+  UserGroupsBloc({required this.userRepository, required this.loadingHandler}) : super(const UserGroupsState()) {
     on<UserGroupsFetch>(_onFetch, transformer: restartable());
     on<UserGroupsRefresh>(_onRefresh, transformer: restartable());
     on<UserGroupsSearchQueryChanged>(
@@ -21,10 +21,12 @@ final class UserGroupsBloc extends BaseBloc<UserGroupsEvent, UserGroupsState> {
     on<UserGroupsNextPage>(_onNextPage, transformer: restartable());
     on<UserGroupsPreviousPage>(_onPreviousPage, transformer: restartable());
     on<UserGroupsPageChanged>(_onPageChanged, transformer: restartable());
+    on<UserGroupsDeleted>(_onDeleted, transformer: restartable());
   }
 
   @protected
   final UserRepository userRepository;
+  final LoadingHandler loadingHandler;
 
   Future<void> _onFetch(UserGroupsFetch event, Emitter<UserGroupsState> emit) async {
     final result = await processRequest(
@@ -70,6 +72,15 @@ final class UserGroupsBloc extends BaseBloc<UserGroupsEvent, UserGroupsState> {
 
   Future<void> _onPageChanged(UserGroupsPageChanged event, Emitter<UserGroupsState> emit) async {
     emit(state.copyWith(currentPage: event.page));
+    add(const UserGroupsRefresh());
+  }
+
+  Future<void> _onDeleted(UserGroupsDeleted event, Emitter<UserGroupsState> emit) async {
+    await processRequest(
+      () => userRepository.deleteGroup(event.id),
+      loadingHandler: loadingHandler.handleLoading,
+      throwOnError: true,
+    );
     add(const UserGroupsRefresh());
   }
 }

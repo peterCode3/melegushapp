@@ -711,6 +711,14 @@ class ApiService {
     return _parseResponseData(response, (responseData) => UserData.fromJson(responseData as Map<String, dynamic>));
   }
 
+  Future<void> deleteUser(int id) async {
+    await _dioClient.delete<dynamic>('/v1/user/user/$id/');
+  }
+
+  Future<void> deleteGroup(int id) async {
+    await _dioClient.delete<dynamic>('/v1/user/group/$id/');
+  }
+
   //endregion ---------------------------------------- Users ----------------------------------------
 
   Future<FileAttachment> uploadFile(String type, XFile file) async {

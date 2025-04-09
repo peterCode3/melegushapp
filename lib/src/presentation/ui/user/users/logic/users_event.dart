@@ -44,3 +44,9 @@ class UsersFilterChanged extends UsersEvent {
 
   final UsersFilter filter;
 }
+
+class UsersDeleted extends UsersEvent {
+  const UsersDeleted(this.id);
+
+  final int id;
+}
