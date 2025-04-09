@@ -44,7 +44,7 @@ final class ManageShipmentCompanyCubit extends BaseCubit<ManageShipmentCompanySt
         }
 
         if (shipmentTypes.isNotEmpty) {
-          emit(state.copyWith(typeInput: ShipmentTypeInput.dirty(shipmentTypes)));
+          emit(state.copyWith(typeInput: ShipmentTypesInput.dirty(shipmentTypes)));
         }
       }
     }
@@ -55,13 +55,13 @@ final class ManageShipmentCompanyCubit extends BaseCubit<ManageShipmentCompanySt
   }
 
   void onTypeChanged(List<ShipmentTypeData> value) {
-    emit(state.copyWith(typeInput: ShipmentTypeInput.dirty(value)));
+    emit(state.copyWith(typeInput: ShipmentTypesInput.dirty(value)));
   }
 
   void onTypeRemoved(int type) {
     final types = [...state.typeInput.value];
     types.removeWhere((element) => element.id == type);
-    emit(state.copyWith(typeInput: ShipmentTypeInput.dirty(types)));
+    emit(state.copyWith(typeInput: ShipmentTypesInput.dirty(types)));
   }
 
   Future<void> onSelectIcon() async {

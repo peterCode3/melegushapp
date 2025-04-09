@@ -158,7 +158,7 @@ class _ManageShipmentCompanyFormState extends State<_ManageShipmentCompanyForm> 
                       );
                     },
                   ),
-                  BlocSelector<ManageShipmentCompanyCubit, ManageShipmentCompanyState, ShipmentTypeInput>(
+                  BlocSelector<ManageShipmentCompanyCubit, ManageShipmentCompanyState, ShipmentTypesInput>(
                     selector: (state) => state.typeInput,
                     builder: (context, typeInput) {
                       return GestureDetector(
@@ -170,7 +170,7 @@ class _ManageShipmentCompanyFormState extends State<_ManageShipmentCompanyForm> 
                             hintText: 'Shipment Type',
                             floatingLabelBehavior: FloatingLabelBehavior.always,
                             errorText: switch (typeInput.displayError) {
-                              ShipmentTypeInputError.required => 'Shipment Type is required!',
+                              ShipmentTypesInputError.required => 'Shipment Type is required!',
                               null => null,
                             },
                           ),

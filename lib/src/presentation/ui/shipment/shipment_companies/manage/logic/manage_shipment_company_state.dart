@@ -8,7 +8,7 @@ class ManageShipmentCompanyState extends Equatable with FormzMixin {
   const ManageShipmentCompanyState({
     required this.isEdit,
     this.nameInput = const ShipmentCompanyNameInput.pure(),
-    this.typeInput = const ShipmentTypeInput.pure(),
+    this.typeInput = const ShipmentTypesInput.pure(),
     this.iconFile = const Optional.empty(),
     this.icon = const Optional.empty(),
     this.status = const ProgressStatus.initial(),
@@ -17,7 +17,7 @@ class ManageShipmentCompanyState extends Equatable with FormzMixin {
 
   final bool isEdit;
   final ShipmentCompanyNameInput nameInput;
-  final ShipmentTypeInput typeInput;
+  final ShipmentTypesInput typeInput;
   final Optional<XFile> iconFile;
   final Optional<FileAttachment> icon;
   final ProgressStatus<ShipmentCompanyData> status;
@@ -31,7 +31,7 @@ class ManageShipmentCompanyState extends Equatable with FormzMixin {
 
   ManageShipmentCompanyState copyWith({
     ShipmentCompanyNameInput? nameInput,
-    ShipmentTypeInput? typeInput,
+    ShipmentTypesInput? typeInput,
     Optional<XFile>? iconFile,
     Optional<FileAttachment>? icon,
     ProgressStatus<ShipmentCompanyData>? status,
@@ -63,16 +63,16 @@ class ShipmentCompanyNameInput extends FormzInput<String, ShipmentCompanyNameInp
   }
 }
 
-enum ShipmentTypeInputError { required }
+enum ShipmentTypesInputError { required }
 
-class ShipmentTypeInput extends FormzInput<List<ShipmentTypeData>, ShipmentTypeInputError> {
-  const ShipmentTypeInput.pure() : super.pure(const []);
+class ShipmentTypesInput extends FormzInput<List<ShipmentTypeData>, ShipmentTypesInputError> {
+  const ShipmentTypesInput.pure() : super.pure(const []);
 
-  const ShipmentTypeInput.dirty(super.value) : super.dirty();
+  const ShipmentTypesInput.dirty(super.value) : super.dirty();
 
   @override
-  ShipmentTypeInputError? validator(List<ShipmentTypeData> value) {
-    if (value.isEmpty) return ShipmentTypeInputError.required;
+  ShipmentTypesInputError? validator(List<ShipmentTypeData> value) {
+    if (value.isEmpty) return ShipmentTypesInputError.required;
     return null;
   }
 }
