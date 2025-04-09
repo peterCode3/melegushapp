@@ -6,6 +6,7 @@ import 'package:melegush/src/utils/utils.dart';
 const dateTimeField = JsonKey(fromJson: parseUtcDateTime, toJson: toUtcDateTimeString);
 const dateTimeFieldNullable = JsonKey(fromJson: parseUtcDateTimeNullable, toJson: toUtcDateTimeStringNullable);
 const dateField = JsonKey(fromJson: parseDate, toJson: toDateString);
+const dateFieldNullable = JsonKey(fromJson: parseDateNullable, toJson: toDateStringNullable);
 const createdAtField = JsonKey(name: 'createdAt', fromJson: parseUtcDateTime, toJson: toUtcDateTimeString);
 const updatedAtField = JsonKey(name: 'updatedAt', fromJson: parseUtcDateTime, toJson: toUtcDateTimeString);
 
@@ -39,6 +40,15 @@ DateTime? parseUtcDateTimeNullable(String? value) {
 
 String? toUtcDateTimeStringNullable(DateTime? value) {
   return value == null ? null : _utcDateTimeFormat.format(value);
+}
+
+DateTime? parseDateNullable(String? value) {
+  if (value == null) return null;
+  return _dateFormat.tryParseUtc(value);
+}
+
+String? toDateStringNullable(DateTime? value) {
+  return value == null ? null : _dateFormat.format(value);
 }
 
 abstract base class BaseEntity with EquatableMixin {

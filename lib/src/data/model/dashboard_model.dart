@@ -6,6 +6,7 @@ import 'common/file_attachment_model.dart';
 import 'common/localization_model.dart';
 import 'currency_model.dart';
 import 'customer_model.dart';
+import 'logistic/destination_model.dart';
 
 part 'dashboard_model.g.dart';
 
@@ -164,28 +165,26 @@ class UnassociatedVehicles extends Equatable {
 }
 
 @JsonSerializable()
-final class Destination extends BaseEntity {
+final class Destination extends LogisticDestinationData {
   const Destination({
     required super.id,
-    required this.country,
-    required this.city,
-    required this.icon,
+    required super.country,
+    required super.city,
+    required super.icon,
     this.total = 0,
     this.delivered = 0,
     this.notDelivered = 0,
   });
 
-  final LocalizedValue country;
-  final LocalizedValue city;
-  final FileAttachment? icon;
+  factory Destination.fromJson(Map<String, dynamic> json) => _$DestinationFromJson(json);
+
   final int total;
   final int delivered;
   final int notDelivered;
 
-  factory Destination.fromJson(Map<String, dynamic> json) => _$DestinationFromJson(json);
-
-  Map<String, dynamic> toJson() => _$DestinationToJson(this);
-
   @override
   List<Object?> get props => [id, country, city, icon, total, delivered, notDelivered];
+
+  @override
+  Map<String, dynamic> toJson() => _$DestinationToJson(this);
 }

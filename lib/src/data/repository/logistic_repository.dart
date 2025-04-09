@@ -26,6 +26,11 @@ final class LogisticRepository extends BaseRepository {
     return responseData;
   }
 
+  Future<LogisticVehicleFormData> getVehicleFormData(int? id) async {
+    final responseData = await _apiService.getLogisticVehicleFormData(id);
+    return responseData;
+  }
+
   Future<LogisticDestinationList> getDestinations({int page = 1, int pageSize = 10, String? searchQuery}) async {
     final responseData = await _apiService.getLogisticDestination(
       LogisticVehicleListRequest(
@@ -271,6 +276,68 @@ final class LogisticRepository extends BaseRepository {
 
   Future<List<LogisticVehicleData>> searchVehicles(int invoiceId, String vin) async {
     final responseData = await _apiService.searchLogisticVehicles(invoiceId, vin);
+    return responseData;
+  }
+
+  Future<PartialLogisticVehicleData> createUpdateVehicle({
+    required int? id,
+    required String manufacturer,
+    required String model,
+    required String vin,
+    required int? customer,
+    required int? destination,
+    required VehicleCharacteristics? characteristics,
+    required PartialLogisticVehicleTitle? title,
+    required bool isKey,
+    required bool isHybrid,
+    required String? containerNo,
+    required List<Map<String, dynamic>> photos,
+    required List<({DateTime date, int status, int? id})> history,
+    required List<({int? id, String name, int? fileId, XFile? file})> documents,
+  }) async {
+    final List<Map<String, dynamic>> documentsList = [];
+    for (final document in documents) {
+      int? fileId = document.fileId;
+      if (fileId == null && document.file != null) {
+        final attachment = await _apiService.uploadFile('vehicle_document', document.file!);
+        fileId = attachment.id;
+      }
+      if (fileId != null) {
+        documentsList.add({if (document.id != null) 'id': document.id, 'name': document.name, 'file': fileId});
+      }
+    }
+    final List<Map<String, dynamic>> historiesList = [];
+    for (final historyItem in history) {
+      historiesList.add({
+        if (historyItem.id != null) 'id': historyItem.id,
+        'datetime': historyItem.date.toLocalString(AppConstants.serverDateFormat),
+        'status': historyItem.status,
+        'status_type': '',
+      });
+    }
+
+    final request = CreateUpdateVehicleRequestData(
+      id: id,
+      manufacturer: manufacturer,
+      model: model,
+      vin: vin,
+      customer: customer,
+      destination: destination,
+      characteristics: characteristics,
+      title: title,
+      isKey: isKey,
+      isHybrid: isHybrid,
+      containerNo: containerNo,
+      photos: photos,
+      history: historiesList,
+      documents: documentsList,
+    );
+    PartialLogisticVehicleData responseData;
+    if (id == null) {
+      responseData = await _apiService.createLogisticVehicle(request);
+    } else {
+      responseData = await _apiService.updateLogisticVehicle(id, request);
+    }
     return responseData;
   }
 

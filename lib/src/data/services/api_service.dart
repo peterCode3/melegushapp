@@ -113,6 +113,32 @@ class ApiService {
     );
   }
 
+  Future<LogisticVehicleFormData> getLogisticVehicleFormData(int? id) async {
+    final response = await _dioClient.get<dynamic>(
+      id == null ? '/v1/logistic/vehicle/form-data/' : '/v1/logistic/vehicle/$id/form-data/',
+    );
+    return _parseResponseData(
+      response,
+      (responseData) => LogisticVehicleFormData.fromJson(responseData as Map<String, dynamic>),
+    );
+  }
+
+  Future<PartialLogisticVehicleData> createLogisticVehicle(CreateUpdateVehicleRequestData request) async {
+    final response = await _dioClient.post<dynamic>('/v1/logistic/vehicle/', data: request.toJson());
+    return _parseResponseData(
+      response,
+      (responseData) => PartialLogisticVehicleData.fromJson(responseData as Map<String, dynamic>),
+    );
+  }
+
+  Future<PartialLogisticVehicleData> updateLogisticVehicle(int id, CreateUpdateVehicleRequestData request) async {
+    final response = await _dioClient.put<dynamic>('/v1/logistic/vehicle/$id/', data: request.toJson());
+    return _parseResponseData(
+      response,
+      (responseData) => PartialLogisticVehicleData.fromJson(responseData as Map<String, dynamic>),
+    );
+  }
+
   Future<void> deleteLogisticVehicle(int id) async {
     await _dioClient.delete<dynamic>('/v1/logistic/vehicle/$id/');
   }

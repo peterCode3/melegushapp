@@ -21,7 +21,7 @@ class LogisticDestinationList extends Equatable {
 }
 
 @JsonSerializable()
-final class LogisticDestinationData extends BaseEntity {
+base class LogisticDestinationData extends BaseEntity {
   const LogisticDestinationData({required super.id, required this.country, required this.city, required this.icon});
 
   final LocalizedValue country;

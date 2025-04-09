@@ -1,6 +1,7 @@
 import 'package:adaptive_layout/adaptive_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gap/gap.dart';
 import 'package:melegush/src/core/base/progress_status.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/presentation/components/components.dart';
@@ -14,6 +15,10 @@ import '../logic/vehicles_bloc.dart';
 import '../logic/vehicles_event.dart';
 import 'logic/manage_vehicle_cubit.dart';
 import 'logic/manage_vehicle_state.dart';
+import 'widgets/characteristics.dart';
+import 'widgets/delivery_history.dart';
+import 'widgets/document.dart';
+import 'widgets/title_information.dart';
 
 class ManageLogisticVehicleScreen extends StatelessWidget {
   const ManageLogisticVehicleScreen({super.key, this.id, this.data});
@@ -22,7 +27,7 @@ class ManageLogisticVehicleScreen extends StatelessWidget {
   final LogisticVehicleData? data;
 
   Future<void> _onStatusChanged(BuildContext context, ManageLogisticVehicleState state) async {
-    if (state.status case ProgressStatusSuccess<bool>()) {
+    if (state.status case ProgressStatusSuccess<PartialLogisticVehicleData>()) {
       if (state.isEdit) {
         showSuccessMessage(context: context, content: 'Vehicle updated successfully!');
       } else {
@@ -60,9 +65,10 @@ class _ManageLogisticVehicleView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ThemeData(:colorScheme, :textTheme) = context.theme;
+    bool isEdit = context.select<ManageLogisticVehicleCubit, bool>((cubit) => cubit.state.isEdit);
 
     return Scaffold(
-      appBar: const AppToolbar(title: Text('Edit Shipment')),
+      appBar: AppToolbar(title: Text(isEdit ? 'Edit Vehicle' : 'New Vehicle')),
       bottomNavigationBar: Material(
         color: colorScheme.surfaceContainer,
         child: BottomPersistenceBar(
@@ -80,172 +86,264 @@ class _ManageLogisticVehicleView extends StatelessWidget {
           ],
         ),
       ),
-      body: const _ManageLogisticVehicleForm(),
+      body: const SingleChildScrollView(
+        child: SafeArea(
+          minimum: EdgeInsets.all(Spacing.medium),
+          child: CompatConstrainedBox(
+            child: Column(
+              spacing: Spacing.medium,
+              children: [
+                _VehicleMainDataForm(),
+                VehicleCharacteristicsView(),
+                VehicleTitleInformationView(),
+                VehicleDeliveryHistoryView(),
+                VehicleDocumentsView(),
+              ],
+            ),
+          ),
+        ),
+      ),
     );
   }
 }
 
-class _ManageLogisticVehicleForm extends StatefulWidget {
-  const _ManageLogisticVehicleForm();
+class _VehicleMainDataForm extends StatefulWidget {
+  const _VehicleMainDataForm();
 
   @override
-  State<_ManageLogisticVehicleForm> createState() => _ManageLogisticVehicleFormState();
+  State<_VehicleMainDataForm> createState() => _VehicleMainDataFormState();
 }
 
-class _ManageLogisticVehicleFormState extends State<_ManageLogisticVehicleForm> {
+class _VehicleMainDataFormState extends State<_VehicleMainDataForm> {
+  late final TextEditingController _manufacturerController;
+  late final TextEditingController _modelController;
+  late final TextEditingController _vinController;
+  late final TextEditingController _containerNumberController;
+
   @override
   void initState() {
     super.initState();
     final state = context.read<ManageLogisticVehicleCubit>().state;
+    _manufacturerController = TextEditingController(text: state.manufacturerInput.value);
+    _modelController = TextEditingController(text: state.modelInput.value);
+    _vinController = TextEditingController(text: state.vinInput.value);
+    _containerNumberController = TextEditingController(text: state.containerNumberInput.value);
   }
 
   @override
   void dispose() {
+    _manufacturerController.dispose();
+    _modelController.dispose();
+    _vinController.dispose();
+    _containerNumberController.dispose();
     super.dispose();
+  }
+
+  void _onFormDataChanged(BuildContext context, ManageLogisticVehicleState state) {
+    if (state.formData.data == null) return;
+    _manufacturerController.text = state.manufacturerInput.value;
+    _modelController.text = state.modelInput.value;
+    _vinController.text = state.vinInput.value;
+    _containerNumberController.text = state.containerNumberInput.value;
   }
 
   @override
   Widget build(BuildContext context) {
     final ThemeData(:colorScheme, :textTheme) = context.theme;
-    final languageCode = context.locale.languageCode;
 
-    return SingleChildScrollView(
-      child: SafeArea(
-        minimum: const EdgeInsets.all(Spacing.medium),
-        child: Column(spacing: Spacing.medium, children: [const _VehicleDocumentsView()]),
-      ),
-    );
-  }
-}
+    return BlocListener<ManageLogisticVehicleCubit, ManageLogisticVehicleState>(
+      listenWhen: (previous, current) => previous.formData.data != current.formData.data,
+      listener: _onFormDataChanged,
+      child: Card(
+        child: Padding(
+          padding: const EdgeInsets.all(Spacing.normal),
+          child: Column(
+            children: [
+              Column(
+                spacing: Spacing.normal,
+                children: [
+                  BlocSelector<ManageLogisticVehicleCubit, ManageLogisticVehicleState, VehicleManufacturerInput>(
+                    selector: (state) => state.manufacturerInput,
+                    builder: (context, state) {
+                      return TextFormField(
+                        controller: _manufacturerController,
+                        textInputAction: TextInputAction.next,
+                        onChanged: (value) {
+                          context.read<ManageLogisticVehicleCubit>().onManufacturerChanged(value);
+                        },
+                        decoration: InputDecoration(
+                          labelText: 'Manufacturer',
+                          errorText: switch (state.displayError) {
+                            VehicleManufacturerInputError.required => 'Manufacturer is required!',
+                            null => null,
+                          },
+                        ),
+                      );
+                    },
+                  ),
 
-class _VehicleDocumentsView extends StatelessWidget {
-  const _VehicleDocumentsView();
+                  BlocSelector<ManageLogisticVehicleCubit, ManageLogisticVehicleState, VehicleModelInput>(
+                    selector: (state) => state.modelInput,
+                    builder: (context, modelInput) {
+                      return TextFormField(
+                        controller: _modelController,
+                        textInputAction: TextInputAction.next,
+                        onChanged: (value) {
+                          context.read<ManageLogisticVehicleCubit>().onModelChanged(value);
+                        },
+                        decoration: InputDecoration(
+                          labelText: 'Model',
+                          errorText: switch (modelInput.displayError) {
+                            VehicleModelInputError.required => 'Model is required!',
+                            null => null,
+                          },
+                        ),
+                      );
+                    },
+                  ),
 
-  @override
-  Widget build(BuildContext context) {
-    final ThemeData(:colorScheme) = context.theme;
+                  BlocSelector<ManageLogisticVehicleCubit, ManageLogisticVehicleState, VehicleVinInput>(
+                    selector: (state) => state.vinInput,
+                    builder: (context, vinInput) {
+                      return TextFormField(
+                        controller: _vinController,
+                        textInputAction: TextInputAction.next,
+                        onChanged: (value) {
+                          context.read<ManageLogisticVehicleCubit>().onVinChanged(value);
+                        },
+                        decoration: InputDecoration(
+                          labelText: 'VIN Number',
+                          errorText: switch (vinInput.displayError) {
+                            VehicleVinInputError.required => 'VIN Number is required!',
+                            null => null,
+                          },
+                        ),
+                      );
+                    },
+                  ),
 
-    return Card(
-      child: Column(
-        children: [
-          const ListTile(title: Text('Documents')),
-          const Divider(),
-          Builder(
-            builder: (context) {
-              final documents = context.select<ManageLogisticVehicleCubit, List<DocumentForm>>(
-                (cubit) => cubit.state.documents,
-              );
+                  Builder(
+                    builder: (context) {
+                      final customers = context.select<ManageLogisticVehicleCubit, List<CustomerData>>(
+                        (cubit) => cubit.state.formData.data?.customer ?? [],
+                      );
+                      final customerInput = context.select<ManageLogisticVehicleCubit, VehicleCustomerInput>(
+                        (cubit) => cubit.state.customerInput,
+                      );
 
-              if (documents.isEmpty) {
-                return Padding(
-                  padding: const EdgeInsets.all(Spacing.normal),
-                  child: Text('No Documents Selected!', style: TextStyle(color: colorScheme.onSurfaceVariant)),
-                );
-              } else {
-                return ListView.separated(
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  itemCount: documents.length,
-                  padding: EdgeInsets.zero,
-                  separatorBuilder: (context, index) {
-                    return Divider(
-                      indent: Spacing.normal,
-                      endIndent: Spacing.normal,
-                      color: colorScheme.outlineVariant,
-                    );
-                  },
-                  itemBuilder: (context, index) {
-                    return Padding(
-                      padding: const EdgeInsets.all(Spacing.normal),
-                      child: _VehicleDocumentForm(documentForm: documents[index], index: index),
-                    );
-                  },
-                );
-              }
-            },
-          ),
+                      return DropdownButtonFormField(
+                        value: customers.isEmpty ? null : customerInput.value,
+                        items: List.generate(customers.length, (index) {
+                          final customer = customers[index];
+                          return DropdownMenuItem(value: customer.id, child: Text(customer.fullName));
+                        }),
+                        isExpanded: true,
+                        onChanged: (value) {
+                          context.read<ManageLogisticVehicleCubit>().onCustomerChanged(value);
+                        },
+                        decoration: InputDecoration(
+                          labelText: 'Customer',
+                          errorText: switch (customerInput.displayError) {
+                            VehicleCustomerInputError.required => 'Customer is required!',
+                            null => null,
+                          },
+                        ),
+                      );
+                    },
+                  ),
 
-          const Divider(),
-          TextButton.icon(
-            onPressed: () {
-              context.read<ManageLogisticVehicleCubit>().addDocument();
-            },
-            icon: const SvgIcon(SvgIcons.add),
-            label: const Text('Add'),
-          ),
-        ],
-      ),
-    );
-  }
-}
+                  Builder(
+                    builder: (context) {
+                      final destinations = context.select<ManageLogisticVehicleCubit, List<LogisticDestinationData>>(
+                        (cubit) => cubit.state.formData.data?.destination ?? [],
+                      );
+                      final destinationInput = context.select<ManageLogisticVehicleCubit, VehicleDestinationInput>(
+                        (cubit) => cubit.state.destinationInput,
+                      );
+                      final languageCode = context.locale.languageCode;
 
-class _VehicleDocumentForm extends StatefulWidget {
-  const _VehicleDocumentForm({required this.documentForm, required this.index});
-
-  final int index;
-  final DocumentForm documentForm;
-
-  @override
-  State<_VehicleDocumentForm> createState() => _VehicleDocumentFormState();
-}
-
-class _VehicleDocumentFormState extends State<_VehicleDocumentForm> {
-  late final TextEditingController _controller;
-
-  @override
-  void initState() {
-    super.initState();
-    _controller = TextEditingController(text: widget.documentForm.nameInput.value);
-  }
-
-  @override
-  void didUpdateWidget(covariant _VehicleDocumentForm oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (widget.documentForm.nameInput.value != _controller.text) {
-      _controller.text = widget.documentForm.nameInput.value;
-    }
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      spacing: Spacing.normal,
-      children: [
-        Row(
-          spacing: Spacing.small,
-          children: [
-            Expanded(
-              child: TextFormField(
-                controller: _controller,
-                keyboardType: TextInputType.name,
-                textInputAction: TextInputAction.next,
-                onChanged:
-                    (value) => context.read<ManageLogisticVehicleCubit>().onDocumentNameChanged(widget.index, value),
-                decoration: InputDecoration(
-                  labelText: 'Name',
-                  errorText: switch (widget.documentForm.nameInput.displayError) {
-                    DocumentNameInputError.required => 'Name is required!',
-                    null => null,
-                  },
-                ),
+                      return DropdownButtonFormField(
+                        value: destinations.isEmpty ? null : destinationInput.value,
+                        items: List.generate(destinations.length, (index) {
+                          final destination = destinations[index];
+                          return DropdownMenuItem(
+                            value: destination.id,
+                            child: Text(
+                              [
+                                destination.country.byLocale(languageCode),
+                                destination.city.byLocale(languageCode),
+                              ].join(', '),
+                            ),
+                          );
+                        }),
+                        isExpanded: true,
+                        onChanged: (value) {
+                          context.read<ManageLogisticVehicleCubit>().onDestinationChanged(value);
+                        },
+                        decoration: InputDecoration(
+                          labelText: 'Delivery Destination',
+                          errorText: switch (destinationInput.displayError) {
+                            VehicleDestinationInputError.required => 'Delivery destination is required!',
+                            null => null,
+                          },
+                        ),
+                      );
+                    },
+                  ),
+                  BlocSelector<ManageLogisticVehicleCubit, ManageLogisticVehicleState, VehicleContainerNumberInput>(
+                    selector: (state) => state.containerNumberInput,
+                    builder: (context, containerNumberInput) {
+                      return TextFormField(
+                        controller: _containerNumberController,
+                        textInputAction: TextInputAction.next,
+                        onChanged: (value) {
+                          context.read<ManageLogisticVehicleCubit>().onContainerNumberChanged(value);
+                        },
+                        decoration: InputDecoration(
+                          labelText: 'Container Number',
+                          errorText: switch (containerNumberInput.displayError) {
+                            VehicleContainerNumberInputError.required => 'Container Number is required!',
+                            null => null,
+                          },
+                        ),
+                      );
+                    },
+                  ),
+                ],
               ),
-            ),
-            DeleteIconButton(onPressed: () => context.read<ManageLogisticVehicleCubit>().removeDocument(widget.index)),
-          ],
+              const Gap(Spacing.small),
+              BlocSelector<ManageLogisticVehicleCubit, ManageLogisticVehicleState, bool>(
+                selector: (state) => state.keys,
+                builder: (context, keys) {
+                  return SwitchListTile(
+                    contentPadding: EdgeInsets.zero,
+                    inactiveThumbColor: colorScheme.onSurfaceVariant,
+                    visualDensity: VisualDensity.compact,
+                    controlAffinity: ListTileControlAffinity.trailing,
+                    value: keys,
+                    onChanged: (value) => context.read<ManageLogisticVehicleCubit>().onKeysChanged(value),
+                    title: const Text('Keys'),
+                  );
+                },
+              ),
+              BlocSelector<ManageLogisticVehicleCubit, ManageLogisticVehicleState, bool>(
+                selector: (state) => state.hybrid,
+                builder: (context, hybrid) {
+                  return SwitchListTile(
+                    contentPadding: EdgeInsets.zero,
+                    inactiveThumbColor: colorScheme.onSurfaceVariant,
+                    visualDensity: VisualDensity.compact,
+                    controlAffinity: ListTileControlAffinity.trailing,
+                    value: hybrid,
+                    onChanged: (value) => context.read<ManageLogisticVehicleCubit>().onHybridChanged(value),
+                    title: const Text('Hybrid'),
+                  );
+                },
+              ),
+            ],
+          ),
         ),
-        FileInputField(
-          file: widget.documentForm.attachmentFile.value,
-          attachment: widget.documentForm.attachment.value,
-          onSelectFile: () => context.read<ManageLogisticVehicleCubit>().onDocumentAttachmentSelect(widget.index),
-          onRemoveFile: () => context.read<ManageLogisticVehicleCubit>().onDocumentAttachmentRemoved(widget.index),
-        ),
-      ],
+      ),
     );
   }
 }

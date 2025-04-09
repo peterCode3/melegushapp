@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:image_picker/image_picker.dart' hide XFile;
@@ -16,7 +18,9 @@ final class ManageLogisticVehicleCubit extends BaseCubit<ManageLogisticVehicleSt
     required this.logisticRepository,
   }) : _loadingHandler = loadingHandler,
        _photosPermissionHandler = photosPermissionHandler,
-       super(ManageLogisticVehicleState(isEdit: id != null));
+       super(ManageLogisticVehicleState(isEdit: id != null)) {
+    Timer.run(fetchFormData);
+  }
 
   final int? id;
   final LogisticVehicleData? data;
@@ -25,6 +29,149 @@ final class ManageLogisticVehicleCubit extends BaseCubit<ManageLogisticVehicleSt
   @protected
   final LogisticRepository logisticRepository;
   final ImagePicker _imagePicker = ImagePicker();
+
+  Future<void> fetchFormData() async {
+    final result = await processRequest(
+      () => logisticRepository.getVehicleFormData(id),
+      loadingHandler: _loadingHandler.handleLoading,
+      errorHandler: (error, stackTrace) => emit(state.copyWith(formData: state.formData.copyWith(error: error))),
+    );
+    if (result != null) {
+      ManageLogisticVehicleState updatedState = state.copyWith(formData: DataState(data: result));
+      if (result.data != null) {
+        final vehicleData = result.data!;
+        updatedState = updatedState.copyWith(
+          documents: vehicleData.documents
+              .map(
+                (e) => DocumentForm(id: e.id, nameInput: DocumentNameInput.dirty(e.name), attachment: Optional(e.file)),
+              )
+              .toList(growable: false),
+          deliveryHistory: vehicleData.history
+              .map(
+                (e) => DeliveryHistoryForm(
+                  id: e.id,
+                  statusInput: DeliveryStatusInput.dirty(e.status),
+                  dateTimeInput: DeliveryDateTimeInput.dirty(e.datetime),
+                ),
+              )
+              .toList(growable: false),
+          titleForm: VehicleTitleForm(
+            titleInput: VehicleTitleInput.dirty(vehicleData.title?.isTitle ?? false),
+            typeInput: VehicleTitleTypeInput.dirty(vehicleData.title?.titleType),
+            dateInput: VehicleTitleDateInput.dirty(vehicleData.title?.titleReceivedDate),
+            numberInput: VehicleTitleNumberInput.dirty(vehicleData.title?.titleNo ?? ''),
+            stateInput: VehicleTitleStateInput.dirty(vehicleData.title?.titleState ?? ''),
+            amountInput: VehicleTitleAmountInput.dirty(vehicleData.title?.titleAmount ?? ''),
+          ),
+          characteristicsForm: VehicleCharacteristicsForm(
+            manufactureYearInput: VehicleManufactureYearInput.dirty(vehicleData.characteristics?.year ?? ''),
+            colorInput: VehicleColorInput.dirty(vehicleData.characteristics?.color ?? ''),
+            lotIdInput: VehicleLotIdInput.dirty(vehicleData.characteristics?.lotId ?? ''),
+            buyerIdInput: VehicleBuyerIdInput.dirty(vehicleData.characteristics?.buyerId ?? ''),
+          ),
+          manufacturerInput: VehicleManufacturerInput.dirty(vehicleData.manufacturer),
+          modelInput: VehicleModelInput.dirty(vehicleData.model),
+          vinInput: VehicleVinInput.dirty(vehicleData.vin),
+          customerInput: VehicleCustomerInput.dirty(vehicleData.customer),
+          destinationInput: VehicleDestinationInput.dirty(vehicleData.destination),
+          containerNumberInput: VehicleContainerNumberInput.dirty(vehicleData.containerNo ?? ''),
+          keys: vehicleData.isKey,
+          hybrid: vehicleData.isHybrid,
+        );
+      }
+      emit(updatedState);
+    }
+  }
+
+  void onManufacturerChanged(String value) {
+    emit(state.copyWith(manufacturerInput: VehicleManufacturerInput.dirty(value)));
+  }
+
+  void onModelChanged(String value) {
+    emit(state.copyWith(modelInput: VehicleModelInput.dirty(value)));
+  }
+
+  void onVinChanged(String value) {
+    emit(state.copyWith(vinInput: VehicleVinInput.dirty(value)));
+  }
+
+  void onCustomerChanged(int? value) {
+    emit(state.copyWith(customerInput: VehicleCustomerInput.dirty(value)));
+  }
+
+  void onDestinationChanged(int? value) {
+    emit(state.copyWith(destinationInput: VehicleDestinationInput.dirty(value)));
+  }
+
+  void onContainerNumberChanged(String value) {
+    emit(state.copyWith(containerNumberInput: VehicleContainerNumberInput.dirty(value)));
+  }
+
+  void onKeysChanged(bool value) {
+    emit(state.copyWith(keys: value));
+  }
+
+  void onHybridChanged(bool value) {
+    emit(state.copyWith(hybrid: value));
+  }
+
+  void onManufactureYearChanged(String value) {
+    emit(
+      state.copyWith(
+        characteristicsForm: state.characteristicsForm.copyWith(
+          manufactureYearInput: VehicleManufactureYearInput.dirty(value),
+        ),
+      ),
+    );
+  }
+
+  void onColorChanged(String value) {
+    emit(
+      state.copyWith(
+        characteristicsForm: state.characteristicsForm.copyWith(colorInput: VehicleColorInput.dirty(value)),
+      ),
+    );
+  }
+
+  void onLotIdChanged(String value) {
+    emit(
+      state.copyWith(
+        characteristicsForm: state.characteristicsForm.copyWith(lotIdInput: VehicleLotIdInput.dirty(value)),
+      ),
+    );
+  }
+
+  void onBuyerIdChanged(String value) {
+    emit(
+      state.copyWith(
+        characteristicsForm: state.characteristicsForm.copyWith(buyerIdInput: VehicleBuyerIdInput.dirty(value)),
+      ),
+    );
+  }
+
+  void onTitleChanged(bool value) {
+    emit(state.copyWith(titleForm: state.titleForm.copyWith(titleInput: VehicleTitleInput.dirty(value))));
+  }
+
+  void onTitleTypeChanged(String? value) {
+    emit(state.copyWith(titleForm: state.titleForm.copyWith(typeInput: VehicleTitleTypeInput.dirty(value))));
+  }
+
+  void onTitleDateChanged(DateTime? value) {
+    emit(state.copyWith(titleForm: state.titleForm.copyWith(dateInput: VehicleTitleDateInput.dirty(value))));
+  }
+
+  void onTitleNumberChanged(String value) {
+    emit(state.copyWith(titleForm: state.titleForm.copyWith(numberInput: VehicleTitleNumberInput.dirty(value))));
+  }
+
+  void onTitleStateChanged(String value) {
+    emit(state.copyWith(titleForm: state.titleForm.copyWith(stateInput: VehicleTitleStateInput.dirty(value))));
+  }
+
+  void onTitleAmountChanged(String value) {
+    emit(state.copyWith(titleForm: state.titleForm.copyWith(amountInput: VehicleTitleAmountInput.dirty(value))));
+  }
 
   void addDocument() {
     final documents = [...state.documents, const DocumentForm()];
@@ -68,7 +215,84 @@ final class ManageLogisticVehicleCubit extends BaseCubit<ManageLogisticVehicleSt
     }
   }
 
+  void addDeliveryHistory() {
+    final histories = [...state.deliveryHistory, const DeliveryHistoryForm()];
+    emit(state.copyWith(deliveryHistory: histories));
+  }
+
+  void removeDeliveryHistory(int index) {
+    final histories = [...state.deliveryHistory];
+    histories.removeAt(index);
+    emit(state.copyWith(deliveryHistory: histories));
+  }
+
+  void onDeliveryStatusChanged(int index, int? status) {
+    final histories = [...state.deliveryHistory];
+    histories[index] = histories[index].copyWith(statusInput: DeliveryStatusInput.dirty(status));
+    emit(state.copyWith(deliveryHistory: histories));
+  }
+
+  void onDeliveryDateChanged(int index, DateTime? dateTime) {
+    final histories = [...state.deliveryHistory];
+    histories[index] = histories[index].copyWith(dateTimeInput: DeliveryDateTimeInput.dirty(dateTime));
+    emit(state.copyWith(deliveryHistory: histories));
+  }
+
   Future<void> save() async {
     if (state.isNotValid) return;
+
+    try {
+      emit(state.copyWith(status: const ProgressStatus.processing()));
+      final result = await processRequest(
+        () => logisticRepository.createUpdateVehicle(
+          id: id,
+          manufacturer: state.manufacturerInput.value,
+          model: state.modelInput.value,
+          vin: state.vinInput.value,
+          customer: state.customerInput.value,
+          destination: state.destinationInput.value,
+          containerNo: state.containerNumberInput.value,
+          isKey: state.keys,
+          isHybrid: state.hybrid,
+          characteristics: VehicleCharacteristics(
+            year: state.characteristicsForm.manufactureYearInput.value,
+            color: state.characteristicsForm.colorInput.value,
+            lotId: state.characteristicsForm.lotIdInput.value,
+            buyerId: state.characteristicsForm.buyerIdInput.value,
+          ),
+          title: PartialLogisticVehicleTitle(
+            id: state.formData.data?.data?.title?.id,
+            isTitle: state.titleForm.titleInput.value,
+            titleType: state.titleForm.typeInput.value,
+            titleReceivedDate: state.titleForm.dateInput.value,
+            titleNo: state.titleForm.numberInput.value,
+            titleState: state.titleForm.stateInput.value,
+            titleAmount: state.titleForm.amountInput.value,
+          ),
+          documents: state.documents
+              .map(
+                (e) => (
+                  id: e.id,
+                  name: e.nameInput.value,
+                  fileId: e.attachment.value?.id,
+                  file: e.attachmentFile.value,
+                ),
+              )
+              .toList(growable: false),
+          history: state.deliveryHistory
+              .map((e) => (id: e.id, date: e.dateTimeInput.value!, status: e.statusInput.value!))
+              .toList(growable: false),
+          photos: [],
+        ),
+        loadingHandler: _loadingHandler.handleLoading,
+        throwOnError: true,
+      );
+      if (result != null) {
+        emit(state.copyWith(status: ProgressStatus.success(result)));
+      }
+    } catch (error, stackTrace) {
+      emit(state.copyWith(status: ProgressStatus.failed(error)));
+      handleError(error, stackTrace);
+    }
   }
 }

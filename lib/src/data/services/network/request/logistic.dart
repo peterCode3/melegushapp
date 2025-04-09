@@ -174,3 +174,61 @@ final class VehicleInfo extends Equatable {
 
   Map<String, dynamic> toJson() => _$VehicleInfoToJson(this);
 }
+
+@JsonSerializable()
+final class CreateUpdateVehicleRequestData extends Equatable {
+  const CreateUpdateVehicleRequestData({
+    required this.id,
+    required this.manufacturer,
+    required this.model,
+    required this.vin,
+    required this.characteristics,
+    required this.customer,
+    required this.destination,
+    this.history = const [],
+    this.photos = const [],
+    this.documents = const [],
+    this.title,
+    this.isKey = false,
+    this.isHybrid = false,
+    required this.containerNo,
+  });
+
+  factory CreateUpdateVehicleRequestData.fromJson(Map<String, dynamic> json) =>
+      _$CreateUpdateVehicleRequestDataFromJson(json);
+
+  final int? id;
+  final String manufacturer;
+  final String model;
+  final String vin;
+  final int? customer;
+  final int? destination;
+  final VehicleCharacteristics? characteristics;
+  final PartialLogisticVehicleTitle? title;
+  final bool isKey;
+  final bool isHybrid;
+  final String? containerNo;
+  final List<Map<String, dynamic>> photos;
+  final List<Map<String, dynamic>> history;
+  final List<Map<String, dynamic>> documents;
+
+  @override
+  List<Object?> get props => [
+    id,
+    manufacturer,
+    model,
+    vin,
+    characteristics,
+    customer,
+    destination,
+    history,
+    photos,
+    documents,
+    title,
+    isKey,
+    isHybrid,
+    containerNo,
+  ];
+
+  Map<String, dynamic> toJson() => _$CreateUpdateVehicleRequestDataToJson(this);
+}

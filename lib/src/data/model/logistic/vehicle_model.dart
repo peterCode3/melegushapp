@@ -47,7 +47,7 @@ final class LogisticVehicleData extends BaseEntity {
   final String vin;
   final VehicleCharacteristics? characteristics;
   final CustomerData? customer;
-  final VehicleDestination? destination;
+  final LogisticDestinationData? destination;
   final LogisticVehicleStatus? status;
   final List<LogisticVehicleStatus> history;
   final List<LogisticVehiclePhoto> photos;
@@ -94,22 +94,6 @@ class VehicleCharacteristics extends Equatable {
   List<Object?> get props => [year, color, lotId, buyerId];
 
   Map<String, dynamic> toJson() => _$VehicleCharacteristicsToJson(this);
-}
-
-@JsonSerializable()
-final class VehicleDestination extends BaseEntity {
-  const VehicleDestination({required super.id, required this.country, required this.city, required this.icon});
-
-  factory VehicleDestination.fromJson(Map<String, dynamic> json) => _$VehicleDestinationFromJson(json);
-
-  final LocalizedValue country;
-  final LocalizedValue city;
-  final FileAttachment? icon;
-
-  @override
-  List<Object?> get props => [id, country, city, icon];
-
-  Map<String, dynamic> toJson() => _$VehicleDestinationToJson(this);
 }
 
 @JsonSerializable()
@@ -166,12 +150,12 @@ final class LogisticVehicleTitle extends BaseEntity {
   factory LogisticVehicleTitle.fromJson(Map<String, dynamic> json) => _$LogisticVehicleTitleFromJson(json);
 
   final bool isTitle;
-  final String titleType;
-  @dateTimeFieldNullable
+  final String? titleType;
+  @dateFieldNullable
   final DateTime? titleReceivedDate;
-  final String titleNo;
-  final String titleState;
-  final String titleAmount;
+  final String? titleNo;
+  final String? titleState;
+  final String? titleAmount;
 
   @override
   List<Object?> get props => [id, isTitle, titleType, titleReceivedDate, titleNo, titleState, titleAmount];
@@ -192,4 +176,168 @@ final class LogisticDocumentData extends BaseEntity {
 
   @override
   List<Object?> get props => [id, name, file];
+}
+
+@JsonSerializable()
+class LogisticVehicleFormData extends Equatable {
+  const LogisticVehicleFormData({
+    required this.data,
+    required this.destination,
+    required this.status,
+    required this.vehiclePhotoCategory,
+    required this.customer,
+    required this.titleType,
+  });
+
+  factory LogisticVehicleFormData.fromJson(Map<String, dynamic> json) => _$LogisticVehicleFormDataFromJson(json);
+
+  @JsonKey(fromJson: _parseVehicleData)
+  final PartialLogisticVehicleData? data;
+  final List<LogisticDestinationData> destination;
+  final List<StatusData> status;
+  final List<LogisticPhotoCategoryData> vehiclePhotoCategory;
+  final List<CustomerData> customer;
+  final List<List<String>> titleType;
+
+  @override
+  List<Object?> get props => [data, destination, status, vehiclePhotoCategory, customer, titleType];
+
+  Map<String, dynamic> toJson() => _$LogisticVehicleFormDataToJson(this);
+
+  static PartialLogisticVehicleData? _parseVehicleData(Map<String, dynamic>? json) {
+    if (json != null && json.containsKey('id')) {
+      return PartialLogisticVehicleData.fromJson(json);
+    }
+    return null;
+  }
+}
+
+@JsonSerializable()
+final class PartialLogisticVehicleData extends BaseEntity {
+  const PartialLogisticVehicleData({
+    required super.id,
+    required this.manufacturer,
+    required this.model,
+    required this.vin,
+    required this.characteristics,
+    required this.customer,
+    required this.destination,
+    required this.status,
+    this.history = const [],
+    this.photos = const [],
+    this.documents = const [],
+    this.title,
+    this.isKey = false,
+    this.isHybrid = false,
+    required this.containerNo,
+  });
+
+  factory PartialLogisticVehicleData.fromJson(Map<String, dynamic> json) => _$PartialLogisticVehicleDataFromJson(json);
+
+  final String manufacturer;
+  final String model;
+  final String vin;
+  final int? customer;
+  final int? destination;
+  final int? status;
+  final VehicleCharacteristics? characteristics;
+  final List<PartialLogisticVehicleStatus> history;
+  final List<PartialLogisticVehiclePhoto> photos;
+  final List<LogisticDocumentData> documents;
+  final LogisticVehicleTitle? title;
+  final bool isKey;
+  final bool isHybrid;
+  final String? containerNo;
+
+  @override
+  List<Object?> get props => [
+    id,
+    manufacturer,
+    model,
+    vin,
+    characteristics,
+    customer,
+    destination,
+    status,
+    history,
+    photos,
+    documents,
+    title,
+    isKey,
+    isHybrid,
+    containerNo,
+  ];
+
+  Map<String, dynamic> toJson() => _$PartialLogisticVehicleDataToJson(this);
+}
+
+@JsonSerializable()
+final class PartialLogisticVehicleStatus extends BaseEntity {
+  const PartialLogisticVehicleStatus({
+    required super.id,
+    required this.shipment,
+    required this.vehicle,
+    required this.status,
+    required this.datetime,
+  });
+
+  final int? shipment;
+  final int? vehicle;
+  final int? status;
+  @dateTimeFieldNullable
+  final DateTime? datetime;
+
+  factory PartialLogisticVehicleStatus.fromJson(Map<String, dynamic> json) =>
+      _$PartialLogisticVehicleStatusFromJson(json);
+
+  Map<String, dynamic> toJson() => _$PartialLogisticVehicleStatusToJson(this);
+
+  @override
+  List<Object?> get props => [id, shipment, vehicle, status, datetime];
+}
+
+@JsonSerializable()
+final class PartialLogisticVehiclePhoto extends BaseEntity {
+  const PartialLogisticVehiclePhoto({required super.id, required this.category, required this.file});
+
+  final int category;
+  final FileAttachment file;
+
+  factory PartialLogisticVehiclePhoto.fromJson(Map<String, dynamic> json) =>
+      _$PartialLogisticVehiclePhotoFromJson(json);
+
+  Map<String, dynamic> toJson() => _$PartialLogisticVehiclePhotoToJson(this);
+
+  @override
+  List<Object?> get props => [id, category, file];
+}
+
+@JsonSerializable()
+final class PartialLogisticVehicleTitle extends Equatable {
+  const PartialLogisticVehicleTitle({
+    required this.id,
+    required this.isTitle,
+    required this.titleType,
+    required this.titleReceivedDate,
+    required this.titleNo,
+    required this.titleState,
+    required this.titleAmount,
+  });
+
+  factory PartialLogisticVehicleTitle.fromJson(Map<String, dynamic> json) =>
+      _$PartialLogisticVehicleTitleFromJson(json);
+
+  final int? id;
+  final bool isTitle;
+  final String? titleType;
+  @dateFieldNullable
+  final DateTime? titleReceivedDate;
+  final String? titleNo;
+  final String? titleState;
+  final String? titleAmount;
+
+  @override
+  List<Object?> get props => [id, isTitle, titleType, titleReceivedDate, titleNo, titleState, titleAmount];
+
+  Map<String, dynamic> toJson() => _$PartialLogisticVehicleTitleToJson(this);
 }
