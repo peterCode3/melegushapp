@@ -14,6 +14,7 @@ final class FinanceCustomerInvoiceBloc extends BaseBloc<FinanceCustomerInvoiceEv
   FinanceCustomerInvoiceBloc({required this.financeRepository, required this.loadingHandler})
     : super(const FinanceCustomerInvoiceState()) {
     on<FinanceCustomerInvoiceFetch>(_onFetch, transformer: restartable());
+    on<FinanceCustomerInvoiceFilterFetch>(_onFilterFetch, transformer: restartable());
     on<FinancesCustomerInvoiceNextPage>(_onNextPage, transformer: restartable());
     on<FinancesCustomerInvoicePreviousPage>(_onPreviousPage, transformer: restartable());
     on<FinancesCustomerInvoicePageChanged>(_onPageChanged, transformer: restartable());
@@ -25,6 +26,7 @@ final class FinanceCustomerInvoiceBloc extends BaseBloc<FinanceCustomerInvoiceEv
         return events.throttle(const Duration(milliseconds: 1000), trailing: true).switchMap(mapper);
       },
     );
+    on<FinanceCustomerInvoiceFilterChanged>(_onFilterChanged, transformer: restartable());
   }
 
   @protected
@@ -33,12 +35,33 @@ final class FinanceCustomerInvoiceBloc extends BaseBloc<FinanceCustomerInvoiceEv
 
   Future<void> _onFetch(FinanceCustomerInvoiceFetch event, Emitter<FinanceCustomerInvoiceState> emit) async {
     final result = await processRequest(
-      () => financeRepository.getCustomerInvoiceList(page: state.currentPage, searchQuery: state.searchQuery),
+      () => financeRepository.getCustomerInvoiceList(
+        page: state.currentPage,
+        searchQuery: state.searchQuery,
+        startDate: state.filter.startDate,
+        endDate: state.filter.endDate,
+        status: state.filter.status,
+        customers: state.filter.customers.map((e) => e.id).toList(),
+      ),
       loadingHandler: (loading) => emit(state.copyWith(loading: loading)),
       errorHandler: (error, stackTrace) => emit(state.copyWith(error: error)),
     );
     if (result != null) {
       emit(state.copyWith(data: result.results, metadata: result.page));
+    }
+  }
+
+  Future<void> _onFilterFetch(
+    FinanceCustomerInvoiceFilterFetch event,
+    Emitter<FinanceCustomerInvoiceState> emit,
+  ) async {
+    final result = await processRequest(
+      financeRepository.getCustomerInvoiceFilter,
+      loadingHandler: (loading) => emit(state.copyWith(filterData: state.filterData.copyWith(loading: loading))),
+      errorHandler: (error, stackTrace) => emit(state.copyWith(filterData: state.filterData.copyWith(error: error))),
+    );
+    if (result != null) {
+      emit(state.copyWith(filterData: DataState(data: result)));
     }
   }
 
@@ -94,5 +117,15 @@ final class FinanceCustomerInvoiceBloc extends BaseBloc<FinanceCustomerInvoiceEv
       throwOnError: true,
     );
     add(const FinanceCustomerInvoiceRefresh());
+  }
+
+  Future<void> _onFilterChanged(
+    FinanceCustomerInvoiceFilterChanged event,
+    Emitter<FinanceCustomerInvoiceState> emit,
+  ) async {
+    if (state.filter == event.filter) return;
+
+    emit(state.copyWith(filter: event.filter, currentPage: 1, data: []));
+    add(const FinanceCustomerInvoiceFetch());
   }
 }

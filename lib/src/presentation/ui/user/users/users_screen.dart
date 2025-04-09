@@ -21,7 +21,7 @@ class UsersScreen extends StatelessWidget {
     final filterData = usersState.filterData.data;
     if (filterData == null) return;
 
-    final filter = context.read<UsersBloc>().state.filter;
+    final filter = usersState.filter;
 
     final result = await showCommonBottomSheet<UsersFilter>(
       context: context,

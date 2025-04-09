@@ -19,7 +19,7 @@ final class UsersState extends PaginationState<UserData> {
   final UsersFilter filter;
 
   @override
-  List<Object?> get props => super.props..addAll([metadata, currentPage, searchQuery, filterData, filter]);
+  List<Object?> get props => super.props..addAll([filterData, filter]);
 
   @override
   UsersState copyWith({

@@ -7,14 +7,35 @@ import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/presentation.dart';
 import 'package:melegush/src/presentation/resources/resources.dart';
+import 'package:melegush/src/presentation/ui/finance/customer_invoice/logic/customer_invoice_state.dart';
 import 'package:melegush/src/utils/utils.dart';
 import 'package:ui_components/ui_components.dart';
 
 import 'logic/customer_invoice_bloc.dart';
 import 'logic/customer_invoice_event.dart';
+import 'widgets/invoice_filter_sheet.dart';
 
 class FinanceCustomerInvoiceScreen extends StatelessWidget {
   const FinanceCustomerInvoiceScreen({super.key});
+
+  Future<void> _showFilterSheet(BuildContext context) async {
+    final state = context.read<FinanceCustomerInvoiceBloc>().state;
+
+    final result = await showCommonBottomSheet<FinanceCustomerInvoiceFilter>(
+      context: context,
+      isScrollControlled: false,
+      builder: (context) {
+        return CustomerInvoiceFilterSheet(
+          filter: state.filter,
+          filterData: state.filterData.data,
+          hasFilter: state.filter != const FinanceCustomerInvoiceFilter(),
+        );
+      },
+    );
+    if (result != null && context.mounted) {
+      context.read<FinanceCustomerInvoiceBloc>().add(FinanceCustomerInvoiceFilterChanged(filter: result));
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -29,6 +50,17 @@ class FinanceCustomerInvoiceScreen extends StatelessWidget {
               context.push('/finance/customer-invoice/detail-template');
             },
             icon: const SvgIcon(SvgIcons.template),
+          ),
+          Builder(
+            builder: (context) {
+              bool hasFilters = context.select<FinanceCustomerInvoiceBloc, bool>(
+                (bloc) => bloc.state.filter != const FinanceCustomerInvoiceFilter(),
+              );
+              return Visibility(
+                visible: true,
+                child: FilterIconButton(isActive: hasFilters, onPressed: () => _showFilterSheet(context)),
+              );
+            },
           ),
         ],
       ),

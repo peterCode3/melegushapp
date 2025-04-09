@@ -13,6 +13,7 @@ final class FinanceRepository extends BaseRepository {
     int pageSize = 10,
     String? searchQuery,
     List<InvoiceStatus>? status,
+    List<int>? customers,
     DateTime? startDate,
     DateTime? endDate,
   }) async {
@@ -21,7 +22,8 @@ final class FinanceRepository extends BaseRepository {
         page: page,
         pageSize: pageSize,
         search: searchQuery?.isEmpty ?? true ? null : searchQuery,
-        status: status ?? [],
+        status: (status?.isEmpty ?? false) ? null : status?.map((e) => e.value).join(','),
+        customer: (customers?.isEmpty ?? false) ? null : customers?.join(','),
         dateEnd: endDate,
         dateStart: startDate,
       ),
@@ -51,7 +53,7 @@ final class FinanceRepository extends BaseRepository {
         page: page,
         pageSize: pageSize,
         search: searchQuery?.isEmpty ?? true ? null : searchQuery,
-        status: status ?? [],
+        status: (status?.isEmpty ?? false) ? null : status?.map((e) => e.value).join(','),
         dateEnd: endDate,
         dateStart: startDate,
       ),
@@ -124,5 +126,10 @@ final class FinanceRepository extends BaseRepository {
       await _apiService.updateFinanceCustomerInvoice(id, request);
     }
     return true;
+  }
+
+  Future<FinanceInvoiceFilterData> getCustomerInvoiceFilter() async {
+    final responseData = await _apiService.getFinanceCustomerInvoiceFilter();
+    return responseData;
   }
 }

@@ -20,6 +20,20 @@ class FinanceInvoiceList extends Equatable {
   Map<String, dynamic> toJson() => _$FinanceInvoiceListToJson(this);
 }
 
+@JsonSerializable()
+class FinanceInvoiceFilterData extends Equatable {
+  const FinanceInvoiceFilterData({this.customer = const []});
+
+  final List<CustomerData> customer;
+
+  factory FinanceInvoiceFilterData.fromJson(Map<String, dynamic> json) => _$FinanceInvoiceFilterDataFromJson(json);
+
+  Map<String, dynamic> toJson() => _$FinanceInvoiceFilterDataToJson(this);
+
+  @override
+  List<Object?> get props => [customer];
+}
+
 abstract base class BaseFinanceInvoiceData extends BaseEntity {
   const BaseFinanceInvoiceData({
     required super.id,

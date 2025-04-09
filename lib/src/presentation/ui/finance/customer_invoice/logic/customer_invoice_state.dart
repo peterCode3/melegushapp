@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:melegush/src/core/core.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/presentation/logic/pagination.dart';
 
@@ -11,12 +12,14 @@ final class FinanceCustomerInvoiceState extends PaginationState<FinanceInvoiceDa
     super.currentPage = 1,
     super.searchQuery = '',
     this.filter = const FinanceCustomerInvoiceFilter(),
+    this.filterData = const DataState(),
   });
 
+  final DataState<FinanceInvoiceFilterData> filterData;
   final FinanceCustomerInvoiceFilter filter;
 
   @override
-  List<Object?> get props => super.props..addAll([metadata, currentPage, searchQuery, filter]);
+  List<Object?> get props => super.props..addAll([filter, filterData]);
 
   @override
   FinanceCustomerInvoiceState copyWith({
@@ -27,6 +30,7 @@ final class FinanceCustomerInvoiceState extends PaginationState<FinanceInvoiceDa
     int? currentPage,
     String? searchQuery,
     FinanceCustomerInvoiceFilter? filter,
+    DataState<FinanceInvoiceFilterData>? filterData,
   }) {
     return FinanceCustomerInvoiceState(
       loading: loading ?? this.loading,
@@ -36,13 +40,19 @@ final class FinanceCustomerInvoiceState extends PaginationState<FinanceInvoiceDa
       currentPage: currentPage ?? this.currentPage,
       searchQuery: searchQuery ?? this.searchQuery,
       filter: filter ?? this.filter,
+      filterData: filterData ?? this.filterData,
     );
   }
 }
 
 final class FinanceCustomerInvoiceFilter extends Equatable {
-  const FinanceCustomerInvoiceFilter();
+  const FinanceCustomerInvoiceFilter({this.status = const [], this.startDate, this.endDate, this.customers = const {}});
+
+  final List<InvoiceStatus> status;
+  final DateTime? startDate;
+  final DateTime? endDate;
+  final Set<CustomerData> customers;
 
   @override
-  List<Object?> get props => [];
+  List<Object?> get props => [status, startDate, endDate, customers];
 }

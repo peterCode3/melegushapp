@@ -11,7 +11,8 @@ final class FinanceCustomerInvoiceListRequest extends Equatable {
     required this.page,
     required this.pageSize,
     this.search,
-    this.status = const [],
+    this.status,
+    this.customer,
     this.dateStart,
     this.dateEnd,
   });
@@ -22,14 +23,15 @@ final class FinanceCustomerInvoiceListRequest extends Equatable {
   final int page;
   final int pageSize;
   final String? search;
-  final List<InvoiceStatus> status;
+  final String? status;
+  final String? customer;
   @dateFieldNullable
   final DateTime? dateStart;
   @dateFieldNullable
   final DateTime? dateEnd;
 
   @override
-  List<Object?> get props => [page, pageSize, search, status, dateStart, dateEnd];
+  List<Object?> get props => [page, pageSize, search, status, customer, dateStart, dateEnd];
 
   Map<String, dynamic> toJson() => _$FinanceCustomerInvoiceListRequestToJson(this);
 }
@@ -40,7 +42,7 @@ final class FinanceMyInvoiceListRequest extends Equatable {
     required this.page,
     required this.pageSize,
     this.search,
-    this.status = const [],
+    this.status,
     this.dateStart,
     this.dateEnd,
   });
@@ -51,7 +53,7 @@ final class FinanceMyInvoiceListRequest extends Equatable {
   final int page;
   final int pageSize;
   final String? search;
-  final List<InvoiceStatus> status;
+  final String? status;
   @dateFieldNullable
   final DateTime? dateStart;
   @dateFieldNullable

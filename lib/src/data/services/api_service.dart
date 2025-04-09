@@ -623,6 +623,14 @@ class ApiService {
     );
   }
 
+  Future<FinanceInvoiceFilterData> getFinanceCustomerInvoiceFilter() async {
+    final response = await _dioClient.get<dynamic>('/v1/finance/customer-invoice/filter-data/');
+    return _parseResponseData(
+      response,
+      (responseData) => FinanceInvoiceFilterData.fromJson(responseData as Map<String, dynamic>),
+    );
+  }
+
   Future<PartialFinanceInvoiceData> createFinanceCustomerInvoice(CreateUpdateFinanceInvoiceRequestData request) async {
     final response = await _dioClient.post<dynamic>('/v1/finance/customer-invoice/', data: request.toJson());
     return _parseResponseData(

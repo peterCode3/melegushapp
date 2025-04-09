@@ -1,5 +1,7 @@
 import 'package:flutter/foundation.dart';
 
+import 'customer_invoice_state.dart';
+
 @immutable
 sealed class FinanceCustomerInvoiceEvent {
   const FinanceCustomerInvoiceEvent();
@@ -7,6 +9,11 @@ sealed class FinanceCustomerInvoiceEvent {
 
 class FinanceCustomerInvoiceFetch extends FinanceCustomerInvoiceEvent {
   const FinanceCustomerInvoiceFetch();
+}
+
+
+class FinanceCustomerInvoiceFilterFetch extends FinanceCustomerInvoiceEvent {
+  const FinanceCustomerInvoiceFilterFetch();
 }
 
 class FinancesCustomerInvoiceNextPage extends FinanceCustomerInvoiceEvent {
@@ -37,4 +44,10 @@ class FinanceCustomerInvoiceDelete extends FinanceCustomerInvoiceEvent {
   const FinanceCustomerInvoiceDelete(this.id);
 
   final int id;
+}
+
+class FinanceCustomerInvoiceFilterChanged extends FinanceCustomerInvoiceEvent {
+  const FinanceCustomerInvoiceFilterChanged({required this.filter});
+
+  final FinanceCustomerInvoiceFilter filter;
 }
