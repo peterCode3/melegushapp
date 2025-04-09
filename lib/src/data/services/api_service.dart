@@ -567,6 +567,35 @@ class ApiService {
     );
   }
 
+  Future<FinanceInvoiceFormData> getFinanceCustomerInvoiceFormData(int? id) async {
+    final response = await _dioClient.get<dynamic>(
+      id == null ? '/v1/finance/customer-invoice/form-data/' : '/v1/finance/customer-invoice/$id/form-data/',
+    );
+    return _parseResponseData(
+      response,
+      (responseData) => FinanceInvoiceFormData.fromJson(responseData as Map<String, dynamic>),
+    );
+  }
+
+  Future<PartialFinanceInvoiceData> createFinanceCustomerInvoice(CreateUpdateFinanceInvoiceRequestData request) async {
+    final response = await _dioClient.post<dynamic>('/v1/finance/customer-invoice/', data: request.toJson());
+    return _parseResponseData(
+      response,
+      (responseData) => PartialFinanceInvoiceData.fromJson(responseData as Map<String, dynamic>),
+    );
+  }
+
+  Future<PartialFinanceInvoiceData> updateFinanceCustomerInvoice(
+    int id,
+    CreateUpdateFinanceInvoiceRequestData request,
+  ) async {
+    final response = await _dioClient.put<dynamic>('/v1/finance/customer-invoice/$id/', data: request.toJson());
+    return _parseResponseData(
+      response,
+      (responseData) => PartialFinanceInvoiceData.fromJson(responseData as Map<String, dynamic>),
+    );
+  }
+
   Future<FinanceInvoiceList> getFinanceMyInvoiceList(FinanceMyInvoiceListRequest request) async {
     final response = await _dioClient.get<dynamic>(
       '/v1/finance/customer-invoice/my/',

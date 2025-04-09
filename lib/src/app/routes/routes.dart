@@ -526,10 +526,10 @@ class AppRoutes {
                       return const FinanceCustomerInvoiceScreen();
                     },
                     routes: [
-                      /*GoRoute(
+                      GoRoute(
                         path: 'create',
                         builder: (context, state) {
-                          return const ManageLogisticCustomerInvoiceScreen();
+                          return const ManageFinanceCustomerInvoiceScreen();
                         },
                       ),
                       GoRoute(
@@ -540,9 +540,9 @@ class AppRoutes {
                           if (state.extra case {'invoice': FinanceInvoiceData data}) {
                             invoiceData = data;
                           }
-                          return ManageLogisticCustomerInvoiceScreen(id: id, invoiceData: invoiceData);
+                          return ManageFinanceCustomerInvoiceScreen(id: id, data: invoiceData);
                         },
-                      ),*/
+                      ),
                       GoRoute(
                         path: 'detail-template',
                         builder: (context, state) {

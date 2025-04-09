@@ -1,4 +1,5 @@
 import 'package:formz/formz.dart';
+import 'package:melegush/src/utils/utils.dart';
 
 enum InvoiceNameInputError { required }
 
@@ -24,6 +25,20 @@ class InvoiceDateTimeInput extends FormzInput<DateTime?, InvoiceDateTimeInputErr
   @override
   InvoiceDateTimeInputError? validator(DateTime? value) {
     if (value == null) return InvoiceDateTimeInputError.required;
+    return null;
+  }
+}
+
+enum InvoiceCustomerInputError { required }
+
+class InvoiceCustomerInput extends FormzInput<int?, InvoiceCustomerInputError> {
+  const InvoiceCustomerInput.pure() : super.pure(null);
+
+  const InvoiceCustomerInput.dirty(super.value) : super.dirty();
+
+  @override
+  InvoiceCustomerInputError? validator(int? value) {
+    if (value == null) return InvoiceCustomerInputError.required;
     return null;
   }
 }
@@ -66,6 +81,35 @@ class InvoiceFooterInput extends FormzInput<String, InvoiceFooterInputError> {
   @override
   InvoiceFooterInputError? validator(String value) {
     if (value.trim().isEmpty) return InvoiceFooterInputError.required;
+    return null;
+  }
+}
+
+enum InvoiceDescriptionInputError { required }
+
+class InvoiceDescriptionInput extends FormzInput<String, InvoiceDescriptionInputError> {
+  const InvoiceDescriptionInput.pure() : super.pure('');
+
+  const InvoiceDescriptionInput.dirty(super.value) : super.dirty();
+
+  @override
+  InvoiceDescriptionInputError? validator(String value) {
+    if (value.trim().isEmpty) return InvoiceDescriptionInputError.required;
+    return null;
+  }
+}
+
+enum InvoicePriceInputError { required, invalid }
+
+class InvoicePriceInput extends FormzInput<String, InvoicePriceInputError> {
+  const InvoicePriceInput.pure() : super.pure('');
+
+  const InvoicePriceInput.dirty(super.value) : super.dirty();
+
+  @override
+  InvoicePriceInputError? validator(String value) {
+    if (value.trim().isEmpty) return InvoicePriceInputError.required;
+    if (value.toDouble() <= 0) return InvoicePriceInputError.invalid;
     return null;
   }
 }

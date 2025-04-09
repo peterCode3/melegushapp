@@ -19,6 +19,11 @@ final class FinanceRepository extends BaseRepository {
     return responseData;
   }
 
+  Future<FinanceInvoiceFormData> getCustomerInvoiceFormData(int? id) async {
+    final responseData = await _apiService.getFinanceCustomerInvoiceFormData(id);
+    return responseData;
+  }
+
   Future<void> deleteFinanceCustomerInvoice(int id) async {
     await _apiService.deleteFinanceCustomerInvoice(id);
   }
@@ -71,5 +76,33 @@ final class FinanceRepository extends BaseRepository {
       responseData = await _apiService.updateFinanceInvoiceTemplate(id, request);
     }
     return responseData;
+  }
+
+  Future<bool> createUpdateCustomerInvoice({
+    required int? id,
+    required String name,
+    required int customer,
+    required DateTime datetime,
+    required String? template,
+    required FinanceInvoiceExtraData? data,
+    required List<PartialFinanceInvoiceItem>? items,
+    required List<PartialFinanceInvoiceItem>? payments,
+  }) async {
+    final request = CreateUpdateFinanceInvoiceRequestData(
+      id: id,
+      name: name,
+      customer: customer,
+      datetime: datetime.toUtc().toIso8601String(),
+      template: template,
+      data: data,
+      items: items,
+      payments: payments,
+    );
+    if (id == null) {
+      await _apiService.createFinanceCustomerInvoice(request);
+    } else {
+      await _apiService.updateFinanceCustomerInvoice(id, request);
+    }
+    return true;
   }
 }

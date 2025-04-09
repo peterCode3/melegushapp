@@ -214,8 +214,6 @@ class MelegushAppTheme {
     return InputDecorationTheme(
       constraints: LayoutConstraints.formField,
       contentPadding: const EdgeInsets.all(Spacing.normal),
-      hintStyle: TextStyle(fontSize: 14, color: colorScheme.onSurfaceVariant, inherit: true),
-      suffixStyle: TextStyle(fontSize: 12, color: colorScheme.onSurfaceVariant, inherit: true),
       border: border,
       errorMaxLines: 3,
       helperMaxLines: 3,

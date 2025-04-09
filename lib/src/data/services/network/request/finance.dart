@@ -76,3 +76,34 @@ class CreateUpdateInvoiceTemplateRequestData extends Equatable {
   @override
   List<Object?> get props => [id, datetime, name, items];
 }
+
+@JsonSerializable()
+class CreateUpdateFinanceInvoiceRequestData extends Equatable {
+  const CreateUpdateFinanceInvoiceRequestData({
+    required this.datetime,
+    required this.customer,
+    required this.name,
+    required this.id,
+    required this.template,
+    required this.data,
+    required this.items,
+    required this.payments,
+  });
+
+  final int? id;
+  final String name;
+  final int customer;
+  final String datetime;
+  final String? template;
+  final FinanceInvoiceExtraData? data;
+  final List<PartialFinanceInvoiceItem>? items;
+  final List<PartialFinanceInvoiceItem>? payments;
+
+  factory CreateUpdateFinanceInvoiceRequestData.fromJson(Map<String, dynamic> json) =>
+      _$CreateUpdateFinanceInvoiceRequestDataFromJson(json);
+
+  Map<String, dynamic> toJson() => _$CreateUpdateFinanceInvoiceRequestDataToJson(this);
+
+  @override
+  List<Object?> get props => [datetime, customer, name, id, template, data, items, payments];
+}

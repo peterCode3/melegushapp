@@ -20,28 +20,23 @@ class FinanceInvoiceList extends Equatable {
   Map<String, dynamic> toJson() => _$FinanceInvoiceListToJson(this);
 }
 
-@JsonSerializable()
-final class FinanceInvoiceData extends BaseEntity {
-  const FinanceInvoiceData({
+abstract base class BaseFinanceInvoiceData extends BaseEntity {
+  const BaseFinanceInvoiceData({
     required super.id,
     required this.name,
     required this.template,
-    required this.customer,
     required this.datetime,
     required this.totalAmountInDefault,
     required this.paidInDefault,
     required this.balance,
     required this.currency,
     required this.status,
-    required this.items,
-    required this.payments,
+    this.items = const [],
+    this.payments = const [],
   });
-
-  factory FinanceInvoiceData.fromJson(Map<String, dynamic> json) => _$FinanceInvoiceDataFromJson(json);
 
   final String name;
   final String? template;
-  final CustomerData? customer;
   @dateTimeField
   final DateTime datetime;
   @JsonKey(fromJson: parseDouble)
@@ -51,8 +46,30 @@ final class FinanceInvoiceData extends BaseEntity {
   final double balance;
   final CurrencyData currency;
   final String status;
-  final List<FinanceInvoiceItem>? items;
-  final List<FinanceInvoiceItem>? payments;
+  final List<FinanceInvoiceItem> items;
+  final List<FinanceInvoiceItem> payments;
+}
+
+@JsonSerializable()
+final class FinanceInvoiceData extends BaseFinanceInvoiceData {
+  const FinanceInvoiceData({
+    required super.id,
+    required super.name,
+    required super.template,
+    required this.customer,
+    required super.datetime,
+    required super.totalAmountInDefault,
+    required super.paidInDefault,
+    required super.balance,
+    required super.currency,
+    required super.status,
+    super.items = const [],
+    super.payments = const [],
+  });
+
+  factory FinanceInvoiceData.fromJson(Map<String, dynamic> json) => _$FinanceInvoiceDataFromJson(json);
+
+  final CustomerData? customer;
 
   @override
   List<Object?> get props => [
@@ -101,6 +118,127 @@ final class FinanceInvoiceItem extends BaseEntity {
   factory FinanceInvoiceItem.fromJson(Map<String, dynamic> json) => _$FinanceInvoiceItemFromJson(json);
 
   Map<String, dynamic> toJson() => _$FinanceInvoiceItemToJson(this);
+
+  @override
+  List<Object?> get props => [
+    id,
+    invoice,
+    description,
+    currency,
+    exchangeRate,
+    amountInCurrency,
+    amountInDefault,
+    datetime,
+  ];
+}
+
+@JsonSerializable()
+class FinanceInvoiceExtraData extends Equatable {
+  const FinanceInvoiceExtraData({required this.footer, required this.header});
+
+  final String footer;
+  final String header;
+
+  factory FinanceInvoiceExtraData.fromJson(Map<String, dynamic> json) => _$FinanceInvoiceExtraDataFromJson(json);
+
+  Map<String, dynamic> toJson() => _$FinanceInvoiceExtraDataToJson(this);
+
+  @override
+  List<Object?> get props => [footer, header];
+}
+
+@JsonSerializable()
+class FinanceInvoiceFormData extends Equatable {
+  const FinanceInvoiceFormData({
+    required this.data,
+    this.customer = const [],
+    this.currency = const [],
+    this.detailTemplates = const [],
+    required this.primaryCurrency,
+  });
+
+  final PartialFinanceInvoiceData? data;
+  final List<CustomerData> customer;
+  final List<CurrencyData> currency;
+  final List<FinanceInvoiceTemplateData> detailTemplates;
+  final CurrencyData primaryCurrency;
+
+  factory FinanceInvoiceFormData.fromJson(Map<String, dynamic> json) => _$FinanceInvoiceFormDataFromJson(json);
+
+  Map<String, dynamic> toJson() => _$FinanceInvoiceFormDataToJson(this);
+
+  @override
+  List<Object?> get props => [data, customer, currency, detailTemplates, primaryCurrency];
+}
+
+@JsonSerializable()
+final class PartialFinanceInvoiceData extends BaseFinanceInvoiceData {
+  PartialFinanceInvoiceData({
+    required super.id,
+    required super.name,
+    required super.template,
+    required this.customer,
+    required super.datetime,
+    required this.data,
+    required super.status,
+    required super.items,
+    required super.payments,
+    required super.totalAmountInDefault,
+    required super.paidInDefault,
+    required super.balance,
+    required super.currency,
+  });
+
+  final int customer;
+  final FinanceInvoiceExtraData? data;
+
+  factory PartialFinanceInvoiceData.fromJson(Map<String, dynamic> json) => _$PartialFinanceInvoiceDataFromJson(json);
+
+  Map<String, dynamic> toJson() => _$PartialFinanceInvoiceDataToJson(this);
+
+  @override
+  List<Object?> get props => [
+    id,
+    name,
+    template,
+    customer,
+    datetime,
+    data,
+    status,
+    items,
+    payments,
+    totalAmountInDefault,
+    paidInDefault,
+    balance,
+    currency,
+  ];
+}
+
+@JsonSerializable()
+class PartialFinanceInvoiceItem extends Equatable {
+  const PartialFinanceInvoiceItem({
+    required this.id,
+    required this.invoice,
+    required this.description,
+    required this.currency,
+    required this.exchangeRate,
+    required this.amountInCurrency,
+    required this.amountInDefault,
+    this.datetime,
+  });
+
+  final int? id;
+  final int? invoice;
+  final String? description;
+  final String currency;
+  final double exchangeRate;
+  final double amountInCurrency;
+  final double amountInDefault;
+  final DateTime? datetime;
+
+  factory PartialFinanceInvoiceItem.fromJson(Map<String, dynamic> json) => _$PartialFinanceInvoiceItemFromJson(json);
+
+  Map<String, dynamic> toJson() => _$PartialFinanceInvoiceItemToJson(this);
 
   @override
   List<Object?> get props => [

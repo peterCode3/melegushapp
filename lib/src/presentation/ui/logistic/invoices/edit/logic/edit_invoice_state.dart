@@ -81,7 +81,6 @@ class EditLogisticInvoiceState extends Equatable with FormzMixin {
   }
 }
 
-
 enum LogisticInvoiceConsigneeInputError { required }
 
 class LogisticInvoiceConsigneeInput extends FormzInput<String, LogisticInvoiceConsigneeInputError> {

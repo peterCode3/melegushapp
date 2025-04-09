@@ -87,7 +87,7 @@ class _FinanceCustomerInvoiceContentViewState extends State<_FinanceCustomerInvo
           contentPadding: const EdgeInsets.symmetric(horizontal: Spacing.medium),
           titleTextStyle: textTheme.titleLarge,
           title: Text(localizations.customerInvoicesScreenTitle),
-          trailing: AddButton(onPressed: () => context.push('/Finance/pricing/create')),
+          trailing: AddButton(onPressed: () => context.push('/finance/customer-invoice/create')),
         ),
         Expanded(
           child: SingleChildScrollView(
@@ -150,7 +150,7 @@ class _FinanceCustomerInvoiceContentViewState extends State<_FinanceCustomerInvo
                                 EditIconButton(
                                   onPressed: () {
                                     context.push(
-                                      '/Finance/pricing/edit/${data[index].id}',
+                                      '/finance/customer-invoice/edit/${data[index].id}',
                                       extra: {'invoice': data[index]},
                                     );
                                   },
