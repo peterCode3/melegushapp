@@ -5,6 +5,8 @@ export 'bottom_sheet.dart';
 export 'buttons.dart';
 export 'components.dart';
 export 'constraints.dart';
+export 'filter/filter_action_bar.dart';
+export 'filter/selection_chip.dart';
 export 'image.dart';
 export 'input_field.dart';
 export 'load_more_listener.dart';

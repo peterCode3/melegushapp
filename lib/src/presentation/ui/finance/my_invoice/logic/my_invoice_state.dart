@@ -41,8 +41,12 @@ final class FinanceInvoiceState extends PaginationState<FinanceInvoiceData> {
 }
 
 final class FinanceInvoiceFilter extends Equatable {
-  const FinanceInvoiceFilter();
+  const FinanceInvoiceFilter({this.status = const [], this.startDate, this.endDate});
+
+  final List<InvoiceStatus> status;
+  final DateTime? startDate;
+  final DateTime? endDate;
 
   @override
-  List<Object?> get props => [];
+  List<Object?> get props => [status, startDate, endDate];
 }

@@ -1,5 +1,7 @@
 import 'package:flutter/foundation.dart';
 
+import 'my_invoice_state.dart';
+
 @immutable
 sealed class FinanceInvoiceEvent {
   const FinanceInvoiceEvent();
@@ -31,4 +33,10 @@ class FinanceInvoiceSearchQueryChanged extends FinanceInvoiceEvent {
 
 class FinanceInvoiceRefresh extends FinanceInvoiceEvent {
   const FinanceInvoiceRefresh();
+}
+
+class FinanceInvoiceFilterChanged extends FinanceInvoiceEvent {
+  const FinanceInvoiceFilterChanged({required this.filter});
+
+  final FinanceInvoiceFilter filter;
 }

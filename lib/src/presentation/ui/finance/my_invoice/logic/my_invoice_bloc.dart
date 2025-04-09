@@ -23,6 +23,7 @@ final class FinanceInvoiceBloc extends BaseBloc<FinanceInvoiceEvent, FinanceInvo
         return events.throttle(const Duration(milliseconds: 1000), trailing: true).switchMap(mapper);
       },
     );
+    on<FinanceInvoiceFilterChanged>(_onFilterChanged, transformer: restartable());
   }
 
   @protected
@@ -30,7 +31,13 @@ final class FinanceInvoiceBloc extends BaseBloc<FinanceInvoiceEvent, FinanceInvo
 
   Future<void> _onFetch(FinanceInvoiceFetch event, Emitter<FinanceInvoiceState> emit) async {
     final result = await processRequest(
-      () => financeRepository.getMyInvoiceList(page: state.currentPage, searchQuery: state.searchQuery),
+      () => financeRepository.getMyInvoiceList(
+        page: state.currentPage,
+        searchQuery: state.searchQuery,
+        status: state.filter.status,
+        endDate: state.filter.endDate,
+        startDate: state.filter.startDate,
+      ),
       loadingHandler: (loading) => emit(state.copyWith(loading: loading)),
       errorHandler: (error, stackTrace) => emit(state.copyWith(error: error)),
     );
@@ -46,20 +53,14 @@ final class FinanceInvoiceBloc extends BaseBloc<FinanceInvoiceEvent, FinanceInvo
     }
   }
 
-  Future<void> _onPreviousPage(
-    FinancesInvoicePreviousPage event,
-    Emitter<FinanceInvoiceState> emit,
-  ) async {
+  Future<void> _onPreviousPage(FinancesInvoicePreviousPage event, Emitter<FinanceInvoiceState> emit) async {
     if (state.currentPage > 1) {
       emit(state.copyWith(currentPage: state.currentPage - 1));
       add(const FinanceInvoiceRefresh());
     }
   }
 
-  Future<void> _onPageChanged(
-    FinancesInvoicePageChanged event,
-    Emitter<FinanceInvoiceState> emit,
-  ) async {
+  Future<void> _onPageChanged(FinancesInvoicePageChanged event, Emitter<FinanceInvoiceState> emit) async {
     emit(state.copyWith(currentPage: event.page));
     add(const FinanceInvoiceRefresh());
   }
@@ -69,10 +70,7 @@ final class FinanceInvoiceBloc extends BaseBloc<FinanceInvoiceEvent, FinanceInvo
     add(const FinanceInvoiceFetch());
   }
 
-  void _onSearchQueryChanged(
-    FinanceInvoiceSearchQueryChanged event,
-    Emitter<FinanceInvoiceState> emit,
-  ) {
+  void _onSearchQueryChanged(FinanceInvoiceSearchQueryChanged event, Emitter<FinanceInvoiceState> emit) {
     final searchQuery = event.query.trim();
     if (searchQuery == state.searchQuery) return;
 
@@ -81,6 +79,13 @@ final class FinanceInvoiceBloc extends BaseBloc<FinanceInvoiceEvent, FinanceInvo
       add(const FinanceInvoiceRefresh());
       return;
     }
+    add(const FinanceInvoiceFetch());
+  }
+
+  void _onFilterChanged(FinanceInvoiceFilterChanged event, Emitter<FinanceInvoiceState> emit) {
+    if (state.filter == event.filter) return;
+
+    emit(state.copyWith(filter: event.filter, currentPage: 1, data: []));
     add(const FinanceInvoiceFetch());
   }
 }

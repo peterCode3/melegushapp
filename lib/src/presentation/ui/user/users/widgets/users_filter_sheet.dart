@@ -63,12 +63,12 @@ class _UsersFilterSheetState extends State<UsersFilterSheet> {
     _statusNotifier.value = status;
   }
 
-  void _onTypeSelected(UserType superuser) {
+  void _onTypeSelected(UserType type) {
     final types = {..._typesNotifier.value};
-    if (types.contains(superuser)) {
-      types.remove(superuser);
+    if (types.contains(type)) {
+      types.remove(type);
     } else {
-      types.add(superuser);
+      types.add(type);
     }
     _typesNotifier.value = types;
   }

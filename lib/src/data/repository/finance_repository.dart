@@ -8,12 +8,22 @@ final class FinanceRepository extends BaseRepository {
 
   final ApiService _apiService;
 
-  Future<FinanceInvoiceList> getCustomerInvoiceList({int page = 1, int pageSize = 10, String? searchQuery}) async {
+  Future<FinanceInvoiceList> getCustomerInvoiceList({
+    int page = 1,
+    int pageSize = 10,
+    String? searchQuery,
+    List<InvoiceStatus>? status,
+    DateTime? startDate,
+    DateTime? endDate,
+  }) async {
     final responseData = await _apiService.getFinanceCustomerInvoiceList(
       FinanceCustomerInvoiceListRequest(
         page: page,
         pageSize: pageSize,
         search: searchQuery?.isEmpty ?? true ? null : searchQuery,
+        status: status ?? [],
+        dateEnd: endDate,
+        dateStart: startDate,
       ),
     );
     return responseData;
@@ -28,12 +38,22 @@ final class FinanceRepository extends BaseRepository {
     await _apiService.deleteFinanceCustomerInvoice(id);
   }
 
-  Future<FinanceInvoiceList> getMyInvoiceList({int page = 1, int pageSize = 10, String? searchQuery}) async {
+  Future<FinanceInvoiceList> getMyInvoiceList({
+    int page = 1,
+    int pageSize = 10,
+    String? searchQuery,
+    List<InvoiceStatus>? status,
+    DateTime? startDate,
+    DateTime? endDate,
+  }) async {
     final responseData = await _apiService.getFinanceMyInvoiceList(
       FinanceMyInvoiceListRequest(
         page: page,
         pageSize: pageSize,
         search: searchQuery?.isEmpty ?? true ? null : searchQuery,
+        status: status ?? [],
+        dateEnd: endDate,
+        dateStart: startDate,
       ),
     );
     return responseData;

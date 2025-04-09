@@ -8,16 +8,48 @@ import 'package:melegush/src/utils/utils.dart';
 
 import 'logic/my_invoice_bloc.dart';
 import 'logic/my_invoice_event.dart';
+import 'logic/my_invoice_state.dart';
+import 'widgets/invoice_filter_sheet.dart';
 
 class FinanceMyInvoiceScreen extends StatelessWidget {
   const FinanceMyInvoiceScreen({super.key});
+
+  Future<void> _showFilterSheet(BuildContext context) async {
+    final filter = context.read<FinanceInvoiceBloc>().state.filter;
+
+    final result = await showCommonBottomSheet<FinanceInvoiceFilter>(
+      context: context,
+      isScrollControlled: false,
+      builder: (context) {
+        return InvoiceFilterSheet( filter: filter, hasFilter: filter != const FinanceInvoiceFilter());
+      },
+    );
+    if (result != null && context.mounted) {
+      context.read<FinanceInvoiceBloc>().add(FinanceInvoiceFilterChanged(filter: result));
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     final hasMetadata = context.select<FinanceInvoiceBloc, bool>((bloc) => bloc.state.metadata.totalPages > 0);
 
     return Scaffold(
-      appBar: const AppToolbar(leading: MainDrawerButton()),
+      appBar: AppToolbar(
+        leading: const MainDrawerButton(),
+        actions: [
+          Builder(
+            builder: (context) {
+              bool hasFilters = context.select<FinanceInvoiceBloc, bool>(
+                (bloc) => bloc.state.filter != const FinanceInvoiceFilter(),
+              );
+              return Visibility(
+                visible: true,
+                child: FilterIconButton(isActive: hasFilters, onPressed: () => _showFilterSheet(context)),
+              );
+            },
+          ),
+        ],
+      ),
       body: const _FinanceInvoiceContentView(),
       bottomNavigationBar: hasMetadata ? const _BottomBar() : null,
     );

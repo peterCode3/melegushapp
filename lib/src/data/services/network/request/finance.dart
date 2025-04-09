@@ -1,12 +1,20 @@
 import 'package:equatable/equatable.dart';
 import 'package:json_annotation/json_annotation.dart';
+import 'package:melegush/src/core/base/base_entity.dart';
 import 'package:melegush/src/data/data.dart';
 
 part 'finance.g.dart';
 
 @JsonSerializable()
 final class FinanceCustomerInvoiceListRequest extends Equatable {
-  const FinanceCustomerInvoiceListRequest({required this.page, required this.pageSize, this.search});
+  const FinanceCustomerInvoiceListRequest({
+    required this.page,
+    required this.pageSize,
+    this.search,
+    this.status = const [],
+    this.dateStart,
+    this.dateEnd,
+  });
 
   factory FinanceCustomerInvoiceListRequest.fromJson(Map<String, dynamic> json) =>
       _$FinanceCustomerInvoiceListRequestFromJson(json);
@@ -14,16 +22,28 @@ final class FinanceCustomerInvoiceListRequest extends Equatable {
   final int page;
   final int pageSize;
   final String? search;
+  final List<InvoiceStatus> status;
+  @dateFieldNullable
+  final DateTime? dateStart;
+  @dateFieldNullable
+  final DateTime? dateEnd;
 
   @override
-  List<Object?> get props => [page, pageSize, search];
+  List<Object?> get props => [page, pageSize, search, status, dateStart, dateEnd];
 
   Map<String, dynamic> toJson() => _$FinanceCustomerInvoiceListRequestToJson(this);
 }
 
 @JsonSerializable()
 final class FinanceMyInvoiceListRequest extends Equatable {
-  const FinanceMyInvoiceListRequest({required this.page, required this.pageSize, this.search});
+  const FinanceMyInvoiceListRequest({
+    required this.page,
+    required this.pageSize,
+    this.search,
+    this.status = const [],
+    this.dateStart,
+    this.dateEnd,
+  });
 
   factory FinanceMyInvoiceListRequest.fromJson(Map<String, dynamic> json) =>
       _$FinanceMyInvoiceListRequestFromJson(json);
@@ -31,9 +51,14 @@ final class FinanceMyInvoiceListRequest extends Equatable {
   final int page;
   final int pageSize;
   final String? search;
+  final List<InvoiceStatus> status;
+  @dateFieldNullable
+  final DateTime? dateStart;
+  @dateFieldNullable
+  final DateTime? dateEnd;
 
   @override
-  List<Object?> get props => [page, pageSize, search];
+  List<Object?> get props => [page, pageSize, search, status, dateStart, dateEnd];
 
   Map<String, dynamic> toJson() => _$FinanceMyInvoiceListRequestToJson(this);
 }
