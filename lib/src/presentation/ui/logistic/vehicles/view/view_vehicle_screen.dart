@@ -85,19 +85,18 @@ class _VehicleInfoContentView extends StatelessWidget {
                 InfoTableRow(label: const Text('Id'), child: Text(vehicleData.id.toString())),
                 InfoTableRow(label: const Text('Manufacture'), child: Text(vehicleData.manufacturer)),
                 InfoTableRow(label: const Text('Model'), child: Text(vehicleData.model)),
-            InfoTableRow(label: const Text('VIN'), child: Text(vehicleData.vin)),
+                InfoTableRow(label: const Text('VIN'), child: Text(vehicleData.vin)),
                 InfoTableRow(label: const Text('Customer'), child: Text(vehicleData.customer?.fullName ?? ' ')),
-            InfoTableRow(
-              label: const Text('Delivery Destinations'),
-              child: Text(
-                '${vehicleData.destination?.country.byLocale(languageCode)}, ${vehicleData.destination?.city.byLocale(
-                    languageCode)}',
-              ),
-            ),
-            InfoTableRow(
-              label: const Text('Status'),
-              child: Text(vehicleData.status?.status?.name.byLocale(languageCode) ?? ' '),
-            ),
+                InfoTableRow(
+                  label: const Text('Delivery Destinations'),
+                  child: Text(
+                    '${vehicleData.destination?.country.byLocale(languageCode)}, ${vehicleData.destination?.city.byLocale(languageCode)}',
+                  ),
+                ),
+                InfoTableRow(
+                  label: const Text('Status'),
+                  child: Text(vehicleData.status?.status?.name.byLocale(languageCode) ?? ' '),
+                ),
                 InfoTableRow(label: const Text('Container Number'), child: Text(vehicleData.containerNo ?? '')),
                 InfoTableRow(label: const Text('Keys'), child: Text(vehicleData.isKey ? 'Yes' : 'No')),
                 InfoTableRow(label: const Text('Hybrid'), child: Text(vehicleData.isHybrid ? 'Yes' : 'No')),
@@ -119,20 +118,25 @@ class _VehicleInfoContentView extends StatelessWidget {
             InfoTable(
               children: [
                 InfoTableRow(
-                    label: const Text('Title'), child: Text((vehicleData.title?.isTitle ?? false) ? 'Yes' : 'No')),
+                  label: const Text('Title'),
+                  child: Text((vehicleData.title?.isTitle ?? false) ? 'Yes' : 'No'),
+                ),
                 InfoTableRow(
-                    label: const Text('Title Type'), child: Text(vehicleData.title?.titleType.toUpperCase() ?? '')),
-                InfoTableRow(label: const Text('Title Received Date'),
-                    child: Text(
-                        vehicleData.title?.titleReceivedDate?.toLocalString(AppConstants.localDateFormat) ?? '')),
+                  label: const Text('Title Type'),
+                  child: Text(vehicleData.title?.titleType?.toUpperCase() ?? ''),
+                ),
+                InfoTableRow(
+                  label: const Text('Title Received Date'),
+                  child: Text(vehicleData.title?.titleReceivedDate?.toLocalString(AppConstants.localDateFormat) ?? ''),
+                ),
                 InfoTableRow(label: const Text('Title Number'), child: Text(vehicleData.title?.titleNo ?? ' ')),
                 InfoTableRow(label: const Text('Title State'), child: Text(vehicleData.title?.titleState ?? ' ')),
                 InfoTableRow(label: const Text('Title Amount'), child: Text(vehicleData.title?.titleAmount ?? ' ')),
               ],
             ),
-            if(vehicleData.photos.isNotEmpty)...[
+            if (vehicleData.photos.isNotEmpty) ...[
               Text('Photos', style: textTheme.titleLarge),
-              Text('Tow Truck (Recovery)', style: textTheme.bodyLarge),
+              Text(vehicleData.photos.first.category.name.byLocale(languageCode), style: textTheme.bodyLarge),
               GridView.builder(
                 itemCount: vehicleData.photos.length,
                 gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
@@ -146,14 +150,10 @@ class _VehicleInfoContentView extends StatelessWidget {
                 padding: EdgeInsets.zero,
                 itemBuilder: (context, index) {
                   final data = vehicleData.photos[index].file;
-                  return Material(
-                    type: MaterialType.transparency,
-                    borderRadius: BorderRadius.circular(Spacing.normal),
-                    clipBehavior: Clip.hardEdge,
-                    child: NetworkImageBuilder(
-                      imageUrl: data.file,
-                      placeholderBuilder: (context) => const CommonShimmer(child: Material()),
-                    ),
+                  return NetworkImageBuilder(
+                    imageUrl: data.file,
+                    borderRadius: ShapeBorderRadius.normal,
+                    placeholderBuilder: (context) => const CommonShimmer(child: Material()),
                   );
                 },
               ),
@@ -173,7 +173,7 @@ class _VehicleInfoContentView extends StatelessWidget {
                       const Gap(Spacing.medium),
                       Text(data.datetime?.toLocalString(AppConstants.localDateFormat) ?? ''),
                       const Gap(Spacing.small),
-                      Text(data.status?.name.defaultValue ?? '')
+                      Text(data.status?.name.defaultValue ?? ''),
                     ],
                   );
                 },
@@ -182,6 +182,7 @@ class _VehicleInfoContentView extends StatelessWidget {
                 },
               ),
             ),
+            const Gap(Spacing.medium),
           ],
         ),
       ),
