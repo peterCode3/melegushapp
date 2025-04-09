@@ -77,23 +77,52 @@ class _ShipmentInfoContentView extends StatelessWidget {
     return SingleChildScrollView(
       child: SafeArea(
         minimum: const EdgeInsets.all(Spacing.medium),
-        child: InfoTable(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: Spacing.normal,
           children: [
-            InfoTableRow(label: const Text('ID'), child: Text(shipmentData.id.toString())),
-            InfoTableRow(label: const Text('Shipment Type'), child: Text(shipmentData.shipmentType.name.defaultValue)),
-            InfoTableRow(label: const Text('Transport Company'), child: Text(shipmentData.company?.name ?? '-')),
-            InfoTableRow(
-              label: const Text('Date and Time'),
-              child: Text(shipmentData.datetime.toLocalString(AppConstants.localDateTimeFormat)),
+            Text('Main Data', style: textTheme.titleLarge),
+            InfoTable(
+              children: [
+                InfoTableRow(label: const Text('ID'), child: Text(shipmentData.id.toString())),
+                InfoTableRow(label: const Text('Shipment Type'), child: Text(shipmentData.shipmentType.name.defaultValue)),
+                InfoTableRow(label: const Text('Transport Company'), child: Text(shipmentData.company?.name ?? '-')),
+                InfoTableRow(
+                  label: const Text('Date and Time'),
+                  child: Text(shipmentData.datetime.toLocalString(AppConstants.localDateTimeFormat)),
+                ),
+                InfoTableRow(
+                  label: const Text('Completed'),
+                  child: CircleAvatar(
+                    radius: 12,
+                    backgroundColor: shipmentData.completed ? statusColor.success : statusColor.inProgress,
+                    foregroundColor: Colors.white,
+                    child: SvgIcon(shipmentData.completed ? SvgIcons.check : SvgIcons.close, size: 16),
+                  ),
+                ),
+              ],
             ),
-            InfoTableRow(
-              label: const Text('Completed'),
-              child: CircleAvatar(
-                radius: 12,
-                backgroundColor: shipmentData.completed ? statusColor.success : statusColor.inProgress,
-                foregroundColor: Colors.white,
-                child: SvgIcon(shipmentData.completed ? SvgIcons.check : SvgIcons.close, size: 16),
-              ),
+            Text('Vehicle Information', style: textTheme.titleLarge),
+            InfoTable(
+              children: [
+                InfoTableRow(label: const Text('ID'), child: Text(shipmentData.id.toString())),
+                InfoTableRow(
+                    label: const Text('Shipment Type'), child: Text(shipmentData.shipmentType.name.defaultValue)),
+                InfoTableRow(label: const Text('Transport Company'), child: Text(shipmentData.company?.name ?? '-')),
+                InfoTableRow(
+                  label: const Text('Date and Time'),
+                  child: Text(shipmentData.datetime.toLocalString(AppConstants.localDateTimeFormat)),
+                ),
+                InfoTableRow(
+                  label: const Text('Completed'),
+                  child: CircleAvatar(
+                    radius: 12,
+                    backgroundColor: shipmentData.completed ? statusColor.success : statusColor.inProgress,
+                    foregroundColor: Colors.white,
+                    child: SvgIcon(shipmentData.completed ? SvgIcons.check : SvgIcons.close, size: 16),
+                  ),
+                ),
+              ],
             ),
           ],
         ),
