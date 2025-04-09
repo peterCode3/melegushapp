@@ -11,7 +11,8 @@ import 'destination_event.dart';
 import 'destination_state.dart';
 
 final class LogisticDestinationBloc extends BaseBloc<LogisticDestinationEvent, LogisticDestinationState> {
-  LogisticDestinationBloc({required this.logisticRepository}) : super(const LogisticDestinationState()) {
+  LogisticDestinationBloc({required this.logisticRepository, required this.loadingHandler})
+    : super(const LogisticDestinationState()) {
     on<LogisticDestinationFetch>(_onFetch, transformer: restartable());
     on<LogisticsDestinationNextPage>(_onNextPage, transformer: restartable());
     on<LogisticsDestinationPreviousPage>(_onPreviousPage, transformer: restartable());
@@ -23,10 +24,12 @@ final class LogisticDestinationBloc extends BaseBloc<LogisticDestinationEvent, L
         return events.throttle(const Duration(milliseconds: 1000), trailing: true).switchMap(mapper);
       },
     );
+    on<LogisticDestinationDeleted>(_onDeleted, transformer: restartable());
   }
 
   @protected
   final LogisticRepository logisticRepository;
+  final LoadingHandler loadingHandler;
 
   Future<void> _onFetch(LogisticDestinationFetch event, Emitter<LogisticDestinationState> emit) async {
     final result = await processRequest(
@@ -73,5 +76,16 @@ final class LogisticDestinationBloc extends BaseBloc<LogisticDestinationEvent, L
       return;
     }
     add(const LogisticDestinationFetch());
+  }
+
+  void _onDeleted(LogisticDestinationDeleted event, Emitter<LogisticDestinationState> emit) {
+    /*
+    await processRequest(
+      () => logisticRepository.deleteUser(event.id),
+      loadingHandler: loadingHandler.handleLoading,
+      throwOnError: true,
+    );
+    */
+    add(const LogisticDestinationRefresh());
   }
 }

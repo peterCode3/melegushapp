@@ -32,3 +32,9 @@ class LogisticDestinationSearchQueryChanged extends LogisticDestinationEvent {
 class LogisticDestinationRefresh extends LogisticDestinationEvent {
   const LogisticDestinationRefresh();
 }
+
+class LogisticDestinationDeleted extends LogisticDestinationEvent {
+  const LogisticDestinationDeleted(this.id);
+
+  final int id;
+}

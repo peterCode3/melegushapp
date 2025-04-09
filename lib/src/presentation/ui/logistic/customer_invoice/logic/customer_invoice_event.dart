@@ -32,3 +32,9 @@ class LogisticCustomerInvoiceSearchQueryChanged extends LogisticCustomerInvoiceE
 class LogisticCustomerInvoiceRefresh extends LogisticCustomerInvoiceEvent {
   const LogisticCustomerInvoiceRefresh();
 }
+
+class LogisticCustomerInvoiceDeleted extends LogisticCustomerInvoiceEvent {
+  const LogisticCustomerInvoiceDeleted(this.id);
+
+  final int id;
+}

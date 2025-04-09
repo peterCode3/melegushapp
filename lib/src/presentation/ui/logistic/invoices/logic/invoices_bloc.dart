@@ -11,7 +11,8 @@ import 'invoices_event.dart';
 import 'invoices_state.dart';
 
 final class LogisticInvoicesBloc extends BaseBloc<LogisticInvoicesEvent, LogisticInvoicesState> {
-  LogisticInvoicesBloc({required this.logisticRepository}) : super(const LogisticInvoicesState()) {
+  LogisticInvoicesBloc({required this.logisticRepository, required this.loadingHandler})
+    : super(const LogisticInvoicesState()) {
     on<LogisticInvoicesFetch>(_onFetch, transformer: restartable());
     on<LogisticsInvoicesNextPage>(_onNextPage, transformer: restartable());
     on<LogisticsInvoicesPreviousPage>(_onPreviousPage, transformer: restartable());
@@ -23,10 +24,12 @@ final class LogisticInvoicesBloc extends BaseBloc<LogisticInvoicesEvent, Logisti
         return events.throttle(const Duration(milliseconds: 1000), trailing: true).switchMap(mapper);
       },
     );
+    on<LogisticInvoicesDeleted>(_onDeleted, transformer: restartable());
   }
 
   @protected
   final LogisticRepository logisticRepository;
+  final LoadingHandler loadingHandler;
 
   Future<void> _onFetch(LogisticInvoicesFetch event, Emitter<LogisticInvoicesState> emit) async {
     final result = await processRequest(
@@ -63,7 +66,7 @@ final class LogisticInvoicesBloc extends BaseBloc<LogisticInvoicesEvent, Logisti
     add(const LogisticInvoicesFetch());
   }
 
- void _onSearchQueryChanged(LogisticInvoicesSearchQueryChanged event, Emitter<LogisticInvoicesState> emit) {
+  void _onSearchQueryChanged(LogisticInvoicesSearchQueryChanged event, Emitter<LogisticInvoicesState> emit) {
     final searchQuery = event.query.trim();
     if (searchQuery == state.searchQuery) return;
 
@@ -73,5 +76,16 @@ final class LogisticInvoicesBloc extends BaseBloc<LogisticInvoicesEvent, Logisti
       return;
     }
     add(const LogisticInvoicesFetch());
+  }
+
+  void _onDeleted(LogisticInvoicesDeleted event, Emitter<LogisticInvoicesState> emit) {
+    /*
+    await processRequest(
+      () => logisticRepository.deleteUser(event.id),
+      loadingHandler: loadingHandler.handleLoading,
+      throwOnError: true,
+    );
+    */
+    add(const LogisticInvoicesRefresh());
   }
 }

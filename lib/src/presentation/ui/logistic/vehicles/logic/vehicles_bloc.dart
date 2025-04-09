@@ -11,7 +11,8 @@ import 'vehicles_event.dart';
 import 'vehicles_state.dart';
 
 final class LogisticVehiclesBloc extends BaseBloc<LogisticVehiclesEvent, LogisticVehiclesState> {
-  LogisticVehiclesBloc({required this.logisticRepository}) : super(const LogisticVehiclesState()) {
+  LogisticVehiclesBloc({required this.logisticRepository, required this.loadingHandler})
+    : super(const LogisticVehiclesState()) {
     on<LogisticVehiclesFetch>(_onFetch, transformer: restartable());
     on<LogisticVehiclesNextPage>(_onNextPage, transformer: restartable());
     on<LogisticVehiclesPreviousPage>(_onPreviousPage, transformer: restartable());
@@ -23,10 +24,12 @@ final class LogisticVehiclesBloc extends BaseBloc<LogisticVehiclesEvent, Logisti
         return events.throttle(const Duration(milliseconds: 1000), trailing: true).switchMap(mapper);
       },
     );
+    on<LogisticVehicleDeleted>(_onDeleted, transformer: restartable());
   }
 
   @protected
   final LogisticRepository logisticRepository;
+  final LoadingHandler loadingHandler;
 
   Future<void> _onFetch(LogisticVehiclesFetch event, Emitter<LogisticVehiclesState> emit) async {
     emit(state.copyWith(data: []));
@@ -74,5 +77,15 @@ final class LogisticVehiclesBloc extends BaseBloc<LogisticVehiclesEvent, Logisti
   FutureOr<void> _onRefresh(LogisticVehicleRefresh event, Emitter<LogisticVehiclesState> emit) {
     emit(state.copyWith(data: []));
     add(const LogisticVehiclesFetch());
+  }
+
+  Future<void> _onDeleted(LogisticVehicleDeleted event, Emitter<LogisticVehiclesState> emit) async {
+    /*await processRequest(
+      () => logisticRepository.deleteUser(event.id),
+      loadingHandler: loadingHandler.handleLoading,
+      throwOnError: true,
+    );
+    add(const UsersRefresh());*/
+    add(const LogisticVehicleRefresh());
   }
 }

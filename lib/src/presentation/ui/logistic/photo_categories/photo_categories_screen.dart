@@ -50,6 +50,17 @@ class _LogisticPhotoCategoriesContentViewState extends State<_LogisticPhotoCateg
     super.dispose();
   }
 
+  Future<void> _delete(BuildContext context, int id) async {
+    final result = await showCommonBottomSheet<bool>(
+      context: context,
+      isScrollControlled: false,
+      builder: (context) => const DeleteSheet(),
+    );
+    if ((result ?? false) && context.mounted) {
+      context.read<LogisticPhotoCategoriesBloc>().add(LogisticPhotoCategoriesDeleted(id));
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final data = context.select<LogisticPhotoCategoriesBloc, List<LogisticPhotoCategoryData>>(
@@ -128,7 +139,7 @@ class _LogisticPhotoCategoriesContentViewState extends State<_LogisticPhotoCateg
                                     );
                                   },
                                 ),
-                                DeleteIconButton(onPressed: () {}),
+                                DeleteIconButton(onPressed: () => _delete(context, data[index].id)),
                               ],
                             ),
                           ),

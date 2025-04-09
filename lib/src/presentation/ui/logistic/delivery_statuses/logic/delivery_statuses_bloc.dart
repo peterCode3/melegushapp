@@ -11,7 +11,8 @@ import 'delivery_statuses_event.dart';
 import 'delivery_statuses_state.dart';
 
 final class LogisticDeliveryStatusBloc extends BaseBloc<LogisticDeliveryStatusEvent, LogisticDeliveryStatusState> {
-  LogisticDeliveryStatusBloc({required this.logisticRepository}) : super(const LogisticDeliveryStatusState()) {
+  LogisticDeliveryStatusBloc({required this.logisticRepository, required this.loadingHandler})
+    : super(const LogisticDeliveryStatusState()) {
     on<LogisticDeliveryStatusFetch>(_onFetch, transformer: restartable());
     on<LogisticsDeliveryStatusNextPage>(_onNextPage, transformer: restartable());
     on<LogisticsDeliveryStatusPreviousPage>(_onPreviousPage, transformer: restartable());
@@ -23,14 +24,16 @@ final class LogisticDeliveryStatusBloc extends BaseBloc<LogisticDeliveryStatusEv
         return events.throttle(const Duration(milliseconds: 1000), trailing: true).switchMap(mapper);
       },
     );
+    on<LogisticDeliveryStatusDeleted>(_onDeleted, transformer: restartable());
   }
 
   @protected
   final LogisticRepository logisticRepository;
+  final LoadingHandler loadingHandler;
 
   Future<void> _onFetch(LogisticDeliveryStatusFetch event, Emitter<LogisticDeliveryStatusState> emit) async {
     final result = await processRequest(
-          () => logisticRepository.getDeliveryStatuses(page: state.currentPage, searchQuery: state.searchQuery),
+      () => logisticRepository.getDeliveryStatuses(page: state.currentPage, searchQuery: state.searchQuery),
       loadingHandler: (loading) => emit(state.copyWith(loading: loading)),
       errorHandler: (error, stackTrace) => emit(state.copyWith(error: error)),
     );
@@ -46,14 +49,20 @@ final class LogisticDeliveryStatusBloc extends BaseBloc<LogisticDeliveryStatusEv
     }
   }
 
-  Future<void> _onPreviousPage(LogisticsDeliveryStatusPreviousPage event, Emitter<LogisticDeliveryStatusState> emit) async {
+  Future<void> _onPreviousPage(
+    LogisticsDeliveryStatusPreviousPage event,
+    Emitter<LogisticDeliveryStatusState> emit,
+  ) async {
     if (state.currentPage > 1) {
       emit(state.copyWith(currentPage: state.currentPage - 1));
       add(const LogisticDeliveryStatusRefresh());
     }
   }
 
-  Future<void> _onPageChanged(LogisticsDeliveryStatusPageChanged event, Emitter<LogisticDeliveryStatusState> emit) async {
+  Future<void> _onPageChanged(
+    LogisticsDeliveryStatusPageChanged event,
+    Emitter<LogisticDeliveryStatusState> emit,
+  ) async {
     emit(state.copyWith(currentPage: event.page));
     add(const LogisticDeliveryStatusRefresh());
   }
@@ -63,8 +72,10 @@ final class LogisticDeliveryStatusBloc extends BaseBloc<LogisticDeliveryStatusEv
     add(const LogisticDeliveryStatusFetch());
   }
 
-  void _onSearchQueryChanged(LogisticDeliveryStatusSearchQueryChanged event,
-      Emitter<LogisticDeliveryStatusState> emit) {
+  void _onSearchQueryChanged(
+    LogisticDeliveryStatusSearchQueryChanged event,
+    Emitter<LogisticDeliveryStatusState> emit,
+  ) {
     final searchQuery = event.query.trim();
     if (searchQuery == state.searchQuery) return;
 
@@ -74,5 +85,16 @@ final class LogisticDeliveryStatusBloc extends BaseBloc<LogisticDeliveryStatusEv
       return;
     }
     add(const LogisticDeliveryStatusFetch());
+  }
+
+  void _onDeleted(LogisticDeliveryStatusDeleted event, Emitter<LogisticDeliveryStatusState> emit) {
+    /*
+    await processRequest(
+      () => logisticRepository.deleteUser(event.id),
+      loadingHandler: loadingHandler.handleLoading,
+      throwOnError: true,
+    );
+    */
+    add(const LogisticDeliveryStatusRefresh());
   }
 }

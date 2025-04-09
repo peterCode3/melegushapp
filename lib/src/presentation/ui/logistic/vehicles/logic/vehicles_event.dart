@@ -32,3 +32,9 @@ class LogisticVehicleSearchQueryChanged extends LogisticVehiclesEvent {
 class LogisticVehicleRefresh extends LogisticVehiclesEvent {
   const LogisticVehicleRefresh();
 }
+
+class LogisticVehicleDeleted extends LogisticVehiclesEvent {
+  const LogisticVehicleDeleted(this.id);
+
+  final int id;
+}

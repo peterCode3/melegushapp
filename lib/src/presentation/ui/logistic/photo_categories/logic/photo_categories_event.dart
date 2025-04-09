@@ -32,3 +32,8 @@ class LogisticPhotoCategoriesSearchQueryChanged extends LogisticPhotoCategoriesE
 class LogisticPhotoCategoriesRefresh extends LogisticPhotoCategoriesEvent {
   const LogisticPhotoCategoriesRefresh();
 }
+class LogisticPhotoCategoriesDeleted extends LogisticPhotoCategoriesEvent {
+  const LogisticPhotoCategoriesDeleted(this.id);
+
+  final int id;
+}

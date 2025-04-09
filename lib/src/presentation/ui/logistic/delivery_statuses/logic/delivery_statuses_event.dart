@@ -32,3 +32,9 @@ class LogisticDeliveryStatusSearchQueryChanged extends LogisticDeliveryStatusEve
 class LogisticDeliveryStatusRefresh extends LogisticDeliveryStatusEvent {
   const LogisticDeliveryStatusRefresh();
 }
+
+class LogisticDeliveryStatusDeleted extends LogisticDeliveryStatusEvent {
+  const LogisticDeliveryStatusDeleted(this.id);
+
+  final int id;
+}

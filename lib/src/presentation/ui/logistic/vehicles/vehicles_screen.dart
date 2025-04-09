@@ -51,6 +51,17 @@ class _LogisticVehiclesContentViewState extends State<_LogisticVehiclesContentVi
     super.dispose();
   }
 
+  Future<void> _delete(BuildContext context, int id) async {
+    final result = await showCommonBottomSheet<bool>(
+      context: context,
+      isScrollControlled: false,
+      builder: (context) => const DeleteSheet(),
+    );
+    if ((result ?? false) && context.mounted) {
+      context.read<LogisticVehiclesBloc>().add(LogisticVehicleDeleted(id));
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final ThemeData(:colorScheme, :textTheme) = context.theme;
@@ -139,8 +150,15 @@ class _LogisticVehiclesContentViewState extends State<_LogisticVehiclesContentVi
                                     );
                                   },
                                 ),
-                                EditIconButton(onPressed: () {}),
-                                DeleteIconButton(onPressed: () {}),
+                                EditIconButton(
+                                  onPressed: () {
+                                    context.push(
+                                      '/logistic/vehicle/edit/${data[index].id}',
+                                      extra: {'vehicleData': data[index]},
+                                    );
+                                  },
+                                ),
+                                DeleteIconButton(onPressed: () => _delete(context, data[index].id)),
                               ],
                             ),
                           ),

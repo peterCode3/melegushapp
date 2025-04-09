@@ -11,7 +11,8 @@ import 'photo_categories_event.dart';
 import 'photo_categories_state.dart';
 
 final class LogisticPhotoCategoriesBloc extends BaseBloc<LogisticPhotoCategoriesEvent, LogisticPhotoCategoriesState> {
-  LogisticPhotoCategoriesBloc({required this.logisticRepository}) : super(const LogisticPhotoCategoriesState()) {
+  LogisticPhotoCategoriesBloc({required this.logisticRepository, required this.loadingHandler})
+    : super(const LogisticPhotoCategoriesState()) {
     on<LogisticPhotoCategoriesFetch>(_onFetch, transformer: restartable());
     on<LogisticsPhotoCategoriesNextPage>(_onNextPage, transformer: restartable());
     on<LogisticsPhotoCategoriesPreviousPage>(_onPreviousPage, transformer: restartable());
@@ -23,14 +24,16 @@ final class LogisticPhotoCategoriesBloc extends BaseBloc<LogisticPhotoCategories
         return events.throttle(const Duration(milliseconds: 1000), trailing: true).switchMap(mapper);
       },
     );
+    on<LogisticPhotoCategoriesDeleted>(_onDeleted, transformer: restartable());
   }
 
   @protected
   final LogisticRepository logisticRepository;
+  final LoadingHandler loadingHandler;
 
   Future<void> _onFetch(LogisticPhotoCategoriesFetch event, Emitter<LogisticPhotoCategoriesState> emit) async {
     final result = await processRequest(
-          () => logisticRepository.getPhotoCategories(page: state.currentPage, searchQuery: state.searchQuery),
+      () => logisticRepository.getPhotoCategories(page: state.currentPage, searchQuery: state.searchQuery),
       loadingHandler: (loading) => emit(state.copyWith(loading: loading)),
       errorHandler: (error, stackTrace) => emit(state.copyWith(error: error)),
     );
@@ -46,14 +49,20 @@ final class LogisticPhotoCategoriesBloc extends BaseBloc<LogisticPhotoCategories
     }
   }
 
-  Future<void> _onPreviousPage(LogisticsPhotoCategoriesPreviousPage event, Emitter<LogisticPhotoCategoriesState> emit) async {
+  Future<void> _onPreviousPage(
+    LogisticsPhotoCategoriesPreviousPage event,
+    Emitter<LogisticPhotoCategoriesState> emit,
+  ) async {
     if (state.currentPage > 1) {
       emit(state.copyWith(currentPage: state.currentPage - 1));
       add(const LogisticPhotoCategoriesRefresh());
     }
   }
 
-  Future<void> _onPageChanged(LogisticsPhotoCategoriesPageChanged event, Emitter<LogisticPhotoCategoriesState> emit) async {
+  Future<void> _onPageChanged(
+    LogisticsPhotoCategoriesPageChanged event,
+    Emitter<LogisticPhotoCategoriesState> emit,
+  ) async {
     emit(state.copyWith(currentPage: event.page));
     add(const LogisticPhotoCategoriesRefresh());
   }
@@ -63,8 +72,10 @@ final class LogisticPhotoCategoriesBloc extends BaseBloc<LogisticPhotoCategories
     add(const LogisticPhotoCategoriesFetch());
   }
 
-  void _onSearchQueryChanged(LogisticPhotoCategoriesSearchQueryChanged event,
-      Emitter<LogisticPhotoCategoriesState> emit) {
+  void _onSearchQueryChanged(
+    LogisticPhotoCategoriesSearchQueryChanged event,
+    Emitter<LogisticPhotoCategoriesState> emit,
+  ) {
     final searchQuery = event.query.trim();
     if (searchQuery == state.searchQuery) return;
 
@@ -74,5 +85,15 @@ final class LogisticPhotoCategoriesBloc extends BaseBloc<LogisticPhotoCategories
       return;
     }
     add(const LogisticPhotoCategoriesFetch());
+  }
+
+  void _onDeleted(LogisticPhotoCategoriesDeleted event, Emitter<LogisticPhotoCategoriesState> emit) {
+    /*await processRequest(
+      () => logisticRepository.deleteUser(event.id),
+      loadingHandler: loadingHandler.handleLoading,
+      throwOnError: true,
+    );
+    */
+    add(const LogisticPhotoCategoriesRefresh());
   }
 }

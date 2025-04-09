@@ -16,21 +16,6 @@ class LogisticDestinationsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) {
-        return LogisticDestinationBloc(logisticRepository: RepositoryProvider.of(context))
-          ..add(const LogisticDestinationFetch());
-      },
-      child: const _LogisticDestinationsView(),
-    );
-  }
-}
-
-class _LogisticDestinationsView extends StatelessWidget {
-  const _LogisticDestinationsView();
-
-  @override
-  Widget build(BuildContext context) {
     final hasMetadata = context.select<LogisticDestinationBloc, bool>((bloc) => bloc.state.metadata.totalPages > 0);
 
     return Scaffold(
@@ -64,6 +49,17 @@ class _LogisticDestinationContentViewState extends State<_LogisticDestinationCon
     _searchController.dispose();
     _searchFocusNode.dispose();
     super.dispose();
+  }
+
+  Future<void> _delete(BuildContext context, int id) async {
+    final result = await showCommonBottomSheet<bool>(
+      context: context,
+      isScrollControlled: false,
+      builder: (context) => const DeleteSheet(),
+    );
+    if ((result ?? false) && context.mounted) {
+      context.read<LogisticDestinationBloc>().add(LogisticDestinationDeleted(id));
+    }
   }
 
   @override
@@ -167,7 +163,7 @@ class _LogisticDestinationContentViewState extends State<_LogisticDestinationCon
                                     );
                                   },
                                 ),
-                                DeleteIconButton(onPressed: () {}),
+                                DeleteIconButton(onPressed: () => _delete(context, data[index].id)),
                               ],
                             ),
                           ),

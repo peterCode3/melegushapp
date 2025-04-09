@@ -32,3 +32,9 @@ class LogisticInvoicesSearchQueryChanged extends LogisticInvoicesEvent {
 class LogisticInvoicesRefresh extends LogisticInvoicesEvent {
   const LogisticInvoicesRefresh();
 }
+
+class LogisticInvoicesDeleted extends LogisticInvoicesEvent {
+  const LogisticInvoicesDeleted(this.id);
+
+  final int id;
+}

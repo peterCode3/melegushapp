@@ -129,8 +129,6 @@ class _LogisticTasksContentViewState extends State<_LogisticTasksContentView> {
                                     );
                                   },
                                 ),
-                                EditIconButton(onPressed: () {}),
-                                DeleteIconButton(onPressed: () {}),
                               ],
                             ),
                           ),

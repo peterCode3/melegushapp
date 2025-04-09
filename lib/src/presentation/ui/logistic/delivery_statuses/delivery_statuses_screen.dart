@@ -51,6 +51,17 @@ class _LogisticDeliveryStatusContentViewState extends State<_LogisticDeliverySta
     super.dispose();
   }
 
+  Future<void> _delete(BuildContext context, int id) async {
+    final result = await showCommonBottomSheet<bool>(
+      context: context,
+      isScrollControlled: false,
+      builder: (context) => const DeleteSheet(),
+    );
+    if ((result ?? false) && context.mounted) {
+      context.read<LogisticDeliveryStatusBloc>().add(LogisticDeliveryStatusDeleted(id));
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final data = context.select<LogisticDeliveryStatusBloc, List<LogisticDeliveryStatusData>>(
@@ -152,7 +163,7 @@ class _LogisticDeliveryStatusContentViewState extends State<_LogisticDeliverySta
                                     );
                                   },
                                 ),
-                                DeleteIconButton(onPressed: () {}),
+                                DeleteIconButton(onPressed: () => _delete(context, data[index].id)),
                               ],
                             ),
                           ),
