@@ -87,14 +87,12 @@ final class LogisticCustomerInvoiceBloc extends BaseBloc<LogisticCustomerInvoice
     add(const LogisticCustomerInvoiceFetch());
   }
 
-  void _onDeleted(LogisticCustomerInvoiceDeleted event, Emitter<LogisticCustomerInvoiceState> emit) {
-    /*
+  Future<void> _onDeleted(LogisticCustomerInvoiceDeleted event, Emitter<LogisticCustomerInvoiceState> emit) async {
     await processRequest(
-      () => logisticRepository.deleteUser(event.id),
+      () => logisticRepository.deleteCustomerInvoice(event.id),
       loadingHandler: loadingHandler.handleLoading,
       throwOnError: true,
     );
-    */
     add(const LogisticCustomerInvoiceRefresh());
   }
 }

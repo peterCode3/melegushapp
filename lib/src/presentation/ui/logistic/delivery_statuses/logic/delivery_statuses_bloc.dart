@@ -87,14 +87,12 @@ final class LogisticDeliveryStatusBloc extends BaseBloc<LogisticDeliveryStatusEv
     add(const LogisticDeliveryStatusFetch());
   }
 
-  void _onDeleted(LogisticDeliveryStatusDeleted event, Emitter<LogisticDeliveryStatusState> emit) {
-    /*
+  Future<void> _onDeleted(LogisticDeliveryStatusDeleted event, Emitter<LogisticDeliveryStatusState> emit) async {
     await processRequest(
-      () => logisticRepository.deleteUser(event.id),
+      () => logisticRepository.deleteDeliveryStatus(event.id),
       loadingHandler: loadingHandler.handleLoading,
       throwOnError: true,
     );
-    */
     add(const LogisticDeliveryStatusRefresh());
   }
 }

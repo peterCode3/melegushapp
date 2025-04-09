@@ -80,12 +80,11 @@ final class LogisticVehiclesBloc extends BaseBloc<LogisticVehiclesEvent, Logisti
   }
 
   Future<void> _onDeleted(LogisticVehicleDeleted event, Emitter<LogisticVehiclesState> emit) async {
-    /*await processRequest(
-      () => logisticRepository.deleteUser(event.id),
+    await processRequest(
+      () => logisticRepository.deleteVehicle(event.id),
       loadingHandler: loadingHandler.handleLoading,
       throwOnError: true,
     );
-    add(const UsersRefresh());*/
     add(const LogisticVehicleRefresh());
   }
 }

@@ -87,13 +87,12 @@ final class LogisticPhotoCategoriesBloc extends BaseBloc<LogisticPhotoCategories
     add(const LogisticPhotoCategoriesFetch());
   }
 
-  void _onDeleted(LogisticPhotoCategoriesDeleted event, Emitter<LogisticPhotoCategoriesState> emit) {
-    /*await processRequest(
-      () => logisticRepository.deleteUser(event.id),
+  Future<void> _onDeleted(LogisticPhotoCategoriesDeleted event, Emitter<LogisticPhotoCategoriesState> emit) async {
+    await processRequest(
+      () => logisticRepository.deletePhotoCategory(event.id),
       loadingHandler: loadingHandler.handleLoading,
       throwOnError: true,
     );
-    */
     add(const LogisticPhotoCategoriesRefresh());
   }
 }

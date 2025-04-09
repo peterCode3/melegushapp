@@ -273,4 +273,28 @@ final class LogisticRepository extends BaseRepository {
     final responseData = await _apiService.searchLogisticVehicles(invoiceId, vin);
     return responseData;
   }
+
+  Future<void> deleteVehicle(int id) async {
+    await _apiService.deleteLogisticVehicle(id);
+  }
+
+  Future<void> deleteDestination(int id) async {
+    await _apiService.deleteLogisticDestination(id);
+  }
+
+  Future<void> deleteDeliveryStatus(int id) async {
+    await _apiService.deleteLogisticDeliveryStatus(id);
+  }
+
+  Future<void> deletePhotoCategory(int id) async {
+    await _apiService.deleteLogisticPhotoCategory(id);
+  }
+
+  Future<void> deleteInvoice(int id) async {
+    await _apiService.deleteLogisticInvoice(id);
+  }
+
+  Future<void> deleteCustomerInvoice(int id) async {
+    await _apiService.deleteLogisticCustomerInvoice(id);
+  }
 }

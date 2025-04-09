@@ -78,14 +78,12 @@ final class LogisticDestinationBloc extends BaseBloc<LogisticDestinationEvent, L
     add(const LogisticDestinationFetch());
   }
 
-  void _onDeleted(LogisticDestinationDeleted event, Emitter<LogisticDestinationState> emit) {
-    /*
+  Future<void> _onDeleted(LogisticDestinationDeleted event, Emitter<LogisticDestinationState> emit) async {
     await processRequest(
-      () => logisticRepository.deleteUser(event.id),
+      () => logisticRepository.deleteDestination(event.id),
       loadingHandler: loadingHandler.handleLoading,
       throwOnError: true,
     );
-    */
     add(const LogisticDestinationRefresh());
   }
 }
