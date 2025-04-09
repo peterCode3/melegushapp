@@ -8,6 +8,7 @@ export 'ui/auth/auth_screen.dart';
 export 'ui/dashboard/dashboard_screen.dart';
 export 'ui/finance/customer_invoice/customer_invoice_screen.dart';
 export 'ui/finance/customer_invoice/customer_invoice_shell_builder.dart';
+export 'ui/finance/customer_invoice/manage/manage_customer_invoice_screen.dart';
 export 'ui/finance/my_invoice/my_invoice_screen.dart';
 export 'ui/finance/my_invoice/my_invoice_shell_builder.dart';
 export 'ui/finance/templates/invoice_template_screen.dart';
