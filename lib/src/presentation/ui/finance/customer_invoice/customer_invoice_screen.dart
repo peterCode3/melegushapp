@@ -138,7 +138,13 @@ class _FinanceCustomerInvoiceContentViewState extends State<_FinanceCustomerInvo
                           PaginationDataCell(label: data[index].name),
                           PaginationDataCell(label: data[index].customer?.fullName),
                           PaginationDataCell(label: data[index].template),
-                          PaginationDataCell(label: data[index].status.capitalize),
+                          PaginationDataCell(
+                            label: switch (data[index].status) {
+                              InvoiceStatus.unpaid => 'Unpaid',
+                              InvoiceStatus.paid => 'Paid',
+                              InvoiceStatus.partiallyPaid => 'Partially Paid',
+                            },
+                          ),
                           PaginationDataCell(label: '${data[index].totalAmountInDefault} ${data[index].currency.code}'),
                           PaginationDataCell(label: '${data[index].paidInDefault} ${data[index].currency.code}'),
                           PaginationDataCell(label: data[index].balance.toString()),

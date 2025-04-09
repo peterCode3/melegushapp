@@ -102,7 +102,13 @@ class _FinanceInvoiceContentViewState extends State<_FinanceInvoiceContentView> 
                         children: [
                           PaginationDataCell(child: Text(data[index].id.toString())),
                           PaginationDataCell(label: data[index].name),
-                          PaginationDataCell(label: data[index].status),
+                          PaginationDataCell(
+                            label: switch (data[index].status) {
+                              InvoiceStatus.unpaid => 'Unpaid',
+                              InvoiceStatus.paid => 'Paid',
+                              InvoiceStatus.partiallyPaid => 'Partially Paid',
+                            },
+                          ),
                           PaginationDataCell(label: '${data[index].totalAmountInDefault} ${data[index].currency.code}'),
                           PaginationDataCell(label: '${data[index].paidInDefault} ${data[index].currency.code}'),
                           PaginationDataCell(label: data[index].balance.toString()),

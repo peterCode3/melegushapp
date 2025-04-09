@@ -45,9 +45,20 @@ abstract base class BaseFinanceInvoiceData extends BaseEntity {
   final double paidInDefault;
   final double balance;
   final CurrencyData currency;
-  final String status;
+  final InvoiceStatus status;
   final List<FinanceInvoiceItem> items;
   final List<FinanceInvoiceItem> payments;
+}
+
+@JsonEnum(valueField: 'value')
+enum InvoiceStatus {
+  unpaid('unpaid'),
+  paid('paid'),
+  partiallyPaid('partially_paid');
+
+  final String value;
+
+  const InvoiceStatus(this.value);
 }
 
 @JsonSerializable()

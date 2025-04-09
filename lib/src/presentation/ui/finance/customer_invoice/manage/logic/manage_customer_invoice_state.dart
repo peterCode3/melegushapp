@@ -33,6 +33,7 @@ class ManageFinanceCustomerInvoiceState extends Equatable with FormzMixin {
   List<Object?> get props => [
     isEdit,
     nameInput,
+    customerInput,
     dateTimeInput,
     headerInput,
     footerInput,
