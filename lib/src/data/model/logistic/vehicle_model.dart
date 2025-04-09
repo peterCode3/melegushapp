@@ -1,12 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:json_annotation/json_annotation.dart';
 import 'package:melegush/src/core/base/base_entity.dart';
-
-import '../common/file_attachment_model.dart';
-import '../common/localization_model.dart';
-import '../common/page_metadata_model.dart';
-import '../customer_model.dart';
-import '../status_model.dart';
+import 'package:melegush/src/data/data.dart';
 
 part 'vehicle_model.g.dart';
 
@@ -36,6 +31,13 @@ final class LogisticVehicleData extends BaseEntity {
     required this.customer,
     required this.destination,
     required this.status,
+    this.history = const [],
+    this.photos = const [],
+    this.documents = const [],
+    this.title,
+    this.isKey = false,
+    this.isHybrid = false,
+    required this.containerNo,
   });
 
   factory LogisticVehicleData.fromJson(Map<String, dynamic> json) => _$LogisticVehicleDataFromJson(json);
@@ -47,9 +49,32 @@ final class LogisticVehicleData extends BaseEntity {
   final CustomerData? customer;
   final VehicleDestination? destination;
   final LogisticVehicleStatus? status;
+  final List<LogisticVehicleStatus> history;
+  final List<LogisticVehiclePhoto> photos;
+  final List<LogisticDocumentData> documents;
+  final LogisticVehicleTitle? title;
+  final bool isKey;
+  final bool isHybrid;
+  final String? containerNo;
 
   @override
-  List<Object?> get props => [id, manufacturer, model, vin, characteristics, customer, destination, status];
+  List<Object?> get props => [
+    id,
+    manufacturer,
+    model,
+    vin,
+    characteristics,
+    customer,
+    destination,
+    status,
+    history,
+    photos,
+    documents,
+    title,
+    isKey,
+    isHybrid,
+    containerNo,
+  ];
 
   Map<String, dynamic> toJson() => _$LogisticVehicleDataToJson(this);
 }
@@ -109,4 +134,62 @@ final class LogisticVehicleStatus extends BaseEntity {
 
   @override
   List<Object?> get props => [id, shipment, vehicle, status, datetime];
+}
+
+@JsonSerializable()
+final class LogisticVehiclePhoto extends BaseEntity {
+  const LogisticVehiclePhoto({required super.id, required this.category, required this.file});
+
+  final LogisticPhotoCategoryData category;
+  final FileAttachment file;
+
+  factory LogisticVehiclePhoto.fromJson(Map<String, dynamic> json) => _$LogisticVehiclePhotoFromJson(json);
+
+  Map<String, dynamic> toJson() => _$LogisticVehiclePhotoToJson(this);
+
+  @override
+  List<Object?> get props => [id, category, file];
+}
+
+@JsonSerializable()
+final class LogisticVehicleTitle extends BaseEntity {
+  const LogisticVehicleTitle({
+    required super.id,
+    required this.isTitle,
+    required this.titleType,
+    required this.titleReceivedDate,
+    required this.titleNo,
+    required this.titleState,
+    required this.titleAmount,
+  });
+
+  factory LogisticVehicleTitle.fromJson(Map<String, dynamic> json) => _$LogisticVehicleTitleFromJson(json);
+
+  final bool isTitle;
+  final String titleType;
+  @dateTimeFieldNullable
+  final DateTime? titleReceivedDate;
+  final String titleNo;
+  final String titleState;
+  final String titleAmount;
+
+  @override
+  List<Object?> get props => [id, isTitle, titleType, titleReceivedDate, titleNo, titleState, titleAmount];
+
+  Map<String, dynamic> toJson() => _$LogisticVehicleTitleToJson(this);
+}
+
+@JsonSerializable()
+final class LogisticDocumentData extends BaseEntity {
+  const LogisticDocumentData({required super.id, required this.name, required this.file});
+
+  final String name;
+  final FileAttachment file;
+
+  factory LogisticDocumentData.fromJson(Map<String, dynamic> json) => _$LogisticDocumentDataFromJson(json);
+
+  Map<String, dynamic> toJson() => _$LogisticDocumentDataToJson(this);
+
+  @override
+  List<Object?> get props => [id, name, file];
 }
