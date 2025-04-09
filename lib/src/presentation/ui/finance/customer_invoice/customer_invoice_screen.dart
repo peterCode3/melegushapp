@@ -63,6 +63,17 @@ class _FinanceCustomerInvoiceContentViewState extends State<_FinanceCustomerInvo
     super.dispose();
   }
 
+  Future<void> _delete(BuildContext context, int id) async {
+    final result = await showCommonBottomSheet<bool>(
+      context: context,
+      isScrollControlled: false,
+      builder: (context) => const DeleteSheet(),
+    );
+    if ((result ?? false) && context.mounted) {
+      context.read<FinanceCustomerInvoiceBloc>().add(FinanceCustomerInvoiceDelete(id));
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final data = context.select<FinanceCustomerInvoiceBloc, List<FinanceInvoiceData>>((bloc) => bloc.state.data);
@@ -156,7 +167,9 @@ class _FinanceCustomerInvoiceContentViewState extends State<_FinanceCustomerInvo
                                     visualDensity: VisualDensity.compact,
                                     tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                                   ),
-                                  onPressed: () {},
+                                  onPressed: () {
+                                    _delete(context, data[index].id);
+                                  },
                                   icon: const SvgIcon(SvgIcons.delete),
                                 ),
                               ],

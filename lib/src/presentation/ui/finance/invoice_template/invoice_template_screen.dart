@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/data.dart';
-import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/presentation.dart';
 import 'package:melegush/src/presentation/resources/resources.dart';
@@ -53,6 +52,17 @@ class FinanceInvoiceTemplateContentViewState extends State<FinanceInvoiceTemplat
     super.dispose();
   }
 
+  Future<void> _delete(BuildContext context, int id) async {
+    final result = await showCommonBottomSheet<bool>(
+      context: context,
+      isScrollControlled: false,
+      builder: (context) => const DeleteSheet(),
+    );
+    if ((result ?? false) && context.mounted) {
+      context.read<FinanceInvoiceTemplateBloc>().add(FinanceInvoiceTemplateDelete(id));
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final data = context.select<FinanceInvoiceTemplateBloc, List<FinanceInvoiceTemplateData>>(
@@ -60,7 +70,6 @@ class FinanceInvoiceTemplateContentViewState extends State<FinanceInvoiceTemplat
     );
     final loading = context.select<FinanceInvoiceTemplateBloc, bool>((bloc) => bloc.state.loading);
     final ThemeData(:colorScheme, :textTheme) = context.theme;
-    final localizations = context.localizations;
 
     return Column(
       children: [
@@ -134,7 +143,9 @@ class FinanceInvoiceTemplateContentViewState extends State<FinanceInvoiceTemplat
                                     visualDensity: VisualDensity.compact,
                                     tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                                   ),
-                                  onPressed: () {},
+                                  onPressed: () {
+                                    _delete(context, data[index].id);
+                                  },
                                   icon: const SvgIcon(SvgIcons.delete),
                                 ),
                               ],

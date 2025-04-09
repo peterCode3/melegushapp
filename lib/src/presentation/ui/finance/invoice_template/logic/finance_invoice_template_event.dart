@@ -32,3 +32,9 @@ class FinanceInvoiceTemplateSearchQueryChanged extends FinanceInvoiceTemplateEve
 class FinanceInvoiceTemplateRefresh extends FinanceInvoiceTemplateEvent {
   const FinanceInvoiceTemplateRefresh();
 }
+
+class FinanceInvoiceTemplateDelete extends FinanceInvoiceTemplateEvent {
+  const FinanceInvoiceTemplateDelete(this.id);
+
+  final int id;
+}

@@ -1,13 +1,10 @@
 import 'package:adaptive_layout/adaptive_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/presentation.dart';
-import 'package:melegush/src/presentation/resources/resources.dart';
 import 'package:melegush/src/utils/utils.dart';
-import 'package:ui_components/ui_components.dart';
 
 import 'logic/my_invoice_bloc.dart';
 import 'logic/my_invoice_event.dart';
@@ -78,12 +75,12 @@ class _FinanceInvoiceContentViewState extends State<_FinanceInvoiceContentView> 
                     controller: _searchController,
                     focusNode: _searchFocusNode,
                     hintText: 'Search',
-                    onChanged:
-                        (value) =>
-                            context.read<FinanceInvoiceBloc>().add(FinanceInvoiceSearchQueryChanged(query: value)),
-                    onSearch:
-                        (value) =>
-                            context.read<FinanceInvoiceBloc>().add(FinanceInvoiceSearchQueryChanged(query: value)),
+                    onChanged: (value) {
+                      context.read<FinanceInvoiceBloc>().add(FinanceInvoiceSearchQueryChanged(query: value));
+                    },
+                    onSearch: (value) {
+                      context.read<FinanceInvoiceBloc>().add(FinanceInvoiceSearchQueryChanged(query: value));
+                    },
                     onClear: () {
                       _searchController.clear();
                       _searchFocusNode.unfocus();

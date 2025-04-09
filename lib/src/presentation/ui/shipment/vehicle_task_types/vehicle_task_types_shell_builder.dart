@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../helpers/loading_dialog_handler.dart';
 import 'logic/vehicle_task_type_bloc.dart';
 import 'logic/vehicle_task_type_event.dart';
 
@@ -13,8 +14,10 @@ class ShipmentVehicleTaskTypesShellBuilder extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) {
-        return VehicleTaskTypeBloc(shipmentRepository: RepositoryProvider.of(context))
-          ..add(const VehicleTaskTypeFetch());
+        return VehicleTaskTypeBloc(
+          shipmentRepository: RepositoryProvider.of(context),
+          loadingHandler: LoadingDialogHandler(context: context),
+        )..add(const VehicleTaskTypeFetch());
       },
       child: child,
     );

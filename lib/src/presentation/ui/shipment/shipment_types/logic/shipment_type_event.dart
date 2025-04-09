@@ -32,3 +32,9 @@ class ShipmentTypeSearchQueryChanged extends ShipmentTypeEvent {
 class ShipmentTypeRefresh extends ShipmentTypeEvent {
   const ShipmentTypeRefresh();
 }
+
+class ShipmentTypeDelete extends ShipmentTypeEvent {
+  const ShipmentTypeDelete(this.id);
+
+  final int id;
+}

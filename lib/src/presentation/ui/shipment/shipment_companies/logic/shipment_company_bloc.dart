@@ -11,12 +11,14 @@ import 'shipment_company_event.dart';
 import 'shipment_company_state.dart';
 
 final class ShipmentCompanyBloc extends BaseBloc<ShipmentCompanyEvent, ShipmentCompanyState> {
-  ShipmentCompanyBloc({required this.shipmentRepository}) : super(const ShipmentCompanyState()) {
+  ShipmentCompanyBloc({required this.shipmentRepository, required this.loadingHandler})
+    : super(const ShipmentCompanyState()) {
     on<ShipmentCompanyFetch>(_onFetch, transformer: restartable());
     on<ShipmentCompanyNextPage>(_onNextPage, transformer: restartable());
     on<ShipmentCompanyPreviousPage>(_onPreviousPage, transformer: restartable());
     on<ShipmentCompanyPageChanged>(_onPageChanged, transformer: restartable());
     on<ShipmentCompanyRefresh>(_onRefresh, transformer: restartable());
+    on<ShipmentCompanyDelete>(_onDelete, transformer: restartable());
     on<ShipmentCompanySearchQueryChanged>(
       _onSearchQueryChanged,
       transformer: (events, mapper) {
@@ -27,6 +29,7 @@ final class ShipmentCompanyBloc extends BaseBloc<ShipmentCompanyEvent, ShipmentC
 
   @protected
   final ShipmentRepository shipmentRepository;
+  final LoadingHandler loadingHandler;
 
   Future<void> _onFetch(ShipmentCompanyFetch event, Emitter<ShipmentCompanyState> emit) async {
     emit(state.copyWith(data: []));
@@ -74,5 +77,14 @@ final class ShipmentCompanyBloc extends BaseBloc<ShipmentCompanyEvent, ShipmentC
   FutureOr<void> _onRefresh(ShipmentCompanyRefresh event, Emitter<ShipmentCompanyState> emit) {
     emit(state.copyWith(data: []));
     add(const ShipmentCompanyFetch());
+  }
+
+  Future<void> _onDelete(ShipmentCompanyDelete event, Emitter<ShipmentCompanyState> emit) async {
+    await processRequest(
+      () => shipmentRepository.deleteShipmentCompany(event.id),
+      loadingHandler: loadingHandler.handleLoading,
+      throwOnError: true,
+    );
+    add(const ShipmentCompanyRefresh());
   }
 }

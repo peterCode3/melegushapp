@@ -54,6 +54,17 @@ class _ShipmentCompanyContentViewState extends State<_ShipmentCompanyContentView
     super.dispose();
   }
 
+  Future<void> _delete(BuildContext context, int id) async {
+    final result = await showCommonBottomSheet<bool>(
+      context: context,
+      isScrollControlled: false,
+      builder: (context) => const DeleteSheet(),
+    );
+    if ((result ?? false) && context.mounted) {
+      context.read<ShipmentCompanyBloc>().add(ShipmentCompanyDelete(id));
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final ThemeData(:colorScheme, :textTheme) = context.theme;
@@ -166,7 +177,9 @@ class _ShipmentCompanyContentViewState extends State<_ShipmentCompanyContentView
                                     visualDensity: VisualDensity.compact,
                                     tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                                   ),
-                                  onPressed: () {},
+                                  onPressed: () {
+                                    _delete(context, data[index].id);
+                                  },
                                   icon: const SvgIcon(SvgIcons.delete),
                                 ),
                               ],

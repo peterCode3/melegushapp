@@ -19,6 +19,10 @@ final class FinanceRepository extends BaseRepository {
     return responseData;
   }
 
+  Future<void> deleteFinanceCustomerInvoice(int id) async {
+    await _apiService.deleteFinanceCustomerInvoice(id);
+  }
+
   Future<FinanceInvoiceList> getMyInvoiceList({int page = 1, int pageSize = 10, String? searchQuery}) async {
     final responseData = await _apiService.getFinanceMyInvoiceList(
       FinanceMyInvoiceListRequest(
@@ -43,5 +47,9 @@ final class FinanceRepository extends BaseRepository {
       ),
     );
     return responseData;
+  }
+
+  Future<void> deleteFinanceInvoiceTemplate(int id) async {
+    await _apiService.deleteFinanceInvoiceTemplate(id);
   }
 }
