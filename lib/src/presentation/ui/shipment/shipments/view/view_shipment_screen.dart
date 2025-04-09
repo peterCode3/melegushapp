@@ -43,11 +43,14 @@ class _ShipmentInfoView extends StatelessWidget {
           BlocSelector<ShipmentDetailCubit, ShipmentDetailState, ShipmentData?>(
             selector: (state) => state.data,
             builder: (context, data) {
-              return IconButton(
-                onPressed: () {
-                  context.push('/shipment/shipment/edit/${data!.id}', extra: {'shipmentData': data});
-                },
-                icon: const SvgIcon(SvgIcons.edit),
+              return Visibility(
+                visible: data != null,
+                child: IconButton(
+                  onPressed: () {
+                    context.push('/shipment/shipment/edit/${data!.id}', extra: {'shipmentData': data});
+                  },
+                  icon: const SvgIcon(SvgIcons.edit),
+                ),
               );
             },
           ),

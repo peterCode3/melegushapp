@@ -44,11 +44,14 @@ class _DeliveryStatusInfoView extends StatelessWidget {
           BlocSelector<DeliveryStatusDetailCubit, DeliveryStatusDetailState, LogisticDeliveryStatusData?>(
             selector: (state) => state.data,
             builder: (context, data) {
-              return IconButton(
-                onPressed: () {
-                  context.push('/logistic/delivery-status/edit/${data!.id}', extra: {'deliveryStatus': data});
-                },
-                icon: const SvgIcon(SvgIcons.edit),
+              return Visibility(
+                visible: data != null,
+                child: IconButton(
+                  onPressed: () {
+                    context.push('/logistic/delivery-status/edit/${data!.id}', extra: {'deliveryStatus': data});
+                  },
+                  icon: const SvgIcon(SvgIcons.edit),
+                ),
               );
             },
           ),

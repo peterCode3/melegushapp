@@ -44,11 +44,14 @@ class _VehicleTaskTypeInfoView extends StatelessWidget {
           BlocSelector<VehicleTaskTypeDetailCubit, VehicleTaskTypeDetailState, VehicleTaskTypeData?>(
             selector: (state) => state.data,
             builder: (context, data) {
-              return IconButton(
-                onPressed: () {
-                  context.push('/shipment/vehicle-task-type/edit/${data?.id}', extra: {'vehicleTaskTypeData': data});
-                },
-                icon: const SvgIcon(SvgIcons.edit),
+              return Visibility(
+                visible: data != null,
+                child: IconButton(
+                  onPressed: () {
+                    context.push('/shipment/vehicle-task-type/edit/${data?.id}', extra: {'vehicleTaskTypeData': data});
+                  },
+                  icon: const SvgIcon(SvgIcons.edit),
+                ),
               );
             },
           ),

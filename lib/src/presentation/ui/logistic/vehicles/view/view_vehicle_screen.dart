@@ -37,12 +37,19 @@ class _VehicleInfoView extends StatelessWidget {
       appBar: AppToolbar(
         title: const Text('Vehicle Info'),
         actions: [
-          IconButton(
-            onPressed: () {
-              final vehicleId = context.read<VehicleDetailCubit>().id;
-              context.push('/Vehicle/Vehicle/edit/$vehicleId');
+          BlocSelector<VehicleDetailCubit, VehicleDetailState, LogisticVehicleData?>(
+            selector: (state) => state.data,
+            builder: (context, data) {
+              return Visibility(
+                visible: data != null,
+                child: IconButton(
+                  onPressed: () {
+                    context.push('/logistic/vehicle/edit/${data!.id}', extra: {'vehicleData': data});
+                  },
+                  icon: const SvgIcon(SvgIcons.edit),
+                ),
+              );
             },
-            icon: const SvgIcon(SvgIcons.edit),
           ),
         ],
       ),

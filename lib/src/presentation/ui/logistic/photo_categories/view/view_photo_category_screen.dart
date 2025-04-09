@@ -43,11 +43,14 @@ class _PhotoCategoryInfoView extends StatelessWidget {
           BlocSelector<PhotoCategoryCubit, PhotoCategoryState, LogisticPhotoCategoryData?>(
             selector: (state) => state.data,
             builder: (context, data) {
-              return IconButton(
-                onPressed: () {
-                  context.push('/logistic/vehicle-photo-category/edit/$data!.id', extra: {'photoCategory': data});
-                },
-                icon: const SvgIcon(SvgIcons.edit),
+              return Visibility(
+                visible: data != null,
+                child: IconButton(
+                  onPressed: () {
+                    context.push('/logistic/vehicle-photo-category/edit/$data!.id', extra: {'photoCategory': data});
+                  },
+                  icon: const SvgIcon(SvgIcons.edit),
+                ),
               );
             },
           ),

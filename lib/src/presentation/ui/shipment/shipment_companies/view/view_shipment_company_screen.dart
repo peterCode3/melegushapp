@@ -43,11 +43,14 @@ class _ShipmentCompanyInfoView extends StatelessWidget {
           BlocSelector<ShipmentCompanyDetailCubit, ShipmentCompanyDetailState, ShipmentCompanyData?>(
             selector: (state) => state.data,
             builder: (context, data) {
-              return IconButton(
-                onPressed: () {
-                  context.push('/shipment/shipment-company/edit/${data!.id}', extra: {'shipmentCompanyData': data});
-                },
-                icon: const SvgIcon(SvgIcons.edit),
+              return Visibility(
+                visible: data != null,
+                child: IconButton(
+                  onPressed: () {
+                    context.push('/shipment/shipment-company/edit/${data!.id}', extra: {'shipmentCompanyData': data});
+                  },
+                  icon: const SvgIcon(SvgIcons.edit),
+                ),
               );
             },
           ),

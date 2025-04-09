@@ -44,14 +44,17 @@ class _DestinationInfoView extends StatelessWidget {
           BlocSelector<DestinationDetailCubit, DestinationDetailState, LogisticDestinationData?>(
             selector: (state) => state.data,
             builder: (context, data) {
-              return IconButton(
-                onPressed: () {
-                  context.push(
-                    '/logistic/destination/edit/${context.read<DestinationDetailCubit>().id}',
-                    extra: {'destination': data},
-                  );
-                },
-                icon: const SvgIcon(SvgIcons.edit),
+              return Visibility(
+                visible: data != null,
+                child: IconButton(
+                  onPressed: () {
+                    context.push(
+                      '/logistic/destination/edit/${context.read<DestinationDetailCubit>().id}',
+                      extra: {'destination': data},
+                    );
+                  },
+                  icon: const SvgIcon(SvgIcons.edit),
+                ),
               );
             },
           ),

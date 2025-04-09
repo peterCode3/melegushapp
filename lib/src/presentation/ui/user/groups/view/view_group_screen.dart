@@ -49,13 +49,6 @@ class _GroupInfoView extends StatelessWidget {
               );
             },
           ),
-          IconButton(
-            onPressed: () {
-              final groupId = context.read<GroupDetailCubit>().id;
-              context.push('/user/user/edit/$groupId');
-            },
-            icon: const SvgIcon(SvgIcons.edit),
-          ),
         ],
       ),
       body: const _GroupInfoContentView(),
