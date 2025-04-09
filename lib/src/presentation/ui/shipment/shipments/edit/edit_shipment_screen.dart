@@ -136,16 +136,6 @@ class _EditShipmentFormState extends State<_EditShipmentForm> {
         state.completeDateTimeInput.value?.toLocalString(AppConstants.localDateTimeFormat) ?? '';
   }
 
-  /*Future<void> _addVehicle() async {
-    final result = await showCommonBottomSheet<LogisticVehicleData>(
-      context: context,
-      builder: (context) => const SearchVehicleSheet(),
-    );
-    if (result != null && mounted) {
-      context.read<EditShipmentCubit>().onVehicleAdded(result);
-    }
-  }*/
-
   Future<void> _chooseShipmentDateAndTime() async {
     final selectedDate = context.read<EditShipmentCubit>().state.dateTimeInput.value;
     final result = await _chooseDateAndTime(selectedDate);
@@ -351,11 +341,10 @@ class _EditShipmentFormState extends State<_EditShipmentForm> {
 }
 
 class _ShipmentDocumentsView extends StatelessWidget {
-  const _ShipmentDocumentsView({super.key});
+  const _ShipmentDocumentsView();
 
   @override
   Widget build(BuildContext context) {
-    final languageCode = context.locale.languageCode;
     final ThemeData(:colorScheme) = context.theme;
 
     return Card(
@@ -365,9 +354,7 @@ class _ShipmentDocumentsView extends StatelessWidget {
           const Divider(),
           Builder(
             builder: (context) {
-              final documents = context.select<EditShipmentCubit, List<ShipmentDocumentForm>>(
-                (cubit) => cubit.state.documents,
-              );
+              final documents = context.select<EditShipmentCubit, List<DocumentForm>>((cubit) => cubit.state.documents);
 
               if (documents.isEmpty) {
                 return Padding(
@@ -416,7 +403,7 @@ class _ShipmentDocumentForm extends StatefulWidget {
   const _ShipmentDocumentForm({required this.documentForm, required this.index});
 
   final int index;
-  final ShipmentDocumentForm documentForm;
+  final DocumentForm documentForm;
 
   @override
   State<_ShipmentDocumentForm> createState() => _ShipmentDocumentFormState();
@@ -462,7 +449,7 @@ class _ShipmentDocumentFormState extends State<_ShipmentDocumentForm> {
                 decoration: InputDecoration(
                   labelText: 'Name',
                   errorText: switch (widget.documentForm.nameInput.displayError) {
-                    ShipmentDocumentNameInputError.required => 'Name is required!',
+                    DocumentNameInputError.required => 'Name is required!',
                     null => null,
                   },
                 ),

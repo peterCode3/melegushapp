@@ -176,7 +176,7 @@ class MelegushAppTheme {
         statusBarIconBrightness: ThemeData.estimateBrightnessForColor(colorScheme.onSurface),
         statusBarBrightness: ThemeData.estimateBrightnessForColor(colorScheme.surfaceContainer),
       ),
-      backgroundColor: colorScheme.surfaceContainerHighest,
+      backgroundColor: Colors.transparent,
       foregroundColor: colorScheme.onSurface,
     );
   }

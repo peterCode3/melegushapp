@@ -52,9 +52,9 @@ final class EditShipmentCubit extends BaseCubit<EditShipmentState> {
           documents:
               shipmentData.documents
                   .map(
-                    (e) => ShipmentDocumentForm(
+                    (e) => DocumentForm(
                       id: e.id,
-                      nameInput: ShipmentDocumentNameInput.dirty(e.name),
+                      nameInput: DocumentNameInput.dirty(e.name),
                       attachment: Optional(e.file),
                     ),
                   )
@@ -94,7 +94,7 @@ final class EditShipmentCubit extends BaseCubit<EditShipmentState> {
   }
 
   void addDocument() {
-    final documents = [...state.documents, const ShipmentDocumentForm()];
+    final documents = [...state.documents, const DocumentForm()];
     emit(state.copyWith(documents: documents));
   }
 
@@ -106,7 +106,7 @@ final class EditShipmentCubit extends BaseCubit<EditShipmentState> {
 
   void onDocumentNameChanged(int index, String value) {
     final documents = [...state.documents];
-    documents[index] = documents[index].copyWith(nameInput: ShipmentDocumentNameInput.dirty(value));
+    documents[index] = documents[index].copyWith(nameInput: DocumentNameInput.dirty(value));
     emit(state.copyWith(documents: documents));
   }
 

@@ -106,8 +106,6 @@ class _ManageFinanceInvoiceTemplateFormState extends State<_ManageFinanceInvoice
 
   @override
   Widget build(BuildContext context) {
-    final languageCode = context.locale.languageCode;
-
     return SingleChildScrollView(
       child: SafeArea(
         minimum: const EdgeInsets.all(Spacing.medium),
