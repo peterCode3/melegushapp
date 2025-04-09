@@ -1,4 +1,4 @@
-import 'package:cross_file/cross_file.dart';
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:image_picker/image_picker.dart' hide XFile;
 import 'package:melegush/src/core/core.dart';
@@ -7,131 +7,68 @@ import 'package:melegush/src/utils/utils.dart';
 
 import 'manage_vehicle_state.dart';
 
-final class ManageUserCubit extends BaseCubit<ManageUserState> {
-  ManageUserCubit({
-    this.userId,
-    this.userData,
+final class ManageLogisticVehicleCubit extends BaseCubit<ManageLogisticVehicleState> {
+  ManageLogisticVehicleCubit({
+    this.id,
+    this.data,
     required LoadingHandler loadingHandler,
     required PermissionHandler photosPermissionHandler,
-    required this.userRepository,
+    required this.logisticRepository,
   }) : _loadingHandler = loadingHandler,
        _photosPermissionHandler = photosPermissionHandler,
-       super(
-         ManageUserState(
-           isEdit: userId != null,
-           firstNameInput:
-               userData == null ? const UserFirstNameInput.pure() : UserFirstNameInput.dirty(userData.firstName),
-           lastNameInput:
-               userData == null ? const UserLastNameInput.pure() : UserLastNameInput.dirty(userData.lastName),
-           usernameInput: userData == null ? const UsernameInput.pure() : UsernameInput.dirty(userData.username),
-           emailAddressInput:
-               userData == null ? const EmailAddressInput.pure() : EmailAddressInput.dirty(userData.email),
-           phoneNumberInput: userData == null ? const PhoneNumberInput.pure() : PhoneNumberInput.dirty(userData.phone),
-           passwordInput: const PasswordInput.pure(),
-           isActive: userData?.isActive ?? true,
-           isSuperuser: userData?.isSuperuser ?? false,
-           isStaff: userData?.isStaff ?? false,
-           avatar: Optional(userData?.avatar),
-         ),
-       );
+       super(ManageLogisticVehicleState(isEdit: id != null));
 
-  final int? userId;
-  final UserData? userData;
+  final int? id;
+  final LogisticVehicleData? data;
   final LoadingHandler _loadingHandler;
   final PermissionHandler _photosPermissionHandler;
   @protected
-  final UserRepository userRepository;
+  final LogisticRepository logisticRepository;
   final ImagePicker _imagePicker = ImagePicker();
 
-  void onFirstNameChanged(String value) {
-    emit(state.copyWith(firstNameInput: UserFirstNameInput.dirty(value)));
+  void addDocument() {
+    final documents = [...state.documents, const DocumentForm()];
+    emit(state.copyWith(documents: documents));
   }
 
-  void onLastNameChanged(String value) {
-    emit(state.copyWith(lastNameInput: UserLastNameInput.dirty(value)));
+  void removeDocument(int index) {
+    final documents = [...state.documents];
+    documents.removeAt(index);
+    emit(state.copyWith(documents: documents));
   }
 
-  void onUsernameChanged(String value) {
-    emit(state.copyWith(usernameInput: UsernameInput.dirty(value)));
+  void onDocumentNameChanged(int index, String value) {
+    final documents = [...state.documents];
+    documents[index] = documents[index].copyWith(nameInput: DocumentNameInput.dirty(value));
+    emit(state.copyWith(documents: documents));
   }
 
-  void onEmailAddressChanged(String value) {
-    emit(state.copyWith(emailAddressInput: EmailAddressInput.dirty(value)));
+  void onDocumentAttachmentRemoved(int index) {
+    final documents = [...state.documents];
+    documents[index] = documents[index].copyWith(
+      attachmentFile: const Optional.empty(),
+      attachment: const Optional.empty(),
+    );
+    emit(state.copyWith(documents: documents));
   }
 
-  void onPhoneNumberChanged(String value) {
-    emit(state.copyWith(phoneNumberInput: PhoneNumberInput.dirty(value)));
-  }
-
-  void onPasswordChanged(String value) {
-    emit(state.copyWith(passwordInput: PasswordInput.dirty(value)));
-  }
-
-  void onIsActiveChanged(bool value) {
-    emit(state.copyWith(isActive: value));
-  }
-
-  void onIsSuperuserChanged(bool value) {
-    emit(state.copyWith(isSuperuser: value));
-  }
-
-  void onIsStaffChanged(bool value) {
-    emit(state.copyWith(isStaff: value));
-  }
-
-  Future<void> chooseAvatar() async {
-    final permissionResult = await _photosPermissionHandler.resolvePermission();
-    if (permissionResult) {
-      XFile? file = await _imagePicker.pickImage(source: ImageSource.gallery, maxWidth: 840, imageQuality: 75);
-      if (file != null) {
-        final fileSizeInBytes = await file.length();
-        final fileSizeInMB = fileSizeInBytes / (1024 * 1024);
-        if (fileSizeInMB > 3) {
-          addError(const RequestProcessingException(message: 'File size should be less than 3 MB'));
-          return;
-        }
-
-        emit(state.copyWith(avatarFile: Optional(file)));
-      }
+  Future<void> onDocumentAttachmentSelect(int index) async {
+    final result = await FilePicker.platform.pickFiles(
+      withData: true,
+      type: FileType.custom,
+      allowedExtensions: ['jpg', 'jpeg', 'png', 'pdf'],
+    );
+    if (result != null && result.files.isNotEmpty) {
+      final documents = [...state.documents];
+      documents[index] = documents[index].copyWith(
+        attachmentFile: Optional(result.files.first.xFile),
+        attachment: const Optional.empty(),
+      );
+      emit(state.copyWith(documents: documents));
     }
-  }
-
-  Future<void> removeAvatar() async {
-    emit(state.copyWith(avatarFile: const Optional.empty(), avatar: const Optional.empty()));
   }
 
   Future<void> save() async {
     if (state.isNotValid) return;
-
-    /*try {
-      emit(state.copyWith(status: const ProgressStatus.processing()));
-      final result = await processRequest(
-        () => userRepository.createUpdateUser(
-          id: userId,
-          firstName: state.firstNameInput.value,
-          lastName: state.lastNameInput.value,
-          username: state.usernameInput.value,
-          email: state.emailAddressInput.value,
-          phone: state.phoneNumberInput.value,
-          password:
-              state.isEdit
-                  ? (state.passwordInput.isValid ? state.passwordInput.value : null)
-                  : state.passwordInput.value,
-          isActive: state.isActive,
-          isSuperuser: state.isSuperuser,
-          isStaff: state.isStaff,
-          avatarFile: state.avatarFile.value,
-          avatarId: state.avatar.value?.id,
-        ),
-        loadingHandler: _loadingHandler.handleLoading,
-        throwOnError: true,
-      );
-      if (result != null) {
-        emit(state.copyWith(status: ProgressStatus.success(result)));
-      }
-    } catch (error, stackTrace) {
-      emit(state.copyWith(status: ProgressStatus.failed(error)));
-      handleError(error, stackTrace);
-    }*/
   }
 }

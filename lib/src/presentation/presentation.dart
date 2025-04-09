@@ -36,6 +36,7 @@ export 'ui/logistic/photo_categories/photo_categories_shell_builder.dart';
 export 'ui/logistic/photo_categories/view/view_photo_category_screen.dart';
 export 'ui/logistic/tasks/tasks_screen.dart';
 export 'ui/logistic/tasks/view/view_task_screen.dart';
+export 'ui/logistic/vehicles/manage/manage_vehicle_screen.dart';
 export 'ui/logistic/vehicles/vehicles_screen.dart';
 export 'ui/logistic/vehicles/vehicles_shell_builder.dart';
 export 'ui/logistic/vehicles/view/view_vehicle_screen.dart';

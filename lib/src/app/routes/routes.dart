@@ -94,6 +94,24 @@ class AppRoutes {
                           return ViewVehicleScreen(id: id, vehicleData: vehicleData);
                         },
                       ),
+
+                      GoRoute(
+                        path: 'create',
+                        builder: (context, state) {
+                          return const ManageLogisticVehicleScreen();
+                        },
+                      ),
+                      GoRoute(
+                        path: 'edit/:id',
+                        builder: (context, state) {
+                          final id = state.pathParameters['id'].toInt();
+                          LogisticVehicleData? vehicleData;
+                          if (state.extra case {'vehicle': LogisticVehicleData data}) {
+                            vehicleData = data;
+                          }
+                          return ManageLogisticVehicleScreen(id: id, data: vehicleData);
+                        },
+                      ),
                     ],
                   ),
                 ],
