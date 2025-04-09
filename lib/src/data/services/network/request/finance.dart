@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:json_annotation/json_annotation.dart';
+import 'package:melegush/src/data/data.dart';
 
 part 'finance.g.dart';
 
@@ -37,13 +38,11 @@ final class FinanceMyInvoiceListRequest extends Equatable {
   Map<String, dynamic> toJson() => _$FinanceMyInvoiceListRequestToJson(this);
 }
 
-
 @JsonSerializable()
 final class FinanceTemplateListRequest extends Equatable {
   const FinanceTemplateListRequest({required this.page, required this.pageSize, this.search});
 
-  factory FinanceTemplateListRequest.fromJson(Map<String, dynamic> json) =>
-      _$FinanceTemplateListRequestFromJson(json);
+  factory FinanceTemplateListRequest.fromJson(Map<String, dynamic> json) => _$FinanceTemplateListRequestFromJson(json);
 
   final int page;
   final int pageSize;
@@ -53,4 +52,27 @@ final class FinanceTemplateListRequest extends Equatable {
   List<Object?> get props => [page, pageSize, search];
 
   Map<String, dynamic> toJson() => _$FinanceTemplateListRequestToJson(this);
+}
+
+@JsonSerializable()
+class CreateUpdateInvoiceTemplateRequestData extends Equatable {
+  const CreateUpdateInvoiceTemplateRequestData({
+    required this.id,
+    required this.datetime,
+    required this.name,
+    required this.items,
+  });
+
+  final int? id;
+  final String datetime;
+  final String name;
+  final List<PartialFinanceTemplateItem>? items;
+
+  factory CreateUpdateInvoiceTemplateRequestData.fromJson(Map<String, dynamic> json) =>
+      _$CreateUpdateInvoiceTemplateRequestDataFromJson(json);
+
+  Map<String, dynamic> toJson() => _$CreateUpdateInvoiceTemplateRequestDataToJson(this);
+
+  @override
+  List<Object?> get props => [id, datetime, name, items];
 }

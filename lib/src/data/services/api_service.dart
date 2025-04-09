@@ -597,6 +597,33 @@ class ApiService {
     await _dioClient.delete<dynamic>('/v1/finance/customer-invoice-detail-template/$id/');
   }
 
+  Future<FinanceInvoiceTemplateData> createFinanceInvoiceTemplate(
+    CreateUpdateInvoiceTemplateRequestData request,
+  ) async {
+    final response = await _dioClient.post<dynamic>(
+      '/v1/finance/customer-invoice-detail-template/',
+      data: request.toJson(),
+    );
+    return _parseResponseData(
+      response,
+      (responseData) => FinanceInvoiceTemplateData.fromJson(responseData as Map<String, dynamic>),
+    );
+  }
+
+  Future<FinanceInvoiceTemplateData> updateFinanceInvoiceTemplate(
+    int id,
+    CreateUpdateInvoiceTemplateRequestData request,
+  ) async {
+    final response = await _dioClient.put<dynamic>(
+      '/v1/finance/customer-invoice-detail-template/$id/',
+      data: request.toJson(),
+    );
+    return _parseResponseData(
+      response,
+      (responseData) => FinanceInvoiceTemplateData.fromJson(responseData as Map<String, dynamic>),
+    );
+  }
+
   //endregion ---------------------------------------- Finance ----------------------------------------
 
   //region ---------------------------------------- Users ----------------------------------------

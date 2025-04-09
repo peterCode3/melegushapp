@@ -52,4 +52,24 @@ final class FinanceRepository extends BaseRepository {
   Future<void> deleteFinanceInvoiceTemplate(int id) async {
     await _apiService.deleteFinanceInvoiceTemplate(id);
   }
+
+  Future<FinanceInvoiceTemplateData> createUpdateInvoiceTemplate({
+    int? id,
+    required String name,
+    required List<PartialFinanceTemplateItem> items,
+  }) async {
+    final request = CreateUpdateInvoiceTemplateRequestData(
+      id: id,
+      name: name,
+      items: items,
+      datetime: DateTime.now().toUtc().toIso8601String(),
+    );
+    FinanceInvoiceTemplateData responseData;
+    if (id == null) {
+      responseData = await _apiService.createFinanceInvoiceTemplate(request);
+    } else {
+      responseData = await _apiService.updateFinanceInvoiceTemplate(id, request);
+    }
+    return responseData;
+  }
 }

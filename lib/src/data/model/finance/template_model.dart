@@ -48,3 +48,18 @@ final class FinanceTemplateItem extends BaseEntity {
   @override
   List<Object?> get props => [id, description];
 }
+
+@JsonSerializable()
+class PartialFinanceTemplateItem extends Equatable {
+  const PartialFinanceTemplateItem({required this.id, required this.description});
+
+  final int? id;
+  final String description;
+
+  factory PartialFinanceTemplateItem.fromJson(Map<String, dynamic> json) => _$PartialFinanceTemplateItemFromJson(json);
+
+  Map<String, dynamic> toJson() => _$PartialFinanceTemplateItemToJson(this);
+
+  @override
+  List<Object?> get props => [id, description];
+}

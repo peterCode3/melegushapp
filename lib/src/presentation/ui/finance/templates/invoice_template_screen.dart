@@ -4,7 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/presentation/components/components.dart';
-import 'package:melegush/src/presentation/presentation.dart';
+import 'package:melegush/src/presentation/helpers/loading_dialog_handler.dart';
 import 'package:melegush/src/utils/utils.dart';
 
 import 'logic/finance_invoice_template_bloc.dart';
@@ -15,10 +15,27 @@ class FinanceInvoiceTemplateScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    return BlocProvider(
+      create: (context) {
+        return FinanceInvoiceTemplateBloc(
+          financeRepository: RepositoryProvider.of(context),
+          loadingHandler: LoadingDialogHandler(context: context),
+        )..add(const FinanceInvoiceTemplateFetch());
+      },
+      child: const _FinanceInvoiceTemplateView(),
+    );
+  }
+}
+
+class _FinanceInvoiceTemplateView extends StatelessWidget {
+  const _FinanceInvoiceTemplateView();
+
+  @override
+  Widget build(BuildContext context) {
     final hasMetadata = context.select<FinanceInvoiceTemplateBloc, bool>((bloc) => bloc.state.metadata.totalPages > 0);
 
     return Scaffold(
-      appBar: const AppToolbar(leading: MainDrawerButton()),
+      appBar: const AppToolbar(),
       body: const FinanceInvoiceTemplateContentView(),
       bottomNavigationBar: hasMetadata ? const _BottomBar() : null,
     );
@@ -75,7 +92,14 @@ class FinanceInvoiceTemplateContentViewState extends State<FinanceInvoiceTemplat
           contentPadding: const EdgeInsets.symmetric(horizontal: Spacing.medium),
           titleTextStyle: textTheme.titleLarge,
           title: const Text('Templates'),
-          trailing: AddButton(onPressed: () => context.push('/finance/customer-invoice/detail-template/create')),
+          trailing: AddButton(
+            onPressed: () async {
+              final result = await context.push<bool>('/finance/customer-invoice/detail-template/create');
+              if ((result ?? false) && context.mounted) {
+                context.read<FinanceInvoiceTemplateBloc>().add(const FinanceInvoiceTemplatePageChanged(page: 1));
+              }
+            },
+          ),
         ),
         Expanded(
           child: SingleChildScrollView(
@@ -124,18 +148,19 @@ class FinanceInvoiceTemplateContentViewState extends State<FinanceInvoiceTemplat
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 EditIconButton(
-                                  onPressed: () {
-                                    context.push(
+                                  onPressed: () async {
+                                    final result = await context.push<bool>(
                                       '/finance/customer-invoice/detail-template/edit/${data[index].id}',
                                       extra: {'template': data[index]},
                                     );
+                                    if ((result ?? false) && context.mounted) {
+                                      context.read<FinanceInvoiceTemplateBloc>().add(
+                                        const FinanceInvoiceTemplatePageChanged(page: 1),
+                                      );
+                                    }
                                   },
                                 ),
-                                DeleteIconButton(
-                                  onPressed: () {
-                                    _delete(context, data[index].id);
-                                  },
-                                ),
+                                DeleteIconButton(onPressed: () => _delete(context, data[index].id)),
                               ],
                             ),
                           ),

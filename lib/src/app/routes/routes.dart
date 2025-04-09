@@ -4,8 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/presentation/presentation.dart';
-import 'package:melegush/src/presentation/ui/finance/customer_invoice/customer_invoice_shell_builder.dart';
-import 'package:melegush/src/presentation/ui/finance/my_invoice/my_invoice_shell_builder.dart';
 import 'package:melegush/src/utils/utils.dart';
 
 class AppRoutes {
@@ -528,7 +526,7 @@ class AppRoutes {
                       return const FinanceCustomerInvoiceScreen();
                     },
                     routes: [
-                      GoRoute(
+                      /*GoRoute(
                         path: 'create',
                         builder: (context, state) {
                           return const ManageLogisticCustomerInvoiceScreen();
@@ -538,25 +536,37 @@ class AppRoutes {
                         path: 'edit/:id',
                         builder: (context, state) {
                           final id = state.pathParameters['id'].toInt();
-                          LogisticCustomerInvoiceData? invoiceData;
-                          if (state.extra case {'invoice': LogisticCustomerInvoiceData data}) {
+                          FinanceInvoiceData? invoiceData;
+                          if (state.extra case {'invoice': FinanceInvoiceData data}) {
                             invoiceData = data;
                           }
                           return ManageLogisticCustomerInvoiceScreen(id: id, invoiceData: invoiceData);
                         },
-                      ),
-                      ShellRoute(
+                      ),*/
+                      GoRoute(
+                        path: 'detail-template',
+                        builder: (context, state) {
+                          return const FinanceInvoiceTemplateScreen();
+                        },
                         routes: [
                           GoRoute(
-                            path: 'detail-template',
+                            path: 'create',
                             builder: (context, state) {
-                              return const FinanceInvoiceTemplateScreen();
+                              return const ManageFinanceInvoiceTemplateScreen();
+                            },
+                          ),
+                          GoRoute(
+                            path: 'edit/:id',
+                            builder: (context, state) {
+                              final id = state.pathParameters['id'].toInt();
+                              FinanceInvoiceTemplateData? templateData;
+                              if (state.extra case {'template': FinanceInvoiceTemplateData data}) {
+                                templateData = data;
+                              }
+                              return ManageFinanceInvoiceTemplateScreen(id: id, data: templateData);
                             },
                           ),
                         ],
-                        builder: (context, state, child) {
-                          return FinanceInvoiceTemplateShellBuilder(child: child);
-                        },
                       ),
                     ],
                   ),

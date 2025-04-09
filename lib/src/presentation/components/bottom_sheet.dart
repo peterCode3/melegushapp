@@ -11,6 +11,7 @@ Future<T?> showCommonBottomSheet<T>({
   bool consumeViewInsets = true,
   bool isDismissible = true,
 }) {
+  FocusManager.instance.primaryFocus?.unfocus();
   return showModalBottomSheet<T>(
     context: context,
     isScrollControlled: isScrollControlled,
