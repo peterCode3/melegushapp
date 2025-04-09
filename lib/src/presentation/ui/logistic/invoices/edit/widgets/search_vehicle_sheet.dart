@@ -16,9 +16,7 @@ class SearchVehicleSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) {
-        return SearchVehicleCubit(
-            invoiceId: invoiceId,
-            logisticRepository: RepositoryProvider.of(context));
+        return SearchVehicleCubit(invoiceId: invoiceId, logisticRepository: RepositoryProvider.of(context));
       },
       child: const _SearchVehicleSheet(),
     );
@@ -67,8 +65,6 @@ class _SearchVehicleSheetState extends State<_SearchVehicleSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final languageCode = context.locale.languageCode;
-
     return BottomSheetLayout(
       content: SafeArea(
         bottom: false,
@@ -99,36 +95,9 @@ class _SearchVehicleSheetState extends State<_SearchVehicleSheet> {
                         itemBuilder: (context, index) {
                           final vehicle = state.data[index];
 
-                          return Card(
-                            clipBehavior: Clip.antiAlias,
-                            child: ListTile(
-                              onTap: () => context.navigator.pop(vehicle),
-                              title: Text.rich(
-                                TextSpan(
-                                  children: [
-                                    TextSpan(text: vehicle.manufacturer),
-                                    if (vehicle.characteristics?.color != null) ...[
-                                      const TextSpan(text: ' - '),
-                                      TextSpan(
-                                        text: '${vehicle.characteristics?.color}, ${vehicle.characteristics?.year}',
-                                      ),
-                                    ],
-                                  ],
-                                ),
-                              ),
-                              subtitle: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text('VIN : ${vehicle.vin}'),
-                                  if (vehicle.customer != null) Text('Customer : ${vehicle.customer!.fullName}'),
-                                  if (vehicle.destination != null)
-                                    Text(
-                                      'Destinations : ${vehicle.destination!.country.byLocale(languageCode)}, '
-                                      '${vehicle.destination!.city.byLocale(languageCode)}',
-                                    ),
-                                ],
-                              ),
-                            ),
+                          return VehicleSelectionTile(
+                            vehicleData: vehicle,
+                            onPressed: () => context.navigator.pop(vehicle),
                           );
                         },
                       );

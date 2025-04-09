@@ -1,7 +1,6 @@
 import 'package:adaptive_layout/adaptive_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:gap/gap.dart';
 import 'package:melegush/src/core/base/progress_status.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/presentation/components/components.dart';
@@ -330,85 +329,17 @@ class _EditShipmentFormState extends State<_EditShipmentForm> {
                   ),
                 ),
               ),
-
-              Card(
-                child: Column(
-                  children: [
-                    const ListTile(
-                      title: Text('Vehicle List'),
-                    ),
-                    const Divider(),
-                    BlocSelector<EditShipmentCubit, EditShipmentState, List<LogisticVehicleData>>(
-                      selector: (state) => state.vehicles,
-                      builder: (context, vehicles) {
-                        final languageCode = context.locale.languageCode;
-                        final ThemeData(:colorScheme) = context.theme;
-
-                        if (vehicles.isEmpty) {
-                          return Padding(
-                            padding: const EdgeInsets.all(Spacing.normal),
-                            child: Text('No Vehicles Selected!', style: TextStyle(color: colorScheme.onSurfaceVariant)),
-                          );
-                        }
-                        return ListView.separated(
-                          shrinkWrap: true,
-                          physics: const NeverScrollableScrollPhysics(),
-                          itemCount: vehicles.length,
-                          padding: const EdgeInsets.all(Spacing.normal),
-                          separatorBuilder: (context, index) => const Gap(Spacing.small),
-                          itemBuilder: (context, index) {
-                            final vehicle = vehicles[index];
-
-                            return Card(
-                              clipBehavior: Clip.antiAlias,
-                              color: colorScheme.surfaceContainerHigh,
-                              shape: Shapes.medium.copyWith(side: BorderSide(color: colorScheme.outline)),
-                              child: ListTile(
-                                contentPadding: const EdgeInsetsDirectional.only(start: Spacing.medium),
-                                title: Text.rich(
-                                  TextSpan(
-                                    children: [
-                                      TextSpan(text: vehicle.manufacturer),
-                                      if (vehicle.characteristics?.color != null) ...[
-                                        const TextSpan(text: ' - '),
-                                        TextSpan(
-                                          text: '${vehicle.characteristics?.color}, ${vehicle.characteristics?.year}',
-                                        ),
-                                      ],
-                                    ],
-                                  ),
-                                ),
-                                subtitle: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text('VIN : ${vehicle.vin}'),
-                                    if (vehicle.customer != null) Text('Customer : ${vehicle.customer!.fullName}'),
-                                    if (vehicle.destination != null)
-                                      Text(
-                                        'Destinations : ${vehicle.destination!.country.byLocale(languageCode)}, '
-                                        '${vehicle.destination!.city.byLocale(languageCode)}',
-                                      ),
-                                  ],
-                                ),
-                                trailing: DeleteIconButton(
-                                  onPressed: () {
-                                    context.read<EditShipmentCubit>().onVehicleRemoved(index);
-                                  },
-                                ),
-                              ),
-                            );
-                          },
-                        );
-                      },
-                    ),
-                    const Divider(),
-                    TextButton.icon(
-                      onPressed: _addVehicle,
-                      icon: const SvgIcon(SvgIcons.add),
-                      label: const Text('Add Vehicle'),
-                    ),
-                  ],
-                ),
+              BlocSelector<EditShipmentCubit, EditShipmentState, List<LogisticVehicleData>>(
+                selector: (state) => state.vehicles,
+                builder: (context, vehicles) {
+                  return VehicleSelectionCard(
+                    vehicles: vehicles,
+                    onAddVehicle: _addVehicle,
+                    onRemove: (index) {
+                      context.read<EditShipmentCubit>().onVehicleRemoved(index);
+                    },
+                  );
+                },
               ),
             ],
           ),

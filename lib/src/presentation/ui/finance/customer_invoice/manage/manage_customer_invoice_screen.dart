@@ -468,21 +468,33 @@ class _InvoiceDetailFormState extends State<_InvoiceDetailForm> {
             },
           ),
         ),
-        TextFormField(
-          controller: _priceController,
-          textInputAction: TextInputAction.next,
-          keyboardType: const TextInputType.numberWithOptions(decimal: true),
-          onChanged: (value) {
-            context.read<ManageFinanceCustomerInvoiceCubit>().onDetailsPriceChanged(widget.index, value);
-          },
-          decoration: InputDecoration(
-            labelText: 'Amount',
-            prefixText: '$primaryCurrency ',
-            errorText: switch (widget.data.descriptionInput.displayError) {
-              InvoiceDescriptionInputError.required => 'Amount is required!',
-              null => null,
-            },
-          ),
+        Row(
+          spacing: Spacing.small,
+          children: [
+            Expanded(
+              child: TextFormField(
+                controller: _priceController,
+                textInputAction: TextInputAction.next,
+                keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                onChanged: (value) {
+                  context.read<ManageFinanceCustomerInvoiceCubit>().onDetailsPriceChanged(widget.index, value);
+                },
+                decoration: InputDecoration(
+                  labelText: 'Amount',
+                  prefixText: '$primaryCurrency ',
+                  errorText: switch (widget.data.descriptionInput.displayError) {
+                    InvoiceDescriptionInputError.required => 'Amount is required!',
+                    null => null,
+                  },
+                ),
+              ),
+            ),
+            DeleteIconButton(
+              onPressed: () {
+                context.read<ManageFinanceCustomerInvoiceCubit>().removeDetails(widget.index);
+              },
+            ),
+          ],
         ),
       ],
     );
@@ -678,21 +690,33 @@ class _InvoicePaymentFormState extends State<_InvoicePaymentForm> {
             suffixIcon: IconButton(onPressed: _chooseDateAndTime, icon: const SvgIcon(SvgIcons.calendar)),
           ),
         ),
-        TextFormField(
-          controller: _priceController,
-          textInputAction: TextInputAction.next,
-          keyboardType: const TextInputType.numberWithOptions(decimal: true),
-          onChanged: (value) {
-            context.read<ManageFinanceCustomerInvoiceCubit>().onPaymentsPriceChanged(widget.index, value);
-          },
-          decoration: InputDecoration(
-            labelText: 'Amount',
-            prefixText: "$primaryCurrency ",
-            errorText: switch (widget.data.descriptionInput.displayError) {
-              InvoiceDescriptionInputError.required => 'Amount is required!',
-              null => null,
-            },
-          ),
+        Row(
+          spacing: Spacing.small,
+          children: [
+            Expanded(
+              child: TextFormField(
+                controller: _priceController,
+                textInputAction: TextInputAction.next,
+                keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                onChanged: (value) {
+                  context.read<ManageFinanceCustomerInvoiceCubit>().onPaymentsPriceChanged(widget.index, value);
+                },
+                decoration: InputDecoration(
+                  labelText: 'Amount',
+                  prefixText: '$primaryCurrency ',
+                  errorText: switch (widget.data.descriptionInput.displayError) {
+                    InvoiceDescriptionInputError.required => 'Amount is required!',
+                    null => null,
+                  },
+                ),
+              ),
+            ),
+            DeleteIconButton(
+              onPressed: () {
+                context.read<ManageFinanceCustomerInvoiceCubit>().removePayments(widget.index);
+              },
+            ),
+          ],
         ),
       ],
     );
