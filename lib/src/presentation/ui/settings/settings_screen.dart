@@ -15,11 +15,19 @@ class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
 
   void _openThemeSettings(BuildContext context) {
-    showCommonBottomSheet<void>(context: context, builder: (context) => const ThemeSettingsSheet());
+    showCommonBottomSheet<void>(
+      context: context,
+      isScrollControlled: false,
+      builder: (context) => const ThemeSettingsSheet(),
+    );
   }
 
   void _openLanguageSettings(BuildContext context) {
-    showCommonBottomSheet<void>(context: context, builder: (context) => const LanguageSettingSheet());
+    showCommonBottomSheet<void>(
+      context: context,
+      isScrollControlled: false,
+      builder: (context) => const LanguageSettingSheet(),
+    );
   }
 
   @override

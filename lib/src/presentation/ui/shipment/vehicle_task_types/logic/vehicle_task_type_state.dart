@@ -1,6 +1,4 @@
 import 'package:melegush/src/data/data.dart';
-import 'package:melegush/src/data/model/shipment/shipment_model.dart';
-import 'package:melegush/src/data/model/shipment/vehicle_task_type_model.dart';
 import 'package:melegush/src/presentation/logic/pagination.dart';
 
 final class VehicleTaskTypeState extends PaginationState<VehicleTaskTypeData> {

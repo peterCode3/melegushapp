@@ -45,9 +45,7 @@ class UsersScreen extends StatelessWidget {
         actions: [
           Builder(
             builder: (context) {
-              bool showFilters = context.select<UsersBloc, bool>(
-                (bloc) => bloc.state.filterData.data != null && bloc.state.metadata.count > 0,
-              );
+              bool showFilters = context.select<UsersBloc, bool>((bloc) => bloc.state.filterData.data != null);
               bool hasFilters = context.select<UsersBloc, bool>((bloc) => bloc.state.filter != const UsersFilter());
               return Visibility(
                 visible: showFilters,

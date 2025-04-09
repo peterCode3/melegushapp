@@ -160,45 +160,48 @@ class _PaginationDataTableState extends State<PaginationDataTable> {
       effectiveRows.add(DataRow(cells: children));
     }
 
-    return Card(
-      elevation: 0,
-      clipBehavior: Clip.antiAlias,
-      shape: Shapes.medium.copyWith(side: BorderSide(color: colorScheme.outline)),
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          return SingleChildScrollView(
-            controller: _horizontalScrollController,
-            scrollDirection: Axis.horizontal,
-            primary: false,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                ConstrainedBox(
-                  constraints: BoxConstraints(minWidth: constraints.maxWidth),
-                  child: DataTable(
-                    headingRowColor: WidgetStatePropertyAll(colorScheme.surfaceContainerHighest),
-                    headingTextStyle: textTheme.titleMedium,
-                    dataTextStyle: textTheme.bodyMedium,
-                    columnSpacing: Spacing.normal,
-                    dataRowMinHeight: widget.minRowHeight,
-                    dataRowMaxHeight: widget.maxRowHeight,
-                    columns: effectiveColumns,
-                    rows: effectiveRows,
-                  ),
-                ),
-                if (effectiveRows.isEmpty)
+    return ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: AdaptiveLayoutBreakpoints.expanded),
+      child: Card(
+        elevation: 0,
+        clipBehavior: Clip.antiAlias,
+        shape: Shapes.medium.copyWith(side: BorderSide(color: colorScheme.outline)),
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            return SingleChildScrollView(
+              controller: _horizontalScrollController,
+              scrollDirection: Axis.horizontal,
+              primary: false,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
                   ConstrainedBox(
-                    constraints: const BoxConstraints(minHeight: 480),
-                    child: Visibility(
-                      visible: widget.loading,
-                      replacement: const Center(child: Text('No Data Found!')),
-                      child: const LoadingIndicator(),
+                    constraints: BoxConstraints(minWidth: constraints.maxWidth),
+                    child: DataTable(
+                      headingRowColor: WidgetStatePropertyAll(colorScheme.surfaceContainerHighest),
+                      headingTextStyle: textTheme.titleMedium,
+                      dataTextStyle: textTheme.bodyMedium,
+                      columnSpacing: Spacing.normal,
+                      dataRowMinHeight: widget.minRowHeight,
+                      dataRowMaxHeight: widget.maxRowHeight,
+                      columns: effectiveColumns,
+                      rows: effectiveRows,
                     ),
                   ),
-              ],
-            ),
-          );
-        },
+                  if (effectiveRows.isEmpty)
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(minHeight: 480),
+                      child: Visibility(
+                        visible: widget.loading,
+                        replacement: const Center(child: Text('No Data Found!')),
+                        child: const LoadingIndicator(),
+                      ),
+                    ),
+                ],
+              ),
+            );
+          },
+        ),
       ),
     );
   }

@@ -85,7 +85,7 @@ class _PaginationDataTableFooterState extends State<PaginationDataTableFooter> {
       color: colorScheme.surfaceContainerLow,
       shape: LinearBorder(side: BorderSide(color: colorScheme.outline), top: const LinearBorderEdge()),
       child: BottomPersistenceBar(
-        constraints: LayoutConstraints.compat,
+        constraints: LayoutConstraints.medium,
         direction: Axis.horizontal,
         spacing: Spacing.xSmall,
         minimum: const EdgeInsets.symmetric(vertical: Spacing.small, horizontal: Spacing.small),

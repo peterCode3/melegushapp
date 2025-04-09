@@ -73,8 +73,8 @@ class _StatisticsChartState extends State<_StatisticsChart> {
       (previousValue, element) => previousValue + element.vehicleCount,
     );
 
-    return AspectRatio(
-      aspectRatio: 1,
+    return SizedBox(
+      height: 280,
       child: LayoutBuilder(
         builder: (context, constraints) {
           double centerSpaceRadius = ((constraints.smallest.shortestSide - 80) / 2).clamp(40, 60);
@@ -101,10 +101,13 @@ class _StatisticsChartState extends State<_StatisticsChart> {
               sections: List.generate(widget.data.statuses.length, (index) {
                 final status = widget.data.statuses[index];
                 double percentage = (status.vehicleCount / totalVehicles) * 100;
-                final color = Colors.accents[index % Colors.accents.length];
+                final color = Color.alphaBlend(
+                  colorScheme.onSurface.withValues(alpha: 0.25),
+                  Colors.accents[index % Colors.accents.length],
+                );
 
                 return PieChartSectionData(
-                  color: Color.alphaBlend(color.withValues(alpha: 0.75), colorScheme.onSurface),
+                  color: color,
                   value: status.vehicleCount.toDouble(),
                   radius: touchedIndex == index ? 70 : 60,
                   title: '${percentage.toInt()}%',

@@ -50,7 +50,7 @@ class StatisticsByCustomersView extends StatelessWidget {
             ),
           ),
           Padding(
-            padding: const EdgeInsets.fromLTRB(Spacing.medium, Spacing.none, Spacing.medium, Spacing.medium),
+            padding: const EdgeInsets.fromLTRB(Spacing.medium, Spacing.normal, Spacing.medium, Spacing.medium),
             child: _StatisticsChart(data: data),
           ),
         ],
@@ -75,8 +75,8 @@ class _StatisticsChartState extends State<_StatisticsChart> {
   Widget build(BuildContext context) {
     final ThemeData(:colorScheme, :textTheme) = context.theme;
 
-    return AspectRatio(
-      aspectRatio: 1,
+    return SizedBox(
+      height: 320,
       child: LayoutBuilder(
         builder: (context, constraints) {
           double maxValue = widget.data.customers.fold(0.0, (previousValue, element) {

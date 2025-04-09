@@ -27,6 +27,7 @@ class LanguageSettingSheet extends StatelessWidget {
       header: BottomSheetHeader(title: Text(localizations.languageScreenTitle)),
       content: Scrollbar(
         child: CustomScrollView(
+          shrinkWrap: true,
           slivers: [
             SliverGap(mediaQueryPadding.top + Spacing.medium),
             SliverMenuList(items: languageItems),
