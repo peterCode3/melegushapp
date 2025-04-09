@@ -15,6 +15,7 @@ class EditShipmentState extends Equatable with FormzMixin {
     this.status = const ProgressStatus.initial(),
     this.formData = const DataState(),
     this.vehicles = const [],
+    this.documents = const [],
   });
 
   final ShipmentTypeInput typeInput;
@@ -22,10 +23,10 @@ class EditShipmentState extends Equatable with FormzMixin {
   final ShipmentDateTimeInput dateTimeInput;
   final ShipmentDateTimeInput completeDateTimeInput;
   final bool completed;
-
   final ProgressStatus<bool> status;
   final DataState<ShipmentFormData> formData;
   final List<LogisticVehicleData> vehicles;
+  final List<ShipmentDocumentForm> documents;
 
   @override
   List<Object?> get props => [
@@ -37,6 +38,7 @@ class EditShipmentState extends Equatable with FormzMixin {
     status,
     formData,
     vehicles,
+    documents,
   ];
 
   @override
@@ -47,6 +49,12 @@ class EditShipmentState extends Equatable with FormzMixin {
     if (completed) completeDateTimeInput,
   ];
 
+  @override
+  bool get isValid => super.isValid && documents.every((element) => element.isValid);
+
+  @override
+  bool get isPure => super.isPure && documents.every((element) => element.isPure);
+
   EditShipmentState copyWith({
     ShipmentTypeInput? typeInput,
     ShipmentCompanyInput? companyInput,
@@ -56,6 +64,7 @@ class EditShipmentState extends Equatable with FormzMixin {
     ProgressStatus<bool>? status,
     DataState<ShipmentFormData>? formData,
     List<LogisticVehicleData>? vehicles,
+    List<ShipmentDocumentForm>? documents,
   }) {
     return EditShipmentState(
       typeInput: typeInput ?? this.typeInput,
@@ -66,29 +75,45 @@ class EditShipmentState extends Equatable with FormzMixin {
       status: status ?? this.status,
       formData: formData ?? this.formData,
       vehicles: vehicles ?? this.vehicles,
+      documents: documents ?? this.documents,
     );
   }
 }
 
 class ShipmentDocumentForm extends Equatable with FormzMixin {
   const ShipmentDocumentForm({
+    this.id,
     this.nameInput = const ShipmentDocumentNameInput.pure(),
     this.attachmentFile = const Optional.empty(),
     this.attachment = const Optional.empty(),
   });
 
+  final int? id;
   final ShipmentDocumentNameInput nameInput;
   final Optional<XFile> attachmentFile;
   final Optional<FileAttachment> attachment;
 
   @override
-  List<Object?> get props => [nameInput, attachmentFile, attachment];
+  List<Object?> get props => [id, nameInput, attachmentFile, attachment];
 
   @override
   List<FormzInput<Object?, Object?>> get inputs => [nameInput];
 
   @override
   bool get isValid => super.isValid && (attachmentFile.value != null || attachment.value != null);
+
+  ShipmentDocumentForm copyWith({
+    ShipmentDocumentNameInput? nameInput,
+    Optional<XFile>? attachmentFile,
+    Optional<FileAttachment>? attachment,
+  }) {
+    return ShipmentDocumentForm(
+      id: id,
+      nameInput: nameInput ?? this.nameInput,
+      attachmentFile: attachmentFile ?? this.attachmentFile,
+      attachment: attachment ?? this.attachment,
+    );
+  }
 }
 
 enum ShipmentDocumentNameInputError { required }

@@ -135,3 +135,4 @@ class UpdateShipmentRequestData extends Equatable {
   @override
   List<Object?> get props => [shipmentType, datetime];
 }
+

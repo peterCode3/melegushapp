@@ -341,10 +341,143 @@ class _EditShipmentFormState extends State<_EditShipmentForm> {
                   );
                 },
               ),
+              const _ShipmentDocumentsView(),
             ],
           ),
         ),
       ),
+    );
+  }
+}
+
+class _ShipmentDocumentsView extends StatelessWidget {
+  const _ShipmentDocumentsView({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final languageCode = context.locale.languageCode;
+    final ThemeData(:colorScheme) = context.theme;
+
+    return Card(
+      child: Column(
+        children: [
+          const ListTile(title: Text('Documents')),
+          const Divider(),
+          Builder(
+            builder: (context) {
+              final documents = context.select<EditShipmentCubit, List<ShipmentDocumentForm>>(
+                (cubit) => cubit.state.documents,
+              );
+
+              if (documents.isEmpty) {
+                return Padding(
+                  padding: const EdgeInsets.all(Spacing.normal),
+                  child: Text('No Documents Selected!', style: TextStyle(color: colorScheme.onSurfaceVariant)),
+                );
+              } else {
+                return ListView.separated(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  itemCount: documents.length,
+                  padding: EdgeInsets.zero,
+                  separatorBuilder: (context, index) {
+                    return Divider(
+                      indent: Spacing.normal,
+                      endIndent: Spacing.normal,
+                      color: colorScheme.outlineVariant,
+                    );
+                  },
+                  itemBuilder: (context, index) {
+                    return Padding(
+                      padding: const EdgeInsets.all(Spacing.normal),
+                      child: _ShipmentDocumentForm(documentForm: documents[index], index: index),
+                    );
+                  },
+                );
+              }
+            },
+          ),
+
+          const Divider(),
+          TextButton.icon(
+            onPressed: () {
+              context.read<EditShipmentCubit>().addDocument();
+            },
+            icon: const SvgIcon(SvgIcons.add),
+            label: const Text('Add'),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ShipmentDocumentForm extends StatefulWidget {
+  const _ShipmentDocumentForm({required this.documentForm, required this.index});
+
+  final int index;
+  final ShipmentDocumentForm documentForm;
+
+  @override
+  State<_ShipmentDocumentForm> createState() => _ShipmentDocumentFormState();
+}
+
+class _ShipmentDocumentFormState extends State<_ShipmentDocumentForm> {
+  late final TextEditingController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = TextEditingController(text: widget.documentForm.nameInput.value);
+  }
+
+  @override
+  void didUpdateWidget(covariant _ShipmentDocumentForm oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.documentForm.nameInput.value != _controller.text) {
+      _controller.text = widget.documentForm.nameInput.value;
+    }
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      spacing: Spacing.normal,
+      children: [
+        Row(
+          spacing: Spacing.small,
+          children: [
+            Expanded(
+              child: TextFormField(
+                controller: _controller,
+                keyboardType: TextInputType.name,
+                textInputAction: TextInputAction.next,
+                onChanged: (value) => context.read<EditShipmentCubit>().onDocumentNameChanged(widget.index, value),
+                decoration: InputDecoration(
+                  labelText: 'Name',
+                  errorText: switch (widget.documentForm.nameInput.displayError) {
+                    ShipmentDocumentNameInputError.required => 'Name is required!',
+                    null => null,
+                  },
+                ),
+              ),
+            ),
+            DeleteIconButton(onPressed: () => context.read<EditShipmentCubit>().removeDocument(widget.index)),
+          ],
+        ),
+        FileInputField(
+          file: widget.documentForm.attachmentFile.value,
+          attachment: widget.documentForm.attachment.value,
+          onSelectFile: () => context.read<EditShipmentCubit>().onDocumentAttachmentSelect(widget.index),
+          onRemoveFile: () => context.read<EditShipmentCubit>().onDocumentAttachmentRemoved(widget.index),
+        ),
+      ],
     );
   }
 }

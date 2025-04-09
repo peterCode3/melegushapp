@@ -191,4 +191,40 @@ final class ShipmentRepository extends BaseRepository {
     );
     return responseData;
   }
+
+  Future<bool> updateShipment({
+    required int id,
+    required int shipmentType,
+    required int company,
+    required String datetime,
+    required String? completeDatetime,
+    required bool completed,
+    required List<({int? id, int vehicle})> vehicles,
+    required List<({int? id, String name, int? fileId, XFile? file})> documents,
+  }) async {
+    final List<Map<String, dynamic>> documentsMap = [];
+    for (final document in documents) {
+      int? fileId = document.fileId;
+      if (fileId == null && document.file != null) {
+        final attachment = await _apiService.uploadFile('shipment_document', document.file!);
+        fileId = attachment.id;
+      }
+      if (fileId != null) {
+        documentsMap.add({if (document.id != null) 'id': document.id, 'name': document.name, 'file': fileId});
+      }
+    }
+
+    final request = UpdateShipmentRequestData(
+      id: id,
+      shipmentType: shipmentType,
+      company: company,
+      datetime: DateTime.now().toUtc().toIso8601String(),
+      completeDatetime: completeDatetime,
+      completed: completed,
+      vehicles: vehicles.map((e) => {'id': id, 'vehicle': e.vehicle}).toList(),
+      documents: documentsMap,
+    );
+    await _apiService.updateShipment(id, request);
+    return true;
+  }
 }

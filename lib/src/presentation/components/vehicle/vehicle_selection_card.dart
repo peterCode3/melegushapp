@@ -64,7 +64,7 @@ class VehicleSelectionCard extends StatelessWidget {
                         if (vehicle.destination != null)
                           Text(
                             'Destinations : ${vehicle.destination!.country.byLocale(languageCode)}, '
-                            '${vehicle.destination!.city.byLocale(languageCode)}',
+                                '${vehicle.destination!.city.byLocale(languageCode)}',
                           ),
                       ],
                     ),
