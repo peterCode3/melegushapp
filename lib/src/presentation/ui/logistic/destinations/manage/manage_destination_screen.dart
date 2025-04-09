@@ -124,106 +124,123 @@ class _ManageLogisticDestinationFormState extends State<_ManageLogisticDestinati
   Widget build(BuildContext context) {
     return SingleChildScrollView(
       child: SafeArea(
-        minimum: const EdgeInsets.all(Spacing.normal),
-        child: Column(
-          spacing: Spacing.normal,
-          children: [
-            BlocSelector<
-              ManageLogisticDestinationCubit,
-              ManageLogisticDestinationState,
-              LogisticDestinationCountryInput
-            >(
-              selector: (state) => state.englishCountryInput,
-              builder: (context, englishCountryInput) {
-                return TextFormField(
-                  controller: _englishCountryController,
-                  keyboardType: TextInputType.name,
-                  textInputAction: TextInputAction.next,
-                  onChanged: (value) => context.read<ManageLogisticDestinationCubit>().onEnglishCountryChanged(value),
-                  decoration: InputDecoration(
-                    labelText: 'Country (${Language.english.name})',
-                    errorText: switch (englishCountryInput.displayError) {
-                      LogisticDestinationCountryInputError.required => 'Country is required!',
-                      null => null,
+        minimum: const EdgeInsets.all(Spacing.medium),
+        child: CompatConstrainedBox(
+          child: Card(
+            child: Padding(
+              padding: const EdgeInsets.all(Spacing.normal),
+              child: Column(
+                spacing: Spacing.normal,
+                children: [
+                  BlocSelector<
+                    ManageLogisticDestinationCubit,
+                    ManageLogisticDestinationState,
+                    LogisticDestinationCountryInput
+                  >(
+                    selector: (state) => state.englishCountryInput,
+                    builder: (context, englishCountryInput) {
+                      return TextFormField(
+                        controller: _englishCountryController,
+                        keyboardType: TextInputType.name,
+                        textInputAction: TextInputAction.next,
+                        onChanged:
+                            (value) => context.read<ManageLogisticDestinationCubit>().onEnglishCountryChanged(value),
+                        decoration: InputDecoration(
+                          labelText: 'Country (${Language.english.name})',
+                          errorText: switch (englishCountryInput.displayError) {
+                            LogisticDestinationCountryInputError.required => 'Country is required!',
+                            null => null,
+                          },
+                        ),
+                      );
                     },
                   ),
-                );
-              },
-            ),
-            BlocSelector<
-              ManageLogisticDestinationCubit,
-              ManageLogisticDestinationState,
-              LogisticDestinationCountryInput
-            >(
-              selector: (state) => state.russianCountryInput,
-              builder: (context, russianCountryInput) {
-                return TextFormField(
-                  controller: _russianCountryController,
-                  keyboardType: TextInputType.name,
-                  textInputAction: TextInputAction.next,
-                  onChanged: (value) => context.read<ManageLogisticDestinationCubit>().onRussianCountryChanged(value),
-                  decoration: InputDecoration(
-                    labelText: 'Name (${Language.russian.name})',
-                    errorText: switch (russianCountryInput.displayError) {
-                      LogisticDestinationCountryInputError.required => 'Name is required!',
-                      null => null,
+                  BlocSelector<
+                    ManageLogisticDestinationCubit,
+                    ManageLogisticDestinationState,
+                    LogisticDestinationCountryInput
+                  >(
+                    selector: (state) => state.russianCountryInput,
+                    builder: (context, russianCountryInput) {
+                      return TextFormField(
+                        controller: _russianCountryController,
+                        keyboardType: TextInputType.name,
+                        textInputAction: TextInputAction.next,
+                        onChanged:
+                            (value) => context.read<ManageLogisticDestinationCubit>().onRussianCountryChanged(value),
+                        decoration: InputDecoration(
+                          labelText: 'Name (${Language.russian.name})',
+                          errorText: switch (russianCountryInput.displayError) {
+                            LogisticDestinationCountryInputError.required => 'Name is required!',
+                            null => null,
+                          },
+                        ),
+                      );
                     },
                   ),
-                );
-              },
-            ),
-            BlocSelector<ManageLogisticDestinationCubit, ManageLogisticDestinationState, LogisticDestinationCityInput>(
-              selector: (state) => state.englishCityInput,
-              builder: (context, englishCityInput) {
-                return TextFormField(
-                  controller: _englishCityController,
-                  keyboardType: TextInputType.name,
-                  textInputAction: TextInputAction.next,
-                  onChanged: (value) => context.read<ManageLogisticDestinationCubit>().onEnglishCityChanged(value),
-                  decoration: InputDecoration(
-                    labelText: 'City (${Language.english.name})',
-                    errorText: switch (englishCityInput.displayError) {
-                      LogisticDestinationCityInputError.required => 'City is required!',
-                      null => null,
+                  BlocSelector<
+                    ManageLogisticDestinationCubit,
+                    ManageLogisticDestinationState,
+                    LogisticDestinationCityInput
+                  >(
+                    selector: (state) => state.englishCityInput,
+                    builder: (context, englishCityInput) {
+                      return TextFormField(
+                        controller: _englishCityController,
+                        keyboardType: TextInputType.name,
+                        textInputAction: TextInputAction.next,
+                        onChanged: (value) => context.read<ManageLogisticDestinationCubit>().onEnglishCityChanged(value),
+                        decoration: InputDecoration(
+                          labelText: 'City (${Language.english.name})',
+                          errorText: switch (englishCityInput.displayError) {
+                            LogisticDestinationCityInputError.required => 'City is required!',
+                            null => null,
+                          },
+                        ),
+                      );
                     },
                   ),
-                );
-              },
-            ),
-            BlocSelector<ManageLogisticDestinationCubit, ManageLogisticDestinationState, LogisticDestinationCityInput>(
-              selector: (state) => state.russianCityInput,
-              builder: (context, russianCityInput) {
-                return TextFormField(
-                  controller: _russianCityController,
-                  keyboardType: TextInputType.name,
-                  textInputAction: TextInputAction.next,
-                  onChanged: (value) => context.read<ManageLogisticDestinationCubit>().onRussianCityChanged(value),
-                  decoration: InputDecoration(
-                    labelText: 'Name (${Language.russian.name})',
-                    errorText: switch (russianCityInput.displayError) {
-                      LogisticDestinationCityInputError.required => 'Name is required!',
-                      null => null,
+                  BlocSelector<
+                    ManageLogisticDestinationCubit,
+                    ManageLogisticDestinationState,
+                    LogisticDestinationCityInput
+                  >(
+                    selector: (state) => state.russianCityInput,
+                    builder: (context, russianCityInput) {
+                      return TextFormField(
+                        controller: _russianCityController,
+                        keyboardType: TextInputType.name,
+                        textInputAction: TextInputAction.next,
+                        onChanged: (value) => context.read<ManageLogisticDestinationCubit>().onRussianCityChanged(value),
+                        decoration: InputDecoration(
+                          labelText: 'Name (${Language.russian.name})',
+                          errorText: switch (russianCityInput.displayError) {
+                            LogisticDestinationCityInputError.required => 'Name is required!',
+                            null => null,
+                          },
+                        ),
+                      );
                     },
                   ),
-                );
-              },
-            ),
-            Builder(
-              builder: (context) {
-                return FileInputField(
-                  label: 'Icon',
-                  attachment: context.select<ManageLogisticDestinationCubit, FileAttachment?>(
-                    (cubit) => cubit.state.attachment.value,
+                  Builder(
+                    builder: (context) {
+                      return FileInputField(
+                        label: 'Icon',
+                        attachment: context.select<ManageLogisticDestinationCubit, FileAttachment?>(
+                          (cubit) => cubit.state.attachment.value,
+                        ),
+                        file: context.select<ManageLogisticDestinationCubit, XFile?>(
+                          (cubit) => cubit.state.attachmentFile.value,
+                        ),
+                        onSelectFile: () => context.read<ManageLogisticDestinationCubit>().onSelectAttachment(),
+                        onRemoveFile: () => context.read<ManageLogisticDestinationCubit>().onRemoveAttachment(),
+                      );
+                    },
                   ),
-                  file: context.select<ManageLogisticDestinationCubit, XFile?>(
-                    (cubit) => cubit.state.attachmentFile.value,
-                  ),
-                  onSelectFile: () => context.read<ManageLogisticDestinationCubit>().onSelectAttachment(),
-                  onRemoveFile: () => context.read<ManageLogisticDestinationCubit>().onRemoveAttachment(),
-                );
-              },
+                ],
+              ),
             ),
-          ],
+          ),
         ),
       ),
     );

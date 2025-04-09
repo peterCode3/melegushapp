@@ -172,13 +172,13 @@ class _EditLogisticInvoiceFormState extends State<_EditLogisticInvoiceForm> {
       listener: _onFormDataUpdated,
       child: SingleChildScrollView(
         child: SafeArea(
-          minimum: const EdgeInsets.all(Spacing.normal),
+          minimum: const EdgeInsets.all(Spacing.medium),
           child: Column(
-            spacing: Spacing.normal,
+            spacing: Spacing.medium,
             children: [
               Card(
                 child: Padding(
-                  padding: const EdgeInsets.all(Spacing.medium),
+                  padding: const EdgeInsets.all(Spacing.normal),
                   child: Column(
                     spacing: Spacing.normal,
                     children: [
@@ -294,7 +294,7 @@ class _EditLogisticInvoiceFormState extends State<_EditLogisticInvoiceForm> {
 
               Card(
                 child: Padding(
-                  padding: const EdgeInsets.all(Spacing.medium),
+                  padding: const EdgeInsets.all(Spacing.normal),
                   child: Column(
                     spacing: Spacing.normal,
                     children: [
@@ -349,7 +349,6 @@ class _EditLogisticInvoiceFormState extends State<_EditLogisticInvoiceForm> {
                 child: Column(
                   children: [
                     const ListTile(
-                      contentPadding: EdgeInsets.symmetric(horizontal: Spacing.medium),
                       title: Text('Vehicle List'),
                     ),
                     const Divider(),
@@ -361,7 +360,7 @@ class _EditLogisticInvoiceFormState extends State<_EditLogisticInvoiceForm> {
 
                         if (vehicles.isEmpty) {
                           return Padding(
-                            padding: const EdgeInsets.all(Spacing.medium),
+                            padding: const EdgeInsets.all(Spacing.normal),
                             child: Text('No Vehicles Selected!', style: TextStyle(color: colorScheme.onSurfaceVariant)),
                           );
                         }
@@ -369,7 +368,7 @@ class _EditLogisticInvoiceFormState extends State<_EditLogisticInvoiceForm> {
                           shrinkWrap: true,
                           physics: const NeverScrollableScrollPhysics(),
                           itemCount: vehicles.length,
-                          padding: const EdgeInsets.all(Spacing.medium),
+                          padding: const EdgeInsets.all(Spacing.normal),
                           separatorBuilder: (context, index) => const Gap(Spacing.small),
                           itemBuilder: (context, index) {
                             final vehicle = vehicles[index];
@@ -405,12 +404,10 @@ class _EditLogisticInvoiceFormState extends State<_EditLogisticInvoiceForm> {
                                       ),
                                   ],
                                 ),
-                                trailing: IconButton(
+                                trailing: DeleteIconButton(
                                   onPressed: () {
                                     context.read<EditLogisticInvoiceCubit>().onVehicleRemoved(index);
                                   },
-                                  color: colorScheme.error,
-                                  icon: const SvgIcon(SvgIcons.delete),
                                 ),
                               ),
                             );
@@ -418,7 +415,6 @@ class _EditLogisticInvoiceFormState extends State<_EditLogisticInvoiceForm> {
                         );
                       },
                     ),
-
                     const Divider(),
                     TextButton.icon(
                       onPressed: _addVehicle,

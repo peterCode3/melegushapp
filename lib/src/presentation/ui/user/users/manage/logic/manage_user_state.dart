@@ -60,7 +60,7 @@ class ManageUserState extends Equatable with FormzMixin {
   ];
 
   @override
-  List<FormzInput<Object, Object>> get inputs => [
+  List<FormzInput<Object?, Object?>> get inputs => [
     firstNameInput,
     lastNameInput,
     usernameInput,

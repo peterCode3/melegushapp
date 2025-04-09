@@ -115,55 +115,62 @@ class _ManageLogisticPhotoCategoryFormState extends State<_ManageLogisticPhotoCa
   Widget build(BuildContext context) {
     return SingleChildScrollView(
       child: SafeArea(
-        minimum: const EdgeInsets.all(Spacing.normal),
-        child: Column(
-          spacing: Spacing.normal,
-          children: [
-            BlocSelector<
-              ManageLogisticPhotoCategoryCubit,
-              ManageLogisticPhotoCategoryState,
-              LogisticPhotoCategoryNameInput
-            >(
-              selector: (state) => state.englishNameInput,
-              builder: (context, englishNameInput) {
-                return TextFormField(
-                  controller: _englishNameController,
-                  keyboardType: TextInputType.name,
-                  textInputAction: TextInputAction.next,
-                  onChanged: (value) => context.read<ManageLogisticPhotoCategoryCubit>().onEnglishNameChanged(value),
-                  decoration: InputDecoration(
-                    labelText: 'Name (${Language.english.name})',
-                    errorText: switch (englishNameInput.displayError) {
-                      LogisticPhotoCategoryNameInputError.required => 'Name is required!',
-                      null => null,
+        minimum: const EdgeInsets.all(Spacing.medium),
+        child: CompatConstrainedBox(
+          child: Card(
+            child: Padding(
+              padding: const EdgeInsets.all(Spacing.normal),
+              child: Column(
+                spacing: Spacing.normal,
+                children: [
+                  BlocSelector<
+                    ManageLogisticPhotoCategoryCubit,
+                    ManageLogisticPhotoCategoryState,
+                    LogisticPhotoCategoryNameInput
+                  >(
+                    selector: (state) => state.englishNameInput,
+                    builder: (context, englishNameInput) {
+                      return TextFormField(
+                        controller: _englishNameController,
+                        keyboardType: TextInputType.name,
+                        textInputAction: TextInputAction.next,
+                        onChanged: (value) => context.read<ManageLogisticPhotoCategoryCubit>().onEnglishNameChanged(value),
+                        decoration: InputDecoration(
+                          labelText: 'Name (${Language.english.name})',
+                          errorText: switch (englishNameInput.displayError) {
+                            LogisticPhotoCategoryNameInputError.required => 'Name is required!',
+                            null => null,
+                          },
+                        ),
+                      );
                     },
                   ),
-                );
-              },
-            ),
-            BlocSelector<
-              ManageLogisticPhotoCategoryCubit,
-              ManageLogisticPhotoCategoryState,
-              LogisticPhotoCategoryNameInput
-            >(
-              selector: (state) => state.russianNameInput,
-              builder: (context, russianNameInput) {
-                return TextFormField(
-                  controller: _russianNameController,
-                  keyboardType: TextInputType.name,
-                  textInputAction: TextInputAction.next,
-                  onChanged: (value) => context.read<ManageLogisticPhotoCategoryCubit>().onRussianNameChanged(value),
-                  decoration: InputDecoration(
-                    labelText: 'Name (${Language.russian.name})',
-                    errorText: switch (russianNameInput.displayError) {
-                      LogisticPhotoCategoryNameInputError.required => 'Name is required!',
-                      null => null,
+                  BlocSelector<
+                    ManageLogisticPhotoCategoryCubit,
+                    ManageLogisticPhotoCategoryState,
+                    LogisticPhotoCategoryNameInput
+                  >(
+                    selector: (state) => state.russianNameInput,
+                    builder: (context, russianNameInput) {
+                      return TextFormField(
+                        controller: _russianNameController,
+                        keyboardType: TextInputType.name,
+                        textInputAction: TextInputAction.next,
+                        onChanged: (value) => context.read<ManageLogisticPhotoCategoryCubit>().onRussianNameChanged(value),
+                        decoration: InputDecoration(
+                          labelText: 'Name (${Language.russian.name})',
+                          errorText: switch (russianNameInput.displayError) {
+                            LogisticPhotoCategoryNameInputError.required => 'Name is required!',
+                            null => null,
+                          },
+                        ),
+                      );
                     },
                   ),
-                );
-              },
+                ],
+              ),
             ),
-          ],
+          ),
         ),
       ),
     );

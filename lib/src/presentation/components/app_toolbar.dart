@@ -84,7 +84,7 @@ class AppToolbar extends StatelessWidget implements PreferredSizeWidget {
                 mediaQueryPadding: context.mediaQueryPadding,
                 titleSpacing: effectiveTitleSpacing ?? Spacing.none,
                 leadingSpacing: leadingSpacing ?? Spacing.none,
-                trailingSpacing: trailingSpacing ?? Spacing.none,
+                trailingSpacing: trailingSpacing ?? Spacing.xSmall,
                 centerTitle: centerTitle ?? appBarTheme.centerTitle ?? true,
                 bottomSize: bottom?.preferredSize,
               ),

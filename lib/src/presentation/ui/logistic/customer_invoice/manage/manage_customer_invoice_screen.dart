@@ -131,75 +131,87 @@ class _ManageLogisticCustomerInvoiceFormState extends State<_ManageLogisticCusto
   Widget build(BuildContext context) {
     return SingleChildScrollView(
       child: SafeArea(
-        minimum: const EdgeInsets.all(Spacing.normal),
-        child: Column(
-          spacing: Spacing.normal,
-          children: [
-            Builder(
-              builder: (context) {
-                final types = context.select<ManageLogisticCustomerInvoiceCubit, List<CustomerInvoiceType>>(
-                  (cubit) => cubit.state.formData.data?.type ?? [],
-                );
-                final typeInput = context.select<ManageLogisticCustomerInvoiceCubit, LogisticCustomerInvoiceTypeInput>(
-                  (cubit) => cubit.state.typeInput,
-                );
+        minimum: const EdgeInsets.all(Spacing.medium),
+        child: CompatConstrainedBox(
+          child: Card(
+            child: Padding(
+              padding: const EdgeInsets.all(Spacing.normal),
+              child: Column(
+                spacing: Spacing.normal,
+                children: [
+                  Builder(
+                    builder: (context) {
+                      final types = context.select<ManageLogisticCustomerInvoiceCubit, List<CustomerInvoiceType>>(
+                        (cubit) => cubit.state.formData.data?.type ?? [],
+                      );
+                      final typeInput = context
+                          .select<ManageLogisticCustomerInvoiceCubit, LogisticCustomerInvoiceTypeInput>(
+                            (cubit) => cubit.state.typeInput,
+                          );
 
-                return DropdownButtonFormField<int>(
-                  value: types.isEmpty ? null : typeInput.value,
-                  items: List.generate(types.length, (index) {
-                    final type = types[index];
-                    return DropdownMenuItem(value: type.id, child: Text(type.name));
-                  }),
-                  onChanged: (value) {
-                    if (value != null) {
-                      context.read<ManageLogisticCustomerInvoiceCubit>().onTypeChanged(value);
-                    }
-                  },
-                  decoration: InputDecoration(
-                    hintText: 'Select Type',
-                    labelText: 'Type',
-                    errorText: switch (typeInput.displayError) {
-                      LogisticCustomerInvoiceTypeInputError.required => 'Type is required!',
-                      null => null,
+                      return DropdownButtonFormField<int>(
+                        value: types.isEmpty ? null : typeInput.value,
+                        items: List.generate(types.length, (index) {
+                          final type = types[index];
+                          return DropdownMenuItem(value: type.id, child: Text(type.name));
+                        }),
+                        onChanged: (value) {
+                          if (value != null) {
+                            context.read<ManageLogisticCustomerInvoiceCubit>().onTypeChanged(value);
+                          }
+                        },
+                        decoration: InputDecoration(
+                          hintText: 'Select Type',
+                          labelText: 'Type',
+                          errorText: switch (typeInput.displayError) {
+                            LogisticCustomerInvoiceTypeInputError.required => 'Type is required!',
+                            null => null,
+                          },
+                        ),
+                      );
                     },
                   ),
-                );
-              },
-            ),
-            BlocSelector<ManageLogisticCustomerInvoiceCubit, ManageLogisticCustomerInvoiceState, InvoiceDateInput>(
-              selector: (state) => state.dateInput,
-              builder: (context, dateInput) {
-                return TextFormField(
-                  controller: _dateController,
-                  readOnly: true,
-                  onTap: _chooseDate,
-                  decoration: InputDecoration(
-                    hintText: 'dd/mm/yyyy',
-                    labelText: 'Date',
-                    errorText: switch (dateInput.displayError) {
-                      InvoiceDateInputError.required => 'Date is required!',
-                      null => null,
+                  BlocSelector<
+                    ManageLogisticCustomerInvoiceCubit,
+                    ManageLogisticCustomerInvoiceState,
+                    InvoiceDateInput
+                  >(
+                    selector: (state) => state.dateInput,
+                    builder: (context, dateInput) {
+                      return TextFormField(
+                        controller: _dateController,
+                        readOnly: true,
+                        onTap: _chooseDate,
+                        decoration: InputDecoration(
+                          hintText: 'dd/mm/yyyy',
+                          labelText: 'Date',
+                          errorText: switch (dateInput.displayError) {
+                            InvoiceDateInputError.required => 'Date is required!',
+                            null => null,
+                          },
+                          suffixIcon: IconButton(onPressed: _chooseDate, icon: const SvgIcon(SvgIcons.calendar)),
+                        ),
+                      );
                     },
-                    suffixIcon: IconButton(onPressed: _chooseDate, icon: const SvgIcon(SvgIcons.calendar)),
                   ),
-                );
-              },
+                  Builder(
+                    builder: (context) {
+                      return FileInputField(
+                        attachment: context.select<ManageLogisticCustomerInvoiceCubit, FileAttachment?>(
+                          (cubit) => cubit.state.attachment.value,
+                        ),
+                        file: context.select<ManageLogisticCustomerInvoiceCubit, XFile?>(
+                          (cubit) => cubit.state.attachmentFile.value,
+                        ),
+                        onSelectFile: () => context.read<ManageLogisticCustomerInvoiceCubit>().onSelectAttachment(),
+                        onRemoveFile: () => context.read<ManageLogisticCustomerInvoiceCubit>().onRemoveAttachment(),
+                      );
+                    },
+                  ),
+                ],
+              ),
             ),
-            Builder(
-              builder: (context) {
-                return FileInputField(
-                  attachment: context.select<ManageLogisticCustomerInvoiceCubit, FileAttachment?>(
-                    (cubit) => cubit.state.attachment.value,
-                  ),
-                  file: context.select<ManageLogisticCustomerInvoiceCubit, XFile?>(
-                    (cubit) => cubit.state.attachmentFile.value,
-                  ),
-                  onSelectFile: () => context.read<ManageLogisticCustomerInvoiceCubit>().onSelectAttachment(),
-                  onRemoveFile: () => context.read<ManageLogisticCustomerInvoiceCubit>().onRemoveAttachment(),
-                );
-              },
-            ),
-          ],
+          ),
         ),
       ),
     );

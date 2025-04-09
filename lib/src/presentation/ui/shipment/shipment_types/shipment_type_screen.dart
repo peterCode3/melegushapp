@@ -7,9 +7,7 @@ import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/presentation.dart';
-import 'package:melegush/src/presentation/resources/resources.dart';
 import 'package:melegush/src/utils/utils.dart';
-import 'package:ui_components/ui_components.dart';
 
 import 'logic/shipment_type_bloc.dart';
 import 'logic/shipment_type_event.dart';
@@ -93,10 +91,12 @@ class _ShipmentTypeContentViewState extends State<_ShipmentTypeContentView> {
                     controller: _searchController,
                     focusNode: _searchFocusNode,
                     hintText: 'Search',
-                    onChanged:
-                        (value) => context.read<ShipmentTypeBloc>().add(ShipmentTypeSearchQueryChanged(query: value)),
-                    onSearch:
-                        (value) => context.read<ShipmentTypeBloc>().add(ShipmentTypeSearchQueryChanged(query: value)),
+                    onChanged: (value) {
+                      context.read<ShipmentTypeBloc>().add(ShipmentTypeSearchQueryChanged(query: value));
+                    },
+                    onSearch: (value) {
+                      context.read<ShipmentTypeBloc>().add(ShipmentTypeSearchQueryChanged(query: value));
+                    },
                     onClear: () {
                       _searchController.clear();
                       _searchFocusNode.unfocus();
@@ -141,45 +141,23 @@ class _ShipmentTypeContentViewState extends State<_ShipmentTypeContentView> {
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                IconButton(
-                                  style: IconButton.styleFrom(
-                                    foregroundColor: colorScheme.onPrimaryContainer,
-                                    visualDensity: VisualDensity.compact,
-                                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                                  ),
+                                ViewIconButton(
                                   onPressed: () {
                                     context.push(
                                       '/shipment/shipment-type/view/${data[index].id}',
                                       extra: {'shipmentTypeData': data[index]},
                                     );
                                   },
-                                  icon: const SvgIcon(SvgIcons.eye),
                                 ),
-                                IconButton(
-                                  style: IconButton.styleFrom(
-                                    foregroundColor: colorScheme.secondary,
-                                    visualDensity: VisualDensity.compact,
-                                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                                  ),
+                                EditIconButton(
                                   onPressed: () {
                                     context.push(
                                       '/shipment/shipment-type/edit/${data[index].id}',
                                       extra: {'shipmentTypeData': data[index]},
                                     );
                                   },
-                                  icon: const SvgIcon(SvgIcons.edit),
                                 ),
-                                IconButton(
-                                  style: IconButton.styleFrom(
-                                    foregroundColor: colorScheme.error,
-                                    visualDensity: VisualDensity.compact,
-                                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                                  ),
-                                  onPressed: () {
-                                    _delete(context, data[index].id);
-                                  },
-                                  icon: const SvgIcon(SvgIcons.delete),
-                                ),
+                                DeleteIconButton(onPressed: () => _delete(context, data[index].id)),
                               ],
                             ),
                           ),

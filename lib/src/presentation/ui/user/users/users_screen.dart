@@ -8,7 +8,6 @@ import 'package:melegush/src/presentation/presentation.dart';
 import 'package:melegush/src/presentation/resources/resources.dart';
 import 'package:melegush/src/presentation/ui/user/users/logic/users_state.dart';
 import 'package:melegush/src/utils/utils.dart';
-import 'package:ui_components/ui_components.dart';
 
 import 'logic/users_bloc.dart';
 import 'logic/users_event.dart';
@@ -159,34 +158,17 @@ class _UsersContentViewState extends State<_UsersContentView> {
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                IconButton(
-                                  style: IconButton.styleFrom(
-                                    foregroundColor: colorScheme.onPrimaryContainer,
-                                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                                  ),
+                                ViewIconButton(
                                   onPressed: () {
                                     context.push('/user/user/view/${data[index].id}', extra: {'user': data[index]});
                                   },
-                                  icon: const SvgIcon(SvgIcons.eye),
                                 ),
-                                IconButton(
-                                  style: IconButton.styleFrom(
-                                    foregroundColor: colorScheme.secondary,
-                                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                                  ),
+                                EditIconButton(
                                   onPressed: () {
                                     context.push('/user/user/edit/${data[index].id}', extra: {'user': data[index]});
                                   },
-                                  icon: const SvgIcon(SvgIcons.edit),
                                 ),
-                                IconButton(
-                                  style: IconButton.styleFrom(
-                                    foregroundColor: colorScheme.error,
-                                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                                  ),
-                                  onPressed: () {},
-                                  icon: const SvgIcon(SvgIcons.delete),
-                                ),
+                                DeleteIconButton(onPressed: () {}),
                               ],
                             ),
                           ),

@@ -119,101 +119,112 @@ class _EditProfileFormState extends State<_EditProfileForm> {
   Widget build(BuildContext context) {
     return SingleChildScrollView(
       child: SafeArea(
-        minimum: const EdgeInsets.all(Spacing.normal),
+        minimum: const EdgeInsets.all(Spacing.medium),
         child: Column(
           spacing: Spacing.normal,
           children: [
-            Builder(
-              builder: (context) {
-                return _UserAvatarPicker(
-                  avatar: context.select<EditProfileCubit, FileAttachment?>((cubit) => cubit.state.avatar.value),
-                  file: context.select<EditProfileCubit, XFile?>((cubit) => cubit.state.avatarFile.value),
-                  onSelectAvatar: () => context.read<EditProfileCubit>().chooseAvatar(),
-                  onRemoveAvatar: () => context.read<EditProfileCubit>().removeAvatar(),
-                );
-              },
+            Center(
+              child: Builder(
+                builder: (context) {
+                  return _UserAvatarPicker(
+                    avatar: context.select<EditProfileCubit, FileAttachment?>((cubit) => cubit.state.avatar.value),
+                    file: context.select<EditProfileCubit, XFile?>((cubit) => cubit.state.avatarFile.value),
+                    onSelectAvatar: () => context.read<EditProfileCubit>().chooseAvatar(),
+                    onRemoveAvatar: () => context.read<EditProfileCubit>().removeAvatar(),
+                  );
+                },
+              ),
             ),
-            BlocSelector<EditProfileCubit, EditProfileState, UserFirstNameInput>(
-              selector: (state) => state.firstNameInput,
-              builder: (context, firstNameInput) {
-                return TextFormField(
-                  controller: _firsNameController,
-                  keyboardType: TextInputType.name,
-                  textInputAction: TextInputAction.next,
-                  onChanged: (value) => context.read<EditProfileCubit>().onFirstNameChanged(value),
-                  decoration: InputDecoration(
-                    hintText: 'First name',
-                    labelText: 'First name',
-                    errorText: firstNameInput.displayError?.getErrorMessage(context),
-                  ),
-                );
-              },
-            ),
-            BlocSelector<EditProfileCubit, EditProfileState, UserLastNameInput>(
-              selector: (state) => state.lastNameInput,
-              builder: (context, state) {
-                return TextFormField(
-                  controller: _lastNameController,
-                  keyboardType: TextInputType.name,
-                  textInputAction: TextInputAction.next,
-                  onChanged: (value) => context.read<EditProfileCubit>().onLastNameChanged(value),
-                  decoration: InputDecoration(
-                    hintText: 'Last name',
-                    labelText: 'Last name',
-                    errorText: state.displayError?.getErrorMessage(context),
-                  ),
-                );
-              },
-            ),
-            BlocSelector<EditProfileCubit, EditProfileState, UsernameInput>(
-              selector: (state) => state.usernameInput,
-              builder: (context, state) {
-                return TextFormField(
-                  controller: _usernameController,
-                  readOnly: true,
-                  keyboardType: TextInputType.none,
-                  textInputAction: TextInputAction.none,
-                  autofillHints: {AutofillHints.newUsername},
-                  onChanged: (value) => context.read<EditProfileCubit>().onUsernameChanged(value),
-                  decoration: InputDecoration(
-                    hintText: 'Username',
-                    labelText: 'Username',
-                    errorText: state.displayError?.getErrorMessage(context),
-                  ),
-                );
-              },
-            ),
-            BlocSelector<EditProfileCubit, EditProfileState, EmailAddressInput>(
-              selector: (state) => state.emailAddressInput,
-              builder: (context, state) {
-                return TextFormField(
-                  controller: _emailAddressController,
-                  keyboardType: TextInputType.emailAddress,
-                  textInputAction: TextInputAction.next,
-                  onChanged: (value) => context.read<EditProfileCubit>().onEmailAddressChanged(value),
-                  decoration: InputDecoration(
-                    hintText: 'Email address',
-                    labelText: 'Email address',
-                    errorText: state.displayError?.getErrorMessage(context),
-                  ),
-                );
-              },
-            ),
-            BlocSelector<EditProfileCubit, EditProfileState, PhoneNumberInput>(
-              selector: (state) => state.phoneNumberInput,
-              builder: (context, state) {
-                return TextFormField(
-                  controller: _phoneNumberController,
-                  keyboardType: TextInputType.phone,
-                  textInputAction: TextInputAction.next,
-                  onChanged: (value) => context.read<EditProfileCubit>().onPhoneNumberChanged(value),
-                  decoration: InputDecoration(
-                    hintText: 'Phone number',
-                    labelText: 'Phone number',
-                    errorText: state.displayError?.getErrorMessage(context),
-                  ),
-                );
-              },
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(Spacing.normal),
+                child: Column(
+                  spacing: Spacing.normal,
+                  children: [
+                    BlocSelector<EditProfileCubit, EditProfileState, UserFirstNameInput>(
+                      selector: (state) => state.firstNameInput,
+                      builder: (context, firstNameInput) {
+                        return TextFormField(
+                          controller: _firsNameController,
+                          keyboardType: TextInputType.name,
+                          textInputAction: TextInputAction.next,
+                          onChanged: (value) => context.read<EditProfileCubit>().onFirstNameChanged(value),
+                          decoration: InputDecoration(
+                            hintText: 'First name',
+                            labelText: 'First name',
+                            errorText: firstNameInput.displayError?.getErrorMessage(context),
+                          ),
+                        );
+                      },
+                    ),
+                    BlocSelector<EditProfileCubit, EditProfileState, UserLastNameInput>(
+                      selector: (state) => state.lastNameInput,
+                      builder: (context, state) {
+                        return TextFormField(
+                          controller: _lastNameController,
+                          keyboardType: TextInputType.name,
+                          textInputAction: TextInputAction.next,
+                          onChanged: (value) => context.read<EditProfileCubit>().onLastNameChanged(value),
+                          decoration: const InputDecoration(
+                            hintText: 'Last name',
+                            labelText: 'Last name',
+                          ),
+                        );
+                      },
+                    ),
+                    BlocSelector<EditProfileCubit, EditProfileState, UsernameInput>(
+                      selector: (state) => state.usernameInput,
+                      builder: (context, state) {
+                        return TextFormField(
+                          controller: _usernameController,
+                          readOnly: true,
+                          keyboardType: TextInputType.none,
+                          textInputAction: TextInputAction.none,
+                          autofillHints: {AutofillHints.newUsername},
+                          onChanged: (value) => context.read<EditProfileCubit>().onUsernameChanged(value),
+                          decoration: InputDecoration(
+                            hintText: 'Username',
+                            labelText: 'Username',
+                            errorText: state.displayError?.getErrorMessage(context),
+                          ),
+                        );
+                      },
+                    ),
+                    BlocSelector<EditProfileCubit, EditProfileState, EmailAddressInput>(
+                      selector: (state) => state.emailAddressInput,
+                      builder: (context, state) {
+                        return TextFormField(
+                          controller: _emailAddressController,
+                          keyboardType: TextInputType.emailAddress,
+                          textInputAction: TextInputAction.next,
+                          onChanged: (value) => context.read<EditProfileCubit>().onEmailAddressChanged(value),
+                          decoration: InputDecoration(
+                            hintText: 'Email address',
+                            labelText: 'Email address',
+                            errorText: state.displayError?.getErrorMessage(context),
+                          ),
+                        );
+                      },
+                    ),
+                    BlocSelector<EditProfileCubit, EditProfileState, PhoneNumberInput>(
+                      selector: (state) => state.phoneNumberInput,
+                      builder: (context, state) {
+                        return TextFormField(
+                          controller: _phoneNumberController,
+                          keyboardType: TextInputType.phone,
+                          textInputAction: TextInputAction.next,
+                          onChanged: (value) => context.read<EditProfileCubit>().onPhoneNumberChanged(value),
+                          decoration: InputDecoration(
+                            hintText: 'Phone number',
+                            labelText: 'Phone number',
+                            errorText: state.displayError?.getErrorMessage(context),
+                          ),
+                        );
+                      },
+                    ),
+                  ],
+                ),
+              ),
             ),
           ],
         ),

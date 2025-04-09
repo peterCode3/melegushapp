@@ -43,9 +43,6 @@ class _DashboardContentView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final margin = AdaptiveLayout.marginOf(context);
-    final spacing = AdaptiveLayout.spacingOf(context);
-
     final data = context.select<DashboardBloc, DashboardData?>((bloc) => bloc.state.data);
     if (data == null) {
       bool loading = context.select<DashboardBloc, bool>((bloc) => bloc.state.loading);
@@ -65,13 +62,13 @@ class _DashboardContentView extends StatelessWidget {
           SliverSafeArea(
             top: false,
             bottom: false,
-            minimum: EdgeInsets.fromLTRB(margin, spacing, margin, spacing),
+            minimum: const EdgeInsets.all(Spacing.medium),
             sliver: SliverGrid(
-              gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+              gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
                 maxCrossAxisExtent: 240,
                 childAspectRatio: 1.5,
-                mainAxisSpacing: spacing,
-                crossAxisSpacing: spacing,
+                mainAxisSpacing: Spacing.medium,
+                crossAxisSpacing: Spacing.medium,
               ),
               delegate: SliverChildListDelegate([
                 DashboardCard(count: data.totalVehicles, label: 'Total vehicles', unit: 'pcs.'),
@@ -83,10 +80,10 @@ class _DashboardContentView extends StatelessWidget {
           SliverSafeArea(
             top: false,
             bottom: false,
-            minimum: EdgeInsets.symmetric(horizontal: margin),
+            minimum: const EdgeInsets.symmetric(horizontal: Spacing.medium),
             sliver: SliverToBoxAdapter(
               child: Column(
-                spacing: spacing,
+                spacing: Spacing.medium,
                 children: [
                   StatisticsByStatusView(data: data.statusesWithVehicleCount),
                   CustomerFinanceView(data: data.userFinances, currency: data.primaryCurrency),
@@ -96,7 +93,7 @@ class _DashboardContentView extends StatelessWidget {
               ),
             ),
           ),
-          SliverGap(context.mediaQueryPadding.bottom + spacing),
+          SliverGap(context.mediaQueryPadding.bottom + Spacing.medium),
         ],
       ),
     );

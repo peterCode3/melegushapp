@@ -83,12 +83,10 @@ class SliverMenuList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final double margin = AdaptiveLayout.marginOf(context);
-
     return SliverSafeArea(
       top: false,
       bottom: false,
-      minimum: EdgeInsets.symmetric(horizontal: margin),
+      minimum: const EdgeInsets.symmetric(horizontal: Spacing.medium),
       sliver: SliverList.separated(
         itemCount: items.length,
         itemBuilder: _itemBuilder,

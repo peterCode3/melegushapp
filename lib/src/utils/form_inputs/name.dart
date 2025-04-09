@@ -23,24 +23,13 @@ extension UserFirstNameInputExtension on UserFirstNameInputError {
   }
 }
 
-enum UserLastNameInputError { required }
-
-class UserLastNameInput extends FormzInput<String, UserLastNameInputError> {
+class UserLastNameInput extends FormzInput<String, Null> {
   const UserLastNameInput.pure() : super.pure('');
 
   const UserLastNameInput.dirty(super.value) : super.dirty();
 
   @override
-  UserLastNameInputError? validator(String value) {
-    if (value.trim().isEmpty) return UserLastNameInputError.required;
+  Null validator(String value) {
     return null;
-  }
-}
-
-extension UserLastNameInputExtension on UserLastNameInputError {
-  String getErrorMessage(BuildContext context) {
-    return switch (this) {
-      UserLastNameInputError.required => 'Last name is required!',
-    };
   }
 }

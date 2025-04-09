@@ -152,7 +152,6 @@ class FileInputField extends StatelessWidget {
   });
 
   final String? label;
-
   final FileAttachment? attachment;
   final XFile? file;
   final VoidCallback onSelectFile;
@@ -167,23 +166,27 @@ class FileInputField extends StatelessWidget {
       child = Text(attachment!.name);
     }
 
-    return InputDecorator(
-      isEmpty: attachment == null && file == null,
-      decoration: InputDecoration(
-        hintText: 'Select File',
-        labelText: label ?? 'File',
-        suffixIcon: IconButton(
-          onPressed: () {
-            if (attachment != null || file != null) {
-              onRemoveFile();
-            } else {
-              onSelectFile();
-            }
-          },
-          icon: SvgIcon(attachment == null && file == null ? SvgIcons.upload : SvgIcons.close),
+    return GestureDetector(
+      onTap: onSelectFile,
+      child: InputDecorator(
+        isEmpty: attachment == null && file == null,
+        decoration: InputDecoration(
+          hintText: 'Select File',
+          labelText: label ?? 'File',
+          floatingLabelBehavior: FloatingLabelBehavior.always,
+          suffixIcon: IconButton(
+            onPressed: () {
+              if (attachment != null || file != null) {
+                onRemoveFile();
+              } else {
+                onSelectFile();
+              }
+            },
+            icon: SvgIcon(attachment == null && file == null ? SvgIcons.upload : SvgIcons.close),
+          ),
         ),
+        child: child,
       ),
-      child: child,
     );
   }
 }

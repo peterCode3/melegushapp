@@ -7,10 +7,8 @@ import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/presentation.dart';
-import 'package:melegush/src/presentation/resources/resources.dart';
 import 'package:melegush/src/presentation/ui/shipment/vehicle_task_types/logic/vehicle_task_type_event.dart';
 import 'package:melegush/src/utils/utils.dart';
-import 'package:ui_components/ui_components.dart';
 
 import 'logic/vehicle_task_type_bloc.dart';
 
@@ -144,45 +142,23 @@ class _VehicleTaskTypeTypeContentViewState extends State<_VehicleTaskTypeTypeCon
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                IconButton(
-                                  style: IconButton.styleFrom(
-                                    foregroundColor: colorScheme.onPrimaryContainer,
-                                    visualDensity: VisualDensity.compact,
-                                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                                  ),
+                                ViewIconButton(
                                   onPressed: () {
                                     context.push(
                                       '/shipment/vehicle-task-type/view/${data[index].id}',
                                       extra: {'vehicleTaskTypeData': data[index]},
                                     );
                                   },
-                                  icon: const SvgIcon(SvgIcons.eye),
                                 ),
-                                IconButton(
-                                  style: IconButton.styleFrom(
-                                    foregroundColor: colorScheme.secondary,
-                                    visualDensity: VisualDensity.compact,
-                                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                                  ),
+                                EditIconButton(
                                   onPressed: () {
                                     context.push(
                                       '/shipment/vehicle-task-type/edit/${data[index].id}',
                                       extra: {'vehicleTaskTypeData': data[index]},
                                     );
                                   },
-                                  icon: const SvgIcon(SvgIcons.edit),
                                 ),
-                                IconButton(
-                                  style: IconButton.styleFrom(
-                                    foregroundColor: colorScheme.error,
-                                    visualDensity: VisualDensity.compact,
-                                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                                  ),
-                                  onPressed: () {
-                                    _delete(context, data[index].id);
-                                  },
-                                  icon: const SvgIcon(SvgIcons.delete),
-                                ),
+                                DeleteIconButton(onPressed: () => _delete(context, data[index].id)),
                               ],
                             ),
                           ),

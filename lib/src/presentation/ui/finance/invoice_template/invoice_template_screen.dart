@@ -5,9 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/presentation.dart';
-import 'package:melegush/src/presentation/resources/resources.dart';
 import 'package:melegush/src/utils/utils.dart';
-import 'package:ui_components/ui_components.dart';
 
 import 'logic/finance_invoice_template_bloc.dart';
 import 'logic/finance_invoice_template_event.dart';
@@ -76,7 +74,7 @@ class FinanceInvoiceTemplateContentViewState extends State<FinanceInvoiceTemplat
         ListTile(
           contentPadding: const EdgeInsets.symmetric(horizontal: Spacing.medium),
           titleTextStyle: textTheme.titleLarge,
-          title: const Text("Templates"),
+          title: const Text('Templates'),
           trailing: AddButton(onPressed: () => context.push('/finance/customer-invoice/detail-template/create')),
         ),
         Expanded(
@@ -92,14 +90,16 @@ class FinanceInvoiceTemplateContentViewState extends State<FinanceInvoiceTemplat
                     controller: _searchController,
                     focusNode: _searchFocusNode,
                     hintText: 'Search',
-                    onChanged:
-                        (value) => context.read<FinanceInvoiceTemplateBloc>().add(
-                          FinanceInvoiceTemplateSearchQueryChanged(query: value),
-                        ),
-                    onSearch:
-                        (value) => context.read<FinanceInvoiceTemplateBloc>().add(
-                          FinanceInvoiceTemplateSearchQueryChanged(query: value),
-                        ),
+                    onChanged: (value) {
+                      context.read<FinanceInvoiceTemplateBloc>().add(
+                        FinanceInvoiceTemplateSearchQueryChanged(query: value),
+                      );
+                    },
+                    onSearch: (value) {
+                      context.read<FinanceInvoiceTemplateBloc>().add(
+                        FinanceInvoiceTemplateSearchQueryChanged(query: value),
+                      );
+                    },
                     onClear: () {
                       _searchController.clear();
                       _searchFocusNode.unfocus();
@@ -123,30 +123,18 @@ class FinanceInvoiceTemplateContentViewState extends State<FinanceInvoiceTemplat
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                IconButton(
-                                  style: IconButton.styleFrom(
-                                    foregroundColor: colorScheme.secondary,
-                                    visualDensity: VisualDensity.compact,
-                                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                                  ),
+                                EditIconButton(
                                   onPressed: () {
                                     context.push(
                                       '/Finance/pricing/edit/${data[index].id}',
                                       extra: {'invoice': data[index]},
                                     );
                                   },
-                                  icon: const SvgIcon(SvgIcons.edit),
                                 ),
-                                IconButton(
-                                  style: IconButton.styleFrom(
-                                    foregroundColor: colorScheme.error,
-                                    visualDensity: VisualDensity.compact,
-                                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                                  ),
+                                DeleteIconButton(
                                   onPressed: () {
                                     _delete(context, data[index].id);
                                   },
-                                  icon: const SvgIcon(SvgIcons.delete),
                                 ),
                               ],
                             ),

@@ -160,6 +160,7 @@ class _UsersFilterSheetState extends State<UsersFilterSheet> {
             Padding(
               padding: const EdgeInsets.fromLTRB(Spacing.normal, Spacing.none, Spacing.normal, Spacing.normal),
               child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   TextFormField(
                     onTap: _showGroupsSearchSheet,

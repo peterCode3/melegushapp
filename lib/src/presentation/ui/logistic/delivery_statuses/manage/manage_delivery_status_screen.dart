@@ -118,70 +118,79 @@ class _ManageLogisticDeliveryStatusFormState extends State<_ManageLogisticDelive
   Widget build(BuildContext context) {
     return SingleChildScrollView(
       child: SafeArea(
-        minimum: const EdgeInsets.all(Spacing.normal),
-        child: Column(
-          spacing: Spacing.normal,
-          children: [
-            BlocSelector<
-              ManageLogisticDeliveryStatusCubit,
-              ManageLogisticDeliveryStatusState,
-              LogisticDeliveryStatusNameInput
-            >(
-              selector: (state) => state.englishNameInput,
-              builder: (context, englishNameInput) {
-                return TextFormField(
-                  controller: _englishNameController,
-                  keyboardType: TextInputType.name,
-                  textInputAction: TextInputAction.next,
-                  onChanged: (value) => context.read<ManageLogisticDeliveryStatusCubit>().onEnglishNameChanged(value),
-                  decoration: InputDecoration(
-                    labelText: 'Name (${Language.english.name})',
-                    errorText: switch (englishNameInput.displayError) {
-                      LogisticDeliveryStatusNameInputError.required => 'Name is required!',
-                      null => null,
+        minimum: const EdgeInsets.all(Spacing.medium),
+        child: CompatConstrainedBox(
+          child: Card(
+            child: Padding(
+              padding: const EdgeInsets.all(Spacing.normal),
+              child: Column(
+                spacing: Spacing.normal,
+                children: [
+                  BlocSelector<
+                    ManageLogisticDeliveryStatusCubit,
+                    ManageLogisticDeliveryStatusState,
+                    LogisticDeliveryStatusNameInput
+                  >(
+                    selector: (state) => state.englishNameInput,
+                    builder: (context, englishNameInput) {
+                      return TextFormField(
+                        controller: _englishNameController,
+                        keyboardType: TextInputType.name,
+                        textInputAction: TextInputAction.next,
+                        onChanged:
+                            (value) => context.read<ManageLogisticDeliveryStatusCubit>().onEnglishNameChanged(value),
+                        decoration: InputDecoration(
+                          labelText: 'Name (${Language.english.name})',
+                          errorText: switch (englishNameInput.displayError) {
+                            LogisticDeliveryStatusNameInputError.required => 'Name is required!',
+                            null => null,
+                          },
+                        ),
+                      );
                     },
                   ),
-                );
-              },
-            ),
-            BlocSelector<
-              ManageLogisticDeliveryStatusCubit,
-              ManageLogisticDeliveryStatusState,
-              LogisticDeliveryStatusNameInput
-            >(
-              selector: (state) => state.russianNameInput,
-              builder: (context, russianNameInput) {
-                return TextFormField(
-                  controller: _russianNameController,
-                  keyboardType: TextInputType.name,
-                  textInputAction: TextInputAction.next,
-                  onChanged: (value) => context.read<ManageLogisticDeliveryStatusCubit>().onRussianNameChanged(value),
-                  decoration: InputDecoration(
-                    labelText: 'Name (${Language.russian.name})',
-                    errorText: switch (russianNameInput.displayError) {
-                      LogisticDeliveryStatusNameInputError.required => 'Name is required!',
-                      null => null,
+                  BlocSelector<
+                    ManageLogisticDeliveryStatusCubit,
+                    ManageLogisticDeliveryStatusState,
+                    LogisticDeliveryStatusNameInput
+                  >(
+                    selector: (state) => state.russianNameInput,
+                    builder: (context, russianNameInput) {
+                      return TextFormField(
+                        controller: _russianNameController,
+                        keyboardType: TextInputType.name,
+                        textInputAction: TextInputAction.next,
+                        onChanged:
+                            (value) => context.read<ManageLogisticDeliveryStatusCubit>().onRussianNameChanged(value),
+                        decoration: InputDecoration(
+                          labelText: 'Name (${Language.russian.name})',
+                          errorText: switch (russianNameInput.displayError) {
+                            LogisticDeliveryStatusNameInputError.required => 'Name is required!',
+                            null => null,
+                          },
+                        ),
+                      );
                     },
                   ),
-                );
-              },
-            ),
-            Builder(
-              builder: (context) {
-                return FileInputField(
-                  label: 'Icon',
-                  attachment: context.select<ManageLogisticDeliveryStatusCubit, FileAttachment?>(
-                    (cubit) => cubit.state.attachment.value,
+                  Builder(
+                    builder: (context) {
+                      return FileInputField(
+                        label: 'Icon',
+                        attachment: context.select<ManageLogisticDeliveryStatusCubit, FileAttachment?>(
+                          (cubit) => cubit.state.attachment.value,
+                        ),
+                        file: context.select<ManageLogisticDeliveryStatusCubit, XFile?>(
+                          (cubit) => cubit.state.attachmentFile.value,
+                        ),
+                        onSelectFile: () => context.read<ManageLogisticDeliveryStatusCubit>().onSelectAttachment(),
+                        onRemoveFile: () => context.read<ManageLogisticDeliveryStatusCubit>().onRemoveAttachment(),
+                      );
+                    },
                   ),
-                  file: context.select<ManageLogisticDeliveryStatusCubit, XFile?>(
-                    (cubit) => cubit.state.attachmentFile.value,
-                  ),
-                  onSelectFile: () => context.read<ManageLogisticDeliveryStatusCubit>().onSelectAttachment(),
-                  onRemoveFile: () => context.read<ManageLogisticDeliveryStatusCubit>().onRemoveAttachment(),
-                );
-              },
+                ],
+              ),
             ),
-          ],
+          ),
         ),
       ),
     );

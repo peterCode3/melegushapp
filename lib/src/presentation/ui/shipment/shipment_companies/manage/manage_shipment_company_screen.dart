@@ -132,76 +132,84 @@ class _ManageShipmentCompanyFormState extends State<_ManageShipmentCompanyForm> 
 
     return SingleChildScrollView(
       child: SafeArea(
-        minimum: const EdgeInsets.all(Spacing.normal),
-        child: Column(
-          spacing: Spacing.normal,
-          children: [
-            BlocSelector<ManageShipmentCompanyCubit, ManageShipmentCompanyState, ShipmentCompanyNameInput>(
-              selector: (state) => state.nameInput,
-              builder: (context, nameInput) {
-                return TextFormField(
-                  controller: _nameController,
-                  keyboardType: TextInputType.name,
-                  textInputAction: TextInputAction.next,
-                  onChanged: (value) => context.read<ManageShipmentCompanyCubit>().onNameChanged(value),
-                  decoration: InputDecoration(
-                    labelText: 'Name',
-                    errorText: switch (nameInput.displayError) {
-                      ShipmentCompanyNameInputError.required => 'Name is required!',
-                      null => null,
+        minimum: const EdgeInsets.all(Spacing.medium),
+        child: CompatConstrainedBox(
+          child: Card(
+            child: Padding(
+              padding: const EdgeInsets.all(Spacing.normal),
+              child: Column(
+                spacing: Spacing.normal,
+                children: [
+                  BlocSelector<ManageShipmentCompanyCubit, ManageShipmentCompanyState, ShipmentCompanyNameInput>(
+                    selector: (state) => state.nameInput,
+                    builder: (context, nameInput) {
+                      return TextFormField(
+                        controller: _nameController,
+                        keyboardType: TextInputType.name,
+                        textInputAction: TextInputAction.next,
+                        onChanged: (value) => context.read<ManageShipmentCompanyCubit>().onNameChanged(value),
+                        decoration: InputDecoration(
+                          labelText: 'Name',
+                          errorText: switch (nameInput.displayError) {
+                            ShipmentCompanyNameInputError.required => 'Name is required!',
+                            null => null,
+                          },
+                        ),
+                      );
                     },
                   ),
-                );
-              },
-            ),
-            BlocSelector<ManageShipmentCompanyCubit, ManageShipmentCompanyState, ShipmentTypeInput>(
-              selector: (state) => state.typeInput,
-              builder: (context, typeInput) {
-                return GestureDetector(
-                  onTap: _selectShipmentTypes,
-                  child: InputDecorator(
-                    isEmpty: typeInput.value.isEmpty,
-                    decoration: InputDecoration(
-                      labelText: 'Shipment Type',
-                      hintText: 'Shipment Type',
-                      floatingLabelBehavior: FloatingLabelBehavior.always,
-                      errorText: switch (typeInput.displayError) {
-                        ShipmentTypeInputError.required => 'Shipment Type is required!',
-                        null => null,
-                      },
-                    ),
-                    child: Wrap(
-                      spacing: Spacing.small,
-                      runSpacing: Spacing.small,
-                      children: List.generate(typeInput.value.length, (index) {
-                        final shipmentType = typeInput.value.elementAt(index);
-                        return Chip(
-                          clipBehavior: Clip.antiAlias,
-                          materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                          label: Text(shipmentType.name.byLocale(languageCode)),
-                          deleteIcon: const SvgIcon(SvgIcons.close),
-                          onDeleted: () => context.read<ManageShipmentCompanyCubit>().onTypeRemoved(shipmentType.id),
-                        );
-                      }),
-                    ),
+                  BlocSelector<ManageShipmentCompanyCubit, ManageShipmentCompanyState, ShipmentTypeInput>(
+                    selector: (state) => state.typeInput,
+                    builder: (context, typeInput) {
+                      return GestureDetector(
+                        onTap: _selectShipmentTypes,
+                        child: InputDecorator(
+                          isEmpty: typeInput.value.isEmpty,
+                          decoration: InputDecoration(
+                            labelText: 'Shipment Type',
+                            hintText: 'Shipment Type',
+                            floatingLabelBehavior: FloatingLabelBehavior.always,
+                            errorText: switch (typeInput.displayError) {
+                              ShipmentTypeInputError.required => 'Shipment Type is required!',
+                              null => null,
+                            },
+                          ),
+                          child: Wrap(
+                            spacing: Spacing.small,
+                            runSpacing: Spacing.small,
+                            children: List.generate(typeInput.value.length, (index) {
+                              final shipmentType = typeInput.value.elementAt(index);
+                              return Chip(
+                                clipBehavior: Clip.antiAlias,
+                                materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                                label: Text(shipmentType.name.byLocale(languageCode)),
+                                deleteIcon: const SvgIcon(SvgIcons.close),
+                                onDeleted:
+                                    () => context.read<ManageShipmentCompanyCubit>().onTypeRemoved(shipmentType.id),
+                              );
+                            }),
+                          ),
+                        ),
+                      );
+                    },
                   ),
-                );
-              },
-            ),
-            Builder(
-              builder: (context) {
-                return FileInputField(
-                  label: 'Icon',
-                  attachment: context.select<ManageShipmentCompanyCubit, FileAttachment?>(
-                    (cubit) => cubit.state.icon.value,
+                  Builder(
+                    builder: (context) {
+                      return FileInputField(
+                        label: 'Icon',
+                        attachment: context.select<ManageShipmentCompanyCubit, FileAttachment?>(
+                          (cubit) => cubit.state.icon.value,
+                        ),
+                        file: context.select<ManageShipmentCompanyCubit, XFile?>((cubit) => cubit.state.iconFile.value),
+                        onSelectFile: () => context.read<ManageShipmentCompanyCubit>().onSelectIcon(),
+                        onRemoveFile: () => context.read<ManageShipmentCompanyCubit>().onRemoveIcon(),
+                      );
+                    },
                   ),
-                  file: context.select<ManageShipmentCompanyCubit, XFile?>((cubit) => cubit.state.iconFile.value),
-                  onSelectFile: () => context.read<ManageShipmentCompanyCubit>().onSelectIcon(),
-                  onRemoveFile: () => context.read<ManageShipmentCompanyCubit>().onRemoveIcon(),
-                );
-              },
+                ],
+              ),
             ),
-          ],
+          ),
         ),
       ),
     );

@@ -6,9 +6,7 @@ import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/presentation.dart';
-import 'package:melegush/src/presentation/resources/resources.dart';
 import 'package:melegush/src/utils/utils.dart';
-import 'package:ui_components/ui_components.dart';
 
 import 'logic/customer_invoice_bloc.dart';
 import 'logic/customer_invoice_event.dart';
@@ -116,29 +114,15 @@ class _LogisticCustomerInvoiceContentViewState extends State<_LogisticCustomerIn
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                IconButton(
-                                  style: IconButton.styleFrom(
-                                    foregroundColor: colorScheme.secondary,
-                                    visualDensity: VisualDensity.compact,
-                                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                                  ),
+                                EditIconButton(
                                   onPressed: () {
                                     context.push(
                                       '/logistic/pricing/edit/${data[index].id}',
                                       extra: {'invoice': data[index]},
                                     );
                                   },
-                                  icon: const SvgIcon(SvgIcons.edit),
                                 ),
-                                IconButton(
-                                  style: IconButton.styleFrom(
-                                    foregroundColor: colorScheme.error,
-                                    visualDensity: VisualDensity.compact,
-                                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                                  ),
-                                  onPressed: () {},
-                                  icon: const SvgIcon(SvgIcons.delete),
-                                ),
+                                DeleteIconButton(onPressed: () {}),
                               ],
                             ),
                           ),

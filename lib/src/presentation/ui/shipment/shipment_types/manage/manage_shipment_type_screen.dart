@@ -118,143 +118,150 @@ class _ManageShipmentTypeFormState extends State<_ManageShipmentTypeForm> {
 
     return SingleChildScrollView(
       child: SafeArea(
-        minimum: const EdgeInsets.all(Spacing.normal),
-        child: Column(
-          spacing: Spacing.normal,
-          children: [
-            BlocSelector<ManageShipmentTypeCubit, ManageShipmentTypeState, ShipmentTypeNameInput>(
-              selector: (state) => state.englishNameInput,
-              builder: (context, englishNameInput) {
-                return TextFormField(
-                  controller: _englishNameController,
-                  keyboardType: TextInputType.name,
-                  textInputAction: TextInputAction.next,
-                  onChanged: (value) => context.read<ManageShipmentTypeCubit>().onEnglishNameChanged(value),
-                  decoration: InputDecoration(
-                    labelText: 'Name (${Language.english.name})',
-                    errorText: switch (englishNameInput.displayError) {
-                      ShipmentTypeNameInputError.required => 'Name is required!',
-                      null => null,
+        minimum: const EdgeInsets.all(Spacing.medium),
+        child: CompatConstrainedBox(
+          child: Card(
+            child: Padding(
+              padding: const EdgeInsets.all(Spacing.normal),
+              child: Column(
+                spacing: Spacing.normal,
+                children: [
+                  BlocSelector<ManageShipmentTypeCubit, ManageShipmentTypeState, ShipmentTypeNameInput>(
+                    selector: (state) => state.englishNameInput,
+                    builder: (context, englishNameInput) {
+                      return TextFormField(
+                        controller: _englishNameController,
+                        keyboardType: TextInputType.name,
+                        textInputAction: TextInputAction.next,
+                        onChanged: (value) => context.read<ManageShipmentTypeCubit>().onEnglishNameChanged(value),
+                        decoration: InputDecoration(
+                          labelText: 'Name (${Language.english.name})',
+                          errorText: switch (englishNameInput.displayError) {
+                            ShipmentTypeNameInputError.required => 'Name is required!',
+                            null => null,
+                          },
+                        ),
+                      );
                     },
                   ),
-                );
-              },
-            ),
-            BlocSelector<ManageShipmentTypeCubit, ManageShipmentTypeState, ShipmentTypeNameInput>(
-              selector: (state) => state.russianNameInput,
-              builder: (context, russianNameInput) {
-                return TextFormField(
-                  controller: _russianNameController,
-                  keyboardType: TextInputType.name,
-                  textInputAction: TextInputAction.next,
-                  onChanged: (value) => context.read<ManageShipmentTypeCubit>().onRussianNameChanged(value),
-                  decoration: InputDecoration(
-                    labelText: 'Name (${Language.russian.name})',
-                    errorText: switch (russianNameInput.displayError) {
-                      ShipmentTypeNameInputError.required => 'Name is required!',
-                      null => null,
+                  BlocSelector<ManageShipmentTypeCubit, ManageShipmentTypeState, ShipmentTypeNameInput>(
+                    selector: (state) => state.russianNameInput,
+                    builder: (context, russianNameInput) {
+                      return TextFormField(
+                        controller: _russianNameController,
+                        keyboardType: TextInputType.name,
+                        textInputAction: TextInputAction.next,
+                        onChanged: (value) => context.read<ManageShipmentTypeCubit>().onRussianNameChanged(value),
+                        decoration: InputDecoration(
+                          labelText: 'Name (${Language.russian.name})',
+                          errorText: switch (russianNameInput.displayError) {
+                            ShipmentTypeNameInputError.required => 'Name is required!',
+                            null => null,
+                          },
+                        ),
+                      );
                     },
                   ),
-                );
-              },
-            ),
 
-            Builder(
-              builder: (context) {
-                final types = context.select<ManageShipmentTypeCubit, List<StatusData>>(
-                  (cubit) => cubit.state.formData.data?.status ?? [],
-                );
-                final typeInput = context.select<ManageShipmentTypeCubit, ShipmentTypeStatusInput>(
-                  (cubit) => cubit.state.initialStatusInput,
-                );
+                  Builder(
+                    builder: (context) {
+                      final types = context.select<ManageShipmentTypeCubit, List<StatusData>>(
+                        (cubit) => cubit.state.formData.data?.status ?? [],
+                      );
+                      final typeInput = context.select<ManageShipmentTypeCubit, ShipmentTypeStatusInput>(
+                        (cubit) => cubit.state.initialStatusInput,
+                      );
 
-                return DropdownButtonFormField<int>(
-                  value: types.isEmpty ? null : typeInput.value,
-                  items: List.generate(types.length, (index) {
-                    final type = types[index];
-                    return DropdownMenuItem(
-                      value: type.id,
-                      child: Text(type.name.byLocale(languageCode), softWrap: false, overflow: TextOverflow.fade),
-                    );
-                  }),
-                  onChanged: (value) {
-                    if (value != null) {
-                      context.read<ManageShipmentTypeCubit>().onInitialStatusChanged(value);
-                    }
-                  },
-                  isExpanded: true,
-                  decoration: InputDecoration(
-                    hintText: 'Select Initial Status',
-                    labelText: 'Initial Status',
-                    suffixIcon:
-                        typeInput.value == null
-                            ? null
-                            : IconButton(
-                              onPressed: () {
-                                context.read<ManageShipmentTypeCubit>().onInitialStatusChanged(null);
-                              },
-                              icon: const SvgIcon(SvgIcons.close),
-                            ),
+                      return DropdownButtonFormField<int>(
+                        value: types.isEmpty ? null : typeInput.value,
+                        items: List.generate(types.length, (index) {
+                          final type = types[index];
+                          return DropdownMenuItem(
+                            value: type.id,
+                            child: Text(type.name.byLocale(languageCode), softWrap: false, overflow: TextOverflow.fade),
+                          );
+                        }),
+                        onChanged: (value) {
+                          if (value != null) {
+                            context.read<ManageShipmentTypeCubit>().onInitialStatusChanged(value);
+                          }
+                        },
+                        isExpanded: true,
+                        decoration: InputDecoration(
+                          hintText: 'Select Initial Status',
+                          labelText: 'Initial Status',
+                          suffixIcon:
+                              typeInput.value == null
+                                  ? null
+                                  : IconButton(
+                                    onPressed: () {
+                                      context.read<ManageShipmentTypeCubit>().onInitialStatusChanged(null);
+                                    },
+                                    icon: const SvgIcon(SvgIcons.close),
+                                  ),
+                        ),
+                      );
+                    },
                   ),
-                );
-              },
-            ),
 
-            Builder(
-              builder: (context) {
-                final types = context.select<ManageShipmentTypeCubit, List<StatusData>>(
-                  (cubit) => cubit.state.formData.data?.status ?? [],
-                );
-                final typeInput = context.select<ManageShipmentTypeCubit, ShipmentTypeStatusInput>(
-                  (cubit) => cubit.state.completeStatusInput,
-                );
+                  Builder(
+                    builder: (context) {
+                      final types = context.select<ManageShipmentTypeCubit, List<StatusData>>(
+                        (cubit) => cubit.state.formData.data?.status ?? [],
+                      );
+                      final typeInput = context.select<ManageShipmentTypeCubit, ShipmentTypeStatusInput>(
+                        (cubit) => cubit.state.completeStatusInput,
+                      );
 
-                return DropdownButtonFormField<int>(
-                  value: types.isEmpty ? null : typeInput.value,
-                  items: List.generate(types.length, (index) {
-                    final type = types[index];
-                    return DropdownMenuItem(
-                      value: type.id,
-                      child: Text(type.name.byLocale(languageCode), softWrap: false, overflow: TextOverflow.fade),
-                    );
-                  }),
-                  onChanged: (value) {
-                    if (value != null) {
-                      context.read<ManageShipmentTypeCubit>().onCompleteStatusChanged(value);
-                    }
-                  },
-                  isExpanded: true,
-                  decoration: InputDecoration(
-                    hintText: 'Select Complete Status',
-                    labelText: 'Complete Status',
-                    suffixIcon:
-                        typeInput.value == null
-                            ? null
-                            : IconButton(
-                              onPressed: () {
-                                context.read<ManageShipmentTypeCubit>().onCompleteStatusChanged(null);
-                              },
-                              icon: const SvgIcon(SvgIcons.close),
-                            ),
+                      return DropdownButtonFormField<int>(
+                        value: types.isEmpty ? null : typeInput.value,
+                        items: List.generate(types.length, (index) {
+                          final type = types[index];
+                          return DropdownMenuItem(
+                            value: type.id,
+                            child: Text(type.name.byLocale(languageCode), softWrap: false, overflow: TextOverflow.fade),
+                          );
+                        }),
+                        onChanged: (value) {
+                          if (value != null) {
+                            context.read<ManageShipmentTypeCubit>().onCompleteStatusChanged(value);
+                          }
+                        },
+                        isExpanded: true,
+                        decoration: InputDecoration(
+                          hintText: 'Select Complete Status',
+                          labelText: 'Complete Status',
+                          suffixIcon:
+                              typeInput.value == null
+                                  ? null
+                                  : IconButton(
+                                    onPressed: () {
+                                      context.read<ManageShipmentTypeCubit>().onCompleteStatusChanged(null);
+                                    },
+                                    icon: const SvgIcon(SvgIcons.close),
+                                  ),
+                        ),
+                      );
+                    },
                   ),
-                );
-              },
-            ),
 
-            Builder(
-              builder: (context) {
-                return FileInputField(
-                  label: 'Icon',
-                  attachment: context.select<ManageShipmentTypeCubit, FileAttachment?>(
-                    (cubit) => cubit.state.icon.value,
+                  Builder(
+                    builder: (context) {
+                      return FileInputField(
+                        label: 'Icon',
+                        attachment: context.select<ManageShipmentTypeCubit, FileAttachment?>(
+                          (cubit) => cubit.state.icon.value,
+                        ),
+                        file: context.select<ManageShipmentTypeCubit, XFile?>((cubit) => cubit.state.iconFile.value),
+                        onSelectFile: () => context.read<ManageShipmentTypeCubit>().onSelectIcon(),
+                        onRemoveFile: () => context.read<ManageShipmentTypeCubit>().onRemoveIcon(),
+                      );
+                    },
                   ),
-                  file: context.select<ManageShipmentTypeCubit, XFile?>((cubit) => cubit.state.iconFile.value),
-                  onSelectFile: () => context.read<ManageShipmentTypeCubit>().onSelectIcon(),
-                  onRemoveFile: () => context.read<ManageShipmentTypeCubit>().onRemoveIcon(),
-                );
-              },
+                ],
+              ),
             ),
-          ],
+          ),
         ),
       ),
     );

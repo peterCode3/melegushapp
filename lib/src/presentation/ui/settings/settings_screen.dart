@@ -26,8 +26,6 @@ class SettingsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final localizations = context.localizations;
     final mediaQueryPadding = context.mediaQueryPadding;
-    final double margin = AdaptiveLayout.marginOf(context);
-    final double spacing = AdaptiveLayout.spacingOf(context);
 
     final menuItems = [
       MenuTile(
@@ -45,11 +43,11 @@ class SettingsScreen extends StatelessWidget {
       appBar: AppToolbar(leading: const MainDrawerButton(), title: Text(localizations.settingsScreenTitle)),
       body: CustomScrollView(
         slivers: [
-          SliverGap(spacing),
+          const SliverGap(Spacing.medium),
           SliverSafeArea(
             top: false,
             bottom: false,
-            minimum: EdgeInsets.symmetric(horizontal: margin),
+            minimum: const EdgeInsets.symmetric(horizontal: Spacing.medium),
             sliver: SliverList.separated(
               itemCount: menuItems.length,
               separatorBuilder: (context, index) => const Gap(Spacing.small),
@@ -58,7 +56,7 @@ class SettingsScreen extends StatelessWidget {
               },
             ),
           ),
-          SliverGap(mediaQueryPadding.bottom + spacing),
+          SliverGap(mediaQueryPadding.bottom + Spacing.medium),
         ],
       ),
     );

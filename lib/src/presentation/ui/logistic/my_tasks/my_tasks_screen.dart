@@ -6,10 +6,8 @@ import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/presentation.dart';
-import 'package:melegush/src/presentation/resources/resources.dart';
 import 'package:melegush/src/presentation/ui/logistic/my_tasks/logic/my_tasks_bloc.dart';
 import 'package:melegush/src/utils/utils.dart';
-import 'package:ui_components/ui_components.dart';
 
 import 'logic/my_tasks_event.dart';
 
@@ -132,38 +130,16 @@ class _LogisticMyVehicleTasksContentViewState extends State<_LogisticMyVehicleTa
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                IconButton(
-                                  style: IconButton.styleFrom(
-                                    foregroundColor: colorScheme.onPrimaryContainer,
-                                    visualDensity: VisualDensity.compact,
-                                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                                  ),
+                                ViewIconButton(
                                   onPressed: () {
                                     context.push(
                                       '/logistic/my-vehicle-task/view/${data[index].id}',
                                       extra: {'myTaskData': data[index]},
                                     );
                                   },
-                                  icon: const SvgIcon(SvgIcons.eye),
                                 ),
-                                IconButton(
-                                  style: IconButton.styleFrom(
-                                    foregroundColor: colorScheme.secondary,
-                                    visualDensity: VisualDensity.compact,
-                                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                                  ),
-                                  onPressed: () {},
-                                  icon: const SvgIcon(SvgIcons.edit),
-                                ),
-                                IconButton(
-                                  style: IconButton.styleFrom(
-                                    foregroundColor: colorScheme.error,
-                                    visualDensity: VisualDensity.compact,
-                                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                                  ),
-                                  onPressed: () {},
-                                  icon: const SvgIcon(SvgIcons.delete),
-                                ),
+                                EditIconButton(onPressed: () {}),
+                                DeleteIconButton(onPressed: () {}),
                               ],
                             ),
                           ),

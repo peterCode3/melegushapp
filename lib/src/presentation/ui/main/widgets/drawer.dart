@@ -71,11 +71,14 @@ class MainDrawer extends StatelessWidget {
                             path: '/logistic/vehicle-photo-category',
                           ),
                           DrawerSubItemView(title: localizations.drawerSubItemInvoices, path: '/logistic/invoice'),
+                          /*
+                          TODO: Implement it whenever it is ready
                           DrawerSubItemView(title: localizations.drawerSubItemTasks, path: '/logistic/vehicle-task'),
                           DrawerSubItemView(
                             title: localizations.drawerSubItemMyTasks,
                             path: '/logistic/my-vehicle-task',
                           ),
+                          */
                           DrawerSubItemView(
                             title: localizations.drawerSubItemCustomerInvoices,
                             path: '/logistic/pricing',

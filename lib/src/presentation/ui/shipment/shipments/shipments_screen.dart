@@ -133,45 +133,23 @@ class _ShipmentsContentViewState extends State<_ShipmentsContentView> {
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                IconButton(
-                                  style: IconButton.styleFrom(
-                                    foregroundColor: colorScheme.onPrimaryContainer,
-                                    visualDensity: VisualDensity.compact,
-                                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                                  ),
+                                ViewIconButton(
                                   onPressed: () {
                                     context.push(
                                       '/shipment/shipment/view/${data[index].id}',
                                       extra: {'shipmentData': data[index]},
                                     );
                                   },
-                                  icon: const SvgIcon(SvgIcons.eye),
                                 ),
-                                IconButton(
-                                  style: IconButton.styleFrom(
-                                    foregroundColor: colorScheme.secondary,
-                                    visualDensity: VisualDensity.compact,
-                                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                                  ),
+                                EditIconButton(
                                   onPressed: () {
                                     context.push(
                                       '/shipment/shipment/edit/${data[index].id}',
                                       extra: {'shipmentData': data[index]},
                                     );
                                   },
-                                  icon: const SvgIcon(SvgIcons.edit),
                                 ),
-                                IconButton(
-                                  style: IconButton.styleFrom(
-                                    foregroundColor: colorScheme.error,
-                                    visualDensity: VisualDensity.compact,
-                                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                                  ),
-                                  onPressed: () {
-                                    _delete(context, data[index].id);
-                                  },
-                                  icon: const SvgIcon(SvgIcons.delete),
-                                ),
+                                DeleteIconButton(onPressed: () => _delete(context, data[index].id)),
                               ],
                             ),
                           ),

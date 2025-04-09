@@ -7,11 +7,9 @@ import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/presentation.dart';
-import 'package:melegush/src/presentation/resources/resources.dart';
 import 'package:melegush/src/presentation/ui/logistic/destinations/logic/destination_bloc.dart';
 import 'package:melegush/src/presentation/ui/logistic/destinations/logic/destination_event.dart';
 import 'package:melegush/src/utils/extensions/build_context_extensions.dart';
-import 'package:ui_components/ui_components.dart';
 
 class LogisticDestinationsScreen extends StatelessWidget {
   const LogisticDestinationsScreen({super.key});
@@ -153,43 +151,23 @@ class _LogisticDestinationContentViewState extends State<_LogisticDestinationCon
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                IconButton(
-                                  style: IconButton.styleFrom(
-                                    foregroundColor: colorScheme.onPrimaryContainer,
-                                    visualDensity: VisualDensity.compact,
-                                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                                  ),
+                                ViewIconButton(
                                   onPressed: () {
                                     context.push(
                                       '/logistic/destination/view/${data[index].id}',
                                       extra: {'destination': data[index]},
                                     );
                                   },
-                                  icon: const SvgIcon(SvgIcons.eye),
                                 ),
-                                IconButton(
-                                  style: IconButton.styleFrom(
-                                    foregroundColor: colorScheme.secondary,
-                                    visualDensity: VisualDensity.compact,
-                                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                                  ),
+                                EditIconButton(
                                   onPressed: () {
                                     context.push(
                                       '/logistic/destination/edit/${data[index].id}',
                                       extra: {'destination': data[index]},
                                     );
                                   },
-                                  icon: const SvgIcon(SvgIcons.edit),
                                 ),
-                                IconButton(
-                                  style: IconButton.styleFrom(
-                                    foregroundColor: colorScheme.error,
-                                    visualDensity: VisualDensity.compact,
-                                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                                  ),
-                                  onPressed: () {},
-                                  icon: const SvgIcon(SvgIcons.delete),
-                                ),
+                                DeleteIconButton(onPressed: () {}),
                               ],
                             ),
                           ),

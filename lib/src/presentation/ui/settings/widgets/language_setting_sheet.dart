@@ -28,9 +28,9 @@ class LanguageSettingSheet extends StatelessWidget {
       content: Scrollbar(
         child: CustomScrollView(
           slivers: [
-            SliverGap(mediaQueryPadding.top + Spacing.normal),
+            SliverGap(mediaQueryPadding.top + Spacing.medium),
             SliverMenuList(items: languageItems),
-            SliverGap(mediaQueryPadding.bottom + Spacing.normal),
+            SliverGap(mediaQueryPadding.bottom + Spacing.medium),
           ],
         ),
       ),

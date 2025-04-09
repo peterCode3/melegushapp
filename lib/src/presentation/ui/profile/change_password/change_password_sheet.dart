@@ -54,14 +54,21 @@ class _ChangePasswordView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final localizations = context.localizations;
-    final margin = AdaptiveLayout.marginOf(context);
 
     return BottomSheetLayout(
       header: BottomSheetHeader(title: Text(localizations.changePasswordScreenTitle)),
       content: SingleChildScrollView(
-        padding: EdgeInsets.all(margin),
+        padding: const EdgeInsets.all(Spacing.medium),
         child: Center(
-          child: ConstrainedBox(constraints: LayoutConstraints.forms, child: const Form(child: ChangePasswordForm())),
+          child: ConstrainedBox(
+            constraints: LayoutConstraints.forms,
+            child: const Card(
+              child: Padding(
+                padding: EdgeInsets.all(Spacing.normal),
+                child: Form(child: ChangePasswordForm()),
+              ),
+            ),
+          ),
         ),
       ),
       bottom: Material(

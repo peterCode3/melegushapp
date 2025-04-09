@@ -188,13 +188,13 @@ class _EditShipmentFormState extends State<_EditShipmentForm> {
       listener: _onFormDataUpdated,
       child: SingleChildScrollView(
         child: SafeArea(
-          minimum: const EdgeInsets.all(Spacing.normal),
+          minimum: const EdgeInsets.all(Spacing.medium),
           child: Column(
-            spacing: Spacing.normal,
+            spacing: Spacing.medium,
             children: [
               Card(
                 child: Padding(
-                  padding: const EdgeInsets.all(Spacing.medium),
+                  padding: const EdgeInsets.all(Spacing.normal),
                   child: Column(
                     spacing: Spacing.normal,
                     children: [
@@ -335,7 +335,6 @@ class _EditShipmentFormState extends State<_EditShipmentForm> {
                 child: Column(
                   children: [
                     const ListTile(
-                      contentPadding: EdgeInsets.symmetric(horizontal: Spacing.medium),
                       title: Text('Vehicle List'),
                     ),
                     const Divider(),
@@ -347,7 +346,7 @@ class _EditShipmentFormState extends State<_EditShipmentForm> {
 
                         if (vehicles.isEmpty) {
                           return Padding(
-                            padding: const EdgeInsets.all(Spacing.medium),
+                            padding: const EdgeInsets.all(Spacing.normal),
                             child: Text('No Vehicles Selected!', style: TextStyle(color: colorScheme.onSurfaceVariant)),
                           );
                         }
@@ -355,7 +354,7 @@ class _EditShipmentFormState extends State<_EditShipmentForm> {
                           shrinkWrap: true,
                           physics: const NeverScrollableScrollPhysics(),
                           itemCount: vehicles.length,
-                          padding: const EdgeInsets.all(Spacing.medium),
+                          padding: const EdgeInsets.all(Spacing.normal),
                           separatorBuilder: (context, index) => const Gap(Spacing.small),
                           itemBuilder: (context, index) {
                             final vehicle = vehicles[index];
@@ -391,12 +390,10 @@ class _EditShipmentFormState extends State<_EditShipmentForm> {
                                       ),
                                   ],
                                 ),
-                                trailing: IconButton(
+                                trailing: DeleteIconButton(
                                   onPressed: () {
                                     context.read<EditShipmentCubit>().onVehicleRemoved(index);
                                   },
-                                  color: colorScheme.error,
-                                  icon: const SvgIcon(SvgIcons.delete),
                                 ),
                               ),
                             );

@@ -147,30 +147,18 @@ class _FinanceCustomerInvoiceContentViewState extends State<_FinanceCustomerInvo
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                IconButton(
-                                  style: IconButton.styleFrom(
-                                    foregroundColor: colorScheme.secondary,
-                                    visualDensity: VisualDensity.compact,
-                                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                                  ),
+                                EditIconButton(
                                   onPressed: () {
                                     context.push(
                                       '/Finance/pricing/edit/${data[index].id}',
                                       extra: {'invoice': data[index]},
                                     );
                                   },
-                                  icon: const SvgIcon(SvgIcons.edit),
                                 ),
-                                IconButton(
-                                  style: IconButton.styleFrom(
-                                    foregroundColor: colorScheme.error,
-                                    visualDensity: VisualDensity.compact,
-                                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                                  ),
+                                DeleteIconButton(
                                   onPressed: () {
                                     _delete(context, data[index].id);
                                   },
-                                  icon: const SvgIcon(SvgIcons.delete),
                                 ),
                               ],
                             ),

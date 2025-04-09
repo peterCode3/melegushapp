@@ -60,7 +60,7 @@ class MelegushAppTheme {
       primaryContainer: Color.alphaBlend(Colors.white.withValues(alpha: 0.75), appColorScheme.primary),
       onPrimaryContainer: Color.alphaBlend(Colors.black.withValues(alpha: 0.25), appColorScheme.primary),
       secondary: const Color(0xFF00B8D9),
-      onSecondary: const Color(0xFFFFFFFF),
+      onSecondary: const Color(0xFF111111),
       error: const Color(0xFFEC3E33),
       onError: const Color(0xFFFFFFFF),
       surface: const Color(0xFFF9FAFB),
@@ -91,7 +91,7 @@ class MelegushAppTheme {
       primaryContainer: Color.alphaBlend(Colors.black.withValues(alpha: 0.75), appColorScheme.primary),
       onPrimaryContainer: Color.alphaBlend(Colors.white.withValues(alpha: 0.25), appColorScheme.primary),
       secondary: const Color(0xFF00B8D9),
-      onSecondary: const Color(0xFFFFFFFF),
+      onSecondary: const Color(0xFF111111),
       error: const Color(0xFFEC3E33),
       onError: const Color(0xFFFFFFFF),
       surface: const Color(0xFF171C23),
@@ -169,14 +169,14 @@ class MelegushAppTheme {
 
   AppBarTheme _appBarTheme(ColorScheme colorScheme) {
     return AppBarTheme(
-      titleSpacing: 0,
+      titleSpacing: 4,
       centerTitle: true,
       systemOverlayStyle: SystemUiOverlayStyle(
         statusBarColor: Colors.transparent,
         statusBarIconBrightness: ThemeData.estimateBrightnessForColor(colorScheme.onSurface),
         statusBarBrightness: ThemeData.estimateBrightnessForColor(colorScheme.surfaceContainer),
       ),
-      backgroundColor: Colors.transparent,
+      backgroundColor: colorScheme.surfaceContainerHighest,
       foregroundColor: colorScheme.onSurface,
     );
   }

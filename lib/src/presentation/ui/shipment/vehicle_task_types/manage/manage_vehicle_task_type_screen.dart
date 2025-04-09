@@ -134,112 +134,122 @@ class _ManageShipmentVehicleTaskTypeFormState extends State<_ManageShipmentVehic
   Widget build(BuildContext context) {
     return SingleChildScrollView(
       child: SafeArea(
-        minimum: const EdgeInsets.all(Spacing.normal),
-        child: Column(
-          spacing: Spacing.normal,
-          children: [
-            BlocSelector<
-              ManageShipmentVehicleTaskTypeCubit,
-              ManageShipmentVehicleTaskTypeState,
-              ShipmentVehicleTaskTypeNameInput
-            >(
-              selector: (state) => state.englishNameInput,
-              builder: (context, englishNameInput) {
-                return TextFormField(
-                  controller: _englishNameController,
-                  keyboardType: TextInputType.name,
-                  textInputAction: TextInputAction.next,
-                  onChanged: (value) => context.read<ManageShipmentVehicleTaskTypeCubit>().onEnglishNameChanged(value),
-                  decoration: InputDecoration(
-                    labelText: 'Name (${Language.english.name})',
-                    errorText: switch (englishNameInput.displayError) {
-                      ShipmentVehicleTaskTypeNameInputError.required => 'Name is required!',
-                      null => null,
+        minimum: const EdgeInsets.all(Spacing.medium),
+        child: CompatConstrainedBox(
+          child: Card(
+            child: Padding(
+              padding: const EdgeInsets.all(Spacing.normal),
+              child: Column(
+                spacing: Spacing.normal,
+                children: [
+                  BlocSelector<
+                    ManageShipmentVehicleTaskTypeCubit,
+                    ManageShipmentVehicleTaskTypeState,
+                    ShipmentVehicleTaskTypeNameInput
+                  >(
+                    selector: (state) => state.englishNameInput,
+                    builder: (context, englishNameInput) {
+                      return TextFormField(
+                        controller: _englishNameController,
+                        keyboardType: TextInputType.name,
+                        textInputAction: TextInputAction.next,
+                        onChanged:
+                            (value) => context.read<ManageShipmentVehicleTaskTypeCubit>().onEnglishNameChanged(value),
+                        decoration: InputDecoration(
+                          labelText: 'Name (${Language.english.name})',
+                          errorText: switch (englishNameInput.displayError) {
+                            ShipmentVehicleTaskTypeNameInputError.required => 'Name is required!',
+                            null => null,
+                          },
+                        ),
+                      );
                     },
                   ),
-                );
-              },
-            ),
-            BlocSelector<
-              ManageShipmentVehicleTaskTypeCubit,
-              ManageShipmentVehicleTaskTypeState,
-              ShipmentVehicleTaskTypeNameInput
-            >(
-              selector: (state) => state.russianNameInput,
-              builder: (context, russianNameInput) {
-                return TextFormField(
-                  controller: _russianNameController,
-                  keyboardType: TextInputType.name,
-                  textInputAction: TextInputAction.next,
-                  onChanged: (value) => context.read<ManageShipmentVehicleTaskTypeCubit>().onRussianNameChanged(value),
-                  decoration: InputDecoration(
-                    labelText: 'Name (${Language.russian.name})',
-                    errorText: switch (russianNameInput.displayError) {
-                      ShipmentVehicleTaskTypeNameInputError.required => 'Name is required!',
-                      null => null,
+                  BlocSelector<
+                    ManageShipmentVehicleTaskTypeCubit,
+                    ManageShipmentVehicleTaskTypeState,
+                    ShipmentVehicleTaskTypeNameInput
+                  >(
+                    selector: (state) => state.russianNameInput,
+                    builder: (context, russianNameInput) {
+                      return TextFormField(
+                        controller: _russianNameController,
+                        keyboardType: TextInputType.name,
+                        textInputAction: TextInputAction.next,
+                        onChanged:
+                            (value) => context.read<ManageShipmentVehicleTaskTypeCubit>().onRussianNameChanged(value),
+                        decoration: InputDecoration(
+                          labelText: 'Name (${Language.russian.name})',
+                          errorText: switch (russianNameInput.displayError) {
+                            ShipmentVehicleTaskTypeNameInputError.required => 'Name is required!',
+                            null => null,
+                          },
+                        ),
+                      );
                     },
                   ),
-                );
-              },
-            ),
 
-            BlocSelector<
-              ManageShipmentVehicleTaskTypeCubit,
-              ManageShipmentVehicleTaskTypeState,
-              ShipmentVehicleTaskAssignedToInput
-            >(
-              selector: (state) => state.assignedToInput,
-              builder: (context, assignedToInput) {
+                  BlocSelector<
+                    ManageShipmentVehicleTaskTypeCubit,
+                    ManageShipmentVehicleTaskTypeState,
+                    ShipmentVehicleTaskAssignedToInput
+                  >(
+                    selector: (state) => state.assignedToInput,
+                    builder: (context, assignedToInput) {
+                      return GestureDetector(
+                        onTap: _selectAssignedTo,
+                        child: InputDecorator(
+                          isEmpty: assignedToInput.value.isEmpty,
+                          decoration: InputDecoration(
+                            labelText: 'Assigned To',
+                            hintText: 'Assigned To',
+                            floatingLabelBehavior: FloatingLabelBehavior.always,
+                            errorText: switch (assignedToInput.displayError) {
+                              ShipmentVehicleTaskAssignedToInputError.required => 'Assigned To is required!',
+                              null => null,
+                            },
+                          ),
+                          child: Wrap(
+                            spacing: Spacing.small,
+                            runSpacing: Spacing.small,
+                            children: List.generate(assignedToInput.value.length, (index) {
+                              final customer = assignedToInput.value.elementAt(index);
+                              return Chip(
+                                clipBehavior: Clip.antiAlias,
+                                materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                                label: Text(customer.fullName),
+                                deleteIcon: const SvgIcon(SvgIcons.close),
+                                onDeleted:
+                                    () => context.read<ManageShipmentVehicleTaskTypeCubit>().onAssignedToRemoved(
+                                      customer.id,
+                                    ),
+                              );
+                            }),
+                          ),
+                        ),
+                      );
+                    },
+                  ),
 
-                return GestureDetector(
-                  onTap: _selectAssignedTo,
-                  child: InputDecorator(
-                    isEmpty: assignedToInput.value.isEmpty,
-                    decoration: InputDecoration(
-                      labelText: 'Assigned To',
-                      hintText: 'Assigned To',
-                      floatingLabelBehavior: FloatingLabelBehavior.always,
-                      errorText: switch (assignedToInput.displayError) {
-                        ShipmentVehicleTaskAssignedToInputError.required => 'Assigned To is required!',
-                        null => null,
-                      },
-                    ),
-                    child: Wrap(
-                      spacing: Spacing.small,
-                      runSpacing: Spacing.small,
-                      children: List.generate(assignedToInput.value.length, (index) {
-                        final customer = assignedToInput.value.elementAt(index);
-                        return Chip(
-                          clipBehavior: Clip.antiAlias,
-                          materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                          label: Text(customer.fullName),
-                          deleteIcon: const SvgIcon(SvgIcons.close),
-                          onDeleted:
-                              () => context.read<ManageShipmentVehicleTaskTypeCubit>().onAssignedToRemoved(customer.id),
-                        );
-                      }),
-                    ),
+                  Builder(
+                    builder: (context) {
+                      return FileInputField(
+                        label: 'Icon',
+                        attachment: context.select<ManageShipmentVehicleTaskTypeCubit, FileAttachment?>(
+                          (cubit) => cubit.state.icon.value,
+                        ),
+                        file: context.select<ManageShipmentVehicleTaskTypeCubit, XFile?>(
+                          (cubit) => cubit.state.iconFile.value,
+                        ),
+                        onSelectFile: () => context.read<ManageShipmentVehicleTaskTypeCubit>().onSelectIcon(),
+                        onRemoveFile: () => context.read<ManageShipmentVehicleTaskTypeCubit>().onRemoveIcon(),
+                      );
+                    },
                   ),
-                );
-              },
+                ],
+              ),
             ),
-
-            Builder(
-              builder: (context) {
-                return FileInputField(
-                  label: 'Icon',
-                  attachment: context.select<ManageShipmentVehicleTaskTypeCubit, FileAttachment?>(
-                    (cubit) => cubit.state.icon.value,
-                  ),
-                  file: context.select<ManageShipmentVehicleTaskTypeCubit, XFile?>(
-                    (cubit) => cubit.state.iconFile.value,
-                  ),
-                  onSelectFile: () => context.read<ManageShipmentVehicleTaskTypeCubit>().onSelectIcon(),
-                  onRemoveFile: () => context.read<ManageShipmentVehicleTaskTypeCubit>().onRemoveIcon(),
-                );
-              },
-            ),
-          ],
+          ),
         ),
       ),
     );

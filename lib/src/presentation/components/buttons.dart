@@ -42,24 +42,25 @@ class MenuIconButton extends StatelessWidget {
 }
 
 class FilterIconButton extends StatelessWidget {
-  const FilterIconButton({super.key, required this.onPressed, this.color, this.isActive = false});
+  const FilterIconButton({super.key, required this.onPressed, this.isActive = false});
 
   final VoidCallback onPressed;
   final bool isActive;
-  final Color? color;
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = context.colorScheme;
     return IconButton(
-      color: color,
-      padding: const EdgeInsets.all(Spacing.medium),
-      onPressed: onPressed,
-      icon: Badge(
-        smallSize: 10,
-        isLabelVisible: isActive,
-        backgroundColor: context.theme.colorScheme.onPrimaryContainer,
-        child: const SvgIcon(SvgIcons.filter),
+      style: IconButton.styleFrom(
+        backgroundColor: isActive ? colorScheme.surfaceContainerLow : Colors.transparent,
+        foregroundColor: isActive ? colorScheme.onPrimaryContainer : colorScheme.onSurface,
+        side: BorderSide(
+          color: isActive ? colorScheme.onPrimaryContainer : colorScheme.outline,
+          width: isActive ? 2 : 1,
+        ),
       ),
+      onPressed: onPressed,
+      icon: const SvgIcon(SvgIcons.filter),
     );
   }
 }
@@ -86,6 +87,63 @@ class AddButton extends StatelessWidget {
       onPressed: onPressed,
       icon: const SvgIcon(SvgIcons.add),
       label: Text(label ?? 'Add'),
+    );
+  }
+}
+
+class ViewIconButton extends StatelessWidget {
+  const ViewIconButton({super.key, required this.onPressed});
+
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = context.colorScheme;
+
+    return IconButton(
+      style: IconButton.styleFrom(
+        foregroundColor: colorScheme.onPrimaryContainer,
+        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+      ),
+      onPressed: onPressed,
+      icon: const SvgIcon(SvgIcons.eye),
+    );
+  }
+}
+
+class EditIconButton extends StatelessWidget {
+  const EditIconButton({super.key, required this.onPressed});
+
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = context.colorScheme;
+
+    return IconButton(
+      style: IconButton.styleFrom(
+        foregroundColor: colorScheme.secondary,
+        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+      ),
+      onPressed: onPressed,
+      icon: const SvgIcon(SvgIcons.edit),
+    );
+  }
+}
+
+class DeleteIconButton extends StatelessWidget {
+  const DeleteIconButton({super.key, required this.onPressed});
+
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = context.colorScheme;
+
+    return IconButton(
+      style: IconButton.styleFrom(foregroundColor: colorScheme.error, tapTargetSize: MaterialTapTargetSize.shrinkWrap),
+      onPressed: onPressed,
+      icon: const SvgIcon(SvgIcons.delete),
     );
   }
 }

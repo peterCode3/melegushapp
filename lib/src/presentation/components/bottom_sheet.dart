@@ -1,6 +1,5 @@
 import 'package:adaptive_layout/adaptive_layout.dart';
 import 'package:flutter/material.dart';
-import 'package:gap/gap.dart';
 import 'package:melegush/src/utils/utils.dart';
 import 'package:ui_components/ui_components.dart';
 
@@ -50,9 +49,8 @@ class _CommonBottomSheet extends StatelessWidget {
         expand: false,
         initialChildSize: 1.0,
         maxChildSize: 1.0,
-        minChildSize: 0.5,
+        minChildSize: 0.75,
         shouldCloseOnMinExtent: true,
-        snap: true,
         builder: (context, scrollController) {
           return PrimaryScrollController(controller: scrollController, child: Builder(builder: builder));
         },
@@ -61,15 +59,15 @@ class _CommonBottomSheet extends StatelessWidget {
       content = Builder(builder: builder);
     }
 
-    if (consumeViewInsets || showDragHandle) {
+    if (showDragHandle) {
       content = Column(
         mainAxisSize: MainAxisSize.min,
-        children: [
-          if (showDragHandle) const BottomSheetDragHandle(),
-          Flexible(child: content),
-          if (consumeViewInsets) Gap(context.mediaQueryInsets.bottom),
-        ],
+        children: [if (showDragHandle) const BottomSheetDragHandle(), Flexible(child: content)],
       );
+    }
+
+    if (consumeViewInsets) {
+      content = Padding(padding: EdgeInsets.only(bottom: context.mediaQueryInsets.bottom), child: content);
     }
 
     return content;

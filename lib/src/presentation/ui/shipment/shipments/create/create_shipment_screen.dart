@@ -52,7 +52,7 @@ class _CreateShipmentView extends StatelessWidget {
     final ThemeData(:colorScheme, :textTheme) = context.theme;
 
     return Scaffold(
-      appBar: const AppToolbar(title: Text('New Invoice')),
+      appBar: const AppToolbar(title: Text('New Shipment')),
       bottomNavigationBar: Material(
         color: colorScheme.surfaceContainer,
         child: BottomPersistenceBar(
@@ -89,50 +89,57 @@ class _CreateShipmentFormState extends State<_CreateShipmentForm> {
 
     return SingleChildScrollView(
       child: SafeArea(
-        minimum: const EdgeInsets.all(Spacing.normal),
-        child: Column(
-          spacing: Spacing.normal,
-          children: [
-            Builder(
-              builder: (context) {
-                final types = context.select<CreateShipmentCubit, List<ShipmentTypeData>>(
-                  (cubit) => cubit.state.formData.data?.shipmentType ?? [],
-                );
-                final typeInput = context.select<CreateShipmentCubit, ShipmentTypeInput>(
-                  (cubit) => cubit.state.typeInput,
-                );
+        minimum: const EdgeInsets.all(Spacing.medium),
+        child: CompatConstrainedBox(
+          child: Card(
+            child: Padding(
+              padding: const EdgeInsets.all(Spacing.normal),
+              child: Column(
+                spacing: Spacing.normal,
+                children: [
+                  Builder(
+                    builder: (context) {
+                      final types = context.select<CreateShipmentCubit, List<ShipmentTypeData>>(
+                        (cubit) => cubit.state.formData.data?.shipmentType ?? [],
+                      );
+                      final typeInput = context.select<CreateShipmentCubit, ShipmentTypeInput>(
+                        (cubit) => cubit.state.typeInput,
+                      );
 
-                return DropdownButtonFormField<int>(
-                  value: types.isEmpty ? null : typeInput.value,
-                  items: List.generate(types.length, (index) {
-                    final shipmentType = types[index];
-                    return DropdownMenuItem(
-                      value: shipmentType.id,
-                      child: Text(
-                        shipmentType.name.byLocale(languageCode),
-                        softWrap: false,
-                        overflow: TextOverflow.fade,
-                      ),
-                    );
-                  }),
-                  isExpanded: true,
-                  onChanged: (value) {
-                    if (value != null) {
-                      context.read<CreateShipmentCubit>().onTemplateChanged(value);
-                    }
-                  },
-                  decoration: InputDecoration(
-                    hintText: 'Select Shipment Type',
-                    labelText: 'Shipment Type',
-                    errorText: switch (typeInput.displayError) {
-                      ShipmentTypeInputError.required => 'Shipment type is required!',
-                      null => null,
+                      return DropdownButtonFormField<int>(
+                        value: types.isEmpty ? null : typeInput.value,
+                        items: List.generate(types.length, (index) {
+                          final shipmentType = types[index];
+                          return DropdownMenuItem(
+                            value: shipmentType.id,
+                            child: Text(
+                              shipmentType.name.byLocale(languageCode),
+                              softWrap: false,
+                              overflow: TextOverflow.fade,
+                            ),
+                          );
+                        }),
+                        isExpanded: true,
+                        onChanged: (value) {
+                          if (value != null) {
+                            context.read<CreateShipmentCubit>().onTemplateChanged(value);
+                          }
+                        },
+                        decoration: InputDecoration(
+                          hintText: 'Select Shipment Type',
+                          labelText: 'Shipment Type',
+                          errorText: switch (typeInput.displayError) {
+                            ShipmentTypeInputError.required => 'Shipment type is required!',
+                            null => null,
+                          },
+                        ),
+                      );
                     },
                   ),
-                );
-              },
+                ],
+              ),
             ),
-          ],
+          ),
         ),
       ),
     );

@@ -148,188 +148,198 @@ class _ManageUserFormState extends State<_ManageUserForm> {
 
     return SingleChildScrollView(
       child: SafeArea(
-        minimum: const EdgeInsets.all(Spacing.normal),
-        child: Column(
-          spacing: Spacing.normal,
-          children: [
-            Builder(
-              builder: (context) {
-                return _UserAvatarPicker(
-                  avatar: context.select<ManageUserCubit, FileAttachment?>((cubit) => cubit.state.avatar.value),
-                  file: context.select<ManageUserCubit, XFile?>((cubit) => cubit.state.avatarFile.value),
-                  onSelectAvatar: () => context.read<ManageUserCubit>().chooseAvatar(),
-                  onRemoveAvatar: () => context.read<ManageUserCubit>().removeAvatar(),
-                );
-              },
-            ),
-            BlocSelector<ManageUserCubit, ManageUserState, UserFirstNameInput>(
-              selector: (state) => state.firstNameInput,
-              builder: (context, firstNameInput) {
-                return TextFormField(
-                  controller: _firsNameController,
-                  keyboardType: TextInputType.name,
-                  textInputAction: TextInputAction.next,
-                  onChanged: (value) => context.read<ManageUserCubit>().onFirstNameChanged(value),
-                  decoration: InputDecoration(
-                    hintText: 'First name',
-                    labelText: 'First name',
-                    errorText: firstNameInput.displayError?.getErrorMessage(context),
+        minimum: const EdgeInsets.all(Spacing.medium),
+        child: CompatConstrainedBox(
+          child: Column(
+            spacing: Spacing.medium,
+            children: [
+              Builder(
+                builder: (context) {
+                  return _UserAvatarPicker(
+                    avatar: context.select<ManageUserCubit, FileAttachment?>((cubit) => cubit.state.avatar.value),
+                    file: context.select<ManageUserCubit, XFile?>((cubit) => cubit.state.avatarFile.value),
+                    onSelectAvatar: () => context.read<ManageUserCubit>().chooseAvatar(),
+                    onRemoveAvatar: () => context.read<ManageUserCubit>().removeAvatar(),
+                  );
+                },
+              ),
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(Spacing.normal),
+                  child: Column(
+                    spacing: Spacing.normal,
+                    children: [
+                      BlocSelector<ManageUserCubit, ManageUserState, UserFirstNameInput>(
+                        selector: (state) => state.firstNameInput,
+                        builder: (context, firstNameInput) {
+                          return TextFormField(
+                            controller: _firsNameController,
+                            keyboardType: TextInputType.name,
+                            textInputAction: TextInputAction.next,
+                            onChanged: (value) => context.read<ManageUserCubit>().onFirstNameChanged(value),
+                            decoration: InputDecoration(
+                              hintText: 'First name',
+                              labelText: 'First name',
+                              errorText: firstNameInput.displayError?.getErrorMessage(context),
+                            ),
+                          );
+                        },
+                      ),
+                      BlocSelector<ManageUserCubit, ManageUserState, UserLastNameInput>(
+                        selector: (state) => state.lastNameInput,
+                        builder: (context, state) {
+                          return TextFormField(
+                            controller: _lastNameController,
+                            keyboardType: TextInputType.name,
+                            textInputAction: TextInputAction.next,
+                            onChanged: (value) => context.read<ManageUserCubit>().onLastNameChanged(value),
+                            decoration: const InputDecoration(hintText: 'Last name', labelText: 'Last name'),
+                          );
+                        },
+                      ),
+                      BlocSelector<ManageUserCubit, ManageUserState, UsernameInput>(
+                        selector: (state) => state.usernameInput,
+                        builder: (context, state) {
+                          return TextFormField(
+                            controller: _usernameController,
+                            keyboardType: TextInputType.name,
+                            textInputAction: TextInputAction.next,
+                            autofillHints: {AutofillHints.newUsername},
+                            onChanged: (value) => context.read<ManageUserCubit>().onUsernameChanged(value),
+                            decoration: InputDecoration(
+                              hintText: 'Username',
+                              labelText: 'Username',
+                              errorText: state.displayError?.getErrorMessage(context),
+                            ),
+                          );
+                        },
+                      ),
+                      BlocSelector<ManageUserCubit, ManageUserState, EmailAddressInput>(
+                        selector: (state) => state.emailAddressInput,
+                        builder: (context, state) {
+                          return TextFormField(
+                            controller: _emailAddressController,
+                            keyboardType: TextInputType.emailAddress,
+                            textInputAction: TextInputAction.next,
+                            onChanged: (value) => context.read<ManageUserCubit>().onEmailAddressChanged(value),
+                            decoration: InputDecoration(
+                              hintText: 'Email address',
+                              labelText: 'Email address',
+                              errorText: state.displayError?.getErrorMessage(context),
+                            ),
+                          );
+                        },
+                      ),
+                      BlocSelector<ManageUserCubit, ManageUserState, PhoneNumberInput>(
+                        selector: (state) => state.phoneNumberInput,
+                        builder: (context, state) {
+                          return TextFormField(
+                            controller: _phoneNumberController,
+                            keyboardType: TextInputType.phone,
+                            textInputAction: TextInputAction.next,
+                            onChanged: (value) => context.read<ManageUserCubit>().onPhoneNumberChanged(value),
+                            decoration: InputDecoration(
+                              hintText: 'Phone number',
+                              labelText: 'Phone number',
+                              errorText: state.displayError?.getErrorMessage(context),
+                            ),
+                          );
+                        },
+                      ),
+                      BlocSelector<ManageUserCubit, ManageUserState, PasswordInput>(
+                        selector: (state) => state.passwordInput,
+                        builder: (context, state) {
+                          return PasswordTextField(
+                            controller: _passwordController,
+                            onChanged: (value) => context.read<ManageUserCubit>().onPasswordChanged(value),
+                            hintText: 'Password',
+                            labelText: 'Password',
+                            errorText: state.displayError?.getErrorMessage(context),
+                            textInputAction: TextInputAction.done,
+                            autofillHints: {AutofillHints.newPassword},
+                          );
+                        },
+                      ),
+                      BlocSelector<ManageUserCubit, ManageUserState, List<GroupData>>(
+                        selector: (state) => state.groups,
+                        builder: (context, groups) {
+                          return GestureDetector(
+                            onTap: _selectGroups,
+                            child: InputDecorator(
+                              isEmpty: groups.isEmpty,
+                              decoration: const InputDecoration(
+                                hintText: 'Groups',
+                                labelText: 'Groups',
+                                floatingLabelBehavior: FloatingLabelBehavior.always,
+                              ),
+                              child: Wrap(
+                                spacing: Spacing.small,
+                                runSpacing: Spacing.small,
+                                children: List.generate(groups.length, (index) {
+                                  final group = groups.elementAt(index);
+                                  return Chip(
+                                    clipBehavior: Clip.antiAlias,
+                                    materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                                    label: Text(group.title),
+                                    deleteIcon: const SvgIcon(SvgIcons.close),
+                                    onDeleted: () => context.read<ManageUserCubit>().onGroupRemoved(group.id),
+                                  );
+                                }),
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                    ],
                   ),
-                );
-              },
-            ),
-            BlocSelector<ManageUserCubit, ManageUserState, UserLastNameInput>(
-              selector: (state) => state.lastNameInput,
-              builder: (context, state) {
-                return TextFormField(
-                  controller: _lastNameController,
-                  keyboardType: TextInputType.name,
-                  textInputAction: TextInputAction.next,
-                  onChanged: (value) => context.read<ManageUserCubit>().onLastNameChanged(value),
-                  decoration: InputDecoration(
-                    hintText: 'Last name',
-                    labelText: 'Last name',
-                    errorText: state.displayError?.getErrorMessage(context),
-                  ),
-                );
-              },
-            ),
-            BlocSelector<ManageUserCubit, ManageUserState, UsernameInput>(
-              selector: (state) => state.usernameInput,
-              builder: (context, state) {
-                return TextFormField(
-                  controller: _usernameController,
-                  keyboardType: TextInputType.name,
-                  textInputAction: TextInputAction.next,
-                  autofillHints: {AutofillHints.newUsername},
-                  onChanged: (value) => context.read<ManageUserCubit>().onUsernameChanged(value),
-                  decoration: InputDecoration(
-                    hintText: 'Username',
-                    labelText: 'Username',
-                    errorText: state.displayError?.getErrorMessage(context),
-                  ),
-                );
-              },
-            ),
-            BlocSelector<ManageUserCubit, ManageUserState, EmailAddressInput>(
-              selector: (state) => state.emailAddressInput,
-              builder: (context, state) {
-                return TextFormField(
-                  controller: _emailAddressController,
-                  keyboardType: TextInputType.emailAddress,
-                  textInputAction: TextInputAction.next,
-                  onChanged: (value) => context.read<ManageUserCubit>().onEmailAddressChanged(value),
-                  decoration: InputDecoration(
-                    hintText: 'Email address',
-                    labelText: 'Email address',
-                    errorText: state.displayError?.getErrorMessage(context),
-                  ),
-                );
-              },
-            ),
-            BlocSelector<ManageUserCubit, ManageUserState, PhoneNumberInput>(
-              selector: (state) => state.phoneNumberInput,
-              builder: (context, state) {
-                return TextFormField(
-                  controller: _phoneNumberController,
-                  keyboardType: TextInputType.phone,
-                  textInputAction: TextInputAction.next,
-                  onChanged: (value) => context.read<ManageUserCubit>().onPhoneNumberChanged(value),
-                  decoration: InputDecoration(
-                    hintText: 'Phone number',
-                    labelText: 'Phone number',
-                    errorText: state.displayError?.getErrorMessage(context),
-                  ),
-                );
-              },
-            ),
-            BlocSelector<ManageUserCubit, ManageUserState, PasswordInput>(
-              selector: (state) => state.passwordInput,
-              builder: (context, state) {
-                return PasswordTextField(
-                  controller: _passwordController,
-                  onChanged: (value) => context.read<ManageUserCubit>().onPasswordChanged(value),
-                  hintText: 'Password',
-                  labelText: 'Password',
-                  errorText: state.displayError?.getErrorMessage(context),
-                  textInputAction: TextInputAction.done,
-                  autofillHints: {AutofillHints.newPassword},
-                );
-              },
-            ),
-            BlocSelector<ManageUserCubit, ManageUserState, List<GroupData>>(
-              selector: (state) => state.groups,
-              builder: (context, groups) {
-                return GestureDetector(
-                  onTap: _selectGroups,
-                  child: InputDecorator(
-                    isEmpty: groups.isEmpty,
-                    decoration: const InputDecoration(
-                      hintText: 'Groups',
-                      labelText: 'Groups',
-                      floatingLabelBehavior: FloatingLabelBehavior.always,
-                    ),
-                    child: Wrap(
-                      spacing: Spacing.small,
-                      runSpacing: Spacing.small,
-                      children: List.generate(groups.length, (index) {
-                        final group = groups.elementAt(index);
-                        return Chip(
-                          clipBehavior: Clip.antiAlias,
-                          materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                          label: Text(group.title),
-                          deleteIcon: const SvgIcon(SvgIcons.close),
-                          onDeleted: () => context.read<ManageUserCubit>().onGroupRemoved(group.id),
-                        );
-                      }),
-                    ),
-                  ),
-                );
-              },
-            ),
-            BlocSelector<ManageUserCubit, ManageUserState, bool>(
-              selector: (state) => state.isActive,
-              builder: (context, isActive) {
-                return SwitchListTile(
-                  shape: Shapes.medium,
+                ),
+              ),
+              Card(
+                clipBehavior: Clip.antiAlias,
+                child: ListTileTheme.merge(
                   contentPadding: const EdgeInsetsDirectional.only(start: Spacing.normal, end: Spacing.small),
-                  tileColor: colorScheme.surfaceContainerLow,
-                  title: const Text('Active'),
-                  value: isActive,
-                  inactiveThumbColor: colorScheme.onSurfaceVariant,
-                  onChanged: (value) => context.read<ManageUserCubit>().onIsActiveChanged(value),
-                );
-              },
-            ),
-            BlocSelector<ManageUserCubit, ManageUserState, bool>(
-              selector: (state) => state.isStaff,
-              builder: (context, isStaff) {
-                return SwitchListTile(
-                  shape: Shapes.medium,
-                  contentPadding: const EdgeInsetsDirectional.only(start: Spacing.normal, end: Spacing.small),
-                  tileColor: colorScheme.surfaceContainerLow,
-                  title: const Text('Staff Member'),
-                  value: isStaff,
-                  inactiveThumbColor: colorScheme.onSurfaceVariant,
-                  onChanged: (value) => context.read<ManageUserCubit>().onIsStaffChanged(value),
-                );
-              },
-            ),
-            BlocSelector<ManageUserCubit, ManageUserState, bool>(
-              selector: (state) => state.isSuperuser,
-              builder: (context, isSuperuser) {
-                return SwitchListTile(
-                  shape: Shapes.medium,
-                  contentPadding: const EdgeInsetsDirectional.only(start: Spacing.normal, end: Spacing.small),
-                  tileColor: colorScheme.surfaceContainerLow,
-                  title: const Text('Superuser'),
-                  value: isSuperuser,
-                  inactiveThumbColor: colorScheme.onSurfaceVariant,
-                  onChanged: (value) => context.read<ManageUserCubit>().onIsSuperuserChanged(value),
-                );
-              },
-            ),
-          ],
+                  controlAffinity: ListTileControlAffinity.trailing,
+                  child: Column(
+                    children: [
+                      BlocSelector<ManageUserCubit, ManageUserState, bool>(
+                        selector: (state) => state.isActive,
+                        builder: (context, isActive) {
+                          return SwitchListTile(
+                            title: const Text('Active'),
+                            value: isActive,
+                            inactiveThumbColor: colorScheme.onSurfaceVariant,
+                            onChanged: (value) => context.read<ManageUserCubit>().onIsActiveChanged(value),
+                          );
+                        },
+                      ),
+                      BlocSelector<ManageUserCubit, ManageUserState, bool>(
+                        selector: (state) => state.isStaff,
+                        builder: (context, isStaff) {
+                          return SwitchListTile(
+                            title: const Text('Staff Member'),
+                            value: isStaff,
+                            inactiveThumbColor: colorScheme.onSurfaceVariant,
+                            onChanged: (value) => context.read<ManageUserCubit>().onIsStaffChanged(value),
+                          );
+                        },
+                      ),
+                      BlocSelector<ManageUserCubit, ManageUserState, bool>(
+                        selector: (state) => state.isSuperuser,
+                        builder: (context, isSuperuser) {
+                          return SwitchListTile(
+                            title: const Text('Superuser'),
+                            value: isSuperuser,
+                            inactiveThumbColor: colorScheme.onSurfaceVariant,
+                            onChanged: (value) => context.read<ManageUserCubit>().onIsSuperuserChanged(value),
+                          );
+                        },
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

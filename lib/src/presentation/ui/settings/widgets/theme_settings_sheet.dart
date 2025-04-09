@@ -14,8 +14,6 @@ class ThemeSettingsSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final mediaQueryPadding = context.mediaQueryPadding;
-    final margin = AdaptiveLayout.marginOf(context);
-    final spacing = AdaptiveLayout.spacingOf(context);
 
     return BottomSheetLayout(
       header: const BottomSheetHeader(title: Text('Theme Settings')),
@@ -23,19 +21,19 @@ class ThemeSettingsSheet extends StatelessWidget {
         child: Column(
           children: [
             const ListTile(title: Text('Theme Mode')),
-            SafeArea(
+            const SafeArea(
               top: false,
               bottom: false,
-              minimum: EdgeInsets.symmetric(horizontal: margin),
-              child: const _ThemeModeOptions(),
+              minimum: EdgeInsets.symmetric(horizontal: Spacing.normal),
+              child: _ThemeModeOptions(),
             ),
-            Gap(spacing),
+            const Gap(Spacing.normal),
             const ListTile(title: Text('Theme Color')),
-            SafeArea(
+            const SafeArea(
               top: false,
               bottom: false,
-              minimum: EdgeInsets.symmetric(horizontal: margin),
-              child: const _ColorOptions(),
+              minimum: EdgeInsets.symmetric(horizontal: Spacing.normal),
+              child: _ColorOptions(),
             ),
             Gap(mediaQueryPadding.bottom + Spacing.normal),
           ],
@@ -50,11 +48,9 @@ class _ThemeModeOptions extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final spacing = AdaptiveLayout.spacingOf(context);
-
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: spacing,
+      spacing: Spacing.medium,
       children: [
         Expanded(
           child: _ThemeOptions(
@@ -96,17 +92,16 @@ class _ColorOptions extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final spacing = AdaptiveLayout.spacingOf(context);
     final colorOptions = MelegushAppTheme.availableThemeColors;
 
     return GridView.builder(
       shrinkWrap: true,
       padding: EdgeInsets.zero,
       physics: const NeverScrollableScrollPhysics(),
-      gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+      gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
         maxCrossAxisExtent: 84,
-        mainAxisSpacing: spacing,
-        crossAxisSpacing: spacing,
+        mainAxisSpacing: Spacing.medium,
+        crossAxisSpacing: Spacing.medium,
         childAspectRatio: 1.25,
       ),
       itemCount: colorOptions.length,

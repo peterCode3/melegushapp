@@ -40,8 +40,6 @@ class ProfileScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final localizations = context.localizations;
     final mediaQueryPadding = context.mediaQueryPadding;
-    final double margin = AdaptiveLayout.marginOf(context);
-    final double spacing = AdaptiveLayout.spacingOf(context);
 
     final menuItems = [
       MenuTile(
@@ -64,27 +62,16 @@ class ProfileScreen extends StatelessWidget {
       appBar: const AppToolbar(leading: MainDrawerButton()),
       body: CustomScrollView(
         slivers: [
-          SliverGap(spacing),
-          SliverSafeArea(
+          const SliverGap(Spacing.medium),
+          const SliverSafeArea(
             top: false,
             bottom: false,
-            minimum: EdgeInsets.symmetric(horizontal: margin),
-            sliver: const SliverToBoxAdapter(child: CompatConstrainedBox(child: _ProfileHeader())),
+            minimum: EdgeInsets.symmetric(horizontal: Spacing.medium),
+            sliver: SliverToBoxAdapter(child: CompatConstrainedBox(child: _ProfileHeader())),
           ),
-          SliverGap(spacing),
-          SliverSafeArea(
-            top: false,
-            bottom: false,
-            minimum: EdgeInsets.symmetric(horizontal: margin),
-            sliver: SliverList.separated(
-              itemCount: menuItems.length,
-              separatorBuilder: (context, index) => const Gap(Spacing.small),
-              itemBuilder: (context, index) {
-                return CompatConstrainedBox(child: menuItems[index]);
-              },
-            ),
-          ),
-          SliverGap(mediaQueryPadding.bottom + spacing),
+          const SliverGap(Spacing.medium),
+          SliverMenuList(items: menuItems),
+          SliverGap(mediaQueryPadding.bottom + Spacing.medium),
         ],
       ),
     );

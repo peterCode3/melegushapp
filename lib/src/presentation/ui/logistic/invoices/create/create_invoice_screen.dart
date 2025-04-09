@@ -102,60 +102,65 @@ class _CreateLogisticInvoiceFormState extends State<_CreateLogisticInvoiceForm> 
   Widget build(BuildContext context) {
     return SingleChildScrollView(
       child: SafeArea(
-        minimum: const EdgeInsets.all(Spacing.normal),
-        child: Column(
-          spacing: Spacing.normal,
-          children: [
-            BlocSelector<CreateLogisticInvoiceCubit, CreateLogisticInvoiceState, LogisticInvoiceNameInput>(
-              selector: (state) => state.nameInput,
-              builder: (context, nameInput) {
-                return TextFormField(
-                  controller: _nameController,
-                  keyboardType: TextInputType.name,
-                  textInputAction: TextInputAction.next,
-                  onChanged: (value) => context.read<CreateLogisticInvoiceCubit>().onNameChanged(value),
-                  decoration: InputDecoration(
-                    labelText: 'Name',
-                    errorText: switch (nameInput.displayError) {
-                      LogisticInvoiceNameInputError.required => 'Name is required!',
-                      null => null,
-                    },
-                  ),
-                );
-              },
-            ),
-            Builder(
-              builder: (context) {
-                final templates = context.select<CreateLogisticInvoiceCubit, List<String>>(
-                  (cubit) => cubit.state.formData.data?.templates ?? [],
-                );
-                final typeInput = context.select<CreateLogisticInvoiceCubit, LogisticInvoiceTemplateInput>(
-                  (cubit) => cubit.state.templateInput,
-                );
-
-                return DropdownButtonFormField<String>(
-                  value: templates.isEmpty ? null : typeInput.value,
-                  items: List.generate(templates.length, (index) {
-                    final template = templates[index];
-                    return DropdownMenuItem(value: template, child: Text(template));
-                  }),
-                  onChanged: (value) {
-                    if (value != null) {
-                      context.read<CreateLogisticInvoiceCubit>().onTemplateChanged(value);
-                    }
+        minimum: const EdgeInsets.all(Spacing.medium),
+        child: Card(
+          child: Padding(
+            padding: const EdgeInsets.all(Spacing.normal),
+            child: Column(
+              spacing: Spacing.normal,
+              children: [
+                BlocSelector<CreateLogisticInvoiceCubit, CreateLogisticInvoiceState, LogisticInvoiceNameInput>(
+                  selector: (state) => state.nameInput,
+                  builder: (context, nameInput) {
+                    return TextFormField(
+                      controller: _nameController,
+                      keyboardType: TextInputType.name,
+                      textInputAction: TextInputAction.next,
+                      onChanged: (value) => context.read<CreateLogisticInvoiceCubit>().onNameChanged(value),
+                      decoration: InputDecoration(
+                        labelText: 'Name',
+                        errorText: switch (nameInput.displayError) {
+                          LogisticInvoiceNameInputError.required => 'Name is required!',
+                          null => null,
+                        },
+                      ),
+                    );
                   },
-                  decoration: InputDecoration(
-                    hintText: 'Select Template',
-                    labelText: 'Template',
-                    errorText: switch (typeInput.displayError) {
-                      LogisticInvoiceTemplateInputError.required => 'Template is required!',
-                      null => null,
-                    },
-                  ),
-                );
-              },
+                ),
+                Builder(
+                  builder: (context) {
+                    final templates = context.select<CreateLogisticInvoiceCubit, List<String>>(
+                      (cubit) => cubit.state.formData.data?.templates ?? [],
+                    );
+                    final typeInput = context.select<CreateLogisticInvoiceCubit, LogisticInvoiceTemplateInput>(
+                      (cubit) => cubit.state.templateInput,
+                    );
+
+                    return DropdownButtonFormField<String>(
+                      value: templates.isEmpty ? null : typeInput.value,
+                      items: List.generate(templates.length, (index) {
+                        final template = templates[index];
+                        return DropdownMenuItem(value: template, child: Text(template));
+                      }),
+                      onChanged: (value) {
+                        if (value != null) {
+                          context.read<CreateLogisticInvoiceCubit>().onTemplateChanged(value);
+                        }
+                      },
+                      decoration: InputDecoration(
+                        hintText: 'Select Template',
+                        labelText: 'Template',
+                        errorText: switch (typeInput.displayError) {
+                          LogisticInvoiceTemplateInputError.required => 'Template is required!',
+                          null => null,
+                        },
+                      ),
+                    );
+                  },
+                ),
+              ],
             ),
-          ],
+          ),
         ),
       ),
     );

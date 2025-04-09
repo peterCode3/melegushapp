@@ -3,8 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:melegush/src/core/base/progress_status.dart';
 import 'package:melegush/src/data/data.dart';
-import 'package:melegush/src/presentation/components/alert_message.dart';
-import 'package:melegush/src/presentation/components/app_toolbar.dart';
+import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/helpers/loading_dialog_handler.dart';
 import 'package:melegush/src/presentation/resources/resources.dart';
 import 'package:melegush/src/presentation/ui/user/groups/logic/groups_bloc.dart';
@@ -115,49 +114,56 @@ class _ManageGroupFormState extends State<_ManageGroupForm> {
   Widget build(BuildContext context) {
     return SingleChildScrollView(
       child: SafeArea(
-        minimum: const EdgeInsets.all(Spacing.normal),
-        child: Column(
-          spacing: Spacing.normal,
-          children: [
-            BlocSelector<ManageGroupCubit, ManageGroupState, GroupTitleInput>(
-              selector: (state) => state.titleInput,
-              builder: (context, titleInput) {
-                return TextFormField(
-                  controller: _titleController,
-                  keyboardType: TextInputType.name,
-                  textInputAction: TextInputAction.next,
-                  onChanged: (value) => context.read<ManageGroupCubit>().onTitleChanged(value),
-                  decoration: InputDecoration(
-                    hintText: 'Title',
-                    labelText: 'Title',
-                    errorText: switch (titleInput.displayError) {
-                      GroupTitleInputError.required => 'Title is required!',
-                      _ => null,
+        minimum: const EdgeInsets.all(Spacing.medium),
+        child: CompatConstrainedBox(
+          child: Card(
+            child: Padding(
+              padding: const EdgeInsets.all(Spacing.normal),
+              child: Column(
+                spacing: Spacing.normal,
+                children: [
+                  BlocSelector<ManageGroupCubit, ManageGroupState, GroupTitleInput>(
+                    selector: (state) => state.titleInput,
+                    builder: (context, titleInput) {
+                      return TextFormField(
+                        controller: _titleController,
+                        keyboardType: TextInputType.name,
+                        textInputAction: TextInputAction.next,
+                        onChanged: (value) => context.read<ManageGroupCubit>().onTitleChanged(value),
+                        decoration: InputDecoration(
+                          hintText: 'Title',
+                          labelText: 'Title',
+                          errorText: switch (titleInput.displayError) {
+                            GroupTitleInputError.required => 'Title is required!',
+                            _ => null,
+                          },
+                        ),
+                      );
                     },
                   ),
-                );
-              },
-            ),
-            BlocSelector<ManageGroupCubit, ManageGroupState, GroupNameInput>(
-              selector: (state) => state.nameInput,
-              builder: (context, nameInput) {
-                return TextFormField(
-                  controller: _nameController,
-                  keyboardType: TextInputType.name,
-                  textInputAction: TextInputAction.done,
-                  onChanged: (value) => context.read<ManageGroupCubit>().onNameChanged(value),
-                  decoration: InputDecoration(
-                    hintText: 'Name',
-                    labelText: 'Name',
-                    errorText: switch (nameInput.displayError) {
-                      GroupNameInputError.required => 'Name is required!',
-                      _ => null,
+                  BlocSelector<ManageGroupCubit, ManageGroupState, GroupNameInput>(
+                    selector: (state) => state.nameInput,
+                    builder: (context, nameInput) {
+                      return TextFormField(
+                        controller: _nameController,
+                        keyboardType: TextInputType.name,
+                        textInputAction: TextInputAction.done,
+                        onChanged: (value) => context.read<ManageGroupCubit>().onNameChanged(value),
+                        decoration: InputDecoration(
+                          hintText: 'Name',
+                          labelText: 'Name',
+                          errorText: switch (nameInput.displayError) {
+                            GroupNameInputError.required => 'Name is required!',
+                            _ => null,
+                          },
+                        ),
+                      );
                     },
                   ),
-                );
-              },
+                ],
+              ),
             ),
-          ],
+          ),
         ),
       ),
     );
