@@ -1,6 +1,7 @@
 import 'package:adaptive_layout/adaptive_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/model/shipment/shipment_model.dart';
 import 'package:melegush/src/presentation/components/components.dart';
@@ -85,7 +86,10 @@ class _ShipmentInfoContentView extends StatelessWidget {
             InfoTable(
               children: [
                 InfoTableRow(label: const Text('ID'), child: Text(shipmentData.id.toString())),
-                InfoTableRow(label: const Text('Shipment Type'), child: Text(shipmentData.shipmentType.name.defaultValue)),
+                InfoTableRow(
+                  label: const Text('Shipment Type'),
+                  child: Text(shipmentData.shipmentType.name.defaultValue),
+                ),
                 InfoTableRow(label: const Text('Transport Company'), child: Text(shipmentData.company?.name ?? '-')),
                 InfoTableRow(
                   label: const Text('Date and Time'),
@@ -102,28 +106,20 @@ class _ShipmentInfoContentView extends StatelessWidget {
                 ),
               ],
             ),
-            Text('Vehicle Information', style: textTheme.titleLarge),
-            InfoTable(
-              children: [
-                InfoTableRow(label: const Text('ID'), child: Text(shipmentData.id.toString())),
-                InfoTableRow(
-                    label: const Text('Shipment Type'), child: Text(shipmentData.shipmentType.name.defaultValue)),
-                InfoTableRow(label: const Text('Transport Company'), child: Text(shipmentData.company?.name ?? '-')),
-                InfoTableRow(
-                  label: const Text('Date and Time'),
-                  child: Text(shipmentData.datetime.toLocalString(AppConstants.localDateTimeFormat)),
-                ),
-                InfoTableRow(
-                  label: const Text('Completed'),
-                  child: CircleAvatar(
-                    radius: 12,
-                    backgroundColor: shipmentData.completed ? statusColor.success : statusColor.inProgress,
-                    foregroundColor: Colors.white,
-                    child: SvgIcon(shipmentData.completed ? SvgIcons.check : SvgIcons.close, size: 16),
-                  ),
-                ),
-              ],
-            ),
+            if (shipmentData.vehicles.isNotEmpty) ...[
+              Text('Vehicle Information', style: textTheme.titleLarge),
+              ListView.separated(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                padding: EdgeInsets.zero,
+                itemCount: shipmentData.vehicles.length,
+                separatorBuilder: (context, index) => const Gap(Spacing.small),
+                itemBuilder: (context, index) {
+                  final vehicleData = shipmentData.vehicles[index].vehicle;
+                  return VehicleSelectionTile(vehicleData: vehicleData, onPressed: () {});
+                },
+              ),
+            ],
           ],
         ),
       ),
