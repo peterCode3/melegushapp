@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:melegush/src/core/core.dart';
 import 'package:melegush/src/data/data.dart';
+import 'package:melegush/src/utils/utils.dart';
 
 import 'edit_invoice_state.dart';
 
@@ -17,16 +18,16 @@ final class EditLogisticInvoiceCubit extends BaseCubit<EditLogisticInvoiceState>
          EditLogisticInvoiceState(
            nameInput:
                invoiceData == null
-                   ? const LogisticInvoiceNameInput.pure()
-                   : LogisticInvoiceNameInput.dirty(invoiceData.name),
+                   ? const InvoiceNameInput.pure()
+                   : InvoiceNameInput.dirty(invoiceData.name),
            templateInput:
                invoiceData == null
-                   ? const LogisticInvoiceTemplateInput.pure()
-                   : LogisticInvoiceTemplateInput.dirty(invoiceData.template),
+                   ? const InvoiceTemplateInput.pure()
+                   : InvoiceTemplateInput.dirty(invoiceData.template),
            dateTimeInput:
                invoiceData == null
-                   ? const LogisticInvoiceDateTimeInput.pure()
-                   : LogisticInvoiceDateTimeInput.dirty(invoiceData.datetime),
+                   ? const InvoiceDateTimeInput.pure()
+                   : InvoiceDateTimeInput.dirty(invoiceData.datetime),
          ),
        ) {
     Timer.run(fetchFormData);
@@ -50,9 +51,9 @@ final class EditLogisticInvoiceCubit extends BaseCubit<EditLogisticInvoiceState>
 
       emit(
         state.copyWith(
-          nameInput: LogisticInvoiceNameInput.dirty(invoiceData!.name),
-          templateInput: LogisticInvoiceTemplateInput.dirty(invoiceData!.template),
-          dateTimeInput: LogisticInvoiceDateTimeInput.dirty(invoiceData!.datetime),
+          nameInput: InvoiceNameInput.dirty(invoiceData!.name),
+          templateInput: InvoiceTemplateInput.dirty(invoiceData!.template),
+          dateTimeInput: InvoiceDateTimeInput.dirty(invoiceData!.datetime),
           consigneeInput:
               invoiceData!.data == null
                   ? const LogisticInvoiceConsigneeInput.pure()
@@ -63,12 +64,12 @@ final class EditLogisticInvoiceCubit extends BaseCubit<EditLogisticInvoiceState>
                   : LogisticInvoiceDestinationInput.dirty(invoiceData!.data?.destination ?? ''),
           headerInput:
               invoiceData!.data == null
-                  ? const LogisticInvoiceHeaderInput.pure()
-                  : LogisticInvoiceHeaderInput.dirty(invoiceData!.data?.header ?? ''),
+                  ? const InvoiceHeaderInput.pure()
+                  : InvoiceHeaderInput.dirty(invoiceData!.data?.header ?? ''),
           footerInput:
               invoiceData!.data == null
-                  ? const LogisticInvoiceFooterInput.pure()
-                  : LogisticInvoiceFooterInput.dirty(invoiceData!.data?.footer ?? ''),
+                  ? const InvoiceFooterInput.pure()
+                  : InvoiceFooterInput.dirty(invoiceData!.data?.footer ?? ''),
           formData: DataState(data: result),
           vehicles: invoiceData?.vehicles.map((e) => e.vehicle).toList(growable: false),
         ),
@@ -77,11 +78,11 @@ final class EditLogisticInvoiceCubit extends BaseCubit<EditLogisticInvoiceState>
   }
 
   void onNameChanged(String value) {
-    emit(state.copyWith(nameInput: LogisticInvoiceNameInput.dirty(value)));
+    emit(state.copyWith(nameInput: InvoiceNameInput.dirty(value)));
   }
 
   void onDateTimeChanged(DateTime? value) {
-    emit(state.copyWith(dateTimeInput: LogisticInvoiceDateTimeInput.dirty(value)));
+    emit(state.copyWith(dateTimeInput: InvoiceDateTimeInput.dirty(value)));
   }
 
   void onConsigneeChanged(String value) {
@@ -93,11 +94,11 @@ final class EditLogisticInvoiceCubit extends BaseCubit<EditLogisticInvoiceState>
   }
 
   void onHeaderChanged(String value) {
-    emit(state.copyWith(headerInput: LogisticInvoiceHeaderInput.dirty(value)));
+    emit(state.copyWith(headerInput: InvoiceHeaderInput.dirty(value)));
   }
 
   void onFooterChanged(String value) {
-    emit(state.copyWith(footerInput: LogisticInvoiceFooterInput.dirty(value)));
+    emit(state.copyWith(footerInput: InvoiceFooterInput.dirty(value)));
   }
 
   void onVehicleAdded(LogisticVehicleData data) {

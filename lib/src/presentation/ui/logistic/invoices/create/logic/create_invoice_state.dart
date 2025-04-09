@@ -2,17 +2,18 @@ import 'package:equatable/equatable.dart';
 import 'package:formz/formz.dart';
 import 'package:melegush/src/core/core.dart';
 import 'package:melegush/src/data/data.dart';
+import 'package:melegush/src/utils/utils.dart';
 
 class CreateLogisticInvoiceState extends Equatable with FormzMixin {
   const CreateLogisticInvoiceState({
-    this.nameInput = const LogisticInvoiceNameInput.pure(),
-    this.templateInput = const LogisticInvoiceTemplateInput.pure(),
+    this.nameInput = const InvoiceNameInput.pure(),
+    this.templateInput = const InvoiceTemplateInput.pure(),
     this.status = const ProgressStatus.initial(),
     this.formData = const DataState(),
   });
 
-  final LogisticInvoiceNameInput nameInput;
-  final LogisticInvoiceTemplateInput templateInput;
+  final InvoiceNameInput nameInput;
+  final InvoiceTemplateInput templateInput;
   final ProgressStatus<LogisticInvoiceData> status;
   final DataState<LogisticInvoiceFormData> formData;
 
@@ -23,8 +24,8 @@ class CreateLogisticInvoiceState extends Equatable with FormzMixin {
   List<FormzInput<Object?, Object?>> get inputs => [nameInput, templateInput];
 
   CreateLogisticInvoiceState copyWith({
-    LogisticInvoiceNameInput? nameInput,
-    LogisticInvoiceTemplateInput? templateInput,
+    InvoiceNameInput? nameInput,
+    InvoiceTemplateInput? templateInput,
     ProgressStatus<LogisticInvoiceData>? status,
     DataState<LogisticInvoiceFormData>? formData,
   }) {
@@ -34,33 +35,5 @@ class CreateLogisticInvoiceState extends Equatable with FormzMixin {
       status: status ?? this.status,
       formData: formData ?? this.formData,
     );
-  }
-}
-
-enum LogisticInvoiceNameInputError { required }
-
-class LogisticInvoiceNameInput extends FormzInput<String, LogisticInvoiceNameInputError> {
-  const LogisticInvoiceNameInput.pure() : super.pure('');
-
-  const LogisticInvoiceNameInput.dirty(super.value) : super.dirty();
-
-  @override
-  LogisticInvoiceNameInputError? validator(String value) {
-    if (value.trim().isEmpty) return LogisticInvoiceNameInputError.required;
-    return null;
-  }
-}
-
-enum LogisticInvoiceTemplateInputError { required }
-
-class LogisticInvoiceTemplateInput extends FormzInput<String?, LogisticInvoiceTemplateInputError> {
-  const LogisticInvoiceTemplateInput.pure() : super.pure(null);
-
-  const LogisticInvoiceTemplateInput.dirty(super.value) : super.dirty();
-
-  @override
-  LogisticInvoiceTemplateInputError? validator(String? value) {
-    if (value == null) return LogisticInvoiceTemplateInputError.required;
-    return null;
   }
 }

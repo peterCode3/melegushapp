@@ -109,7 +109,7 @@ class _CreateLogisticInvoiceFormState extends State<_CreateLogisticInvoiceForm> 
             child: Column(
               spacing: Spacing.normal,
               children: [
-                BlocSelector<CreateLogisticInvoiceCubit, CreateLogisticInvoiceState, LogisticInvoiceNameInput>(
+                BlocSelector<CreateLogisticInvoiceCubit, CreateLogisticInvoiceState, InvoiceNameInput>(
                   selector: (state) => state.nameInput,
                   builder: (context, nameInput) {
                     return TextFormField(
@@ -120,7 +120,7 @@ class _CreateLogisticInvoiceFormState extends State<_CreateLogisticInvoiceForm> 
                       decoration: InputDecoration(
                         labelText: 'Name',
                         errorText: switch (nameInput.displayError) {
-                          LogisticInvoiceNameInputError.required => 'Name is required!',
+                          InvoiceNameInputError.required => 'Name is required!',
                           null => null,
                         },
                       ),
@@ -132,7 +132,7 @@ class _CreateLogisticInvoiceFormState extends State<_CreateLogisticInvoiceForm> 
                     final templates = context.select<CreateLogisticInvoiceCubit, List<String>>(
                       (cubit) => cubit.state.formData.data?.templates ?? [],
                     );
-                    final typeInput = context.select<CreateLogisticInvoiceCubit, LogisticInvoiceTemplateInput>(
+                    final typeInput = context.select<CreateLogisticInvoiceCubit, InvoiceTemplateInput>(
                       (cubit) => cubit.state.templateInput,
                     );
 
@@ -151,7 +151,7 @@ class _CreateLogisticInvoiceFormState extends State<_CreateLogisticInvoiceForm> 
                         hintText: 'Select Template',
                         labelText: 'Template',
                         errorText: switch (typeInput.displayError) {
-                          LogisticInvoiceTemplateInputError.required => 'Template is required!',
+                          InvoiceTemplateInputError.required => 'Template is required!',
                           null => null,
                         },
                       ),

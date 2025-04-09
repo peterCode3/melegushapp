@@ -2,28 +2,29 @@ import 'package:equatable/equatable.dart';
 import 'package:formz/formz.dart';
 import 'package:melegush/src/core/core.dart';
 import 'package:melegush/src/data/data.dart';
+import 'package:melegush/src/utils/utils.dart';
 
 class EditLogisticInvoiceState extends Equatable with FormzMixin {
   const EditLogisticInvoiceState({
-    this.nameInput = const LogisticInvoiceNameInput.pure(),
-    this.templateInput = const LogisticInvoiceTemplateInput.pure(),
-    this.dateTimeInput = const LogisticInvoiceDateTimeInput.pure(),
+    this.nameInput = const InvoiceNameInput.pure(),
+    this.templateInput = const InvoiceTemplateInput.pure(),
+    this.dateTimeInput = const InvoiceDateTimeInput.pure(),
     this.consigneeInput = const LogisticInvoiceConsigneeInput.pure(),
     this.destinationInput = const LogisticInvoiceDestinationInput.pure(),
-    this.headerInput = const LogisticInvoiceHeaderInput.pure(),
-    this.footerInput = const LogisticInvoiceFooterInput.pure(),
+    this.headerInput = const InvoiceHeaderInput.pure(),
+    this.footerInput = const InvoiceFooterInput.pure(),
     this.status = const ProgressStatus.initial(),
     this.formData = const DataState(),
     this.vehicles = const [],
   });
 
-  final LogisticInvoiceNameInput nameInput;
-  final LogisticInvoiceTemplateInput templateInput;
-  final LogisticInvoiceDateTimeInput dateTimeInput;
+  final InvoiceNameInput nameInput;
+  final InvoiceTemplateInput templateInput;
+  final InvoiceDateTimeInput dateTimeInput;
   final LogisticInvoiceConsigneeInput consigneeInput;
   final LogisticInvoiceDestinationInput destinationInput;
-  final LogisticInvoiceHeaderInput headerInput;
-  final LogisticInvoiceFooterInput footerInput;
+  final InvoiceHeaderInput headerInput;
+  final InvoiceFooterInput footerInput;
   final ProgressStatus<bool> status;
   final DataState<LogisticInvoiceFormData> formData;
   final List<LogisticVehicleData> vehicles;
@@ -54,13 +55,13 @@ class EditLogisticInvoiceState extends Equatable with FormzMixin {
   ];
 
   EditLogisticInvoiceState copyWith({
-    LogisticInvoiceNameInput? nameInput,
-    LogisticInvoiceTemplateInput? templateInput,
-    LogisticInvoiceDateTimeInput? dateTimeInput,
+    InvoiceNameInput? nameInput,
+    InvoiceTemplateInput? templateInput,
+    InvoiceDateTimeInput? dateTimeInput,
     LogisticInvoiceConsigneeInput? consigneeInput,
     LogisticInvoiceDestinationInput? destinationInput,
-    LogisticInvoiceHeaderInput? headerInput,
-    LogisticInvoiceFooterInput? footerInput,
+    InvoiceHeaderInput? headerInput,
+    InvoiceFooterInput? footerInput,
     ProgressStatus<bool>? status,
     DataState<LogisticInvoiceFormData>? formData,
     List<LogisticVehicleData>? vehicles,
@@ -80,47 +81,6 @@ class EditLogisticInvoiceState extends Equatable with FormzMixin {
   }
 }
 
-enum LogisticInvoiceNameInputError { required }
-
-class LogisticInvoiceNameInput extends FormzInput<String, LogisticInvoiceNameInputError> {
-  const LogisticInvoiceNameInput.pure() : super.pure('');
-
-  const LogisticInvoiceNameInput.dirty(super.value) : super.dirty();
-
-  @override
-  LogisticInvoiceNameInputError? validator(String value) {
-    if (value.trim().isEmpty) return LogisticInvoiceNameInputError.required;
-    return null;
-  }
-}
-
-enum LogisticInvoiceTemplateInputError { required }
-
-class LogisticInvoiceTemplateInput extends FormzInput<String?, LogisticInvoiceTemplateInputError> {
-  const LogisticInvoiceTemplateInput.pure() : super.pure(null);
-
-  const LogisticInvoiceTemplateInput.dirty(super.value) : super.dirty();
-
-  @override
-  LogisticInvoiceTemplateInputError? validator(String? value) {
-    if (value == null) return LogisticInvoiceTemplateInputError.required;
-    return null;
-  }
-}
-
-enum LogisticInvoiceDateTimeInputError { required }
-
-class LogisticInvoiceDateTimeInput extends FormzInput<DateTime?, LogisticInvoiceDateTimeInputError> {
-  const LogisticInvoiceDateTimeInput.pure() : super.pure(null);
-
-  const LogisticInvoiceDateTimeInput.dirty(super.value) : super.dirty();
-
-  @override
-  LogisticInvoiceDateTimeInputError? validator(DateTime? value) {
-    if (value == null) return LogisticInvoiceDateTimeInputError.required;
-    return null;
-  }
-}
 
 enum LogisticInvoiceConsigneeInputError { required }
 
@@ -146,34 +106,6 @@ class LogisticInvoiceDestinationInput extends FormzInput<String, LogisticInvoice
   @override
   LogisticInvoiceDestinationInputError? validator(String value) {
     if (value.trim().isEmpty) return LogisticInvoiceDestinationInputError.required;
-    return null;
-  }
-}
-
-enum LogisticInvoiceHeaderInputError { required }
-
-class LogisticInvoiceHeaderInput extends FormzInput<String, LogisticInvoiceHeaderInputError> {
-  const LogisticInvoiceHeaderInput.pure() : super.pure('');
-
-  const LogisticInvoiceHeaderInput.dirty(super.value) : super.dirty();
-
-  @override
-  LogisticInvoiceHeaderInputError? validator(String value) {
-    if (value.trim().isEmpty) return LogisticInvoiceHeaderInputError.required;
-    return null;
-  }
-}
-
-enum LogisticInvoiceFooterInputError { required }
-
-class LogisticInvoiceFooterInput extends FormzInput<String, LogisticInvoiceFooterInputError> {
-  const LogisticInvoiceFooterInput.pure() : super.pure('');
-
-  const LogisticInvoiceFooterInput.dirty(super.value) : super.dirty();
-
-  @override
-  LogisticInvoiceFooterInputError? validator(String value) {
-    if (value.trim().isEmpty) return LogisticInvoiceFooterInputError.required;
     return null;
   }
 }

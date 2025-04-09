@@ -182,7 +182,7 @@ class _EditLogisticInvoiceFormState extends State<_EditLogisticInvoiceForm> {
                   child: Column(
                     spacing: Spacing.normal,
                     children: [
-                      BlocSelector<EditLogisticInvoiceCubit, EditLogisticInvoiceState, LogisticInvoiceNameInput>(
+                      BlocSelector<EditLogisticInvoiceCubit, EditLogisticInvoiceState, InvoiceNameInput>(
                         selector: (state) => state.nameInput,
                         builder: (context, nameInput) {
                           return TextFormField(
@@ -193,7 +193,7 @@ class _EditLogisticInvoiceFormState extends State<_EditLogisticInvoiceForm> {
                             decoration: InputDecoration(
                               labelText: 'Name',
                               errorText: switch (nameInput.displayError) {
-                                LogisticInvoiceNameInputError.required => 'Name is required!',
+                                InvoiceNameInputError.required => 'Name is required!',
                                 null => null,
                               },
                             ),
@@ -205,7 +205,7 @@ class _EditLogisticInvoiceFormState extends State<_EditLogisticInvoiceForm> {
                           final templates = context.select<EditLogisticInvoiceCubit, List<String>>(
                             (cubit) => cubit.state.formData.data?.templates ?? [],
                           );
-                          final typeInput = context.select<EditLogisticInvoiceCubit, LogisticInvoiceTemplateInput>(
+                          final typeInput = context.select<EditLogisticInvoiceCubit, InvoiceTemplateInput>(
                             (cubit) => cubit.state.templateInput,
                           );
 
@@ -220,14 +220,14 @@ class _EditLogisticInvoiceFormState extends State<_EditLogisticInvoiceForm> {
                               hintText: 'Select Template',
                               labelText: 'Template',
                               errorText: switch (typeInput.displayError) {
-                                LogisticInvoiceTemplateInputError.required => 'Template is required!',
+                                InvoiceTemplateInputError.required => 'Template is required!',
                                 null => null,
                               },
                             ),
                           );
                         },
                       ),
-                      BlocSelector<EditLogisticInvoiceCubit, EditLogisticInvoiceState, LogisticInvoiceDateTimeInput>(
+                      BlocSelector<EditLogisticInvoiceCubit, EditLogisticInvoiceState, InvoiceDateTimeInput>(
                         selector: (state) => state.dateTimeInput,
                         builder: (context, dateTimeInput) {
                           return TextFormField(
@@ -238,7 +238,7 @@ class _EditLogisticInvoiceFormState extends State<_EditLogisticInvoiceForm> {
                               hintText: 'dd/mm/yyyy hh:mm',
                               labelText: 'Date and Time',
                               errorText: switch (dateTimeInput.displayError) {
-                                LogisticInvoiceDateTimeInputError.required => 'Date and time is required!',
+                                InvoiceDateTimeInputError.required => 'Date and time is required!',
                                 null => null,
                               },
                               suffixIcon: IconButton(
@@ -298,7 +298,7 @@ class _EditLogisticInvoiceFormState extends State<_EditLogisticInvoiceForm> {
                   child: Column(
                     spacing: Spacing.normal,
                     children: [
-                      BlocSelector<EditLogisticInvoiceCubit, EditLogisticInvoiceState, LogisticInvoiceHeaderInput>(
+                      BlocSelector<EditLogisticInvoiceCubit, EditLogisticInvoiceState, InvoiceHeaderInput>(
                         selector: (state) => state.headerInput,
                         builder: (context, headerInput) {
                           return TextFormField(
@@ -312,14 +312,14 @@ class _EditLogisticInvoiceFormState extends State<_EditLogisticInvoiceForm> {
                               labelText: 'Invoice Header',
                               hintText: 'Enter header content ...',
                               errorText: switch (headerInput.displayError) {
-                                LogisticInvoiceHeaderInputError.required => 'Invoice header is required!',
+                                InvoiceHeaderInputError.required => 'Invoice header is required!',
                                 null => null,
                               },
                             ),
                           );
                         },
                       ),
-                      BlocSelector<EditLogisticInvoiceCubit, EditLogisticInvoiceState, LogisticInvoiceFooterInput>(
+                      BlocSelector<EditLogisticInvoiceCubit, EditLogisticInvoiceState, InvoiceFooterInput>(
                         selector: (state) => state.footerInput,
                         builder: (context, footerInput) {
                           return TextFormField(
@@ -333,7 +333,7 @@ class _EditLogisticInvoiceFormState extends State<_EditLogisticInvoiceForm> {
                               labelText: 'Invoice Footer',
                               hintText: 'Enter footer content ...',
                               errorText: switch (footerInput.displayError) {
-                                LogisticInvoiceFooterInputError.required => 'Invoice footer is required!',
+                                InvoiceFooterInputError.required => 'Invoice footer is required!',
                                 null => null,
                               },
                             ),
