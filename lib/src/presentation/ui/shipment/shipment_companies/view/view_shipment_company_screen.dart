@@ -76,7 +76,7 @@ class _ShipmentCompanyInfoContentView extends StatelessWidget {
         minimum: const EdgeInsets.all(Spacing.medium),
         child: InfoTable(
           children: [
-            InfoTableRow(label: const Text('Id'), child: Text(shipmentCompanyData.id.toString())),
+            InfoTableRow(label: const Text('ID'), child: Text(shipmentCompanyData.id.toString())),
             InfoTableRow(label: const Text('Name'), child: Text(shipmentCompanyData.name)),
             InfoTableRow(
               label: const Text('Icon'),

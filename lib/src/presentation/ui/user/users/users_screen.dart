@@ -124,7 +124,7 @@ class _UsersContentViewState extends State<_UsersContentView> {
                   ),
                   PaginationDataTable(
                     columns: [
-                      const PaginationDataColumn(label: 'Id'),
+                      const PaginationDataColumn(label: 'ID'),
                       const PaginationDataColumn(label: 'Avatar'),
                       const PaginationDataColumn(label: 'Name'),
                       const PaginationDataColumn(label: 'Username'),

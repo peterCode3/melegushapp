@@ -81,7 +81,7 @@ class _DestinationInfoContentView extends StatelessWidget {
         minimum: const EdgeInsets.all(Spacing.medium),
         child: InfoTable(
           children: [
-            InfoTableRow(label: const Text('Id'), child: Text(destinationData.id.toString())),
+            InfoTableRow(label: const Text('ID'), child: Text(destinationData.id.toString())),
             InfoTableRow(label: const Text('Country'), child: Text(destinationData.country.byLocale(languageCode))),
             InfoTableRow(label: const Text('City'), child: Text(destinationData.city.byLocale(languageCode))),
             InfoTableRow(

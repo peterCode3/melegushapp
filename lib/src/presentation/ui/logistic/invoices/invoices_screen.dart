@@ -95,7 +95,7 @@ class _LogisticInvoicesContentViewState extends State<_LogisticInvoicesContentVi
                   ),
                   PaginationDataTable(
                     columns: [
-                      const PaginationDataColumn(label: 'Id'),
+                      const PaginationDataColumn(label: 'ID'),
                       const PaginationDataColumn(label: 'Name'),
                       const PaginationDataColumn(label: 'Vehicle Count'),
                       const PaginationDataColumn(label: 'Date And Time'),

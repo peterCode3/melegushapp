@@ -94,7 +94,7 @@ class _LogisticVehiclesContentViewState extends State<_LogisticVehiclesContentVi
                   ),
                   PaginationDataTable(
                     columns: [
-                      const PaginationDataColumn(label: 'Id'),
+                      const PaginationDataColumn(label: 'ID'),
                       const PaginationDataColumn(label: 'Vehicle Make'),
                       const PaginationDataColumn(label: 'VIN', hasCopyOption: true),
                       const PaginationDataColumn(label: 'Delivery Destinations', maxWidth: 120),

@@ -79,7 +79,7 @@ class _GroupInfoContentView extends StatelessWidget {
         minimum: const EdgeInsets.all(Spacing.medium),
         child: InfoTable(
           children: [
-            InfoTableRow(label: const Text('Id'), child: Text(groupData.id.toString())),
+            InfoTableRow(label: const Text('ID'), child: Text(groupData.id.toString())),
             InfoTableRow(label: const Text('Title'), child: Text(groupData.title)),
             InfoTableRow(label: const Text('Name'), child: Text(groupData.name)),
           ],

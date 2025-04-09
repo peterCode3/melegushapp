@@ -65,7 +65,7 @@ class _TaskInfoContentView extends StatelessWidget {
         minimum: const EdgeInsets.all(Spacing.medium),
         child: InfoTable(
           children: [
-            InfoTableRow(label: const Text('Id'), child: Text(taskData.id.toString())),
+            InfoTableRow(label: const Text('ID'), child: Text(taskData.id.toString())),
             InfoTableRow(label: const Text('Task Type'), child: Text(taskData.taskType)),
             InfoTableRow(label: const Text('Vehicle'), child: Text(taskData.vehicle)),
             InfoTableRow(label: const Text('Note'), child: Text(taskData.note)),

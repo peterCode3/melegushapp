@@ -89,7 +89,7 @@ class _FinanceInvoiceContentViewState extends State<_FinanceInvoiceContentView> 
                   ),
                   PaginationDataTable(
                     columns: [
-                      const PaginationDataColumn(label: 'Id'),
+                      const PaginationDataColumn(label: 'ID'),
                       const PaginationDataColumn(label: 'Name'),
                       const PaginationDataColumn(label: 'Status'),
                       const PaginationDataColumn(label: 'Amount'),

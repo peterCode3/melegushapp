@@ -88,7 +88,7 @@ class _UserGroupsContentViewState extends State<_UserGroupsContentView> {
                   ),
                   PaginationDataTable(
                     columns: [
-                      const PaginationDataColumn(label: 'Id'),
+                      const PaginationDataColumn(label: 'ID'),
                       const PaginationDataColumn(label: 'Title'),
                       const PaginationDataColumn(label: 'Name'),
                       const PaginationDataColumn(label: 'Actions'),

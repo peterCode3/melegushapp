@@ -79,7 +79,7 @@ class _VehicleTaskTypeInfoContentView extends StatelessWidget {
         minimum: const EdgeInsets.all(Spacing.medium),
         child: InfoTable(
           children: [
-            InfoTableRow(label: const Text('Id'), child: Text(vehicleTaskTypeData.id.toString())),
+            InfoTableRow(label: const Text('ID'), child: Text(vehicleTaskTypeData.id.toString())),
             InfoTableRow(label: const Text('Name'), child: Text(vehicleTaskTypeData.name.byLocale(languageCode))),
             InfoTableRow(
               label: const Text('Icon'),

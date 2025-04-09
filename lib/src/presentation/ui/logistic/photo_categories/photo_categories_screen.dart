@@ -99,7 +99,7 @@ class _LogisticPhotoCategoriesContentViewState extends State<_LogisticPhotoCateg
                   ),
                   PaginationDataTable(
                     columns: [
-                      const PaginationDataColumn(label: 'Id'),
+                      const PaginationDataColumn(label: 'ID'),
                       const PaginationDataColumn(label: 'Name'),
                       const PaginationDataColumn(label: 'Actions'),
                     ],

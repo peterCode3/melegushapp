@@ -103,7 +103,7 @@ class _ShipmentsContentViewState extends State<_ShipmentsContentView> {
                   ),
                   PaginationDataTable(
                     columns: [
-                      const PaginationDataColumn(label: 'Id'),
+                      const PaginationDataColumn(label: 'ID'),
                       const PaginationDataColumn(label: 'Shipment Type'),
                       const PaginationDataColumn(label: 'Transport Company'),
                       const PaginationDataColumn(label: 'Date and Time'),

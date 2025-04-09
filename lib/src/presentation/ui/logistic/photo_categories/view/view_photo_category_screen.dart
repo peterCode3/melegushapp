@@ -77,7 +77,7 @@ class _PhotoCategoryInfoContentView extends StatelessWidget {
         minimum: const EdgeInsets.all(Spacing.medium),
         child: InfoTable(
           children: [
-            InfoTableRow(label: const Text('Id'), child: Text(photoCategoryData.id.toString())),
+            InfoTableRow(label: const Text('ID'), child: Text(photoCategoryData.id.toString())),
             InfoTableRow(label: const Text('Name'), child: Text(photoCategoryData.name.byLocale(languageCode))),
           ],
         ),

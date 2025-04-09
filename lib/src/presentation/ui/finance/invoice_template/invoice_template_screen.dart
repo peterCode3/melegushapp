@@ -110,7 +110,7 @@ class FinanceInvoiceTemplateContentViewState extends State<FinanceInvoiceTemplat
                   ),
                   PaginationDataTable(
                     columns: [
-                      const PaginationDataColumn(label: 'Id'),
+                      const PaginationDataColumn(label: 'ID'),
                       const PaginationDataColumn(label: 'Name'),
                       const PaginationDataColumn(label: 'Actions'),
                     ],
@@ -126,8 +126,8 @@ class FinanceInvoiceTemplateContentViewState extends State<FinanceInvoiceTemplat
                                 EditIconButton(
                                   onPressed: () {
                                     context.push(
-                                      '/Finance/pricing/edit/${data[index].id}',
-                                      extra: {'invoice': data[index]},
+                                      '/finance/customer-invoice/detail-template/edit/${data[index].id}',
+                                      extra: {'template': data[index]},
                                     );
                                   },
                                 ),

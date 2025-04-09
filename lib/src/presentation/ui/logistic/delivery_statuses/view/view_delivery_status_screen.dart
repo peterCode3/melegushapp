@@ -78,7 +78,7 @@ class _DeliveryStatusInfoContentView extends StatelessWidget {
         minimum: const EdgeInsets.all(Spacing.medium),
         child: InfoTable(
           children: [
-            InfoTableRow(label: const Text('Id'), child: Text(deliveryStatusData.id.toString())),
+            InfoTableRow(label: const Text('ID'), child: Text(deliveryStatusData.id.toString())),
             InfoTableRow(label: const Text('Name'), child: Text(deliveryStatusData.name.byLocale(languageCode))),
             InfoTableRow(
               label: const Text('Icon'),

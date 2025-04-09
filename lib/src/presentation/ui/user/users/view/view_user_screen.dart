@@ -76,7 +76,7 @@ class _UserInfoContentView extends StatelessWidget {
         minimum: const EdgeInsets.all(Spacing.medium),
         child: InfoTable(
           children: [
-            InfoTableRow(label: const Text('Id'), child: Text(userData.id.toString())),
+            InfoTableRow(label: const Text('ID'), child: Text(userData.id.toString())),
             InfoTableRow(label: const Text('First Name'), child: Text(userData.firstName)),
             InfoTableRow(label: const Text('last Name'), child: Text(userData.lastName)),
             InfoTableRow(label: const Text('Username'), child: Text(userData.username)),

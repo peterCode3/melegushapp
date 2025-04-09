@@ -104,7 +104,7 @@ class _LogisticTasksContentViewState extends State<_LogisticTasksContentView> {
                   ),
                   PaginationDataTable(
                     columns: [
-                      const PaginationDataColumn(label: 'Id'),
+                      const PaginationDataColumn(label: 'ID'),
                       const PaginationDataColumn(label: 'Task Type'),
                       const PaginationDataColumn(label: 'Vehicle'),
                       const PaginationDataColumn(label: 'Note'),
