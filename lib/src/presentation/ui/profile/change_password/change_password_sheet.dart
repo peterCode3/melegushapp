@@ -56,7 +56,7 @@ class _ChangePasswordView extends StatelessWidget {
     final localizations = context.localizations;
 
     return BottomSheetLayout(
-      header: BottomSheetHeader(title: Text(localizations.changePasswordScreenTitle)),
+      header: BottomSheetHeader(title: Text(localizations.changePasswordModalTitle)),
       content: SingleChildScrollView(
         padding: const EdgeInsets.all(Spacing.medium),
         child: Center(

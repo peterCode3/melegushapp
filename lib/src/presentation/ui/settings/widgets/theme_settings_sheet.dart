@@ -2,6 +2,7 @@ import 'package:adaptive_layout/adaptive_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
+import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/logic/app_theme.dart';
 import 'package:melegush/src/presentation/resources/resources.dart';
@@ -14,13 +15,14 @@ class ThemeSettingsSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final mediaQueryPadding = context.mediaQueryPadding;
+    final localizations = context.localizations;
 
     return BottomSheetLayout(
-      header: const BottomSheetHeader(title: Text('Theme Settings')),
+      header: BottomSheetHeader(title: Text(localizations.themeSettingsModalTitle)),
       content: SingleChildScrollView(
         child: Column(
           children: [
-            const ListTile(title: Text('Theme Mode')),
+            ListTile(title: Text(localizations.themeModeTitle)),
             const SafeArea(
               top: false,
               bottom: false,
@@ -28,7 +30,7 @@ class ThemeSettingsSheet extends StatelessWidget {
               child: _ThemeModeOptions(),
             ),
             const Gap(Spacing.normal),
-            const ListTile(title: Text('Theme Color')),
+            ListTile(title: Text(localizations.themeColorTitle)),
             const SafeArea(
               top: false,
               bottom: false,
@@ -48,6 +50,8 @@ class _ThemeModeOptions extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final localizations = context.localizations;
+    
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: Spacing.medium,
@@ -55,7 +59,7 @@ class _ThemeModeOptions extends StatelessWidget {
         Expanded(
           child: _ThemeOptions(
             mode: ThemeMode.light,
-            label: 'Light',
+            label: localizations.lightModeLabel,
             icon: SvgIcons.lightMode,
             onPressed: () {
               context.read<AppThemeBloc>().add(const AppThemeModeChanged(themeMode: ThemeMode.light));
@@ -65,7 +69,7 @@ class _ThemeModeOptions extends StatelessWidget {
         Expanded(
           child: _ThemeOptions(
             mode: ThemeMode.dark,
-            label: 'Dark',
+            label: localizations.darkModeLabel,
             icon: SvgIcons.darkMode,
             onPressed: () {
               context.read<AppThemeBloc>().add(const AppThemeModeChanged(themeMode: ThemeMode.dark));
@@ -75,7 +79,7 @@ class _ThemeModeOptions extends StatelessWidget {
         Expanded(
           child: _ThemeOptions(
             mode: ThemeMode.system,
-            label: 'System',
+            label: localizations.systemModeLabel,
             icon: SvgIcons.systemMode,
             onPressed: () {
               context.read<AppThemeBloc>().add(const AppThemeModeChanged(themeMode: ThemeMode.system));

@@ -24,7 +24,7 @@ class LanguageSettingSheet extends StatelessWidget {
     final mediaQueryPadding = context.mediaQueryPadding;
 
     return BottomSheetLayout(
-      header: BottomSheetHeader(title: Text(localizations.languageScreenTitle)),
+      header: BottomSheetHeader(title: Text(localizations.languageModalTitle)),
       content: Scrollbar(
         child: CustomScrollView(
           shrinkWrap: true,
