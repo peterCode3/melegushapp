@@ -1,4 +1,4 @@
-package com.example.melegush_app
+package com.melegush
 
 import android.os.Bundle
 import androidx.core.view.WindowCompat
