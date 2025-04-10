@@ -400,6 +400,14 @@ class ApiService {
     return _parseResponseData(response, (responseData) => _parseList(responseData, LogisticVehicleData.fromJson));
   }
 
+  Future<InvoiceUrlData> generateLogisticInvoiceDownloadUrl(int id) async {
+    final response = await _dioClient.get<dynamic>('/v1/logistic/invoice/$id/generate/');
+    return _parseResponseData(
+      response,
+      (responseData) => InvoiceUrlData.fromJson(responseData as Map<String, dynamic>),
+    );
+  }
+
   //endregion ---------------------------------------- Logistic ----------------------------------------
 
   //region ---------------------------------------- Shipment ----------------------------------------
@@ -704,6 +712,14 @@ class ApiService {
     return _parseResponseData(
       response,
       (responseData) => FinanceInvoiceTemplateData.fromJson(responseData as Map<String, dynamic>),
+    );
+  }
+
+  Future<InvoiceUrlData> generateFinanceInvoiceDownloadUrl(int id) async {
+    final response = await _dioClient.get<dynamic>('/v1/finance/customer-invoice/$id/generate/');
+    return _parseResponseData(
+      response,
+      (responseData) => InvoiceUrlData.fromJson(responseData as Map<String, dynamic>),
     );
   }
 

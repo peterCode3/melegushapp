@@ -1,7 +1,10 @@
 import 'package:cross_file/cross_file.dart';
+import 'package:dio/dio.dart';
 import 'package:melegush/src/core/core.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/utils/utils.dart';
+import 'package:path/path.dart' as path;
+import 'package:path_provider/path_provider.dart';
 
 import '../services/network/request/logistic.dart';
 
@@ -363,5 +366,26 @@ final class LogisticRepository extends BaseRepository {
 
   Future<void> deleteCustomerInvoice(int id) async {
     await _apiService.deleteLogisticCustomerInvoice(id);
+  }
+
+  Future<String> getInvoicePdfContent(int id) async {
+    final responseData = await _apiService.generateLogisticInvoiceDownloadUrl(id);
+    final temporaryDirectory = await getTemporaryDirectory();
+    final saveFilePath = path.join(
+      temporaryDirectory.path,
+      'invoice_${id}_${DateTime.now().microsecondsSinceEpoch.toRadixString(32)}.pdf',
+    );
+    final dioClient = Dio();
+    await dioClient.download(
+      responseData.file,
+      saveFilePath,
+      options: Options(
+        receiveTimeout: const Duration(minutes: 5),
+        sendTimeout: const Duration(minutes: 5),
+        responseType: ResponseType.bytes,
+      ),
+    );
+    dioClient.close();
+    return saveFilePath;
   }
 }

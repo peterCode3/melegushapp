@@ -1,5 +1,8 @@
+import 'package:dio/dio.dart';
 import 'package:melegush/src/core/core.dart';
 import 'package:melegush/src/data/data.dart';
+import 'package:path/path.dart' as path;
+import 'package:path_provider/path_provider.dart';
 
 import '../services/network/request/finance.dart';
 
@@ -131,5 +134,26 @@ final class FinanceRepository extends BaseRepository {
   Future<FinanceInvoiceFilterData> getCustomerInvoiceFilter() async {
     final responseData = await _apiService.getFinanceCustomerInvoiceFilter();
     return responseData;
+  }
+
+  Future<String> getInvoicePdfContent(int id) async {
+    final responseData = await _apiService.generateFinanceInvoiceDownloadUrl(id);
+    final temporaryDirectory = await getTemporaryDirectory();
+    final saveFilePath = path.join(
+      temporaryDirectory.path,
+      'invoice_${id}_${DateTime.now().microsecondsSinceEpoch.toRadixString(32)}.pdf',
+    );
+    final dioClient = Dio();
+    await dioClient.download(
+      responseData.file,
+      saveFilePath,
+      options: Options(
+        receiveTimeout: const Duration(minutes: 5),
+        sendTimeout: const Duration(minutes: 5),
+        responseType: ResponseType.bytes,
+      ),
+    );
+    dioClient.close();
+    return saveFilePath;
   }
 }

@@ -6,6 +6,7 @@ export 'model/customer_model.dart';
 export 'model/dashboard_model.dart';
 export 'model/finance/invoice_model.dart';
 export 'model/finance/template_model.dart';
+export 'model/invoice_url_model.dart';
 export 'model/logistic/customer_invoice_model.dart';
 export 'model/logistic/delivery_status_model.dart';
 export 'model/logistic/destination_model.dart';
