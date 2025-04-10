@@ -49,6 +49,7 @@ class FinanceCustomerInvoiceScreen extends StatelessWidget {
             onPressed: () {
               context.push('/finance/customer-invoice/detail-template');
             },
+            tooltip: 'Templates',
             icon: const SvgIcon(SvgIcons.template),
           ),
           Builder(
@@ -185,6 +186,11 @@ class _FinanceCustomerInvoiceContentViewState extends State<_FinanceCustomerInvo
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
+                                ViewIconButton(
+                                  onPressed: () {
+                                    context.push('/finance/customer-invoice/pdf/${data[index].id}');
+                                  },
+                                ),
                                 EditIconButton(
                                   onPressed: () {
                                     context.push(

@@ -277,6 +277,17 @@ class AppRoutes {
                           return EditLogisticInvoiceScreen(id: id, data: invoiceData);
                         },
                       ),
+                      GoRoute(
+                        path: 'pdf/:id',
+                        pageBuilder: (context, state) {
+                          final id = state.pathParameters['id'].toInt();
+                          return MaterialPage(
+                            maintainState: true,
+                            fullscreenDialog: true,
+                            child: LogisticInvoicePdfScreen(id: id),
+                          );
+                        },
+                      ),
                     ],
                   ),
                 ],
@@ -548,6 +559,17 @@ class AppRoutes {
                         path: 'create',
                         builder: (context, state) {
                           return const ManageFinanceCustomerInvoiceScreen();
+                        },
+                      ),
+                      GoRoute(
+                        path: 'pdf/:id',
+                        pageBuilder: (context, state) {
+                          final id = state.pathParameters['id'].toInt();
+                          return MaterialPage(
+                            maintainState: true,
+                            fullscreenDialog: true,
+                            child: FinanceCustomerInvoicePdfScreen(id: id),
+                          );
                         },
                       ),
                       GoRoute(

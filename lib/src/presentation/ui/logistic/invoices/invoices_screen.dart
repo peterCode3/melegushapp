@@ -127,7 +127,7 @@ class _LogisticInvoicesContentViewState extends State<_LogisticInvoicesContentVi
                               children: [
                                 ViewIconButton(
                                   onPressed: () {
-                                    showFullScreenNetworkPdf(context, 'url here');
+                                    context.push('/logistic/invoice/pdf/${data[index].id}');
                                   },
                                 ),
                                 EditIconButton(
