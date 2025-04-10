@@ -7,9 +7,4 @@ abstract class CoreDependency {
   AppEnvironment getEnvironment() {
     return AppEnvironment.fromDartEnvironment();
   }
-
-  @singleton
-  HydratedCacheStorage getHydratedCacheStorage() {
-    return HydratedCacheStorage();
-  }
 }

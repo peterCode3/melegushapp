@@ -1,5 +1,6 @@
 import 'dart:developer' as developer;
 
+import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -58,11 +59,17 @@ class AppBlocObserver extends BlocObserver {
     _log('onError: ${bloc.runtimeType} { error: $error, stackTrace:$stackTrace }');
 
     if (error is BaseException) {
-      _handleApiRequestException(error);
+      _handleExceptions(error);
+    } else if (error is DioException) {
+      if (error.error != null && error.error is BaseException) {
+        _handleExceptions(error.error as BaseException);
+      } else {
+        _handleExceptions(const RequestFailedException());
+      }
     }
   }
 
-  void _handleApiRequestException(BaseException error) {
+  void _handleExceptions(BaseException error) {
     // Show errors with overlay context
     final context = navigatorKey.currentContext;
     final localizations = context?.localizations;
@@ -87,8 +94,6 @@ class AppBlocObserver extends BlocObserver {
         break;
       case SessionExpiredException():
         context?.read<UserProfileBloc>().add(const UserLoggedOut());
-        break;
-      case ResponseDecryptionException():
         break;
       case InvalidResponseException(message: String? message):
         if (message != null && message.isNotEmpty) {

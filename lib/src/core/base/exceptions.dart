@@ -24,15 +24,6 @@ final class SessionExpiredException extends BaseException {
   const SessionExpiredException();
 }
 
-final class ResponseDecryptionException extends BaseException {
-  const ResponseDecryptionException(this.message);
-
-  final String message;
-
-  @override
-  String toString() => '$runtimeType { message: $message }';
-}
-
 final class InvalidResponseException extends BaseException {
   const InvalidResponseException({required this.message, required this.statusCode, this.errors});
 

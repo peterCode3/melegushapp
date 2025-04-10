@@ -4,6 +4,7 @@ import 'dart:developer' as developer;
 import 'dart:io' as io;
 
 import 'package:dio/dio.dart';
+import 'package:melegush/src/core/core.dart';
 
 import '../local_storage_service.dart';
 
@@ -73,6 +74,62 @@ class ApiInterceptor extends Interceptor {
       _printError(err.response?.data, 'Data');
     }
 
-    super.onError(err, handler);
+    final exception = _transformError(err);
+
+    super.onError(err.copyWith(error: exception), handler);
+  }
+
+  Object? _transformError(DioException error) {
+    switch (error.type) {
+      case DioExceptionType.connectionTimeout || DioExceptionType.receiveTimeout || DioExceptionType.sendTimeout:
+        return const RequestTimeoutException();
+
+      case DioExceptionType.badResponse:
+        final statusCode = error.response?.statusCode;
+
+        if (statusCode != null) {
+          switch (statusCode) {
+            case 401:
+              return const SessionExpiredException();
+
+            case >= 400 && <= 499:
+              final responseData = error.response?.data;
+              if (responseData is Map<String, dynamic>) {
+                final nonFieldErrors = responseData['non_field_errors'];
+                if (nonFieldErrors is Iterable && nonFieldErrors.isNotEmpty) {
+                  final message = nonFieldErrors.first['message'].toString();
+                  return InvalidResponseException(message: message, statusCode: statusCode);
+                }
+
+                final Map<String, String> errors = {};
+                responseData.forEach((key, value) {
+                  if (value is Iterable && value.isNotEmpty) {
+                    errors[key] = nonFieldErrors.first['message'].toString();
+                  }
+                });
+
+                return InvalidResponseException(statusCode: statusCode, message: null, errors: errors);
+              }
+            case >= 500 && <= 599:
+              return const InternalServerException();
+          }
+        }
+        break;
+
+      case DioExceptionType.cancel:
+        return const RequestCancelledException();
+
+      case DioExceptionType.connectionError:
+        return const NetworkConnectionException();
+
+      case DioExceptionType.badCertificate:
+        break;
+      case DioExceptionType.unknown:
+        if (error.error is io.HttpException || error.error is io.SocketException) {
+          return const NetworkConnectionException();
+        }
+        break;
+    }
+    return error.error;
   }
 }
