@@ -18,10 +18,4 @@ abstract interface class AppConstants {
   static const dateOfBirthFormat = 'yyyy/MM/dd';
   static const transactionsDateFormat = 'MMM dd, yyyy';
   static const supportDateFormat = 'MMM dd, yyyy';
-
-  static const String playStoreUniversalLink = '';
-  static const String appStoreUniversalLink = '';
-
-  static const String playStoreDeepLink = '';
-  static const String appStoreDeepLink = '';
 }

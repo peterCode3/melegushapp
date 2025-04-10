@@ -45,12 +45,6 @@ class ApiService {
 
   FutureOr<T> _parseResponseData<T>(Response<dynamic> response, T Function(dynamic responseData) parser) {
     return compute((message) {
-      try {
-        return parser(message);
-      } catch (error, stackTrace) {
-        Log.error(error);
-        Log.error(stackTrace);
-      }
       return parser(message);
     }, response.data);
   }
