@@ -368,7 +368,7 @@ final class LogisticRepository extends BaseRepository {
     await _apiService.deleteLogisticCustomerInvoice(id);
   }
 
-  Future<String> getInvoicePdfContent(int id) async {
+  Future<String> generateInvoicePdf(int id) async {
     final responseData = await _apiService.generateLogisticInvoiceDownloadUrl(id);
     final temporaryDirectory = await getTemporaryDirectory();
     final saveFilePath = path.join(

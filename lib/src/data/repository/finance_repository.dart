@@ -136,12 +136,12 @@ final class FinanceRepository extends BaseRepository {
     return responseData;
   }
 
-  Future<String> getInvoicePdfContent(int id) async {
+  Future<String> generateInvoicePdf(int id) async {
     final responseData = await _apiService.generateFinanceInvoiceDownloadUrl(id);
     final temporaryDirectory = await getTemporaryDirectory();
     final saveFilePath = path.join(
       temporaryDirectory.path,
-      'invoice_${id}_${DateTime.now().microsecondsSinceEpoch.toRadixString(32)}.pdf',
+      'invoice_${id}_${DateTime.now().microsecondsSinceEpoch.toRadixString(32).toUpperCase()}.pdf',
     );
     final dioClient = Dio();
     await dioClient.download(
