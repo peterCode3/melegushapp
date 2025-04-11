@@ -280,13 +280,7 @@ class _VehicleMainDataFormState extends State<_VehicleMainDataForm> {
                         onChanged: (value) {
                           context.read<ManageLogisticVehicleCubit>().onDestinationChanged(value);
                         },
-                        decoration: InputDecoration(
-                          labelText: 'Delivery Destination',
-                          errorText: switch (destinationInput.displayError) {
-                            VehicleDestinationInputError.required => 'Delivery destination is required!',
-                            null => null,
-                          },
-                        ),
+                        decoration: const InputDecoration(labelText: 'Delivery Destination'),
                       );
                     },
                   ),

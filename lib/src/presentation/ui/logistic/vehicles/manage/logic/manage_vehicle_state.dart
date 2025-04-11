@@ -176,16 +176,13 @@ class VehicleCustomerInput extends FormzInput<int?, VehicleCustomerInputError> {
   }
 }
 
-enum VehicleDestinationInputError { required }
-
-class VehicleDestinationInput extends FormzInput<int?, VehicleDestinationInputError> {
+class VehicleDestinationInput extends FormzInput<int?, Null> {
   const VehicleDestinationInput.pure() : super.pure(null);
 
   const VehicleDestinationInput.dirty(super.value) : super.dirty();
 
   @override
-  VehicleDestinationInputError? validator(int? value) {
-    if (value == null) return VehicleDestinationInputError.required;
+  Null validator(int? value) {
     return null;
   }
 }

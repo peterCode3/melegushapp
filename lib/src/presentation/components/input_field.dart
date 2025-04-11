@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/presentation/resources/assets.dart';
+import 'package:melegush/src/utils/extensions/build_context_extensions.dart';
 import 'package:ui_components/ui_components.dart';
 
 class PasswordTextField extends StatefulWidget {
@@ -159,11 +160,13 @@ class FileInputField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+
+
     Widget? child;
     if (file != null) {
-      child = Text(file!.name);
+      child = Text(file!.name, style: context.theme.textTheme.bodyLarge);
     } else if (attachment != null) {
-      child = Text(attachment!.name);
+      child = Text(attachment!.name, style: context.theme.textTheme.bodyLarge);
     }
 
     return GestureDetector(

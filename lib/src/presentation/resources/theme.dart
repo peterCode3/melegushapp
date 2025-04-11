@@ -164,7 +164,7 @@ class MelegushAppTheme {
   }
 
   CardThemeData _cardThemeData(ColorScheme colorScheme) {
-    return CardThemeData(elevation: 0, margin: EdgeInsets.zero, color: colorScheme.surfaceContainer);
+    return CardThemeData(elevation: 0, margin: EdgeInsets.zero, color: colorScheme.surfaceContainerLow);
   }
 
   AppBarTheme _appBarTheme(ColorScheme colorScheme) {

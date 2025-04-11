@@ -178,9 +178,10 @@ class _ThemeColorOption extends StatelessWidget {
 
     return Card(
       elevation: 0,
+      shape: Shapes.small,
       color: effectiveBackgroundColor,
       child: InkWell(
-        borderRadius: ShapeBorderRadius.medium,
+        borderRadius: ShapeBorderRadius.small,
         onTap: onPressed,
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: Spacing.small, vertical: Spacing.medium),

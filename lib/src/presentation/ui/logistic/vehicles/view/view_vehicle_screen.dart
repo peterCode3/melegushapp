@@ -79,110 +79,299 @@ class _VehicleInfoContentView extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: Spacing.normal,
           children: [
-            Text('Main Data', style: textTheme.titleLarge),
-            InfoTable(
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: Spacing.medium,
               children: [
-                InfoTableRow(label: const Text('Id'), child: Text(vehicleData.id.toString())),
-                InfoTableRow(label: const Text('Manufacture'), child: Text(vehicleData.manufacturer)),
-                InfoTableRow(label: const Text('Model'), child: Text(vehicleData.model)),
-                InfoTableRow(label: const Text('VIN'), child: Text(vehicleData.vin)),
-                InfoTableRow(label: const Text('Customer'), child: Text(vehicleData.customer?.fullName ?? ' ')),
-                InfoTableRow(
-                  label: const Text('Delivery Destinations'),
-                  child: Text(
-                    '${vehicleData.destination?.country.byLocale(languageCode)}, ${vehicleData.destination?.city.byLocale(languageCode)}',
-                  ),
+                Text('Main Data', style: textTheme.titleMedium),
+                InfoTable(
+                  children: [
+                    InfoTableRow(label: const Text('Id'), child: Text(vehicleData.id.toString())),
+                    InfoTableRow(label: const Text('Manufacture'), child: Text(vehicleData.manufacturer)),
+                    InfoTableRow(label: const Text('Model'), child: Text(vehicleData.model)),
+                    InfoTableRow(label: const Text('VIN'), child: Text(vehicleData.vin)),
+                    InfoTableRow(label: const Text('Customer'), child: Text(vehicleData.customer?.fullName ?? '-')),
+                    InfoTableRow(
+                      label: const Text('Delivery Destinations'),
+                      child:
+                          vehicleData.destination == null
+                              ? Text('Not Specified', style: TextStyle(color: colorScheme.error))
+                              : Text(
+                                '${vehicleData.destination?.country.byLocale(languageCode)}, ${vehicleData.destination?.city.byLocale(languageCode)}',
+                              ),
+                    ),
+                    InfoTableRow(
+                      label: const Text('Status'),
+                      child: Text(vehicleData.status?.status?.name.byLocale(languageCode) ?? '-'),
+                    ),
+                    InfoTableRow(label: const Text('Container Number'), child: Text(vehicleData.containerNo ?? '-')),
+                    InfoTableRow(label: const Text('Keys'), child: Text(vehicleData.isKey ? 'Yes' : 'No')),
+                    InfoTableRow(label: const Text('Hybrid'), child: Text(vehicleData.isHybrid ? 'Yes' : 'No')),
+                  ],
                 ),
-                InfoTableRow(
-                  label: const Text('Status'),
-                  child: Text(vehicleData.status?.status?.name.byLocale(languageCode) ?? ' '),
-                ),
-                InfoTableRow(label: const Text('Container Number'), child: Text(vehicleData.containerNo ?? '')),
-                InfoTableRow(label: const Text('Keys'), child: Text(vehicleData.isKey ? 'Yes' : 'No')),
-                InfoTableRow(label: const Text('Hybrid'), child: Text(vehicleData.isHybrid ? 'Yes' : 'No')),
               ],
             ),
-            Text('Vehicle Characteristics', style: textTheme.titleLarge),
-            InfoTable(
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: Spacing.medium,
               children: [
-                InfoTableRow(
-                  label: const Text('Years of Manufacture'),
-                  child: Text(vehicleData.characteristics?.year ?? ''),
+                Text('Vehicle Characteristics', style: textTheme.titleMedium),
+                InfoTable(
+                  children: [
+                    InfoTableRow(
+                      label: const Text('Years of Manufacture'),
+                      child: Text(vehicleData.characteristics?.year ?? '-'),
+                    ),
+                    InfoTableRow(label: const Text('Color'), child: Text(vehicleData.characteristics?.color ?? '-')),
+                    InfoTableRow(label: const Text('Lot ID'), child: Text(vehicleData.characteristics?.lotId ?? '-')),
+                    InfoTableRow(
+                      label: const Text('Buyer ID'),
+                      child: Text(vehicleData.characteristics?.buyerId ?? '-'),
+                    ),
+                  ],
                 ),
-                InfoTableRow(label: const Text('Color'), child: Text(vehicleData.characteristics?.color ?? '')),
-                InfoTableRow(label: const Text('Lot ID'), child: Text(vehicleData.characteristics?.lotId ?? '')),
-                InfoTableRow(label: const Text('Buyer ID'), child: Text(vehicleData.characteristics?.buyerId ?? ' ')),
               ],
             ),
-            Text('Vehicle Title Information', style: textTheme.titleLarge),
-            InfoTable(
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: Spacing.medium,
               children: [
-                InfoTableRow(
-                  label: const Text('Title'),
-                  child: Text((vehicleData.title?.isTitle ?? false) ? 'Yes' : 'No'),
+                Text('Vehicle Title Information', style: textTheme.titleMedium),
+                InfoTable(
+                  children: [
+                    InfoTableRow(
+                      label: const Text('Title'),
+                      child: Text((vehicleData.title?.isTitle ?? false) ? 'Yes' : 'No'),
+                    ),
+                    InfoTableRow(
+                      label: const Text('Title Type'),
+                      child: Text(vehicleData.title?.titleType?.toUpperCase() ?? '-'),
+                    ),
+                    InfoTableRow(
+                      label: const Text('Title Received Date'),
+                      child: Text(
+                        vehicleData.title?.titleReceivedDate?.toLocalString(AppConstants.localDateFormat) ?? '-',
+                      ),
+                    ),
+                    InfoTableRow(label: const Text('Title Number'), child: Text(vehicleData.title?.titleNo ?? '-')),
+                    InfoTableRow(label: const Text('Title State'), child: Text(vehicleData.title?.titleState ?? '-')),
+                    InfoTableRow(label: const Text('Title Amount'), child: Text(vehicleData.title?.titleAmount ?? '-')),
+                  ],
                 ),
-                InfoTableRow(
-                  label: const Text('Title Type'),
-                  child: Text(vehicleData.title?.titleType?.toUpperCase() ?? ''),
-                ),
-                InfoTableRow(
-                  label: const Text('Title Received Date'),
-                  child: Text(vehicleData.title?.titleReceivedDate?.toLocalString(AppConstants.localDateFormat) ?? ''),
-                ),
-                InfoTableRow(label: const Text('Title Number'), child: Text(vehicleData.title?.titleNo ?? ' ')),
-                InfoTableRow(label: const Text('Title State'), child: Text(vehicleData.title?.titleState ?? ' ')),
-                InfoTableRow(label: const Text('Title Amount'), child: Text(vehicleData.title?.titleAmount ?? ' ')),
               ],
             ),
-            if (vehicleData.photos.isNotEmpty) ...[
-              Text('Photos', style: textTheme.titleLarge),
-              Text(vehicleData.photos.first.category.name.byLocale(languageCode), style: textTheme.bodyLarge),
-              GridView.builder(
-                itemCount: vehicleData.photos.length,
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  childAspectRatio: 1,
-                  mainAxisSpacing: Spacing.normal,
-                  crossAxisSpacing: Spacing.normal,
-                  crossAxisCount: 3,
-                ),
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                padding: EdgeInsets.zero,
-                itemBuilder: (context, index) {
-                  final data = vehicleData.photos[index].file;
-                  return NetworkImageBuilder(
-                    imageUrl: data.file,
-                    borderRadius: ShapeBorderRadius.normal,
-                    placeholderBuilder: (context) => const CommonShimmer(child: Material()),
-                  );
-                },
-              ),
-            ],
-            Text('Delivery History', style: textTheme.titleLarge),
-            Card(
-              child: ListView.separated(
-                itemCount: vehicleData.history.length,
-                shrinkWrap: true,
-                padding: const EdgeInsets.all(Spacing.normal),
-                physics: const NeverScrollableScrollPhysics(),
-                itemBuilder: (context, index) {
-                  final data = vehicleData.history[index];
-                  return Row(
-                    children: [
-                      const Text('-'),
-                      const Gap(Spacing.medium),
-                      Text(data.datetime?.toLocalString(AppConstants.localDateFormat) ?? ''),
-                      const Gap(Spacing.small),
-                      Text(data.status?.name.defaultValue ?? ''),
-                    ],
-                  );
-                },
-                separatorBuilder: (context, index) {
-                  return const Gap(Spacing.medium);
-                },
-              ),
-            ),
+            if (vehicleData.history.isNotEmpty) _DeliveryHistory(history: vehicleData.history),
+            if (vehicleData.photos.isNotEmpty) _PhotosView(photos: vehicleData.photos),
+            if (vehicleData.documents.isNotEmpty) _DocumentView(documents: vehicleData.documents),
             const Gap(Spacing.medium),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _DeliveryHistory extends StatelessWidget {
+  const _DeliveryHistory({required this.history});
+
+  final List<LogisticVehicleStatus> history;
+
+  @override
+  Widget build(BuildContext context) {
+    final ThemeData(:colorScheme, :textTheme) = context.theme;
+    final languageCode = context.locale.languageCode;
+
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(Spacing.medium),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: Spacing.medium,
+          children: [
+            Text('Delivery History', style: textTheme.titleMedium),
+            Column(
+              spacing: Spacing.small,
+              children: List.generate(history.length, (index) {
+                final data = history[index];
+
+                return Row(
+                  spacing: Spacing.medium,
+                  textBaseline: TextBaseline.alphabetic,
+                  crossAxisAlignment: CrossAxisAlignment.baseline,
+                  children: [
+                    Text('•', style: TextStyle(color: colorScheme.onPrimaryContainer, fontWeight: FontWeight.w900)),
+                    Text(data.datetime?.toLocalString(AppConstants.localDateFormat) ?? '-'),
+                    Flexible(child: Text(data.status?.name.byLocale(languageCode) ?? '-')),
+                  ],
+                );
+              }),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _PhotosView extends StatefulWidget {
+  const _PhotosView({required this.photos});
+
+  final List<LogisticVehiclePhoto> photos;
+
+  @override
+  State<_PhotosView> createState() => _PhotosViewState();
+}
+
+class _PhotosViewState extends State<_PhotosView> {
+  Set<LogisticPhotoCategoryData> _photoCategories = {};
+
+  @override
+  void initState() {
+    super.initState();
+    _arrangeData();
+  }
+
+  @override
+  void didUpdateWidget(covariant _PhotosView oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.photos != oldWidget.photos) {
+      _arrangeData();
+    }
+  }
+
+  void _arrangeData() {
+    Set<LogisticPhotoCategoryData> photoCategories = {};
+    for (final element in widget.photos) {
+      photoCategories.add(element.category);
+    }
+    _photoCategories = photoCategories;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final ThemeData(:colorScheme, :textTheme) = context.theme;
+    final languageCode = context.locale.languageCode;
+
+    return DefaultTabController(
+      length: _photoCategories.length,
+      child: Card(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: Spacing.small,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(Spacing.medium, Spacing.medium, Spacing.medium, Spacing.none),
+              child: Text('Photos', style: textTheme.titleMedium),
+            ),
+            TabBar(
+              isScrollable: true,
+              tabAlignment: TabAlignment.start,
+              splashBorderRadius: ShapeBorderRadius.small,
+              labelPadding: const EdgeInsets.symmetric(horizontal: Spacing.medium),
+              dividerColor: Colors.transparent,
+              indicatorColor: colorScheme.onPrimaryContainer,
+              labelColor: colorScheme.onPrimaryContainer,
+              tabs: List.generate(_photoCategories.length, (index) {
+                final category = _photoCategories.elementAt(index);
+                return Tab(text: category.name.byLocale(languageCode));
+              }),
+            ),
+            Builder(
+              builder: (context) {
+                final tabController = DefaultTabController.of(context);
+                final category = _photoCategories.elementAt(tabController.index);
+                final photos = widget.photos.where((element) => element.category.id == category.id);
+
+                return GridView.builder(
+                  itemCount: photos.length,
+                  gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+                    maxCrossAxisExtent: 120,
+                    childAspectRatio: 1,
+                    mainAxisSpacing: Spacing.normal,
+                    crossAxisSpacing: Spacing.normal,
+                  ),
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  padding: const EdgeInsets.all(Spacing.medium),
+                  itemBuilder: (context, index) {
+                    final data = photos.elementAt(index).file;
+                    return NetworkImageBuilder(
+                      imageUrl: data.file,
+                      borderRadius: ShapeBorderRadius.small,
+                      placeholderBuilder: (context) => const CommonShimmer(child: Material()),
+                    );
+                  },
+                );
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _DocumentView extends StatelessWidget {
+  const _DocumentView({required this.documents});
+
+  final List<LogisticDocumentData> documents;
+
+  @override
+  Widget build(BuildContext context) {
+    final ThemeData(:colorScheme, :textTheme) = context.theme;
+
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(Spacing.medium),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: Spacing.medium,
+          children: [
+            Text('Documents', style: textTheme.titleMedium),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: Spacing.small,
+              children: List.generate(documents.length, (index) {
+                final document = documents[index];
+
+                final fileSizeInBytes = document.file.fileSize;
+                final fileSizeInKb = fileSizeInBytes / 1024;
+                final fileSizeInMb = fileSizeInKb / 1024;
+
+                return Card(
+                  elevation: 0,
+                  color: colorScheme.surfaceContainerHigh,
+                  shape: Shapes.small.copyWith(side: BorderSide(color: colorScheme.outline)),
+                  child: Padding(
+                    padding: const EdgeInsets.all(Spacing.medium),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(document.name),
+                        Text.rich(
+                          TextSpan(
+                            children: [
+                              if (fileSizeInKb >= 1024) ...[
+                                TextSpan(text: fileSizeInMb.toStringAsFixed(2)),
+                                const TextSpan(text: ' '),
+                                const TextSpan(text: 'MB'),
+                              ] else ...[
+                                TextSpan(text: fileSizeInKb.toStringAsFixed(2)),
+                                const TextSpan(text: ' '),
+                                const TextSpan(text: 'KB'),
+                              ],
+                              const TextSpan(text: ' • ', style: TextStyle(fontWeight: FontWeight.w900)),
+                              TextSpan(text: document.file.name),
+                            ],
+                          ),
+                          style: textTheme.bodySmall?.copyWith(color: colorScheme.onSurfaceVariant),
+                        ),
+                      ],
+                    ),
+                  ),
+                );
+              }),
+            ),
           ],
         ),
       ),

@@ -10,6 +10,8 @@ final class FileAttachment extends BaseEntity {
     required this.file,
     required this.name,
     required this.type,
+    required this.thumb,
+    required this.fileSize,
   });
 
   factory FileAttachment.fromJson(Map<String, dynamic> json) => _$FileAttachmentFromJson(json);
@@ -17,9 +19,11 @@ final class FileAttachment extends BaseEntity {
   final String file;
   final String name;
   final String type;
+  final String? thumb;
+  final int fileSize;
 
   @override
-  List<Object?> get props => [id, file, name, type];
+  List<Object?> get props => [id, file, name, type, thumb, fileSize];
 
   Map<String, dynamic> toJson() => _$FileAttachmentToJson(this);
 }

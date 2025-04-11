@@ -171,7 +171,9 @@ class _LogisticVehiclesContentViewState extends State<_LogisticVehiclesContentVi
                                   '${data[index].destination!.country.byLocale(languageCode)}, ${data[index].destination!.city.byLocale(languageCode)}',
                             )
                           else
-                            const PaginationDataCell(label: '-'),
+                            PaginationDataCell(
+                              child: Text('Not Specified', style: TextStyle(color: colorScheme.error)),
+                            ),
                           PaginationDataCell(label: data[index].customer?.fullName),
                           PaginationDataCell(label: data[index].status?.status?.name.byLocale(languageCode)),
                           PaginationDataCell(
