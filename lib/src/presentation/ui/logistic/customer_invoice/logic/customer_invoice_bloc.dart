@@ -35,7 +35,11 @@ final class LogisticCustomerInvoiceBloc extends BaseBloc<LogisticCustomerInvoice
 
   Future<void> _onFetch(LogisticCustomerInvoiceFetch event, Emitter<LogisticCustomerInvoiceState> emit) async {
     final result = await processRequest(
-      () => logisticRepository.getCustomerInvoice(page: state.currentPage, searchQuery: state.searchQuery),
+      () => logisticRepository.getCustomerInvoice(
+        page: state.currentPage,
+        searchQuery: state.searchQuery,
+        types: state.filter.types.toList(growable: false),
+      ),
       loadingHandler: (loading) => emit(state.copyWith(loading: loading)),
       errorHandler: (error, stackTrace) => emit(state.copyWith(error: error)),
     );

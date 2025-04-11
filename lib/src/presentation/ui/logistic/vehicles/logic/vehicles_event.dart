@@ -1,5 +1,7 @@
 import 'package:flutter/foundation.dart';
 
+import 'vehicles_state.dart';
+
 @immutable
 sealed class LogisticVehiclesEvent {
   const LogisticVehiclesEvent();
@@ -7,6 +9,10 @@ sealed class LogisticVehiclesEvent {
 
 class LogisticVehiclesFetch extends LogisticVehiclesEvent {
   const LogisticVehiclesFetch();
+}
+
+class LogisticVehiclesFetchFilter extends LogisticVehiclesEvent {
+  const LogisticVehiclesFetchFilter();
 }
 
 class LogisticVehiclesNextPage extends LogisticVehiclesEvent {
@@ -29,12 +35,18 @@ class LogisticVehicleSearchQueryChanged extends LogisticVehiclesEvent {
   final String query;
 }
 
-class LogisticVehicleRefresh extends LogisticVehiclesEvent {
-  const LogisticVehicleRefresh();
+class LogisticVehiclesRefresh extends LogisticVehiclesEvent {
+  const LogisticVehiclesRefresh();
 }
 
 class LogisticVehicleDeleted extends LogisticVehiclesEvent {
   const LogisticVehicleDeleted(this.id);
 
   final int id;
+}
+
+class LogisticVehiclesFilterChanged extends LogisticVehiclesEvent {
+  const LogisticVehiclesFilterChanged({required this.filter});
+
+  final LogisticVehiclesFilter filter;
 }

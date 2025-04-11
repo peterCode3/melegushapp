@@ -107,6 +107,15 @@ class ApiService {
     );
   }
 
+  // filter data
+  Future<LogisticVehicleFilterData> getLogisticVehicleFilterData() async {
+    final response = await _dioClient.get<dynamic>('/v1/logistic/vehicle/filter-data/');
+    return _parseResponseData(
+      response,
+      (responseData) => LogisticVehicleFilterData.fromJson(responseData as Map<String, dynamic>),
+    );
+  }
+
   Future<LogisticVehicleFormData> getLogisticVehicleFormData(int? id) async {
     final response = await _dioClient.get<dynamic>(
       id == null ? '/v1/logistic/vehicle/form-data/' : '/v1/logistic/vehicle/$id/form-data/',
@@ -252,7 +261,7 @@ class ApiService {
     );
   }
 
-  Future<LogisticCustomerInvoiceList> getLogisticCustomerInvoice(LogisticVehicleListRequest request) async {
+  Future<LogisticCustomerInvoiceList> getLogisticCustomerInvoice(LogisticCustomerInvoiceListRequest request) async {
     final response = await _dioClient.get<dynamic>('/v1/logistic/pricing', queryParameters: request.toJson());
     return _parseResponseData(
       response,

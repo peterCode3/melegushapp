@@ -341,3 +341,19 @@ final class PartialLogisticVehicleTitle extends Equatable {
 
   Map<String, dynamic> toJson() => _$PartialLogisticVehicleTitleToJson(this);
 }
+
+@JsonSerializable()
+class LogisticVehicleFilterData extends Equatable {
+  const LogisticVehicleFilterData({this.destination = const [], this.status = const [], this.customer = const []});
+
+  final List<LogisticDestinationData> destination;
+  final List<StatusData> status;
+  final List<CustomerData> customer;
+
+  factory LogisticVehicleFilterData.fromJson(Map<String, dynamic> json) => _$LogisticVehicleFilterDataFromJson(json);
+
+  Map<String, dynamic> toJson() => _$LogisticVehicleFilterDataToJson(this);
+
+  @override
+  List<Object?> get props => [destination, status, customer];
+}

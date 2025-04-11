@@ -15,9 +15,11 @@ class LogisticVehiclesShellBuilder extends StatelessWidget {
     return BlocProvider(
       create: (context) {
         return LogisticVehiclesBloc(
-          logisticRepository: RepositoryProvider.of(context),
-          loadingHandler: LoadingDialogHandler(context: context),
-        )..add(const LogisticVehiclesFetch());
+            logisticRepository: RepositoryProvider.of(context),
+            loadingHandler: LoadingDialogHandler(context: context),
+          )
+          ..add(const LogisticVehiclesFetch())
+          ..add(const LogisticVehiclesFetchFilter());
       },
       child: child,
     );

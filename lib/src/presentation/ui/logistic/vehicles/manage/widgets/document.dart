@@ -9,7 +9,7 @@ import 'package:ui_components/ui_components.dart';
 import '../logic/manage_vehicle_cubit.dart';
 
 class VehicleDocumentsView extends StatelessWidget {
-  const VehicleDocumentsView();
+  const VehicleDocumentsView({super.key});
 
   @override
   Widget build(BuildContext context) {

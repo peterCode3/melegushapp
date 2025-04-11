@@ -6,20 +6,56 @@ import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/presentation.dart';
+import 'package:melegush/src/presentation/ui/logistic/vehicles/logic/vehicles_state.dart';
 import 'package:melegush/src/utils/utils.dart';
 
 import 'logic/vehicles_bloc.dart';
 import 'logic/vehicles_event.dart';
+import 'widgets/vehicles_filter_sheet.dart';
 
 class LogisticVehiclesScreen extends StatelessWidget {
   const LogisticVehiclesScreen({super.key});
+
+  Future<void> _showFilterSheet(BuildContext context) async {
+    final state = context.read<LogisticVehiclesBloc>().state;
+
+    final result = await showCommonBottomSheet<LogisticVehiclesFilter>(
+      context: context,
+      isScrollControlled: false,
+      builder: (context) {
+        return LogisticVehiclesFilterSheet(
+          filter: state.filter,
+          filterData: state.filterData.data,
+          hasFilter: state.filter != const LogisticVehiclesFilter(),
+        );
+      },
+    );
+    if (result != null && context.mounted) {
+      context.read<LogisticVehiclesBloc>().add(LogisticVehiclesFilterChanged(filter: result));
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     final hasMetadata = context.select<LogisticVehiclesBloc, bool>((bloc) => bloc.state.metadata.totalPages > 0);
 
     return Scaffold(
-      appBar: const AppToolbar(leading: MainDrawerButton()),
+      appBar: AppToolbar(
+        leading: const MainDrawerButton(),
+        actions: [
+          Builder(
+            builder: (context) {
+              bool hasFilters = context.select<LogisticVehiclesBloc, bool>(
+                (bloc) => bloc.state.filter != const LogisticVehiclesFilter(),
+              );
+              return Visibility(
+                visible: true,
+                child: FilterIconButton(isActive: hasFilters, onPressed: () => _showFilterSheet(context)),
+              );
+            },
+          ),
+        ],
+      ),
       body: const _LogisticVehiclesContentView(),
       bottomNavigationBar: hasMetadata ? const _BottomBar() : null,
     );
