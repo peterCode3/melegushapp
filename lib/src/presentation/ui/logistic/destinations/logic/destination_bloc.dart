@@ -5,10 +5,12 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:melegush/src/core/core.dart';
 import 'package:melegush/src/data/data.dart';
+import 'package:melegush/src/presentation/logic/pagination.dart';
 import 'package:stream_transform/stream_transform.dart';
 
 import 'destination_event.dart';
-import 'destination_state.dart';
+
+typedef LogisticDestinationState = PaginationState<LogisticDestinationData>;
 
 final class LogisticDestinationBloc extends BaseBloc<LogisticDestinationEvent, LogisticDestinationState> {
   LogisticDestinationBloc({required this.logisticRepository, required this.loadingHandler})

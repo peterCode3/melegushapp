@@ -5,10 +5,12 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:melegush/src/core/core.dart';
 import 'package:melegush/src/data/data.dart';
+import 'package:melegush/src/presentation/logic/pagination.dart';
 import 'package:stream_transform/stream_transform.dart';
 
 import 'invoices_event.dart';
-import 'invoices_state.dart';
+
+typedef LogisticInvoicesState = PaginationState<LogisticInvoiceData>;
 
 final class LogisticInvoicesBloc extends BaseBloc<LogisticInvoicesEvent, LogisticInvoicesState> {
   LogisticInvoicesBloc({required this.logisticRepository, required this.loadingHandler})

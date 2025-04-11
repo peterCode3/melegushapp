@@ -5,10 +5,12 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:melegush/src/core/core.dart';
 import 'package:melegush/src/data/data.dart';
+import 'package:melegush/src/presentation/logic/pagination.dart';
 import 'package:stream_transform/stream_transform.dart';
 
 import 'tasks_event.dart';
-import 'tasks_state.dart';
+
+typedef LogisticTasksState = PaginationState<LogisticVehicleTaskData>;
 
 final class LogisticTasksBloc extends BaseBloc<LogisticTasksEvent, LogisticTasksState> {
   LogisticTasksBloc({required this.logisticRepository}) : super(const LogisticTasksState()) {
