@@ -40,6 +40,21 @@ final class LogisticCustomerInvoiceData extends BaseEntity {
 }
 
 @JsonSerializable()
+class LogisticCustomerInvoiceFilterData extends Equatable {
+  const LogisticCustomerInvoiceFilterData({this.type = const []});
+
+  factory LogisticCustomerInvoiceFilterData.fromJson(Map<String, dynamic> json) =>
+      _$LogisticCustomerInvoiceFilterDataFromJson(json);
+
+  final List<CustomerInvoiceType> type;
+
+  @override
+  List<Object?> get props => [type];
+
+  Map<String, dynamic> toJson() => _$LogisticCustomerInvoiceFilterDataToJson(this);
+}
+
+@JsonSerializable()
 final class CustomerInvoiceType extends BaseEntity {
   const CustomerInvoiceType({required super.id, required this.name});
 

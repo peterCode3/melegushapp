@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:melegush/src/core/base/base_state.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/presentation/logic/pagination.dart';
 
@@ -10,13 +11,15 @@ final class LogisticCustomerInvoiceState extends PaginationState<LogisticCustome
     super.metadata = const PageMetadata.initial(),
     super.currentPage = 1,
     super.searchQuery = '',
+    this.filterData = const DataState(),
     this.filter = const LogisticCustomerInvoiceFilter(),
   });
 
+  final DataState<LogisticCustomerInvoiceFilterData> filterData;
   final LogisticCustomerInvoiceFilter filter;
 
   @override
-  List<Object?> get props => super.props..addAll([metadata, currentPage, searchQuery, filter]);
+  List<Object?> get props => super.props..addAll([filter, filterData]);
 
   @override
   LogisticCustomerInvoiceState copyWith({
@@ -26,6 +29,7 @@ final class LogisticCustomerInvoiceState extends PaginationState<LogisticCustome
     PageMetadata? metadata,
     int? currentPage,
     String? searchQuery,
+    DataState<LogisticCustomerInvoiceFilterData>? filterData,
     LogisticCustomerInvoiceFilter? filter,
   }) {
     return LogisticCustomerInvoiceState(
@@ -35,14 +39,17 @@ final class LogisticCustomerInvoiceState extends PaginationState<LogisticCustome
       metadata: metadata ?? this.metadata,
       currentPage: currentPage ?? this.currentPage,
       searchQuery: searchQuery ?? this.searchQuery,
+      filterData: filterData ?? this.filterData,
       filter: filter ?? this.filter,
     );
   }
 }
 
 final class LogisticCustomerInvoiceFilter extends Equatable {
-  const LogisticCustomerInvoiceFilter();
+  const LogisticCustomerInvoiceFilter({this.types = const {}});
+
+  final Set<int> types;
 
   @override
-  List<Object?> get props => [];
+  List<Object?> get props => [types];
 }

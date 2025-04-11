@@ -14,6 +14,7 @@ final class LogisticCustomerInvoiceBloc extends BaseBloc<LogisticCustomerInvoice
   LogisticCustomerInvoiceBloc({required this.logisticRepository, required this.loadingHandler})
     : super(const LogisticCustomerInvoiceState()) {
     on<LogisticCustomerInvoiceFetch>(_onFetch, transformer: restartable());
+    on<LogisticCustomerInvoiceFetchFilter>(_onFetchFilter, transformer: restartable());
     on<LogisticsCustomerInvoiceNextPage>(_onNextPage, transformer: restartable());
     on<LogisticsCustomerInvoicePreviousPage>(_onPreviousPage, transformer: restartable());
     on<LogisticsCustomerInvoicePageChanged>(_onPageChanged, transformer: restartable());
@@ -25,6 +26,7 @@ final class LogisticCustomerInvoiceBloc extends BaseBloc<LogisticCustomerInvoice
       },
     );
     on<LogisticCustomerInvoiceDeleted>(_onDeleted, transformer: restartable());
+    on<LogisticCustomerInvoiceFilterChanged>(_onFilterChanged, transformer: restartable());
   }
 
   @protected
@@ -39,6 +41,20 @@ final class LogisticCustomerInvoiceBloc extends BaseBloc<LogisticCustomerInvoice
     );
     if (result != null) {
       emit(state.copyWith(data: result.results, metadata: result.page));
+    }
+  }
+
+  Future<void> _onFetchFilter(
+    LogisticCustomerInvoiceFetchFilter event,
+    Emitter<LogisticCustomerInvoiceState> emit,
+  ) async {
+    final result = await processRequest(
+      logisticRepository.getCustomerInvoiceFilterData,
+      loadingHandler: (loading) => emit(state.copyWith(filterData: state.filterData.copyWith(loading: loading))),
+      errorHandler: (error, stackTrace) => emit(state.copyWith(filterData: state.filterData.copyWith(error: error))),
+    );
+    if (result != null) {
+      emit(state.copyWith(filterData: DataState(data: result)));
     }
   }
 
@@ -94,5 +110,15 @@ final class LogisticCustomerInvoiceBloc extends BaseBloc<LogisticCustomerInvoice
       throwOnError: true,
     );
     add(const LogisticCustomerInvoiceRefresh());
+  }
+
+  Future<void> _onFilterChanged(
+    LogisticCustomerInvoiceFilterChanged event,
+    Emitter<LogisticCustomerInvoiceState> emit,
+  ) async {
+    if (state.filter == event.filter) return;
+
+    emit(state.copyWith(filter: event.filter, currentPage: 1, data: []));
+    add(const LogisticCustomerInvoiceFetch());
   }
 }

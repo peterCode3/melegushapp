@@ -1,5 +1,7 @@
 import 'package:flutter/foundation.dart';
 
+import 'customer_invoice_state.dart';
+
 @immutable
 sealed class LogisticCustomerInvoiceEvent {
   const LogisticCustomerInvoiceEvent();
@@ -7,6 +9,10 @@ sealed class LogisticCustomerInvoiceEvent {
 
 class LogisticCustomerInvoiceFetch extends LogisticCustomerInvoiceEvent {
   const LogisticCustomerInvoiceFetch();
+}
+
+class LogisticCustomerInvoiceFetchFilter extends LogisticCustomerInvoiceEvent {
+  const LogisticCustomerInvoiceFetchFilter();
 }
 
 class LogisticsCustomerInvoiceNextPage extends LogisticCustomerInvoiceEvent {
@@ -37,4 +43,10 @@ class LogisticCustomerInvoiceDeleted extends LogisticCustomerInvoiceEvent {
   const LogisticCustomerInvoiceDeleted(this.id);
 
   final int id;
+}
+
+class LogisticCustomerInvoiceFilterChanged extends LogisticCustomerInvoiceEvent {
+  const LogisticCustomerInvoiceFilterChanged({required this.filter});
+
+  final LogisticCustomerInvoiceFilter filter;
 }

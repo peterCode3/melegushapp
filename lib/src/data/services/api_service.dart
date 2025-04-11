@@ -268,6 +268,14 @@ class ApiService {
     );
   }
 
+  Future<LogisticCustomerInvoiceFilterData> getLogisticCustomerInvoiceFilterData() async {
+    final response = await _dioClient.get<dynamic>('/v1/logistic/pricing/filter-data/');
+    return _parseResponseData(
+      response,
+      (responseData) => LogisticCustomerInvoiceFilterData.fromJson(responseData as Map<String, dynamic>),
+    );
+  }
+
   Future<void> deleteLogisticCustomerInvoice(int id) async {
     await _dioClient.delete<dynamic>('/v1/logistic/pricing/$id/');
   }

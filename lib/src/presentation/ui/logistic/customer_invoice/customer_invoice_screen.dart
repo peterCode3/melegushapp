@@ -10,16 +10,52 @@ import 'package:melegush/src/utils/utils.dart';
 
 import 'logic/customer_invoice_bloc.dart';
 import 'logic/customer_invoice_event.dart';
+import 'logic/customer_invoice_state.dart';
+import 'widgets/invoice_filter_sheet.dart';
 
 class LogisticCustomerInvoiceScreen extends StatelessWidget {
   const LogisticCustomerInvoiceScreen({super.key});
+
+  Future<void> _showFilterSheet(BuildContext context) async {
+    final state = context.read<LogisticCustomerInvoiceBloc>().state;
+
+    final result = await showCommonBottomSheet<LogisticCustomerInvoiceFilter>(
+      context: context,
+      isScrollControlled: false,
+      builder: (context) {
+        return LogisticCustomerInvoiceFilterSheet(
+          filter: state.filter,
+          filterData: state.filterData.data,
+          hasFilter: state.filter != const LogisticCustomerInvoiceFilter(),
+        );
+      },
+    );
+    if (result != null && context.mounted) {
+      context.read<LogisticCustomerInvoiceBloc>().add(LogisticCustomerInvoiceFilterChanged(filter: result));
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     final hasMetadata = context.select<LogisticCustomerInvoiceBloc, bool>((bloc) => bloc.state.metadata.totalPages > 0);
 
     return Scaffold(
-      appBar: const AppToolbar(leading: MainDrawerButton()),
+      appBar: AppToolbar(
+        leading: MainDrawerButton(),
+        actions: [
+          Builder(
+            builder: (context) {
+              bool hasFilters = context.select<LogisticCustomerInvoiceBloc, bool>(
+                (bloc) => bloc.state.filter != const LogisticCustomerInvoiceFilter(),
+              );
+              return Visibility(
+                visible: true,
+                child: FilterIconButton(isActive: hasFilters, onPressed: () => _showFilterSheet(context)),
+              );
+            },
+          ),
+        ],
+      ),
       body: const _LogisticCustomerInvoiceContentView(),
       bottomNavigationBar: hasMetadata ? const _BottomBar() : null,
     );

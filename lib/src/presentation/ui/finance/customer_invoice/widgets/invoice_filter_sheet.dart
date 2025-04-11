@@ -206,46 +206,48 @@ class _CustomerInvoiceFilterSheetState extends State<CustomerInvoiceFilterSheet>
             ),
 
             const Divider(),
-            const ListTile(visualDensity: VisualDensity.compact, title: Text('Customers')),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(Spacing.normal, Spacing.none, Spacing.normal, Spacing.normal),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  TextFormField(
-                    onTap: _showCustomersSearchSheet,
-                    readOnly: true,
-                    decoration: const InputDecoration(
-                      filled: true,
-                      hintText: 'Search Customers',
-                      prefixIcon: Padding(padding: EdgeInsets.all(Spacing.medium), child: SvgIcon(SvgIcons.search)),
+            if (widget.filterData?.customer.isNotEmpty ?? false) ...[
+              const ListTile(visualDensity: VisualDensity.compact, title: Text('Customers')),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(Spacing.normal, Spacing.none, Spacing.normal, Spacing.normal),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    TextFormField(
+                      onTap: _showCustomersSearchSheet,
+                      readOnly: true,
+                      decoration: const InputDecoration(
+                        filled: true,
+                        hintText: 'Search Customers',
+                        prefixIcon: Padding(padding: EdgeInsets.all(Spacing.medium), child: SvgIcon(SvgIcons.search)),
+                      ),
                     ),
-                  ),
-                  ValueListenableBuilder(
-                    valueListenable: _customersNotifier,
-                    builder: (context, selectedCustomers, child) {
-                      if (selectedCustomers.isEmpty) return const SizedBox.shrink();
+                    ValueListenableBuilder(
+                      valueListenable: _customersNotifier,
+                      builder: (context, selectedCustomers, child) {
+                        if (selectedCustomers.isEmpty) return const SizedBox.shrink();
 
-                      return SingleChildScrollView(
-                        scrollDirection: Axis.horizontal,
-                        child: Row(
-                          spacing: Spacing.small,
-                          children: List.generate(selectedCustomers.length, (index) {
-                            final customer = selectedCustomers.elementAt(index);
-                            return Chip(
-                              label: Text(customer.fullName),
-                              deleteIcon: const SvgIcon(SvgIcons.close),
-                              onDeleted: () => _onCustomerRemoved(customer),
-                            );
-                          }),
-                        ),
-                      );
-                    },
-                  ),
-                ],
+                        return SingleChildScrollView(
+                          scrollDirection: Axis.horizontal,
+                          child: Row(
+                            spacing: Spacing.small,
+                            children: List.generate(selectedCustomers.length, (index) {
+                              final customer = selectedCustomers.elementAt(index);
+                              return Chip(
+                                label: Text(customer.fullName),
+                                deleteIcon: const SvgIcon(SvgIcons.close),
+                                onDeleted: () => _onCustomerRemoved(customer),
+                              );
+                            }),
+                          ),
+                        );
+                      },
+                    ),
+                  ],
+                ),
               ),
-            ),
-            const Divider(),
+              const Divider(),
+            ],
           ],
         ),
       ),

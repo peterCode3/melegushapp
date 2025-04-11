@@ -146,6 +146,11 @@ final class LogisticRepository extends BaseRepository {
     return responseData;
   }
 
+  Future<LogisticCustomerInvoiceFilterData> getCustomerInvoiceFilterData() async {
+    final responseData = await _apiService.getLogisticCustomerInvoiceFilterData();
+    return responseData;
+  }
+
   Future<LogisticCustomerInvoiceFormData> getCustomerInvoiceFormData(int? invoiceId) async {
     final responseData = await _apiService.getLogisticCustomerInvoiceFormData(invoiceId);
     return responseData;

@@ -14,8 +14,12 @@ class LogisticCustomerInvoiceShellBuilder extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) {
-        return LogisticCustomerInvoiceBloc(logisticRepository: RepositoryProvider.of(context),loadingHandler: LoadingDialogHandler(context: context),)
-          ..add(const LogisticCustomerInvoiceFetch());
+        return LogisticCustomerInvoiceBloc(
+            logisticRepository: RepositoryProvider.of(context),
+            loadingHandler: LoadingDialogHandler(context: context),
+          )
+          ..add(const LogisticCustomerInvoiceFetch())
+          ..add(const LogisticCustomerInvoiceFetchFilter());
       },
       child: child,
     );
