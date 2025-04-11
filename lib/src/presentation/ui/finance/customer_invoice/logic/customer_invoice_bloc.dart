@@ -14,7 +14,7 @@ final class FinanceCustomerInvoiceBloc extends BaseBloc<FinanceCustomerInvoiceEv
   FinanceCustomerInvoiceBloc({required this.financeRepository, required this.loadingHandler})
     : super(const FinanceCustomerInvoiceState()) {
     on<FinanceCustomerInvoiceFetch>(_onFetch, transformer: restartable());
-    on<FinanceCustomerInvoiceFilterFetch>(_onFilterFetch, transformer: restartable());
+    on<FinanceCustomerInvoiceFetchFilter>(_onFetchFilter, transformer: restartable());
     on<FinancesCustomerInvoiceNextPage>(_onNextPage, transformer: restartable());
     on<FinancesCustomerInvoicePreviousPage>(_onPreviousPage, transformer: restartable());
     on<FinancesCustomerInvoicePageChanged>(_onPageChanged, transformer: restartable());
@@ -51,8 +51,8 @@ final class FinanceCustomerInvoiceBloc extends BaseBloc<FinanceCustomerInvoiceEv
     }
   }
 
-  Future<void> _onFilterFetch(
-    FinanceCustomerInvoiceFilterFetch event,
+  Future<void> _onFetchFilter(
+    FinanceCustomerInvoiceFetchFilter event,
     Emitter<FinanceCustomerInvoiceState> emit,
   ) async {
     final result = await processRequest(

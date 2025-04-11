@@ -18,7 +18,7 @@ class FinanceCustomerInvoiceShellBuilder extends StatelessWidget {
           financeRepository: RepositoryProvider.of(context),
           loadingHandler: LoadingDialogHandler(context: context),
         )..add(const FinanceCustomerInvoiceFetch())
-          ..add(const FinanceCustomerInvoiceFilterFetch());
+          ..add(const FinanceCustomerInvoiceFetchFilter());
       },
       child: child,
     );

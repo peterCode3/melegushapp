@@ -88,7 +88,7 @@ class _PaginationDataTableFooterState extends State<PaginationDataTableFooter> {
         constraints: LayoutConstraints.medium,
         direction: Axis.horizontal,
         spacing: Spacing.xSmall,
-        minimum: const EdgeInsets.symmetric(vertical: Spacing.small, horizontal: Spacing.small),
+        minimum: const EdgeInsets.symmetric(vertical: Spacing.medium, horizontal: Spacing.small),
         children: [
           IconButton(
             style: buttonStyle,
@@ -122,7 +122,7 @@ class _PageButton extends StatelessWidget {
     final colorScheme = theme.colorScheme;
 
     final foregroundColor = selected ? colorScheme.onPrimaryContainer : colorScheme.onSurface;
-    final backgroundColor = selected ? colorScheme.primaryContainer : colorScheme.surfaceContainerLow;
+    final backgroundColor = selected ? colorScheme.primaryContainer : colorScheme.surfaceContainerHigh;
     final borderSide = selected ? BorderSide(color: foregroundColor) : BorderSide.none;
 
     return Material(

@@ -16,7 +16,7 @@ final class FinanceInvoiceTemplateState extends PaginationState<FinanceInvoiceTe
   final FinanceInvoiceTemplateFilter filter;
 
   @override
-  List<Object?> get props => super.props..addAll([metadata, currentPage, searchQuery, filter]);
+  List<Object?> get props => super.props..addAll([filter]);
 
   @override
   FinanceInvoiceTemplateState copyWith({

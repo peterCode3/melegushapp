@@ -19,7 +19,7 @@ class UsersShellBuilder extends StatelessWidget {
             loadingHandler: LoadingDialogHandler(context: context),
           )
           ..add(const UsersFetch())
-          ..add(const UsersFilterFetch());
+          ..add(const UsersFetchFilter());
       },
       child: child,
     );

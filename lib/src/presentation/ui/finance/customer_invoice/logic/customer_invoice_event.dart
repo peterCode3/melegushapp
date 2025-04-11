@@ -11,9 +11,8 @@ class FinanceCustomerInvoiceFetch extends FinanceCustomerInvoiceEvent {
   const FinanceCustomerInvoiceFetch();
 }
 
-
-class FinanceCustomerInvoiceFilterFetch extends FinanceCustomerInvoiceEvent {
-  const FinanceCustomerInvoiceFilterFetch();
+class FinanceCustomerInvoiceFetchFilter extends FinanceCustomerInvoiceEvent {
+  const FinanceCustomerInvoiceFetchFilter();
 }
 
 class FinancesCustomerInvoiceNextPage extends FinanceCustomerInvoiceEvent {
