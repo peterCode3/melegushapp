@@ -146,7 +146,7 @@ class ApiService {
     await _dioClient.delete<dynamic>('/v1/logistic/vehicle/$id/');
   }
 
-  Future<LogisticDestinationList> getLogisticDestination(LogisticVehicleListRequest request) async {
+  Future<LogisticDestinationList> getLogisticDestination(LogisticDestinationListRequest request) async {
     final response = await _dioClient.get<dynamic>('/v1/logistic/destination/', queryParameters: request.toJson());
     return _parseResponseData(
       response,
@@ -166,7 +166,7 @@ class ApiService {
     await _dioClient.delete<dynamic>('/v1/logistic/destination/$id/');
   }
 
-  Future<LogisticDeliveryStatusList> getLogisticDeliveryStatues(LogisticVehicleListRequest request) async {
+  Future<LogisticDeliveryStatusList> getLogisticDeliveryStatues(LogisticDeliveryStatusListRequest request) async {
     final response = await _dioClient.get<dynamic>('/v1/logistic/delivery-status/', queryParameters: request.toJson());
     return _parseResponseData(
       response,
@@ -186,7 +186,7 @@ class ApiService {
     await _dioClient.delete<dynamic>('/v1/logistic/delivery-status/$id/');
   }
 
-  Future<LogisticPhotoCategoryList> getLogisticPhotoCategories(LogisticVehicleListRequest request) async {
+  Future<LogisticPhotoCategoryList> getLogisticPhotoCategories(LogisticPhotoCategoryListRequest request) async {
     final response = await _dioClient.get<dynamic>(
       '/v1/logistic/vehicle-photo-category',
       queryParameters: request.toJson(),
@@ -209,7 +209,7 @@ class ApiService {
     await _dioClient.delete<dynamic>('/v1/logistic/vehicle-photo-category/$id/');
   }
 
-  Future<LogisticInvoiceList> getLogisticInvoices(LogisticVehicleListRequest request) async {
+  Future<LogisticInvoiceList> getLogisticInvoices(LogisticInvoiceListRequest request) async {
     final response = await _dioClient.get<dynamic>('/v1/logistic/invoice', queryParameters: request.toJson());
     return _parseResponseData(
       response,

@@ -31,6 +31,74 @@ final class LogisticVehicleListRequest extends Equatable {
 }
 
 @JsonSerializable()
+final class LogisticDestinationListRequest extends Equatable {
+  const LogisticDestinationListRequest({required this.page, required this.pageSize, this.search});
+
+  factory LogisticDestinationListRequest.fromJson(Map<String, dynamic> json) =>
+      _$LogisticDestinationListRequestFromJson(json);
+
+  final int page;
+  final int pageSize;
+  final String? search;
+
+  @override
+  List<Object?> get props => [page, pageSize, search];
+
+  Map<String, dynamic> toJson() => _$LogisticDestinationListRequestToJson(this);
+}
+
+@JsonSerializable()
+final class LogisticDeliveryStatusListRequest extends Equatable {
+  const LogisticDeliveryStatusListRequest({required this.page, required this.pageSize, this.search});
+
+  factory LogisticDeliveryStatusListRequest.fromJson(Map<String, dynamic> json) =>
+      _$LogisticDeliveryStatusListRequestFromJson(json);
+
+  final int page;
+  final int pageSize;
+  final String? search;
+
+  @override
+  List<Object?> get props => [page, pageSize, search];
+
+  Map<String, dynamic> toJson() => _$LogisticDeliveryStatusListRequestToJson(this);
+}
+
+@JsonSerializable()
+final class LogisticPhotoCategoryListRequest extends Equatable {
+  const LogisticPhotoCategoryListRequest({required this.page, required this.pageSize, this.search});
+
+  factory LogisticPhotoCategoryListRequest.fromJson(Map<String, dynamic> json) =>
+      _$LogisticPhotoCategoryListRequestFromJson(json);
+
+  final int page;
+  final int pageSize;
+  final String? search;
+
+  @override
+  List<Object?> get props => [page, pageSize, search];
+
+  Map<String, dynamic> toJson() => _$LogisticPhotoCategoryListRequestToJson(this);
+}
+
+@JsonSerializable()
+final class LogisticInvoiceListRequest extends Equatable {
+  const LogisticInvoiceListRequest({required this.page, required this.pageSize, this.search});
+
+  factory LogisticInvoiceListRequest.fromJson(Map<String, dynamic> json) =>
+      _$LogisticInvoiceListRequestFromJson(json);
+
+  final int page;
+  final int pageSize;
+  final String? search;
+
+  @override
+  List<Object?> get props => [page, pageSize, search];
+
+  Map<String, dynamic> toJson() => _$LogisticInvoiceListRequestToJson(this);
+}
+
+@JsonSerializable()
 final class LogisticCustomerInvoiceListRequest extends Equatable {
   const LogisticCustomerInvoiceListRequest({required this.page, required this.pageSize, this.search, this.type});
 

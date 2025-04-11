@@ -51,7 +51,7 @@ final class LogisticRepository extends BaseRepository {
 
   Future<LogisticDestinationList> getDestinations({int page = 1, int pageSize = 10, String? searchQuery}) async {
     final responseData = await _apiService.getLogisticDestination(
-      LogisticVehicleListRequest(
+      LogisticDestinationListRequest(
         page: page,
         pageSize: pageSize,
         search: searchQuery?.isEmpty ?? true ? null : searchQuery,
@@ -67,7 +67,7 @@ final class LogisticRepository extends BaseRepository {
 
   Future<LogisticDeliveryStatusList> getDeliveryStatuses({int page = 1, int pageSize = 10, String? searchQuery}) async {
     final responseData = await _apiService.getLogisticDeliveryStatues(
-      LogisticVehicleListRequest(
+      LogisticDeliveryStatusListRequest(
         page: page,
         pageSize: pageSize,
         search: searchQuery?.isEmpty ?? true ? null : searchQuery,
@@ -83,7 +83,7 @@ final class LogisticRepository extends BaseRepository {
 
   Future<LogisticPhotoCategoryList> getPhotoCategories({int page = 1, int pageSize = 10, String? searchQuery}) async {
     final responseData = await _apiService.getLogisticPhotoCategories(
-      LogisticVehicleListRequest(
+      LogisticPhotoCategoryListRequest(
         page: page,
         pageSize: pageSize,
         search: searchQuery?.isEmpty ?? true ? null : searchQuery,
@@ -99,7 +99,7 @@ final class LogisticRepository extends BaseRepository {
 
   Future<LogisticInvoiceList> getInvoices({int page = 1, int pageSize = 10, String? searchQuery}) async {
     final responseData = await _apiService.getLogisticInvoices(
-      LogisticVehicleListRequest(
+      LogisticInvoiceListRequest(
         page: page,
         pageSize: pageSize,
         search: searchQuery?.isEmpty ?? true ? null : searchQuery,
