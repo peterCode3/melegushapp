@@ -69,6 +69,6 @@ extension NullableStringExtensions on String? {
   }
 
   double toDouble() {
-    return this == null ? 0 : double.tryParse(this?.replaceAll(RegExp(r'[^0-9.]'), '') ?? '0') ?? 0.0;
+    return this == null ? 0 : double.tryParse(this?.replaceAll(RegExp(r'[^0-9.-]'), '') ?? '0') ?? 0.0;
   }
 }

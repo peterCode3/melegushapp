@@ -2,6 +2,7 @@ import 'package:adaptive_layout/adaptive_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/presentation/components/components.dart';
+import 'package:melegush/src/presentation/resources/resources.dart';
 import 'package:melegush/src/utils/utils.dart';
 
 class CustomerFinanceView extends StatelessWidget {
@@ -12,7 +13,7 @@ class CustomerFinanceView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ThemeData(:colorScheme, :textTheme) = context.theme;
+    final ThemeData(:colorScheme, :textTheme, :statusColor) = context.theme;
 
     return Card(
       color: colorScheme.surfaceContainer,
@@ -42,12 +43,23 @@ class CustomerFinanceView extends StatelessWidget {
                   children: [
                     PaginationDataCell(label: financeData.fullName),
                     PaginationDataCell(
-                      label: '${financeData.totalUnpaidInvoiceAmount.toStringAsFixed(2)} ${currency.code}',
+                      child: Text(
+                        '${financeData.totalUnpaidInvoiceAmount.toStringAsFixed(2)} ${currency.code}',
+                        style: TextStyle(color: colorScheme.secondary),
+                      ),
                     ),
                     PaginationDataCell(
-                      label: '${financeData.totalPaidInvoiceAmount.toStringAsFixed(2)} ${currency.code}',
+                      child: Text(
+                        '${financeData.totalPaidInvoiceAmount.toStringAsFixed(2)} ${currency.code}',
+                        style: TextStyle(color: statusColor.success),
+                      ),
                     ),
-                    PaginationDataCell(label: '${financeData.balance.toStringAsFixed(2)} ${currency.code}'),
+                    PaginationDataCell(
+                      child: Text(
+                        '${financeData.balance.toStringAsFixed(2)} ${currency.code}',
+                        style: TextStyle(color: statusColor.inProgress),
+                      ),
+                    ),
                   ],
                 );
               }),

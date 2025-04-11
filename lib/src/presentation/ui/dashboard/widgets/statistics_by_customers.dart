@@ -3,6 +3,7 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/presentation/components/components.dart';
+import 'package:melegush/src/presentation/resources/resources.dart';
 import 'package:melegush/src/utils/utils.dart';
 
 class StatisticsByCustomersView extends StatelessWidget {
@@ -12,7 +13,7 @@ class StatisticsByCustomersView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ThemeData(:colorScheme, :textTheme) = context.theme;
+    final ThemeData(:colorScheme, :textTheme, :statusColor) = context.theme;
 
     return Card(
       color: colorScheme.surfaceContainer,
@@ -41,9 +42,15 @@ class StatisticsByCustomersView extends StatelessWidget {
                 return PaginationDataRow(
                   children: [
                     PaginationDataCell(label: customer.fullName),
-                    PaginationDataCell(label: '${customer.notDelivered} pcs.'),
-                    PaginationDataCell(label: '${customer.delivered} pcs.'),
-                    PaginationDataCell(label: '${customer.total} pcs.'),
+                    PaginationDataCell(
+                      child: Text('${customer.notDelivered} pcs.', style: TextStyle(color: statusColor.inProgress)),
+                    ),
+                    PaginationDataCell(
+                      child: Text('${customer.delivered} pcs.', style: TextStyle(color: statusColor.success)),
+                    ),
+                    PaginationDataCell(
+                      child: Text('${customer.total} pcs.', style: TextStyle(color: colorScheme.secondary)),
+                    ),
                   ],
                 );
               }),
@@ -73,7 +80,7 @@ class _StatisticsChartState extends State<_StatisticsChart> {
 
   @override
   Widget build(BuildContext context) {
-    final ThemeData(:colorScheme, :textTheme) = context.theme;
+    final ThemeData(:colorScheme, :textTheme, :statusColor) = context.theme;
 
     return SizedBox(
       height: 320,
@@ -125,19 +132,28 @@ class _StatisticsChartState extends State<_StatisticsChart> {
               ),
               titlesData: FlTitlesData(
                 show: true,
-                bottomTitles: AxisTitles(
+                leftTitles: AxisTitles(
                   sideTitles: SideTitles(
                     showTitles: true,
                     reservedSize: 48,
+                    maxIncluded: false,
                     interval: (10 / maxValue).clamp(1, 1000),
                     getTitlesWidget: (value, meta) {
                       return SideTitleWidget(space: 16, meta: meta, child: Text((value + 1).round().toString()));
                     },
                   ),
                 ),
-                leftTitles: const AxisTitles(sideTitles: SideTitles(showTitles: true, reservedSize: 48)),
-                topTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
                 rightTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+                topTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+                bottomTitles: AxisTitles(
+                  sideTitles: SideTitles(
+                    showTitles: true,
+                    reservedSize: 4,
+                    getTitlesWidget: (value, meta) {
+                      return CircleAvatar(radius: 4, backgroundColor: colorScheme.onSurface);
+                    },
+                  ),
+                ),
               ),
               borderData: FlBorderData(
                 show: true,
@@ -152,22 +168,8 @@ class _StatisticsChartState extends State<_StatisticsChart> {
                 return BarChartGroupData(
                   x: index,
                   barRods: [
-                    BarChartRodData(
-                      toY: customer.delivered.toDouble(),
-                      gradient: const LinearGradient(
-                        colors: [Colors.green, Colors.greenAccent],
-                        begin: Alignment.bottomCenter,
-                        end: Alignment.topCenter,
-                      ),
-                    ),
-                    BarChartRodData(
-                      toY: customer.notDelivered.toDouble(),
-                      gradient: const LinearGradient(
-                        colors: [Colors.redAccent, Colors.red],
-                        begin: Alignment.bottomCenter,
-                        end: Alignment.topCenter,
-                      ),
-                    ),
+                    BarChartRodData(toY: customer.delivered.toDouble(), color: statusColor.success),
+                    BarChartRodData(toY: customer.notDelivered.toDouble(), color: statusColor.inProgress),
                   ],
                   showingTooltipIndicators: [],
                 );

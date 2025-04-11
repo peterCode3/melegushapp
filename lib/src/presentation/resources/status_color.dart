@@ -67,3 +67,11 @@ class StatusColor extends ThemeExtension<StatusColor> with Diagnosticable {
     properties.add(ColorProperty('warning', warning));
   }
 }
+
+extension StatusColorExtension on ThemeData {
+  StatusColor get statusColor {
+    StatusColor? statusColor = extension<StatusColor>();
+    assert(statusColor != null);
+    return statusColor!;
+  }
+}
