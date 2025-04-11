@@ -63,7 +63,7 @@ class _CreateLogisticInvoiceView extends StatelessWidget {
                 return ElevatedButton(
                   style: ElevatedButtonPrimaryStyle(context),
                   onPressed: isValid ? () => context.read<CreateLogisticInvoiceCubit>().save() : null,
-                  child: const Text('Save'),
+                  child: const Text('Create'),
                 );
               },
             ),

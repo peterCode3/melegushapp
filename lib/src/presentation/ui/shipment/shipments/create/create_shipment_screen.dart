@@ -63,7 +63,7 @@ class _CreateShipmentView extends StatelessWidget {
                 return ElevatedButton(
                   style: ElevatedButtonPrimaryStyle(context),
                   onPressed: isValid ? () => context.read<CreateShipmentCubit>().save() : null,
-                  child: const Text('Save'),
+                  child: const Text('Create'),
                 );
               },
             ),

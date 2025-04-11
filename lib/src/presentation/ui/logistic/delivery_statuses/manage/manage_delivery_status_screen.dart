@@ -76,7 +76,7 @@ class _ManageLogisticDeliveryStatusView extends StatelessWidget {
                 return ElevatedButton(
                   style: ElevatedButtonPrimaryStyle(context),
                   onPressed: isValid ? () => context.read<ManageLogisticDeliveryStatusCubit>().save() : null,
-                  child: const Text('Save'),
+                  child: Text(isEdit ? 'Save' : 'Create'),
                 );
               },
             ),

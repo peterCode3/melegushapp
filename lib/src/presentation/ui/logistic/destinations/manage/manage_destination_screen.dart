@@ -76,7 +76,7 @@ class _ManageLogisticDestinationView extends StatelessWidget {
                 return ElevatedButton(
                   style: ElevatedButtonPrimaryStyle(context),
                   onPressed: isValid ? () => context.read<ManageLogisticDestinationCubit>().save() : null,
-                  child: const Text('Save'),
+                  child: Text(isEdit ? 'Save' : 'Create'),
                 );
               },
             ),

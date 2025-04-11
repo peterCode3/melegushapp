@@ -75,7 +75,7 @@ class _ManageShipmentVehicleTaskTypeView extends StatelessWidget {
                 return ElevatedButton(
                   style: ElevatedButtonPrimaryStyle(context),
                   onPressed: isValid ? () => context.read<ManageShipmentVehicleTaskTypeCubit>().save() : null,
-                  child: const Text('Save'),
+                  child: Text(isEdit ? 'Save' : 'Create'),
                 );
               },
             ),
