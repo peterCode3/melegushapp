@@ -5,10 +5,12 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:melegush/src/core/core.dart';
 import 'package:melegush/src/data/data.dart';
+import 'package:melegush/src/presentation/logic/pagination.dart';
 import 'package:stream_transform/stream_transform.dart';
 
 import 'shipment_type_event.dart';
-import 'shipment_type_state.dart';
+
+typedef ShipmentTypeState = PaginationState<ShipmentTypeData>;
 
 final class ShipmentTypeBloc extends BaseBloc<ShipmentTypeEvent, ShipmentTypeState> {
   ShipmentTypeBloc({required this.shipmentRepository, required this.loadingHandler})

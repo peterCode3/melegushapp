@@ -5,14 +5,16 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:melegush/src/core/core.dart';
 import 'package:melegush/src/data/data.dart';
+import 'package:melegush/src/presentation/logic/pagination.dart';
 import 'package:stream_transform/stream_transform.dart';
 
 import 'vehicle_task_type_event.dart';
-import 'vehicle_task_type_state.dart';
+
+typedef VehicleTaskTypeState = PaginationState<VehicleTaskTypeData>;
 
 final class VehicleTaskTypeBloc extends BaseBloc<VehicleTaskTypeEvent, VehicleTaskTypeState> {
-  VehicleTaskTypeBloc({required this.shipmentRepository, required this.loadingHandler,})
-      : super(const VehicleTaskTypeState()) {
+  VehicleTaskTypeBloc({required this.shipmentRepository, required this.loadingHandler})
+    : super(const VehicleTaskTypeState()) {
     on<VehicleTaskTypeFetch>(_onFetch, transformer: restartable());
     on<VehicleTaskTypeNextPage>(_onNextPage, transformer: restartable());
     on<VehicleTaskTypePreviousPage>(_onPreviousPage, transformer: restartable());
@@ -81,7 +83,7 @@ final class VehicleTaskTypeBloc extends BaseBloc<VehicleTaskTypeEvent, VehicleTa
 
   Future<void> _onDelete(VehicleTaskTypeDelete event, Emitter<VehicleTaskTypeState> emit) async {
     await processRequest(
-          () => shipmentRepository.deleteTaskType(event.id),
+      () => shipmentRepository.deleteTaskType(event.id),
       loadingHandler: loadingHandler.handleLoading,
       throwOnError: true,
     );
