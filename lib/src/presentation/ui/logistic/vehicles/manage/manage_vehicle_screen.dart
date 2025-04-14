@@ -18,6 +18,7 @@ import 'logic/manage_vehicle_state.dart';
 import 'widgets/characteristics.dart';
 import 'widgets/delivery_history.dart';
 import 'widgets/document.dart';
+import 'widgets/photos.dart';
 import 'widgets/title_information.dart';
 
 class ManageLogisticVehicleScreen extends StatelessWidget {
@@ -98,6 +99,7 @@ class _ManageLogisticVehicleView extends StatelessWidget {
                 VehicleTitleInformationView(),
                 VehicleDeliveryHistoryView(),
                 VehicleDocumentsView(),
+                VehiclePhotosView(),
               ],
             ),
           ),

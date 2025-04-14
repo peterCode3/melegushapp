@@ -1,3 +1,4 @@
+import 'package:cross_file/cross_file.dart';
 import 'package:equatable/equatable.dart';
 import 'package:formz/formz.dart';
 import 'package:melegush/src/core/core.dart';
@@ -10,6 +11,7 @@ class ManageLogisticVehicleState extends Equatable with FormzMixin {
     this.formData = const DataState(),
     this.status = const ProgressStatus.initial(),
     this.documents = const [],
+    this.photos = const [],
     this.deliveryHistory = const [],
     this.characteristicsForm = const VehicleCharacteristicsForm(),
     this.titleForm = const VehicleTitleForm(),
@@ -27,6 +29,7 @@ class ManageLogisticVehicleState extends Equatable with FormzMixin {
   final DataState<LogisticVehicleFormData> formData;
   final ProgressStatus<PartialLogisticVehicleData> status;
   final List<DocumentForm> documents;
+  final List<VehiclePhotoForm> photos;
   final List<DeliveryHistoryForm> deliveryHistory;
   final VehicleCharacteristicsForm characteristicsForm;
   final VehicleTitleForm titleForm;
@@ -45,6 +48,7 @@ class ManageLogisticVehicleState extends Equatable with FormzMixin {
     formData,
     status,
     documents,
+    photos,
     deliveryHistory,
     characteristicsForm,
     titleForm,
@@ -88,6 +92,7 @@ class ManageLogisticVehicleState extends Equatable with FormzMixin {
     ProgressStatus<PartialLogisticVehicleData>? status,
     DataState<LogisticVehicleFormData>? formData,
     List<DocumentForm>? documents,
+    List<VehiclePhotoForm>? photos,
     List<DeliveryHistoryForm>? deliveryHistory,
     VehicleCharacteristicsForm? characteristicsForm,
     VehicleTitleForm? titleForm,
@@ -105,6 +110,7 @@ class ManageLogisticVehicleState extends Equatable with FormzMixin {
       formData: formData ?? this.formData,
       status: status ?? this.status,
       documents: documents ?? this.documents,
+      photos: photos ?? this.photos,
       deliveryHistory: deliveryHistory ?? this.deliveryHistory,
       characteristicsForm: characteristicsForm ?? this.characteristicsForm,
       titleForm: titleForm ?? this.titleForm,
@@ -199,4 +205,16 @@ class VehicleContainerNumberInput extends FormzInput<String, VehicleContainerNum
     if (value.trim().isEmpty) return VehicleContainerNumberInputError.required;
     return null;
   }
+}
+
+class VehiclePhotoForm extends Equatable {
+  const VehiclePhotoForm({this.id, required this.categoryId, this.attachmentFile, this.attachment});
+
+  final int? id;
+  final int categoryId;
+  final XFile? attachmentFile;
+  final FileAttachment? attachment;
+
+  @override
+  List<Object?> get props => [id, categoryId, attachmentFile, attachment];
 }

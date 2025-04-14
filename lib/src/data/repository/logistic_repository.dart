@@ -320,9 +320,9 @@ final class LogisticRepository extends BaseRepository {
     required bool isKey,
     required bool isHybrid,
     required String? containerNo,
-    required List<Map<String, dynamic>> photos,
     required List<({DateTime date, int status, int? id})> history,
     required List<({int? id, String name, int? fileId, XFile? file})> documents,
+    required List<({int? id, int categoryId, int? fileId, XFile? file})> photos,
   }) async {
     final List<Map<String, dynamic>> documentsList = [];
     for (final document in documents) {
@@ -335,6 +335,19 @@ final class LogisticRepository extends BaseRepository {
         documentsList.add({if (document.id != null) 'id': document.id, 'name': document.name, 'file': fileId});
       }
     }
+
+    final List<Map<String, dynamic>> photosList = [];
+    for (final photo in photos) {
+      int? fileId = photo.fileId;
+      if (fileId == null && photo.file != null) {
+        final attachment = await _apiService.uploadFile('vehicle_photo', photo.file!);
+        fileId = attachment.id;
+      }
+      if (fileId != null) {
+        photosList.add({if (photo.id != null) 'id': photo.id, 'category': photo.categoryId, 'file': fileId});
+      }
+    }
+
     final List<Map<String, dynamic>> historiesList = [];
     for (final historyItem in history) {
       historiesList.add({
@@ -357,7 +370,7 @@ final class LogisticRepository extends BaseRepository {
       isKey: isKey,
       isHybrid: isHybrid,
       containerNo: containerNo,
-      photos: photos,
+      photos: photosList,
       history: historiesList,
       documents: documentsList,
     );

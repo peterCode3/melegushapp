@@ -1,7 +1,9 @@
 import 'dart:async';
 
+import 'package:cross_file/cross_file.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/src/widgets/framework.dart';
 import 'package:image_picker/image_picker.dart' hide XFile;
 import 'package:melegush/src/core/core.dart';
 import 'package:melegush/src/data/data.dart';
@@ -45,6 +47,9 @@ final class ManageLogisticVehicleCubit extends BaseCubit<ManageLogisticVehicleSt
               .map(
                 (e) => DocumentForm(id: e.id, nameInput: DocumentNameInput.dirty(e.name), attachment: Optional(e.file)),
               )
+              .toList(growable: false),
+          photos: vehicleData.photos
+              .map((e) => VehiclePhotoForm(categoryId: e.category, id: e.id, attachment: e.file))
               .toList(growable: false),
           deliveryHistory: vehicleData.history
               .map(
@@ -215,6 +220,23 @@ final class ManageLogisticVehicleCubit extends BaseCubit<ManageLogisticVehicleSt
     }
   }
 
+  Future<void> selectPhotos(int categoryId) async {
+    final permissionResult = await _photosPermissionHandler.resolvePermission();
+    if (permissionResult) {
+      XFile? file = await _imagePicker.pickImage(source: ImageSource.gallery, maxWidth: 1280, imageQuality: 75);
+      if (file != null) {
+        final photos = [...state.photos, VehiclePhotoForm(categoryId: categoryId, attachmentFile: file)];
+        emit(state.copyWith(photos: photos));
+      }
+    }
+  }
+
+  Future<void> removePhotos(int index) async {
+    final photos = [...state.photos];
+    photos.removeAt(index);
+    emit(state.copyWith(photos: photos));
+  }
+
   void addDeliveryHistory() {
     final histories = [...state.deliveryHistory, const DeliveryHistoryForm()];
     emit(state.copyWith(deliveryHistory: histories));
@@ -279,10 +301,12 @@ final class ManageLogisticVehicleCubit extends BaseCubit<ManageLogisticVehicleSt
                 ),
               )
               .toList(growable: false),
+          photos: state.photos
+              .map((e) => (id: e.id, categoryId: e.categoryId, fileId: e.attachment?.id, file: e.attachmentFile))
+              .toList(growable: false),
           history: state.deliveryHistory
               .map((e) => (id: e.id, date: e.dateTimeInput.value!, status: e.statusInput.value!))
               .toList(growable: false),
-          photos: [],
         ),
         loadingHandler: _loadingHandler.handleLoading,
         throwOnError: true,

@@ -1,6 +1,8 @@
 import 'package:adaptive_layout/adaptive_layout.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:melegush/src/core/core.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/resources/resources.dart';
@@ -15,6 +17,10 @@ class StatisticsByDestinationsView extends StatelessWidget {
   Widget build(BuildContext context) {
     final ThemeData(:colorScheme, :textTheme, :statusColor) = context.theme;
     final languageCode = context.locale.languageCode;
+
+    final baseUrl = DependencyHelper.instance.get<AppEnvironment>().apiBaseUrl;
+
+
 
     return Card(
       color: colorScheme.surfaceContainer,
@@ -32,7 +38,7 @@ class StatisticsByDestinationsView extends StatelessWidget {
               maxRowHeight: 48,
               minRowHeight: 48,
               columns: [
-                const PaginationDataColumn(label: 'Destination', maxWidth: 200),
+                const PaginationDataColumn(label: 'Destination', maxWidth: 240),
                 const PaginationDataColumn(label: 'Not Delivered', maxWidth: 84),
                 const PaginationDataColumn(label: 'Delivered', maxWidth: 84),
                 const PaginationDataColumn(label: 'Total Quantity', maxWidth: 84),
@@ -43,11 +49,39 @@ class StatisticsByDestinationsView extends StatelessWidget {
                 return PaginationDataRow(
                   children: [
                     PaginationDataCell(
-                      child: Text(
-                        [
-                          destination.country.byLocale(languageCode),
-                          destination.city.byLocale(languageCode),
-                        ].join(', '),
+                      child: Row(
+                        spacing: Spacing.small,
+                        children: [
+                          Builder(
+                            builder: (context) {
+                              String? fileUrl = destination.icon?.file;
+
+                              if (fileUrl == null) {
+                                return const Text('-');
+                              }
+
+                              fileUrl = baseUrl + fileUrl;
+                              if (fileUrl.endsWith('svg')) {
+                                return SvgPicture.network(fileUrl, fit: BoxFit.cover, height: 32);
+                              }
+
+                              return NetworkImageBuilder(
+                                imageUrl: fileUrl,
+                                fit: BoxFit.cover,
+                                height: 32,
+                                placeholderBuilder: (context) => const CommonShimmer(child: Material()),
+                              );
+                            },
+                          ),
+                          Expanded(
+                            child: Text(
+                              [
+                                destination.country.byLocale(languageCode),
+                                destination.city.byLocale(languageCode),
+                              ].join(', '),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                     PaginationDataCell(

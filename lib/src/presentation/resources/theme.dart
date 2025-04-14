@@ -66,7 +66,7 @@ class MelegushAppTheme {
       surface: const Color(0xFFF9FAFB),
       onSurface: const Color(0xFF212B36),
       surfaceContainerLowest: const Color(0xFFFFFFFF),
-      surfaceContainerLow: const Color(0xFFF4F6F8),
+      surfaceContainerLow: const Color(0xFFF5F7FC),
       surfaceContainer: const Color(0xFFEDEFF2),
       surfaceContainerHigh: const Color(0xFFE9ECEE),
       surfaceContainerHighest: const Color(0xFFE3E7EA),
@@ -74,7 +74,6 @@ class MelegushAppTheme {
       outline: const Color(0xFFDFE4E8),
       outlineVariant: const Color(0xFFCFCFD0),
       surfaceTint: Colors.transparent,
-      shadow: Colors.black26,
     );
 
     return _getTheme(colorScheme, mediaQuerySize, mediaQueryPadding);
@@ -105,7 +104,6 @@ class MelegushAppTheme {
       outline: const Color(0xFF343B45),
       outlineVariant: const Color(0xFF45505C),
       surfaceTint: Colors.transparent,
-      shadow: Colors.black26,
     );
 
     return _getTheme(colorScheme, mediaQuerySize, mediaQueryPadding);
@@ -164,7 +162,7 @@ class MelegushAppTheme {
   }
 
   CardThemeData _cardThemeData(ColorScheme colorScheme) {
-    return CardThemeData(elevation: 0, margin: EdgeInsets.zero, color: colorScheme.surfaceContainerLow);
+    return CardThemeData(elevation: 0, margin: EdgeInsets.zero, color: colorScheme.surfaceContainer);
   }
 
   AppBarTheme _appBarTheme(ColorScheme colorScheme) {

@@ -21,7 +21,7 @@ abstract class DataDependency {
   @lazySingleton
   ApiService providesApiService(AppEnvironment environment, LocalStorageService localStorageService) {
     final BaseOptions baseOptions = BaseOptions(
-      baseUrl: environment.apiBaseUrl,
+      baseUrl: '${environment.apiBaseUrl}/api',
       connectTimeout: const Duration(minutes: 1),
       receiveTimeout: const Duration(minutes: 1),
       sendTimeout: const Duration(minutes: 1),

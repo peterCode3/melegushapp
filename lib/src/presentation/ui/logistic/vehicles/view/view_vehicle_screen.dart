@@ -268,7 +268,6 @@ class _PhotosViewState extends State<_PhotosView> {
               tabAlignment: TabAlignment.start,
               splashBorderRadius: ShapeBorderRadius.small,
               labelPadding: const EdgeInsets.symmetric(horizontal: Spacing.medium),
-              dividerColor: Colors.transparent,
               indicatorColor: colorScheme.onPrimaryContainer,
               labelColor: colorScheme.onPrimaryContainer,
               tabs: List.generate(_photoCategories.length, (index) {
@@ -279,26 +278,31 @@ class _PhotosViewState extends State<_PhotosView> {
             Builder(
               builder: (context) {
                 final tabController = DefaultTabController.of(context);
-                final category = _photoCategories.elementAt(tabController.index);
-                final photos = widget.photos.where((element) => element.category.id == category.id);
 
-                return GridView.builder(
-                  itemCount: photos.length,
-                  gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-                    maxCrossAxisExtent: 120,
-                    childAspectRatio: 1,
-                    mainAxisSpacing: Spacing.normal,
-                    crossAxisSpacing: Spacing.normal,
-                  ),
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  padding: const EdgeInsets.all(Spacing.medium),
-                  itemBuilder: (context, index) {
-                    final data = photos.elementAt(index).file;
-                    return NetworkImageBuilder(
-                      imageUrl: data.file,
-                      borderRadius: ShapeBorderRadius.small,
-                      placeholderBuilder: (context) => const CommonShimmer(child: Material()),
+                return ListenableBuilder(
+                  listenable: tabController,
+                  builder: (context, _) {
+                    final category = _photoCategories.elementAt(tabController.index);
+                    final photos = widget.photos.where((element) => element.category.id == category.id);
+                    return GridView.builder(
+                      itemCount: photos.length,
+                      gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+                        maxCrossAxisExtent: 120,
+                        childAspectRatio: 1,
+                        mainAxisSpacing: Spacing.normal,
+                        crossAxisSpacing: Spacing.normal,
+                      ),
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      padding: const EdgeInsets.all(Spacing.medium),
+                      itemBuilder: (context, index) {
+                        final data = photos.elementAt(index).file;
+                        return NetworkImageBuilder(
+                          imageUrl: data.file,
+                          borderRadius: ShapeBorderRadius.small,
+                          placeholderBuilder: (context) => const CommonShimmer(child: Material()),
+                        );
+                      },
                     );
                   },
                 );
