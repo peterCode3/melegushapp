@@ -24,4 +24,4 @@ export 'text_span.dart';
 export 'tooltip.dart';
 export 'user/user_avatar.dart';
 export 'vehicle/vehicle_selection_card.dart';
-export 'vehicle/vehicle_selection_tile.dart';
+export 'vehicle/vehicle_tile.dart';

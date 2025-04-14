@@ -1,0 +1,29 @@
+import 'package:adaptive_layout/adaptive_layout.dart';
+import 'package:flutter/material.dart';
+import 'package:gap/gap.dart';
+import 'package:melegush/src/data/data.dart';
+import 'package:melegush/src/presentation/components/components.dart';
+import 'package:melegush/src/utils/extensions/build_context_extensions.dart';
+
+class VehicleListSheet extends StatelessWidget {
+  const VehicleListSheet({super.key, required this.vehicles});
+
+  final List<LogisticVehicleData> vehicles;
+
+  @override
+  Widget build(BuildContext context) {
+    final padding = const EdgeInsets.all(Spacing.normal) + EdgeInsets.only(bottom: context.mediaQueryPadding.bottom);
+
+    return BottomSheetLayout(
+      header: const BottomSheetHeader(title: Text('Vehicles')),
+      content: ListView.separated(
+        padding: padding,
+        itemCount: vehicles.length,
+        separatorBuilder: (context, index) => const Gap(Spacing.small),
+        itemBuilder: (context, index) {
+          return VehicleTile(vehicleData: vehicles[index]);
+        },
+      ),
+    );
+  }
+}

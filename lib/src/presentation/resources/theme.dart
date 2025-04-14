@@ -317,7 +317,14 @@ class MelegushAppTheme {
       headingRowHeight: 56,
       dataRowMinHeight: 40,
       dataRowMaxHeight: 56,
-      headingRowColor: WidgetStateProperty.all(colorScheme.surfaceContainerHighest),
+      headingRowColor: WidgetStateProperty.all(colorScheme.primaryContainer),
+      headingRowAlignment: MainAxisAlignment.spaceBetween,
+      decoration: BoxDecoration(
+        color: colorScheme.surfaceContainerLowest,
+        border: Border(
+          bottom: BorderSide(color: colorScheme.outlineVariant),
+        ),
+      ),
       columnSpacing: Spacing.xLarge,
       horizontalMargin: Spacing.medium,
     );

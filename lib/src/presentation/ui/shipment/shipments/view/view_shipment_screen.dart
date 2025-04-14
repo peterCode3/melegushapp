@@ -116,7 +116,7 @@ class _ShipmentInfoContentView extends StatelessWidget {
                 separatorBuilder: (context, index) => const Gap(Spacing.small),
                 itemBuilder: (context, index) {
                   final vehicleData = shipmentData.vehicles[index].vehicle;
-                  return VehicleSelectionTile(vehicleData: vehicleData, onPressed: () {});
+                  return VehicleTile(vehicleData: vehicleData, onPressed: () {});
                 },
               ),
             ],

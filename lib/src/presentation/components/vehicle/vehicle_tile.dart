@@ -1,19 +1,22 @@
+import 'package:adaptive_layout/adaptive_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/utils/utils.dart';
 
-class VehicleSelectionTile extends StatelessWidget {
-  const VehicleSelectionTile({super.key, required this.vehicleData, required this.onPressed});
+class VehicleTile extends StatelessWidget {
+  const VehicleTile({super.key, required this.vehicleData, this.onPressed});
 
   final LogisticVehicleData vehicleData;
-  final VoidCallback onPressed;
+  final VoidCallback? onPressed;
 
   @override
   Widget build(BuildContext context) {
+    final ThemeData(:colorScheme) = context.theme;
     final languageCode = context.locale.languageCode;
 
     return Card(
       clipBehavior: Clip.antiAlias,
+      shape: Shapes.medium.copyWith(side: BorderSide(color: colorScheme.outline)),
       child: ListTile(
         onTap: onPressed,
         title: Text.rich(

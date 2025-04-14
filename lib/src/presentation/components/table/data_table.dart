@@ -32,13 +32,14 @@ class PaginationDataRow extends Equatable {
 }
 
 class PaginationDataCell extends Equatable {
-  const PaginationDataCell({this.label, this.child}) : assert(child == null || label == null);
+  const PaginationDataCell({this.label, this.child, this.onPressed}) : assert(child == null || label == null);
 
   final String? label;
   final Widget? child;
+  final VoidCallback? onPressed;
 
   @override
-  List<Object?> get props => [label, child];
+  List<Object?> get props => [label, child, onPressed];
 }
 
 class PaginationDataTable extends StatefulWidget {
@@ -149,11 +150,20 @@ class _PaginationDataTableState extends State<PaginationDataTable> {
           effectiveChild = SelectableText(cell.label ?? '-');
         }
 
+        effectiveChild = ConstrainedBox(
+          constraints: BoxConstraints(minWidth: columnInfo?.minWidth ?? 0, maxWidth: columnInfo?.maxWidth ?? 160),
+          child: effectiveChild,
+        );
+
+        if(cell.onPressed != null) {
+          effectiveChild = InkWell(
+            onTap: cell.onPressed,
+            child: Center(child: effectiveChild),
+          );
+        }
+
         return DataCell(
-          ConstrainedBox(
-            constraints: BoxConstraints(minWidth: columnInfo?.minWidth ?? 0, maxWidth: columnInfo?.maxWidth ?? 160),
-            child: effectiveChild,
-          ),
+          effectiveChild,
         );
       });
 
@@ -178,8 +188,7 @@ class _PaginationDataTableState extends State<PaginationDataTable> {
                   ConstrainedBox(
                     constraints: BoxConstraints(minWidth: constraints.maxWidth),
                     child: DataTable(
-                      headingRowColor: WidgetStatePropertyAll(colorScheme.surfaceContainerHighest),
-                      headingTextStyle: textTheme.titleMedium,
+                      headingTextStyle: textTheme.titleMedium?.copyWith(color: colorScheme.onPrimaryContainer),
                       dataTextStyle: textTheme.bodyMedium,
                       columnSpacing: Spacing.normal,
                       dataRowMinHeight: widget.minRowHeight,

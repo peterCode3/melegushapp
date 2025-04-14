@@ -12,6 +12,7 @@ import 'package:ui_components/ui_components.dart';
 
 import 'logic/shipment_bloc.dart';
 import 'logic/shipment_event.dart';
+import 'widgets/vehicle_list_sheet.dart';
 
 class ShipmentsScreen extends StatelessWidget {
   const ShipmentsScreen({super.key});
@@ -64,6 +65,10 @@ class _ShipmentsContentViewState extends State<_ShipmentsContentView> {
     }
   }
 
+  Future<void> _showVehicles(List<LogisticVehicleData> vehicles) async {
+    await showCommonBottomSheet<bool>(context: context, builder: (context) => VehicleListSheet(vehicles: vehicles));
+  }
+
   @override
   Widget build(BuildContext context) {
     final ThemeData(:colorScheme, :textTheme, :extension) = context.theme;
@@ -106,6 +111,7 @@ class _ShipmentsContentViewState extends State<_ShipmentsContentView> {
                       const PaginationDataColumn(label: 'ID'),
                       const PaginationDataColumn(label: 'Shipment Type'),
                       const PaginationDataColumn(label: 'Transport Company'),
+                      const PaginationDataColumn(label: 'Vehicles', minWidth: 84),
                       const PaginationDataColumn(label: 'Date and Time'),
                       const PaginationDataColumn(label: 'Completed'),
                       const PaginationDataColumn(label: 'Actions'),
@@ -115,7 +121,19 @@ class _ShipmentsContentViewState extends State<_ShipmentsContentView> {
                         children: [
                           PaginationDataCell(child: Text(data[index].id.toString(), style: textTheme.titleSmall)),
                           PaginationDataCell(label: data[index].shipmentType.name.defaultValue),
-                          PaginationDataCell(label: data[index].company?.name),
+                          if (data[index].company == null)
+                            const PaginationDataCell(child: Center(child: Text('-')))
+                          else
+                            PaginationDataCell(label: data[index].company?.name),
+                          if (data[index].vehicles.isEmpty)
+                            const PaginationDataCell(child: Text('-'))
+                          else
+                            PaginationDataCell(
+                              label: '${data[index].vehicles.length} Vehicles',
+                              onPressed: () {
+                                _showVehicles(data[index].vehicles.map((e) => e.vehicle).toList(growable: false));
+                              },
+                            ),
                           PaginationDataCell(
                             label: data[index].datetime.toLocalString(AppConstants.localDateTimeFormat),
                           ),

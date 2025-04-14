@@ -95,7 +95,7 @@ class _SearchVehicleSheetState extends State<_SearchVehicleSheet> {
                         itemBuilder: (context, index) {
                           final vehicle = state.data[index];
 
-                          return VehicleSelectionTile(
+                          return VehicleTile(
                             vehicleData: vehicle,
                             onPressed: () => context.navigator.pop(vehicle),
                           );
