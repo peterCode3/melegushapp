@@ -18,7 +18,7 @@ class LogisticDestinationsShellBuilder extends StatelessWidget {
           loadingHandler: LoadingDialogHandler(context: context),
         )..add(const LogisticDestinationFetch());
       },
-      child: child,
+      child: PopScope(canPop: false, child: child),
     );
   }
 }

@@ -95,7 +95,7 @@ class MelegushAppTheme {
       onError: const Color(0xFFFFFFFF),
       surface: const Color(0xFF171C23),
       onSurface: const Color(0xFFFFFFFF),
-      surfaceContainerLowest: const Color(0xFF000000),
+      surfaceContainerLowest: const Color(0xFF111111),
       surfaceContainerLow: const Color(0xFF1D242C),
       surfaceContainer: const Color(0xFF232B35),
       surfaceContainerHigh: const Color(0xFF2A323A),

@@ -19,7 +19,7 @@ class ShipmentVehicleTaskTypesShellBuilder extends StatelessWidget {
           loadingHandler: LoadingDialogHandler(context: context),
         )..add(const VehicleTaskTypeFetch());
       },
-      child: child,
+      child: PopScope(canPop: false, child: child),
     );
   }
 }

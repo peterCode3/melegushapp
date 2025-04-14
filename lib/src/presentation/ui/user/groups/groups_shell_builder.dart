@@ -19,7 +19,7 @@ class GroupsShellBuilder extends StatelessWidget {
           loadingHandler: LoadingDialogHandler(context: context),
         )..add(const UserGroupsFetch());
       },
-      child: child,
+      child: PopScope(canPop: false, child: child),
     );
   }
 }

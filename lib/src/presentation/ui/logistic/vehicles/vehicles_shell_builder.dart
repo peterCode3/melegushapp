@@ -21,7 +21,7 @@ class LogisticVehiclesShellBuilder extends StatelessWidget {
           ..add(const LogisticVehiclesFetch())
           ..add(const LogisticVehiclesFetchFilter());
       },
-      child: child,
+      child: PopScope(canPop: false, child: child),
     );
   }
 }

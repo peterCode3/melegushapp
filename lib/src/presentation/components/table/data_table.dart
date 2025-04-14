@@ -155,16 +155,11 @@ class _PaginationDataTableState extends State<PaginationDataTable> {
           child: effectiveChild,
         );
 
-        if(cell.onPressed != null) {
-          effectiveChild = InkWell(
-            onTap: cell.onPressed,
-            child: Center(child: effectiveChild),
-          );
+        if (cell.onPressed != null) {
+          effectiveChild = InkWell(onTap: cell.onPressed, child: Center(child: effectiveChild));
         }
 
-        return DataCell(
-          effectiveChild,
-        );
+        return DataCell(effectiveChild);
       });
 
       effectiveRows.add(DataRow(cells: children));
@@ -176,42 +171,55 @@ class _PaginationDataTableState extends State<PaginationDataTable> {
         elevation: 0,
         clipBehavior: Clip.antiAlias,
         shape: Shapes.medium.copyWith(side: BorderSide(color: colorScheme.outline)),
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            return SingleChildScrollView(
-              controller: _horizontalScrollController,
-              scrollDirection: Axis.horizontal,
-              primary: false,
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  ConstrainedBox(
-                    constraints: BoxConstraints(minWidth: constraints.maxWidth),
-                    child: DataTable(
-                      headingTextStyle: textTheme.titleMedium?.copyWith(color: colorScheme.onPrimaryContainer),
-                      dataTextStyle: textTheme.bodyMedium,
-                      columnSpacing: Spacing.normal,
-                      dataRowMinHeight: widget.minRowHeight,
-                      dataRowMaxHeight: widget.maxRowHeight,
-                      columns: effectiveColumns,
-                      rows: effectiveRows,
-                    ),
-                  ),
-                  if (effectiveRows.isEmpty)
+        child: ScrollConfiguration(
+          behavior: const _DataTableScrollBehavior(),
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              return SingleChildScrollView(
+                physics: const ClampingScrollPhysics(parent: RangeMaintainingScrollPhysics()),
+                controller: _horizontalScrollController,
+                scrollDirection: Axis.horizontal,
+                primary: false,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
                     ConstrainedBox(
-                      constraints: const BoxConstraints(minHeight: 480),
-                      child: Visibility(
-                        visible: widget.loading,
-                        replacement: const Center(child: Text('No Data Found!')),
-                        child: const LoadingIndicator(),
+                      constraints: BoxConstraints(minWidth: constraints.maxWidth),
+                      child: DataTable(
+                        headingTextStyle: textTheme.titleMedium?.copyWith(color: colorScheme.onPrimaryContainer),
+                        dataTextStyle: textTheme.bodyMedium,
+                        columnSpacing: Spacing.normal,
+                        dataRowMinHeight: widget.minRowHeight,
+                        dataRowMaxHeight: widget.maxRowHeight,
+                        columns: effectiveColumns,
+                        rows: effectiveRows,
                       ),
                     ),
-                ],
-              ),
-            );
-          },
+                    if (effectiveRows.isEmpty)
+                      ConstrainedBox(
+                        constraints: const BoxConstraints(minHeight: 480),
+                        child: Visibility(
+                          visible: widget.loading,
+                          replacement: const Center(child: Text('No Data Found!')),
+                          child: const LoadingIndicator(),
+                        ),
+                      ),
+                  ],
+                ),
+              );
+            },
+          ),
         ),
       ),
     );
+  }
+}
+
+class _DataTableScrollBehavior extends ScrollBehavior {
+  const _DataTableScrollBehavior();
+
+  @override
+  Widget buildOverscrollIndicator(BuildContext context, Widget child, ScrollableDetails details) {
+    return child;
   }
 }

@@ -89,7 +89,6 @@ class MainDrawerHandlerState extends State<MainDrawerHandler> {
       state: this,
       child: Scaffold(
         resizeToAvoidBottomInset: false,
-        drawerEnableOpenDragGesture: false,
         key: _scaffoldKey,
         drawer: const MainDrawer(),
         body: widget.child,

@@ -15,12 +15,13 @@ class FinanceCustomerInvoiceShellBuilder extends StatelessWidget {
     return BlocProvider(
       create: (context) {
         return FinanceCustomerInvoiceBloc(
-          financeRepository: RepositoryProvider.of(context),
-          loadingHandler: LoadingDialogHandler(context: context),
-        )..add(const FinanceCustomerInvoiceFetch())
+            financeRepository: RepositoryProvider.of(context),
+            loadingHandler: LoadingDialogHandler(context: context),
+          )
+          ..add(const FinanceCustomerInvoiceFetch())
           ..add(const FinanceCustomerInvoiceFetchFilter());
       },
-      child: child,
+      child: PopScope(canPop: false, child: child),
     );
   }
 }

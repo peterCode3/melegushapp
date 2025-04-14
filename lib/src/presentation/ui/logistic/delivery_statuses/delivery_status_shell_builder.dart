@@ -14,10 +14,12 @@ class LogisticDeliveryStatusShellBuilder extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) {
-        return LogisticDeliveryStatusBloc(logisticRepository: RepositoryProvider.of(context),loadingHandler: LoadingDialogHandler(context: context),)
-          ..add(const LogisticDeliveryStatusFetch());
+        return LogisticDeliveryStatusBloc(
+          logisticRepository: RepositoryProvider.of(context),
+          loadingHandler: LoadingDialogHandler(context: context),
+        )..add(const LogisticDeliveryStatusFetch());
       },
-      child: child,
+      child: PopScope(canPop: false, child: child),
     );
   }
 }

@@ -19,7 +19,7 @@ class ShipmentTypesShellBuilder extends StatelessWidget {
           loadingHandler: LoadingDialogHandler(context: context),
         )..add(const ShipmentTypeFetch());
       },
-      child: child,
+      child: PopScope(canPop: false, child: child),
     );
   }
 }

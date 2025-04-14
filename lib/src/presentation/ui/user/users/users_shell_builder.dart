@@ -21,7 +21,7 @@ class UsersShellBuilder extends StatelessWidget {
           ..add(const UsersFetch())
           ..add(const UsersFetchFilter());
       },
-      child: child,
+      child: PopScope(canPop: false, child: child),
     );
   }
 }

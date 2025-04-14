@@ -13,10 +13,9 @@ class FinanceMyInvoiceShellBuilder extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) {
-        return FinanceInvoiceBloc(financeRepository: RepositoryProvider.of(context))
-          ..add(const FinanceInvoiceFetch());
+        return FinanceInvoiceBloc(financeRepository: RepositoryProvider.of(context))..add(const FinanceInvoiceFetch());
       },
-      child: child,
+      child: PopScope(canPop: false, child: child),
     );
   }
 }
