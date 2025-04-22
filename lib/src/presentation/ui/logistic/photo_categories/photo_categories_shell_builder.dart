@@ -19,7 +19,7 @@ class LogisticPhotoCategoryShellBuilder extends StatelessWidget {
           loadingHandler: LoadingDialogHandler(context: context),
         )..add(const LogisticPhotoCategoriesFetch());
       },
-      child: PopScope(canPop: false, child: child),
+      child: NavigatorPopHandler(child: child),
     );
   }
 }

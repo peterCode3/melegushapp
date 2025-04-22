@@ -21,7 +21,7 @@ class FinanceCustomerInvoiceShellBuilder extends StatelessWidget {
           ..add(const FinanceCustomerInvoiceFetch())
           ..add(const FinanceCustomerInvoiceFetchFilter());
       },
-      child: PopScope(canPop: false, child: child),
+      child: NavigatorPopHandler(child: child),
     );
   }
 }

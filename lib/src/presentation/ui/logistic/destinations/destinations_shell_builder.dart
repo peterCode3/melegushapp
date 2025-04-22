@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:melegush/src/presentation/helpers/loading_dialog_handler.dart';
+
 import 'logic/destination_bloc.dart';
 import 'logic/destination_event.dart';
 
@@ -18,7 +19,7 @@ class LogisticDestinationsShellBuilder extends StatelessWidget {
           loadingHandler: LoadingDialogHandler(context: context),
         )..add(const LogisticDestinationFetch());
       },
-      child: PopScope(canPop: false, child: child),
+      child: NavigatorPopHandler(child: child),
     );
   }
 }

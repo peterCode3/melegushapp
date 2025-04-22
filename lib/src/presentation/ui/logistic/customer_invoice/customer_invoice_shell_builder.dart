@@ -21,7 +21,7 @@ class LogisticCustomerInvoiceShellBuilder extends StatelessWidget {
           ..add(const LogisticCustomerInvoiceFetch())
           ..add(const LogisticCustomerInvoiceFetchFilter());
       },
-      child: PopScope(canPop: false, child: child),
+      child: NavigatorPopHandler(child: child),
     );
   }
 }

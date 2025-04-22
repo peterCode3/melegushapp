@@ -17,7 +17,7 @@ class LogisticInvoicesShellBuilder extends StatelessWidget {
         return LogisticInvoicesBloc(logisticRepository: RepositoryProvider.of(context), loadingHandler: LoadingDialogHandler(context: context),)
           ..add(const LogisticInvoicesFetch());
       },
-      child: PopScope(canPop: false, child: child),
+      child: NavigatorPopHandler(child: child),
     );
   }
 }
