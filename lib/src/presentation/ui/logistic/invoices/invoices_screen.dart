@@ -6,6 +6,7 @@ import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/presentation.dart';
+import 'package:melegush/src/presentation/ui/vehicle_list/vehicle_list_sheet.dart';
 import 'package:melegush/src/utils/constants.dart';
 import 'package:melegush/src/utils/extensions/build_context_extensions.dart';
 import 'package:melegush/src/utils/extensions/date_time_extensions.dart';
@@ -64,6 +65,10 @@ class _LogisticInvoicesContentViewState extends State<_LogisticInvoicesContentVi
     }
   }
 
+  Future<void> _showVehicles(List<LogisticVehicleData> vehicles) async {
+    await showCommonBottomSheet<bool>(context: context, builder: (context) => VehicleListSheet(vehicles: vehicles));
+  }
+
   @override
   Widget build(BuildContext context) {
     final data = context.select<LogisticInvoicesBloc, List<LogisticInvoiceData>>((bloc) => bloc.state.data);
@@ -117,7 +122,15 @@ class _LogisticInvoicesContentViewState extends State<_LogisticInvoicesContentVi
                         children: [
                           PaginationDataCell(child: Text(data[index].id.toString())),
                           PaginationDataCell(label: data[index].name),
-                          PaginationDataCell(label: '${data[index].count.toString()} pcs.'),
+                          if (data[index].vehicles.isEmpty)
+                            const PaginationDataCell(child: Text('-'))
+                          else
+                            PaginationDataCell(
+                              label: '${data[index].vehicles.length} pcs.',
+                              onPressed: () {
+                                _showVehicles(data[index].vehicles.map((e) => e.vehicle).toList(growable: false));
+                              },
+                            ),
                           PaginationDataCell(
                             label: data[index].datetime.toLocalString(AppConstants.localDateTimeFormat),
                           ),

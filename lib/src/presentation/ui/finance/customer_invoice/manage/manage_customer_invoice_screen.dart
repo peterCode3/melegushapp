@@ -368,7 +368,7 @@ class _InvoiceDetailsView extends StatelessWidget {
                   padding: EdgeInsets.zero,
                   child: Padding(
                     padding: const EdgeInsets.all(Spacing.medium),
-                    child: Text('Template', style: textTheme.labelMedium),
+                    child: Text('Template', style: textTheme.labelMedium?.copyWith(color: colorScheme.onPrimary)),
                   ),
                 ),
               );
@@ -544,7 +544,7 @@ class _InvoicePaymentsView extends StatelessWidget {
                   padding: EdgeInsets.zero,
                   child: Padding(
                     padding: const EdgeInsets.all(Spacing.medium),
-                    child: Text('Template', style: textTheme.labelMedium),
+                    child: Text('Template', style: textTheme.labelMedium?.copyWith(color: colorScheme.onPrimary)),
                   ),
                 ),
               );

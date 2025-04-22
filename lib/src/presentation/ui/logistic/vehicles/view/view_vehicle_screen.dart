@@ -36,6 +36,7 @@ class _VehicleInfoView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppToolbar(
+        leading: BackIconButton(onPressed: () => context.navigator.pop()),
         title: const Text('Vehicle Info'),
         actions: [
           BlocSelector<VehicleDetailCubit, VehicleDetailState, LogisticVehicleData?>(

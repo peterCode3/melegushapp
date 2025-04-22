@@ -94,7 +94,6 @@ class AppRoutes {
                           return ViewVehicleScreen(id: id, vehicleData: vehicleData);
                         },
                       ),
-
                       GoRoute(
                         path: 'create',
                         builder: (context, state) {

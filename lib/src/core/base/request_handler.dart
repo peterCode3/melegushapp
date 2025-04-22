@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:melegush/src/core/core.dart';
 
@@ -23,12 +24,12 @@ abstract mixin class RequestHandler {
       result = await request();
     } catch (error, stackTrace) {
       if (throwOnError) {
-        if (error is SessionExpiredException) handleError(error, null);
+        if (error is DioException && error.error is SessionExpiredException) handleError(error, null);
         rethrow;
       }
 
       if (errorHandler != null) {
-        if (error is SessionExpiredException) handleError(error, null);
+        if (error is DioException && error.error is SessionExpiredException) handleError(error, null);
         errorHandler.call(error, stackTrace);
       } else {
         handleError(error, stackTrace);

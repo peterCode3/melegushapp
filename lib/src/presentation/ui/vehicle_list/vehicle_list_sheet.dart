@@ -1,6 +1,7 @@
 import 'package:adaptive_layout/adaptive_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/utils/extensions/build_context_extensions.dart';
@@ -21,7 +22,13 @@ class VehicleListSheet extends StatelessWidget {
         itemCount: vehicles.length,
         separatorBuilder: (context, index) => const Gap(Spacing.small),
         itemBuilder: (context, index) {
-          return VehicleTile(vehicleData: vehicles[index]);
+          final vehicle = vehicles[index];
+          return VehicleTile(
+            onPressed: () {
+              context.push('/logistic/vehicle/view/${vehicle.id}', extra: {'vehicleData': vehicle});
+            },
+            vehicleData: vehicle,
+          );
         },
       ),
     );
