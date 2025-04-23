@@ -1,5 +1,6 @@
 import 'package:adaptive_layout/adaptive_layout.dart';
 import 'package:flutter/material.dart';
+import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/resources/resources.dart';
 import 'package:melegush/src/utils/utils.dart';
 import 'package:ui_components/ui_components.dart';
@@ -10,6 +11,7 @@ class DeleteSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ThemeData(:colorScheme, :textTheme) = context.theme;
+    final localizations = context.localizations;
 
     return DefaultTextStyle.merge(
       textAlign: TextAlign.center,
@@ -25,9 +27,9 @@ class DeleteSheet extends StatelessWidget {
                 Column(
                   spacing: Spacing.xSmall,
                   children: [
-                    Text('Delete Confirmation', style: textTheme.titleMedium),
+                    Text(localizations.deleteConfirmationTitle, style: textTheme.titleMedium),
                     Text(
-                      'Are you sure you want to delete this data?\nThis action is irreversible.',
+                      localizations.deleteConfirmationDescription,
                       style: TextStyle(color: colorScheme.onSurfaceVariant),
                     ),
                   ],
@@ -43,14 +45,14 @@ class DeleteSheet extends StatelessWidget {
                 child: FilledButton(
                   style: FilledButtonNeutralStyle(context),
                   onPressed: () => context.navigator.pop(false),
-                  child: const Text('Cancel'),
+                  child: Text(localizations.cancelButtonLabel),
                 ),
               ),
               Expanded(
                 child: FilledButton(
                   style: FilledButtonErrorStyle(context),
                   onPressed: () => context.navigator.pop(true),
-                  child: const Text('Delete'),
+                  child: Text(localizations.deleteButtonLabel),
                 ),
               ),
             ],

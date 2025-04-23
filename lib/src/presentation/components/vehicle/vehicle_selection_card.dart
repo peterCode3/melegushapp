@@ -2,6 +2,7 @@ import 'package:adaptive_layout/adaptive_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:melegush/src/data/data.dart';
+import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/resources/resources.dart';
 import 'package:melegush/src/utils/utils.dart';
@@ -18,16 +19,17 @@ class VehicleSelectionCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final languageCode = context.locale.languageCode;
     final ThemeData(:colorScheme) = context.theme;
+    final localizations = context.localizations;
 
     return Card(
       child: Column(
         children: [
-          const ListTile(title: Text('Vehicle List')),
+          ListTile(title: Text(localizations.vehicleListTitle)),
           const Divider(),
           if (vehicles.isEmpty)
             Padding(
               padding: const EdgeInsets.all(Spacing.normal),
-              child: Text('No Vehicles Selected!', style: TextStyle(color: colorScheme.onSurfaceVariant)),
+              child: Text(localizations.emptyVehiclesMessage, style: TextStyle(color: colorScheme.onSurfaceVariant)),
             )
           else
             ListView.separated(
@@ -64,7 +66,7 @@ class VehicleSelectionCard extends StatelessWidget {
                         if (vehicle.destination != null)
                           Text(
                             'Destinations : ${vehicle.destination!.country.byLocale(languageCode)}, '
-                                '${vehicle.destination!.city.byLocale(languageCode)}',
+                            '${vehicle.destination!.city.byLocale(languageCode)}',
                           ),
                       ],
                     ),
@@ -74,7 +76,11 @@ class VehicleSelectionCard extends StatelessWidget {
               },
             ),
           const Divider(),
-          TextButton.icon(onPressed: onAddVehicle, icon: const SvgIcon(SvgIcons.add), label: const Text('Add Vehicle')),
+          TextButton.icon(
+            onPressed: onAddVehicle,
+            icon: const SvgIcon(SvgIcons.add),
+            label: Text(localizations.addVehicleButtonLabel),
+          ),
         ],
       ),
     );

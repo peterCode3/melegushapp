@@ -13,7 +13,7 @@ class MelegushApp extends StatefulWidget {
 
   static MelegushAppState of(BuildContext context) {
     final state = context.findAncestorStateOfType<MelegushAppState>();
-    assert(state != null, 'No BallerApp found in context!');
+    assert(state != null, 'No MelegushApp found in context!');
     return state!;
   }
 

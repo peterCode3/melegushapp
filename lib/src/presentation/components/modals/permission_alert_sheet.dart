@@ -1,5 +1,6 @@
 import 'package:adaptive_layout/adaptive_layout.dart';
 import 'package:flutter/material.dart';
+import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/resources/resources.dart';
 import 'package:melegush/src/utils/utils.dart';
 import 'package:ui_components/ui_components.dart';
@@ -16,6 +17,7 @@ class _PermissionAlertContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ThemeData(:colorScheme, :textTheme) = context.theme;
+    final localizations = context.localizations;
 
     return DefaultTextStyle.merge(
       textAlign: TextAlign.center,
@@ -47,14 +49,14 @@ class _PermissionAlertContent extends StatelessWidget {
                 child: ElevatedButton(
                   style: ElevatedButtonNeutralStyle(context),
                   onPressed: () => context.navigator.pop(false),
-                  child: const Text('Cancel'),
+                  child: Text(localizations.cancelButtonLabel),
                 ),
               ),
               Expanded(
                 child: ElevatedButton(
                   style: ElevatedButtonPrimaryStyle(context),
                   onPressed: onOpenSettings,
-                  child: const Text('Open Settings'),
+                  child: Text(localizations.openSettingsButtonLabel),
                 ),
               ),
             ],

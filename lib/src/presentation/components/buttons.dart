@@ -1,5 +1,6 @@
 import 'package:adaptive_layout/adaptive_layout.dart';
 import 'package:flutter/material.dart';
+import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/resources/assets.dart';
 import 'package:melegush/src/presentation/resources/resources.dart';
 import 'package:melegush/src/utils/utils.dart';
@@ -86,7 +87,7 @@ class AddButton extends StatelessWidget {
       ),
       onPressed: onPressed,
       icon: const SvgIcon(SvgIcons.add),
-      label: Text(label ?? 'Add'),
+      label: Text(label ?? context.localizations.addButtonLabel),
     );
   }
 }

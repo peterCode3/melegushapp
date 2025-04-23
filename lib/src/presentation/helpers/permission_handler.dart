@@ -74,7 +74,7 @@ final class NotificationPermissionHandler extends _PermissionHandlerImpl {
   FutureOr<PermissionHelper> _getPermissionHelper() => PermissionHelper.notification;
 
   @override
-  FutureOr<String> _getPermissionName() => 'Notification';
+  FutureOr<String> _getPermissionName() => AppLocalizations.current.notificationPermissionName;
 
   @override
   Future<ServiceResult> checkService() {
@@ -106,9 +106,9 @@ final class PhotosPermissionHandler extends _PermissionHandlerImpl {
   Future<String> _getPermissionName() async {
     bool requiresStoragePermission = await _requiresStoragePermission();
     if (requiresStoragePermission) {
-      return 'Storage';
+      return AppLocalizations.current.storagePermissionName;
     }
-    return 'Photos';
+    return AppLocalizations.current.photosPermissionName;
   }
 
   @override

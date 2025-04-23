@@ -2,6 +2,7 @@ import 'package:cross_file/cross_file.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:melegush/src/data/data.dart';
+import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/resources/assets.dart';
 import 'package:melegush/src/utils/extensions/build_context_extensions.dart';
 import 'package:ui_components/ui_components.dart';
@@ -160,7 +161,7 @@ class FileInputField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
+    final localizations = context.localizations;
 
     Widget? child;
     if (file != null) {
@@ -174,8 +175,8 @@ class FileInputField extends StatelessWidget {
       child: InputDecorator(
         isEmpty: attachment == null && file == null,
         decoration: InputDecoration(
-          hintText: 'Select File',
-          labelText: label ?? 'File',
+          hintText: localizations.fileInputFieldHint,
+          labelText: label ?? localizations.fileInputFieldLabel,
           floatingLabelBehavior: FloatingLabelBehavior.always,
           suffixIcon: IconButton(
             onPressed: () {

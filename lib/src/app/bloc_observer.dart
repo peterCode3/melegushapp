@@ -99,7 +99,7 @@ class AppBlocObserver extends BlocObserver {
         if (message != null && message.isNotEmpty) {
           showErrorMessage(context: overlayContext, content: message);
         } else {
-          showErrorMessage(context: overlayContext, content: 'Something went wrong!');
+          showErrorMessage(context: overlayContext, content: localizations.unknownErrorMessage);
         }
         break;
       case RequestFailedException():

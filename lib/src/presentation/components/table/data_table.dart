@@ -2,6 +2,7 @@ import 'package:adaptive_layout/adaptive_layout.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/resources/assets.dart';
 import 'package:melegush/src/utils/utils.dart';
 import 'package:ui_components/ui_components.dart';
@@ -92,6 +93,7 @@ class _PaginationDataTableState extends State<PaginationDataTable> {
   @override
   Widget build(BuildContext context) {
     final ThemeData(:colorScheme, :textTheme) = context.theme;
+    final localizations = context.localizations;
 
     Map<int, PaginationDataColumn> columns = {};
     List<DataColumn> effectiveColumns = [];
@@ -137,7 +139,7 @@ class _PaginationDataTableState extends State<PaginationDataTable> {
                 ),
                 onPressed: () {
                   Clipboard.setData(ClipboardData(text: cell.label ?? ''));
-                  showGeneralMessage(context: context, content: 'Copied to clipboard!');
+                  showGeneralMessage(context: context, content: localizations.copiedToClipboardMessage);
                 },
                 constraints: BoxConstraints.tight(const Size.square(40)),
                 padding: const EdgeInsets.all(Spacing.xSmall),
@@ -200,7 +202,7 @@ class _PaginationDataTableState extends State<PaginationDataTable> {
                         constraints: const BoxConstraints(minHeight: 480),
                         child: Visibility(
                           visible: widget.loading,
-                          replacement: const Center(child: Text('No Data Found!')),
+                          replacement: Center(child: Text(localizations.noDataFoundMessage)),
                           child: const LoadingIndicator(),
                         ),
                       ),

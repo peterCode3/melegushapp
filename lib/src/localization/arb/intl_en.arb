@@ -109,5 +109,20 @@
   "phoneNumberFieldHint": "Phone number",
   "phoneNumberFieldLabel": "Phone number",
   "deleteAvatarButtonLabel": "Delete Avatar",
-  "uploadPhotoLabel": "Upload Photo"
+  "uploadPhotoLabel": "Upload Photo",
+  "deleteConfirmationTitle": "Delete Confirmation",
+  "deleteConfirmationDescription": "Are you sure you want to delete this data?\nThis action is irreversible.",
+  "deleteButtonLabel": "Delete",
+  "openSettingsButtonLabel": "Open Settings",
+  "copiedToClipboardMessage": "Copied to clipboard!",
+  "noDataFoundMessage": "No Data Found!",
+  "vehicleListTitle": "Vehicle List",
+  "emptyVehiclesMessage": "No Vehicles Selected!",
+  "addVehicleButtonLabel": "Add Vehicle",
+  "fileInputFieldHint": "Select File",
+  "fileInputFieldLabel": "File",
+  "addButtonLabel": "Add",
+  "storagePermissionName": "Storage",
+  "photosPermissionName": "Photos",
+  "notificationPermissionName": "Notification"
 }
