@@ -41,7 +41,7 @@ class LogisticCustomerInvoiceScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppToolbar(
-        leading: MainDrawerButton(),
+        leading: const MainDrawerButton(),
         actions: [
           Builder(
             builder: (context) {

@@ -28,6 +28,6 @@ final class LogisticInvoicePdfCubit extends BaseCubit<LogisticInvoicePdfState> {
     final data = state.data;
     if (data == null) return;
 
-    Share.shareXFiles([XFile(state.data!)]);
+    SharePlus.instance.share(ShareParams(files: [XFile(state.data!)]));
   }
 }

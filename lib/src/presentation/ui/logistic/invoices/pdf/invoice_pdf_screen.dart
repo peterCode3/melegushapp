@@ -26,7 +26,7 @@ class LogisticInvoicePdfScreen extends StatelessWidget {
 }
 
 class _LogisticInvoiceView extends StatelessWidget {
-  const _LogisticInvoiceView({super.key});
+  const _LogisticInvoiceView();
 
   @override
   Widget build(BuildContext context) {

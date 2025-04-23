@@ -26,7 +26,7 @@ class FinanceCustomerInvoicePdfScreen extends StatelessWidget {
 }
 
 class _FinanceCustomerInvoiceView extends StatelessWidget {
-  const _FinanceCustomerInvoiceView({super.key});
+  const _FinanceCustomerInvoiceView();
 
   @override
   Widget build(BuildContext context) {
