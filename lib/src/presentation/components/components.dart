@@ -15,6 +15,7 @@ export 'menu_tile.dart';
 export 'modals/alert_dialog.dart';
 export 'modals/delete_sheet.dart';
 export 'modals/permission_alert_sheet.dart';
+export 'multi_image_viewer.dart';
 export 'shimmer.dart';
 export 'table/data_footer.dart';
 export 'table/data_table.dart';

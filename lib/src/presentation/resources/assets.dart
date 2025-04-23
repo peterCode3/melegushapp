@@ -30,6 +30,7 @@ abstract interface class SvgIcons {
   static const String upload = '${_path}upload.svg';
   static const String template = '${_path}template.svg';
   static const String share = '${_path}share.svg';
+  static const String slidesShow = '${_path}slides-show.svg';
 }
 
 abstract interface class AppImages {

@@ -298,10 +298,20 @@ class _PhotosViewState extends State<_PhotosView> {
                       padding: const EdgeInsets.all(Spacing.medium),
                       itemBuilder: (context, index) {
                         final data = photos.elementAt(index).file;
-                        return NetworkImageBuilder(
-                          imageUrl: data.file,
-                          borderRadius: ShapeBorderRadius.small,
-                          placeholderBuilder: (context) => const CommonShimmer(child: Material()),
+                        return Hero(
+                          tag: 'image_${data.id}',
+                          child: NetworkImageBuilder(
+                            imageUrl: data.file,
+                            borderRadius: ShapeBorderRadius.small,
+                            placeholderBuilder: (context) => const CommonShimmer(child: Material()),
+                            onPressed: () {
+                              showMultiImageViewer(
+                                context: context,
+                                initialIndex: index,
+                                images: widget.photos.map((e) => e.file).toList(growable: false),
+                              );
+                            },
+                          ),
                         );
                       },
                     );
