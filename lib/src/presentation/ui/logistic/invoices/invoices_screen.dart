@@ -113,8 +113,8 @@ class _LogisticInvoicesContentViewState extends State<_LogisticInvoicesContentVi
                     columns: [
                       PaginationDataColumn(label: localizations.idColumnLabel),
                       PaginationDataColumn(label: localizations.nameColumnLabel),
-                      const PaginationDataColumn(label: 'Vehicle Count'),
-                      const PaginationDataColumn(label: 'Date And Time'),
+                      PaginationDataColumn(label: localizations.vehicleCountColumnLabel),
+                      PaginationDataColumn(label: localizations.dateAndTimeColumnLabel),
                       PaginationDataColumn(label: localizations.actionsColumnLabel),
                     ],
                     rows: List.generate(data.length, (index) {
@@ -126,7 +126,7 @@ class _LogisticInvoicesContentViewState extends State<_LogisticInvoicesContentVi
                             const PaginationDataCell(child: Text('-'))
                           else
                             PaginationDataCell(
-                              label: '${data[index].vehicles.length} pcs.',
+                              label: '${data[index].vehicles.length} ${localizations.piecesUnit}',
                               onPressed: () {
                                 _showVehicles(data[index].vehicles.map((e) => e.vehicle).toList(growable: false));
                               },

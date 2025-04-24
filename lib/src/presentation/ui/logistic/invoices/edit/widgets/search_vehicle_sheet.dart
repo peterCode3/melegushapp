@@ -2,6 +2,7 @@ import 'package:adaptive_layout/adaptive_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
+import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/utils/utils.dart';
 
@@ -65,6 +66,8 @@ class _SearchVehicleSheetState extends State<_SearchVehicleSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final localizations = context.localizations;
+
     return BottomSheetLayout(
       content: SafeArea(
         bottom: false,
@@ -76,7 +79,7 @@ class _SearchVehicleSheetState extends State<_SearchVehicleSheet> {
             SearchInputField(
               controller: _controller,
               focusNode: _focusNode,
-              hintText: 'Search VIN',
+              hintText: localizations.searchVinFieldHint,
               onSearch: _onSearch,
               onClear: _onClear,
             ),

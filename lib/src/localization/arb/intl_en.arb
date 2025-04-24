@@ -349,5 +349,17 @@
   "countryFieldLabel": "Country",
   "cityFieldLabel": "City",
   "errorCountryRequired": "Country is required!",
-  "errorCityRequired": "City is required!"
+  "errorCityRequired": "City is required!",
+  "vehicleCountColumnLabel": "Vehicle Count",
+  "newInvoiceScreenTitle": "New Invoice",
+  "selectTemplateFieldHint": "Select Template",
+  "templateFieldLabel": "Template",
+  "errorTemplateRequired": "Template is required!",
+  "editInvoiceScreenTitle": "Edit Invoice",
+  "destinationFieldLabel": "Destination",
+  "destinationFieldHint": "Enter destination",
+  "errorDestinationRequired": "Destination is required!",
+  "consigneeFieldLabel": "Consignee",
+  "consigneeFieldHint": "Enter consignee",
+  "errorConsigneeRequired": "Consignee is required!"
 }

@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:melegush/src/core/base/progress_status.dart';
 import 'package:melegush/src/data/data.dart';
+import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/helpers/loading_dialog_handler.dart';
 import 'package:melegush/src/presentation/resources/resources.dart';
@@ -20,7 +21,7 @@ class CreateLogisticInvoiceScreen extends StatelessWidget {
 
   Future<void> _onStatusChanged(BuildContext context, CreateLogisticInvoiceState state) async {
     if (state.status case ProgressStatusSuccess<LogisticInvoiceData>(result: LogisticInvoiceData data)) {
-      showSuccessMessage(context: context, content: 'Invoice created successfully!');
+      showSuccessMessage(context: context, content: context.localizations.invoiceCreatedSuccessMessage);
       context.read<LogisticInvoicesBloc>().add(const LogisticsInvoicesPageChanged(page: 1));
       context.replace('/logistic/invoice/edit/${data.id}', extra: {'invoice': data});
     }
@@ -50,9 +51,10 @@ class _CreateLogisticInvoiceView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ThemeData(:colorScheme, :textTheme) = context.theme;
+    final localizations = context.localizations;
 
     return Scaffold(
-      appBar: const AppToolbar(title: Text('New Invoice')),
+      appBar: AppToolbar(title: Text(localizations.newInvoiceScreenTitle)),
       bottomNavigationBar: Material(
         color: colorScheme.surfaceContainer,
         child: BottomPersistenceBar(
@@ -63,7 +65,7 @@ class _CreateLogisticInvoiceView extends StatelessWidget {
                 return ElevatedButton(
                   style: ElevatedButtonPrimaryStyle(context),
                   onPressed: isValid ? () => context.read<CreateLogisticInvoiceCubit>().save() : null,
-                  child: const Text('Create'),
+                  child: Text(localizations.createButtonLabel),
                 );
               },
             ),
@@ -100,6 +102,8 @@ class _CreateLogisticInvoiceFormState extends State<_CreateLogisticInvoiceForm> 
 
   @override
   Widget build(BuildContext context) {
+    final localizations = context.localizations;
+
     return SingleChildScrollView(
       child: SafeArea(
         minimum: const EdgeInsets.all(Spacing.medium),
@@ -118,9 +122,9 @@ class _CreateLogisticInvoiceFormState extends State<_CreateLogisticInvoiceForm> 
                       textInputAction: TextInputAction.next,
                       onChanged: (value) => context.read<CreateLogisticInvoiceCubit>().onNameChanged(value),
                       decoration: InputDecoration(
-                        labelText: 'Name',
+                        labelText: localizations.nameFieldLabel,
                         errorText: switch (nameInput.displayError) {
-                          InvoiceNameInputError.required => 'Name is required!',
+                          InvoiceNameInputError.required => localizations.errorNameRequired,
                           null => null,
                         },
                       ),
@@ -148,10 +152,10 @@ class _CreateLogisticInvoiceFormState extends State<_CreateLogisticInvoiceForm> 
                         }
                       },
                       decoration: InputDecoration(
-                        hintText: 'Select Template',
-                        labelText: 'Template',
+                        hintText: localizations.selectTemplateFieldHint,
+                        labelText: localizations.templateFieldLabel,
                         errorText: switch (typeInput.displayError) {
-                          InvoiceTemplateInputError.required => 'Template is required!',
+                          InvoiceTemplateInputError.required => localizations.errorTemplateRequired,
                           null => null,
                         },
                       ),

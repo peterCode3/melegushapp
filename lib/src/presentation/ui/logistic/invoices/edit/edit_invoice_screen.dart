@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:melegush/src/core/base/progress_status.dart';
 import 'package:melegush/src/data/data.dart';
+import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/helpers/loading_dialog_handler.dart';
 import 'package:melegush/src/presentation/resources/resources.dart';
@@ -23,7 +24,7 @@ class EditLogisticInvoiceScreen extends StatelessWidget {
 
   Future<void> _onStatusChanged(BuildContext context, EditLogisticInvoiceState state) async {
     if (state.status case ProgressStatusSuccess<bool>()) {
-      showSuccessMessage(context: context, content: 'Invoice updated successfully!');
+      showSuccessMessage(context: context, content: context.localizations.invoiceUpdatedSuccessMessage);
       context.read<LogisticInvoicesBloc>().add(const LogisticsInvoicesPageChanged(page: 1));
       context.navigator.pop();
     }
@@ -55,9 +56,10 @@ class _EditLogisticInvoiceView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ThemeData(:colorScheme, :textTheme) = context.theme;
+    final localizations = context.localizations;
 
     return Scaffold(
-      appBar: const AppToolbar(title: Text('Edit Invoice')),
+      appBar: AppToolbar(title: Text(localizations.editInvoiceScreenTitle)),
       bottomNavigationBar: Material(
         color: colorScheme.surfaceContainer,
         child: BottomPersistenceBar(
@@ -68,7 +70,7 @@ class _EditLogisticInvoiceView extends StatelessWidget {
                 return ElevatedButton(
                   style: ElevatedButtonPrimaryStyle(context),
                   onPressed: isValid ? () => context.read<EditLogisticInvoiceCubit>().save() : null,
-                  child: const Text('Save'),
+                  child: Text(localizations.saveButtonLabel),
                 );
               },
             ),
@@ -166,6 +168,8 @@ class _EditLogisticInvoiceFormState extends State<_EditLogisticInvoiceForm> {
 
   @override
   Widget build(BuildContext context) {
+    final localizations = context.localizations;
+
     return BlocListener<EditLogisticInvoiceCubit, EditLogisticInvoiceState>(
       listenWhen: (previous, current) => previous.formData.data != current.formData.data,
       listener: _onFormDataUpdated,
@@ -190,9 +194,9 @@ class _EditLogisticInvoiceFormState extends State<_EditLogisticInvoiceForm> {
                             textInputAction: TextInputAction.next,
                             onChanged: (value) => context.read<EditLogisticInvoiceCubit>().onNameChanged(value),
                             decoration: InputDecoration(
-                              labelText: 'Name',
+                              labelText: localizations.nameFieldLabel,
                               errorText: switch (nameInput.displayError) {
-                                InvoiceNameInputError.required => 'Name is required!',
+                                InvoiceNameInputError.required => localizations.errorNameRequired,
                                 null => null,
                               },
                             ),
@@ -216,12 +220,8 @@ class _EditLogisticInvoiceFormState extends State<_EditLogisticInvoiceForm> {
                             }),
                             onChanged: null,
                             decoration: InputDecoration(
-                              hintText: 'Select Template',
-                              labelText: 'Template',
-                              errorText: switch (typeInput.displayError) {
-                                InvoiceTemplateInputError.required => 'Template is required!',
-                                null => null,
-                              },
+                              hintText: localizations.selectTemplateFieldHint,
+                              labelText: localizations.templateFieldLabel,
                             ),
                           );
                         },
@@ -234,10 +234,10 @@ class _EditLogisticInvoiceFormState extends State<_EditLogisticInvoiceForm> {
                             readOnly: true,
                             onTap: _chooseDateAndTime,
                             decoration: InputDecoration(
-                              hintText: 'dd/mm/yyyy hh:mm',
-                              labelText: 'Date and Time',
+                              hintText: localizations.dateTimeFieldHint,
+                              labelText: localizations.dateAndTimeFieldLabel,
                               errorText: switch (dateTimeInput.displayError) {
-                                InvoiceDateTimeInputError.required => 'Date and time is required!',
+                                InvoiceDateTimeInputError.required => localizations.errorDateAndTimeRequired,
                                 null => null,
                               },
                               suffixIcon: IconButton(
@@ -257,10 +257,10 @@ class _EditLogisticInvoiceFormState extends State<_EditLogisticInvoiceForm> {
                             textInputAction: TextInputAction.next,
                             onChanged: (value) => context.read<EditLogisticInvoiceCubit>().onConsigneeChanged(value),
                             decoration: InputDecoration(
-                              labelText: 'Consignee',
-                              hintText: 'Enter consignee',
+                              labelText: localizations.consigneeFieldLabel,
+                              hintText: localizations.consigneeFieldHint,
                               errorText: switch (consigneeInput.displayError) {
-                                LogisticInvoiceConsigneeInputError.required => 'Consignee is required!',
+                                LogisticInvoiceConsigneeInputError.required => localizations.errorConsigneeRequired,
                                 null => null,
                               },
                             ),
@@ -276,10 +276,10 @@ class _EditLogisticInvoiceFormState extends State<_EditLogisticInvoiceForm> {
                             textInputAction: TextInputAction.next,
                             onChanged: (value) => context.read<EditLogisticInvoiceCubit>().onDestinationChanged(value),
                             decoration: InputDecoration(
-                              labelText: 'Destination',
-                              hintText: 'Enter destination',
+                              labelText: localizations.destinationFieldLabel,
+                              hintText: localizations.destinationFieldHint,
                               errorText: switch (destinationInput.displayError) {
-                                LogisticInvoiceDestinationInputError.required => 'Destination is required!',
+                                LogisticInvoiceDestinationInputError.required => localizations.errorDestinationRequired,
                                 null => null,
                               },
                             ),
@@ -308,10 +308,10 @@ class _EditLogisticInvoiceFormState extends State<_EditLogisticInvoiceForm> {
                             maxLines: 5,
                             onChanged: (value) => context.read<EditLogisticInvoiceCubit>().onHeaderChanged(value),
                             decoration: InputDecoration(
-                              labelText: 'Invoice Header',
-                              hintText: 'Enter header content ...',
+                              labelText: localizations.invoiceHeaderFieldLabel,
+                              hintText: localizations.invoiceHeaderFieldHint,
                               errorText: switch (headerInput.displayError) {
-                                InvoiceHeaderInputError.required => 'Invoice header is required!',
+                                InvoiceHeaderInputError.required => localizations.errorInvoiceHeaderRequired,
                                 null => null,
                               },
                             ),
@@ -329,10 +329,10 @@ class _EditLogisticInvoiceFormState extends State<_EditLogisticInvoiceForm> {
                             maxLines: 5,
                             onChanged: (value) => context.read<EditLogisticInvoiceCubit>().onFooterChanged(value),
                             decoration: InputDecoration(
-                              labelText: 'Invoice Footer',
-                              hintText: 'Enter footer content ...',
+                              labelText: localizations.invoiceFooterFieldLabel,
+                              hintText: localizations.invoiceFooterFieldHint,
                               errorText: switch (footerInput.displayError) {
-                                InvoiceFooterInputError.required => 'Invoice footer is required!',
+                                InvoiceFooterInputError.required => localizations.errorInvoiceFooterRequired,
                                 null => null,
                               },
                             ),
