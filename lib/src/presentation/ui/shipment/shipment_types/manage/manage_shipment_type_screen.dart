@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:melegush/src/core/base/progress_status.dart';
 import 'package:melegush/src/data/data.dart';
+import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/helpers/loading_dialog_handler.dart';
 import 'package:melegush/src/presentation/logic/localization.dart';
@@ -25,9 +26,9 @@ class ManageShipmentTypeScreen extends StatelessWidget {
   Future<void> _onStatusChanged(BuildContext context, ManageShipmentTypeState state) async {
     if (state.status case ProgressStatusSuccess<ShipmentTypeData>()) {
       if (state.isEdit) {
-        showSuccessMessage(context: context, content: 'Shipment type updated successfully!');
+        showSuccessMessage(context: context, content: context.localizations.shipmentTypeUpdatedSuccessMessage);
       } else {
-        showSuccessMessage(context: context, content: 'Shipment type created successfully!');
+        showSuccessMessage(context: context, content: context.localizations.shipmentTypeCreatedSuccessMessage);
       }
       context.read<ShipmentTypeBloc>().add(const ShipmentTypePageChanged(page: 1));
       context.navigator.pop();
@@ -60,10 +61,13 @@ class _ManageShipmentTypeView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ThemeData(:colorScheme, :textTheme) = context.theme;
+    final localizations = context.localizations;
     final bool isEdit = context.select<ManageShipmentTypeCubit, bool>((cubit) => cubit.state.isEdit);
 
     return Scaffold(
-      appBar: AppToolbar(title: Text(isEdit ? 'Edit Shipment Type' : 'New Shipment Type')),
+      appBar: AppToolbar(
+        title: Text(isEdit ? localizations.editShipmentTypeScreenTitle : localizations.newShipmentTypeScreenTitle),
+      ),
       bottomNavigationBar: Material(
         color: colorScheme.surfaceContainer,
         child: BottomPersistenceBar(
@@ -74,7 +78,7 @@ class _ManageShipmentTypeView extends StatelessWidget {
                 return ElevatedButton(
                   style: ElevatedButtonPrimaryStyle(context),
                   onPressed: isValid ? () => context.read<ManageShipmentTypeCubit>().save() : null,
-                  child: Text(isEdit ? 'Save' : 'Create'),
+                  child: Text(isEdit ? localizations.saveButtonLabel : localizations.createButtonLabel),
                 );
               },
             ),
@@ -115,6 +119,7 @@ class _ManageShipmentTypeFormState extends State<_ManageShipmentTypeForm> {
   @override
   Widget build(BuildContext context) {
     final languageCode = context.locale.languageCode;
+    final localizations = context.localizations;
 
     return SingleChildScrollView(
       child: SafeArea(
@@ -135,9 +140,9 @@ class _ManageShipmentTypeFormState extends State<_ManageShipmentTypeForm> {
                         textInputAction: TextInputAction.next,
                         onChanged: (value) => context.read<ManageShipmentTypeCubit>().onEnglishNameChanged(value),
                         decoration: InputDecoration(
-                          labelText: 'Name (${Language.english.name})',
+                          labelText: '${localizations.nameFieldLabel} (${Language.english.name})',
                           errorText: switch (englishNameInput.displayError) {
-                            ShipmentTypeNameInputError.required => 'Name is required!',
+                            ShipmentTypeNameInputError.required => localizations.errorNameRequired,
                             null => null,
                           },
                         ),
@@ -153,9 +158,9 @@ class _ManageShipmentTypeFormState extends State<_ManageShipmentTypeForm> {
                         textInputAction: TextInputAction.next,
                         onChanged: (value) => context.read<ManageShipmentTypeCubit>().onRussianNameChanged(value),
                         decoration: InputDecoration(
-                          labelText: 'Name (${Language.russian.name})',
+                          labelText: '${localizations.nameFieldLabel} (${Language.russian.name})',
                           errorText: switch (russianNameInput.displayError) {
-                            ShipmentTypeNameInputError.required => 'Name is required!',
+                            ShipmentTypeNameInputError.required => localizations.errorNameRequired,
                             null => null,
                           },
                         ),
@@ -188,8 +193,8 @@ class _ManageShipmentTypeFormState extends State<_ManageShipmentTypeForm> {
                         },
                         isExpanded: true,
                         decoration: InputDecoration(
-                          hintText: 'Select Initial Status',
-                          labelText: 'Initial Status',
+                          hintText: localizations.initialStatusFieldHint,
+                          labelText: localizations.initialStatusFieldLabel,
                           suffixIcon:
                               typeInput.value == null
                                   ? null
@@ -229,8 +234,8 @@ class _ManageShipmentTypeFormState extends State<_ManageShipmentTypeForm> {
                         },
                         isExpanded: true,
                         decoration: InputDecoration(
-                          hintText: 'Select Complete Status',
-                          labelText: 'Complete Status',
+                          hintText: localizations.completeStatusFieldHint,
+                          labelText: localizations.completeStatusFieldLabel,
                           suffixIcon:
                               typeInput.value == null
                                   ? null
@@ -248,7 +253,7 @@ class _ManageShipmentTypeFormState extends State<_ManageShipmentTypeForm> {
                   Builder(
                     builder: (context) {
                       return FileInputField(
-                        label: 'Icon',
+                        label: localizations.iconFieldLabel,
                         attachment: context.select<ManageShipmentTypeCubit, FileAttachment?>(
                           (cubit) => cubit.state.icon.value,
                         ),

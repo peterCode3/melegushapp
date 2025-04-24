@@ -261,5 +261,14 @@
   "assignedToFieldLabel": "Assigned To",
   "assignedToFieldHint": "Assigned To",
   "errorAssignedToRequired": "Assigned To is required!",
-  "iconFieldLabel": "Icon"
+  "iconFieldLabel": "Icon",
+  "shipmentTypeInfoScreenTitle": "Shipment Type Info",
+  "shipmentTypeUpdatedSuccessMessage": "Shipment type updated successfully!",
+  "shipmentTypeCreatedSuccessMessage": "Shipment type created successfully!",
+  "editShipmentTypeScreenTitle": "Edit Shipment Type",
+  "newShipmentTypeScreenTitle": "New Shipment Type",
+  "initialStatusFieldHint": "Select Initial Status",
+  "initialStatusFieldLabel": "Initial Status",
+  "completeStatusFieldHint": "Select Complete Status",
+  "completeStatusFieldLabel": "Complete Status"
 }
