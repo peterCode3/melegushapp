@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:melegush/src/core/base/progress_status.dart';
 import 'package:melegush/src/data/data.dart';
+import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/helpers/loading_dialog_handler.dart';
 import 'package:melegush/src/presentation/helpers/permission_handler.dart';
@@ -28,9 +29,9 @@ class ManageUserScreen extends StatelessWidget {
   Future<void> _onStatusChanged(BuildContext context, ManageUserState state) async {
     if (state.status case ProgressStatusSuccess<UserData>()) {
       if (state.isEdit) {
-        showSuccessMessage(context: context, content: 'User updated successfully!');
+        showSuccessMessage(context: context, content: context.localizations.userUpdatedSuccessMessage);
       } else {
-        showSuccessMessage(context: context, content: 'User created successfully!');
+        showSuccessMessage(context: context, content: context.localizations.userCreatedSuccessMessage);
       }
       context.read<UsersBloc>().add(const UsersPageChanged(page: 1));
       context.navigator.pop();
@@ -65,9 +66,10 @@ class _ManageUserView extends StatelessWidget {
   Widget build(BuildContext context) {
     final ThemeData(:colorScheme, :textTheme) = context.theme;
     final bool isEdit = context.select<ManageUserCubit, bool>((cubit) => cubit.state.isEdit);
+    final localizations = context.localizations;
 
     return Scaffold(
-      appBar: AppToolbar(title: Text(isEdit ? 'Edit User' : 'New User')),
+      appBar: AppToolbar(title: Text(isEdit ? localizations.editUserScreenTitle : localizations.newUserScreenTitle)),
       bottomNavigationBar: Material(
         color: colorScheme.surfaceContainer,
         child: BottomPersistenceBar(
@@ -78,7 +80,7 @@ class _ManageUserView extends StatelessWidget {
                 return ElevatedButton(
                   style: ElevatedButtonPrimaryStyle(context),
                   onPressed: isValid ? () => context.read<ManageUserCubit>().save() : null,
-                  child: Text(isEdit ? 'Save' : 'Create'),
+                  child: Text(isEdit ? localizations.saveButtonLabel : localizations.createButtonLabel),
                 );
               },
             ),
@@ -145,6 +147,7 @@ class _ManageUserFormState extends State<_ManageUserForm> {
   @override
   Widget build(BuildContext context) {
     final ThemeData(:colorScheme, :textTheme) = context.theme;
+    final localizations = context.localizations;
 
     return SingleChildScrollView(
       child: SafeArea(
@@ -178,8 +181,8 @@ class _ManageUserFormState extends State<_ManageUserForm> {
                             textInputAction: TextInputAction.next,
                             onChanged: (value) => context.read<ManageUserCubit>().onFirstNameChanged(value),
                             decoration: InputDecoration(
-                              hintText: 'First name',
-                              labelText: 'First name',
+                              hintText: localizations.firstNameFieldHint,
+                              labelText: localizations.firstNameFieldLabel,
                               errorText: firstNameInput.displayError?.getErrorMessage(context),
                             ),
                           );
@@ -193,7 +196,10 @@ class _ManageUserFormState extends State<_ManageUserForm> {
                             keyboardType: TextInputType.name,
                             textInputAction: TextInputAction.next,
                             onChanged: (value) => context.read<ManageUserCubit>().onLastNameChanged(value),
-                            decoration: const InputDecoration(hintText: 'Last name', labelText: 'Last name'),
+                            decoration: InputDecoration(
+                              hintText: localizations.lastNameFieldHint,
+                              labelText: localizations.lastNameFieldLabel,
+                            ),
                           );
                         },
                       ),
@@ -207,8 +213,8 @@ class _ManageUserFormState extends State<_ManageUserForm> {
                             autofillHints: {AutofillHints.newUsername},
                             onChanged: (value) => context.read<ManageUserCubit>().onUsernameChanged(value),
                             decoration: InputDecoration(
-                              hintText: 'Username',
-                              labelText: 'Username',
+                              hintText: localizations.usernameFieldHint,
+                              labelText: localizations.usernameFieldLabel,
                               errorText: state.displayError?.getErrorMessage(context),
                             ),
                           );
@@ -223,8 +229,8 @@ class _ManageUserFormState extends State<_ManageUserForm> {
                             textInputAction: TextInputAction.next,
                             onChanged: (value) => context.read<ManageUserCubit>().onEmailAddressChanged(value),
                             decoration: InputDecoration(
-                              hintText: 'Email address',
-                              labelText: 'Email address',
+                              hintText: localizations.emailAddressFieldHint,
+                              labelText: localizations.emailAddressFieldLabel,
                               errorText: state.displayError?.getErrorMessage(context),
                             ),
                           );
@@ -239,8 +245,8 @@ class _ManageUserFormState extends State<_ManageUserForm> {
                             textInputAction: TextInputAction.next,
                             onChanged: (value) => context.read<ManageUserCubit>().onPhoneNumberChanged(value),
                             decoration: InputDecoration(
-                              hintText: 'Phone number',
-                              labelText: 'Phone number',
+                              hintText: localizations.phoneNumberFieldHint,
+                              labelText: localizations.phoneNumberHintLabel,
                               errorText: state.displayError?.getErrorMessage(context),
                             ),
                           );
@@ -252,8 +258,8 @@ class _ManageUserFormState extends State<_ManageUserForm> {
                           return PasswordTextField(
                             controller: _passwordController,
                             onChanged: (value) => context.read<ManageUserCubit>().onPasswordChanged(value),
-                            hintText: 'Password',
-                            labelText: 'Password',
+                            hintText: localizations.passwordFieldHint,
+                            labelText: localizations.passwordFieldLabel,
                             errorText: state.displayError?.getErrorMessage(context),
                             textInputAction: TextInputAction.done,
                             autofillHints: {AutofillHints.newPassword},
@@ -267,9 +273,9 @@ class _ManageUserFormState extends State<_ManageUserForm> {
                             onTap: _selectGroups,
                             child: InputDecorator(
                               isEmpty: groups.isEmpty,
-                              decoration: const InputDecoration(
-                                hintText: 'Groups',
-                                labelText: 'Groups',
+                              decoration: InputDecoration(
+                                hintText: localizations.groupsFieldHint,
+                                labelText: localizations.groupsFieldLabel,
                                 floatingLabelBehavior: FloatingLabelBehavior.always,
                               ),
                               child: Wrap(
@@ -305,7 +311,7 @@ class _ManageUserFormState extends State<_ManageUserForm> {
                         selector: (state) => state.isActive,
                         builder: (context, isActive) {
                           return SwitchListTile(
-                            title: const Text('Active'),
+                            title: Text(localizations.activeStatusLabel),
                             value: isActive,
                             inactiveThumbColor: colorScheme.onSurfaceVariant,
                             onChanged: (value) => context.read<ManageUserCubit>().onIsActiveChanged(value),
@@ -316,7 +322,7 @@ class _ManageUserFormState extends State<_ManageUserForm> {
                         selector: (state) => state.isStaff,
                         builder: (context, isStaff) {
                           return SwitchListTile(
-                            title: const Text('Staff Member'),
+                            title: Text(localizations.staffMemberLabel),
                             value: isStaff,
                             inactiveThumbColor: colorScheme.onSurfaceVariant,
                             onChanged: (value) => context.read<ManageUserCubit>().onIsStaffChanged(value),
@@ -327,7 +333,7 @@ class _ManageUserFormState extends State<_ManageUserForm> {
                         selector: (state) => state.isSuperuser,
                         builder: (context, isSuperuser) {
                           return SwitchListTile(
-                            title: const Text('Superuser'),
+                            title: Text(localizations.superuserLabel),
                             value: isSuperuser,
                             inactiveThumbColor: colorScheme.onSurfaceVariant,
                             onChanged: (value) => context.read<ManageUserCubit>().onIsSuperuserChanged(value),
@@ -357,6 +363,7 @@ class _UserAvatarPicker extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ThemeData(:colorScheme, :textTheme) = context.theme;
+    final localizations = context.localizations;
 
     Widget child;
     if (file != null) {
@@ -371,7 +378,10 @@ class _UserAvatarPicker extends StatelessWidget {
           spacing: Spacing.small,
           children: [
             const SvgIcon(SvgIcons.camera),
-            Text('Upload Photo', style: textTheme.bodySmall?.copyWith(color: colorScheme.onSurfaceVariant)),
+            Text(
+              localizations.uploadPhotoLabel,
+              style: textTheme.bodySmall?.copyWith(color: colorScheme.onSurfaceVariant),
+            ),
           ],
         ),
       );
@@ -391,7 +401,7 @@ class _UserAvatarPicker extends StatelessWidget {
             style: OutlinedButtonErrorStyle(context, visualDensity: VisualDensity.comfortable, expanded: false),
             onPressed: onRemoveAvatar,
             icon: const SvgIcon(SvgIcons.delete),
-            label: const Text('Delete Avatar'),
+            label: Text(localizations.deleteAvatarButtonLabel),
           ),
       ],
     );

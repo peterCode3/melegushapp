@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import 'package:image_picker/image_picker.dart' hide XFile;
 import 'package:melegush/src/core/core.dart';
 import 'package:melegush/src/data/data.dart';
+import 'package:melegush/src/localization/generated/l10n.dart';
 import 'package:melegush/src/utils/utils.dart';
 
 import 'manage_user_state.dart';
@@ -109,7 +110,7 @@ final class ManageUserCubit extends BaseCubit<ManageUserState> {
         final fileSizeInBytes = await file.length();
         final fileSizeInMB = fileSizeInBytes / (1024 * 1024);
         if (fileSizeInMB > 3) {
-          addError(const RequestProcessingException(message: 'File size should be less than 3 MB'));
+          addError(RequestProcessingException(message: AppLocalizations.current.errorAvatarFileSizeLimit));
           return;
         }
 

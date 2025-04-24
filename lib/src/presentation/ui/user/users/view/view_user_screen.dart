@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/data.dart';
+import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/resources/resources.dart';
 import 'package:melegush/src/utils/utils.dart';
@@ -34,7 +35,7 @@ class _UserInfoView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppToolbar(
-        title: const Text('User Info'),
+        title: Text(context.localizations.userInfoScreenTitle),
         actions: [
           BlocSelector<UserDetailCubit, UserDetailState, UserData?>(
             selector: (state) => state.data,
@@ -64,6 +65,7 @@ class _UserInfoContentView extends StatelessWidget {
   Widget build(BuildContext context) {
     final ThemeData(:colorScheme, :textTheme, :extension) = context.theme;
     final statusColor = extension<StatusColor>()!;
+    final localizations = context.localizations;
 
     final userData = context.select<UserDetailCubit, UserData?>((cubit) => cubit.state.data);
     if (userData == null) {
@@ -76,20 +78,20 @@ class _UserInfoContentView extends StatelessWidget {
         minimum: const EdgeInsets.all(Spacing.medium),
         child: InfoTable(
           children: [
-            InfoTableRow(label: const Text('ID'), child: Text(userData.id.toString())),
-            InfoTableRow(label: const Text('First Name'), child: Text(userData.firstName)),
-            InfoTableRow(label: const Text('last Name'), child: Text(userData.lastName)),
-            InfoTableRow(label: const Text('Username'), child: Text(userData.username)),
-            InfoTableRow(label: const Text('Email'), child: Text(userData.email)),
-            InfoTableRow(label: const Text('Phone Number'), child: Text(userData.phone)),
+            InfoTableRow(label: Text(localizations.idColumnLabel), child: Text(userData.id.toString())),
+            InfoTableRow(label: Text(localizations.firstNameColumnLabel), child: Text(userData.firstName)),
+            InfoTableRow(label: Text(localizations.lastNameColumnLabel), child: Text(userData.lastName)),
+            InfoTableRow(label: Text(localizations.usernameColumnLabel), child: Text(userData.username)),
+            InfoTableRow(label: Text(localizations.emailColumnLabel), child: Text(userData.email)),
+            InfoTableRow(label: Text(localizations.phoneNumberColumnLabel), child: Text(userData.phone)),
             InfoTableRow(
-              label: const Text('Groups'),
+              label: Text(localizations.groupsColumnLabel),
               child: Text(userData.groups.isEmpty ? '-' : userData.groups.map((e) => e.title).join(', ')),
             ),
             InfoTableRow(
-              label: const Text('Status'),
+              label: Text(localizations.statusColumnLabel),
               child: Text(
-                userData.isActive ? 'Active' : 'Not Active',
+                userData.isActive ? localizations.activeStatusLabel : localizations.notActiveStatusLabel,
                 style: TextStyle(
                   color: userData.isActive ? statusColor.success : statusColor.pending,
                   fontWeight: FontWeight.w700,
@@ -97,7 +99,7 @@ class _UserInfoContentView extends StatelessWidget {
               ),
             ),
             InfoTableRow(
-              label: const Text('Staff Member'),
+              label: Text(localizations.staffMemberLabel),
               child: CircleAvatar(
                 backgroundColor: userData.isStaff ? statusColor.success : colorScheme.error,
                 foregroundColor: userData.isStaff ? Colors.white : colorScheme.onError,
@@ -106,7 +108,7 @@ class _UserInfoContentView extends StatelessWidget {
               ),
             ),
             InfoTableRow(
-              label: const Text('Superuser'),
+              label: Text(localizations.superuserLabel),
               child: CircleAvatar(
                 backgroundColor: userData.isSuperuser ? statusColor.success : colorScheme.error,
                 foregroundColor: userData.isSuperuser ? Colors.white : colorScheme.onError,

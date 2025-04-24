@@ -5,6 +5,7 @@ import 'package:melegush/src/core/core.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/utils/utils.dart';
 
+import '../../../../../localization/generated/l10n.dart';
 import 'edit_profile_state.dart';
 
 final class EditProfileCubit extends BaseCubit<EditProfileState> {
@@ -61,7 +62,7 @@ final class EditProfileCubit extends BaseCubit<EditProfileState> {
         final fileSizeInBytes = await file.length();
         final fileSizeInMB = fileSizeInBytes / (1024 * 1024);
         if (fileSizeInMB > 3) {
-          addError(const RequestProcessingException(message: 'File size should be less than 3 MB'));
+          addError(RequestProcessingException(message: AppLocalizations.current.errorAvatarFileSizeLimit));
           return;
         }
 

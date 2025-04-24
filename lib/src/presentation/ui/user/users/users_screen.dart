@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/data.dart';
+import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/presentation.dart';
 import 'package:melegush/src/presentation/resources/resources.dart';
@@ -101,6 +102,7 @@ class _UsersContentViewState extends State<_UsersContentView> {
   Widget build(BuildContext context) {
     final ThemeData(:colorScheme, :textTheme, :extension) = context.theme;
     final statusColor = extension<StatusColor>()!;
+    final localizations = context.localizations;
     final data = context.select<UsersBloc, List<UserData>>((bloc) => bloc.state.data);
     final loading = context.select<UsersBloc, bool>((bloc) => bloc.state.loading);
 
@@ -109,8 +111,11 @@ class _UsersContentViewState extends State<_UsersContentView> {
         ListTile(
           contentPadding: const EdgeInsets.symmetric(horizontal: Spacing.medium),
           titleTextStyle: textTheme.titleLarge,
-          title: const Text('Users'),
-          trailing: AddButton(onPressed: () => context.push('/user/user/create'), label: 'New User'),
+          title: Text(localizations.usersScreenTitle),
+          trailing: AddButton(
+            onPressed: () => context.push('/user/user/create'),
+            label: localizations.newUserButtonLabel,
+          ),
         ),
         Expanded(
           child: SingleChildScrollView(
@@ -124,7 +129,7 @@ class _UsersContentViewState extends State<_UsersContentView> {
                   SearchInputField(
                     controller: _searchController,
                     focusNode: _searchFocusNode,
-                    hintText: 'Search',
+                    hintText: localizations.searchFieldHint,
                     onChanged: (value) => context.read<UsersBloc>().add(UsersSearchQueryChanged(query: value)),
                     onSearch: (value) => context.read<UsersBloc>().add(UsersSearchQueryChanged(query: value)),
                     onClear: () {
@@ -135,12 +140,12 @@ class _UsersContentViewState extends State<_UsersContentView> {
                   ),
                   PaginationDataTable(
                     columns: [
-                      const PaginationDataColumn(label: 'ID'),
-                      const PaginationDataColumn(label: 'Avatar'),
-                      const PaginationDataColumn(label: 'Name'),
-                      const PaginationDataColumn(label: 'Username'),
-                      const PaginationDataColumn(label: 'Status'),
-                      const PaginationDataColumn(label: 'Actions'),
+                      PaginationDataColumn(label: localizations.idColumnLabel),
+                      PaginationDataColumn(label: localizations.avatarColumnLabel),
+                      PaginationDataColumn(label: localizations.nameColumnLabel),
+                      PaginationDataColumn(label: localizations.usernameColumnLabel),
+                      PaginationDataColumn(label: localizations.statusColumnLabel),
+                      PaginationDataColumn(label: localizations.actionsColumnLabel),
                     ],
                     rows: List.generate(data.length, (index) {
                       return PaginationDataRow(
@@ -157,7 +162,9 @@ class _UsersContentViewState extends State<_UsersContentView> {
                           PaginationDataCell(label: data[index].username),
                           PaginationDataCell(
                             child: Text(
-                              data[index].isActive ? 'Active' : 'Not Active',
+                              data[index].isActive
+                                  ? localizations.activeStatusLabel
+                                  : localizations.notActiveStatusLabel,
                               style: textTheme.labelLarge?.copyWith(
                                 color: data[index].isActive ? statusColor.success : statusColor.pending,
                               ),

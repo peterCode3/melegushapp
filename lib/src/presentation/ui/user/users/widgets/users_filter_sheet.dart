@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:adaptive_layout/adaptive_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:melegush/src/data/data.dart';
+import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/resources/resources.dart';
 import 'package:melegush/src/utils/extensions/build_context_extensions.dart';
@@ -91,13 +92,15 @@ class _UsersFilterSheetState extends State<UsersFilterSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final localizations = context.localizations;
+
     return BottomSheetLayout(
       content: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
           children: [
-            const ListTile(visualDensity: VisualDensity.compact, title: Text('Status')),
+            ListTile(visualDensity: VisualDensity.compact, title: Text(localizations.statusFilterTitle)),
             Padding(
               padding: const EdgeInsets.fromLTRB(Spacing.normal, Spacing.none, Spacing.normal, Spacing.normal),
               child: ValueListenableBuilder(
@@ -109,17 +112,17 @@ class _UsersFilterSheetState extends State<UsersFilterSheet> {
                     children: [
                       SelectionChip(
                         selected: status == UserStatus.all,
-                        label: 'All',
+                        label: localizations.allLabel,
                         onPressed: () => _onStatusSelected(UserStatus.all),
                       ),
                       SelectionChip(
                         selected: status == UserStatus.active,
-                        label: 'Active',
+                        label: localizations.activeStatusLabel,
                         onPressed: () => _onStatusSelected(UserStatus.active),
                       ),
                       SelectionChip(
                         selected: status == UserStatus.notActive,
-                        label: 'Not Active',
+                        label: localizations.notActiveStatusLabel,
                         onPressed: () => _onStatusSelected(UserStatus.notActive),
                       ),
                     ],
@@ -128,7 +131,7 @@ class _UsersFilterSheetState extends State<UsersFilterSheet> {
               ),
             ),
             const Divider(),
-            const ListTile(visualDensity: VisualDensity.compact, title: Text('User Type')),
+            ListTile(visualDensity: VisualDensity.compact, title: Text(localizations.userTypeFilterTitle)),
             Padding(
               padding: const EdgeInsets.fromLTRB(Spacing.normal, Spacing.none, Spacing.normal, Spacing.normal),
               child: ValueListenableBuilder(
@@ -140,12 +143,12 @@ class _UsersFilterSheetState extends State<UsersFilterSheet> {
                     children: [
                       SelectionChip(
                         selected: types.contains(UserType.staff),
-                        label: 'Staff',
+                        label: localizations.staffUserTypeLabel,
                         onPressed: () => _onTypeSelected(UserType.staff),
                       ),
                       SelectionChip(
                         selected: types.contains(UserType.superuser),
-                        label: 'Superuser',
+                        label: localizations.superuserTypeLabel,
                         onPressed: () => _onTypeSelected(UserType.superuser),
                       ),
                     ],
@@ -154,7 +157,7 @@ class _UsersFilterSheetState extends State<UsersFilterSheet> {
               ),
             ),
             const Divider(),
-            const ListTile(visualDensity: VisualDensity.compact, title: Text('Groups')),
+            ListTile(visualDensity: VisualDensity.compact, title: Text(localizations.groupsFilterLabel)),
             Padding(
               padding: const EdgeInsets.fromLTRB(Spacing.normal, Spacing.none, Spacing.normal, Spacing.normal),
               child: Column(
@@ -163,10 +166,13 @@ class _UsersFilterSheetState extends State<UsersFilterSheet> {
                   TextFormField(
                     onTap: _showGroupsSearchSheet,
                     readOnly: true,
-                    decoration: const InputDecoration(
+                    decoration: InputDecoration(
                       filled: true,
-                      hintText: 'Search Groups',
-                      prefixIcon: Padding(padding: EdgeInsets.all(Spacing.medium), child: SvgIcon(SvgIcons.search)),
+                      hintText: localizations.searchGroupsFieldHint,
+                      prefixIcon: const Padding(
+                        padding: EdgeInsets.all(Spacing.medium),
+                        child: SvgIcon(SvgIcons.search),
+                      ),
                     ),
                   ),
                   ValueListenableBuilder(
