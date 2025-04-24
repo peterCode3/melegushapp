@@ -109,11 +109,11 @@ class _ShipmentsContentViewState extends State<_ShipmentsContentView> {
                   PaginationDataTable(
                     columns: [
                       PaginationDataColumn(label: localizations.idColumnLabel),
-                      PaginationDataColumn(label: AppLocalizations.of(context).shipmentTypeColumnLabel),
-                      PaginationDataColumn(label: AppLocalizations.of(context).transportCompanyColumnLabel),
-                      PaginationDataColumn(label: AppLocalizations.of(context).vehiclesColumnLabel, minWidth: 84),
-                      PaginationDataColumn(label: AppLocalizations.of(context).dateAndTimeColumnLabel),
-                      PaginationDataColumn(label: AppLocalizations.of(context).completedColumnLabel),
+                      PaginationDataColumn(label: localizations.shipmentTypeColumnLabel),
+                      PaginationDataColumn(label: localizations.transportCompanyColumnLabel),
+                      PaginationDataColumn(label: localizations.vehiclesColumnLabel, minWidth: 84),
+                      PaginationDataColumn(label: localizations.dateAndTimeColumnLabel),
+                      PaginationDataColumn(label: localizations.completedColumnLabel),
                       PaginationDataColumn(label: localizations.actionsColumnLabel),
                     ],
                     rows: List.generate(data.length, (index) {

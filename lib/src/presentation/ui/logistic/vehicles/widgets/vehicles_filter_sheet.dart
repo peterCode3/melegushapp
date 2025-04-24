@@ -1,6 +1,7 @@
 import 'package:adaptive_layout/adaptive_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:melegush/src/data/data.dart';
+import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/resources/assets.dart';
 import 'package:melegush/src/utils/utils.dart';
@@ -61,6 +62,7 @@ class _LogisticVehiclesFilterSheetState extends State<LogisticVehiclesFilterShee
   @override
   Widget build(BuildContext context) {
     final languageCode = context.locale.languageCode;
+    final localizations = context.localizations;
 
     return BottomSheetLayout(
       content: SingleChildScrollView(
@@ -68,7 +70,7 @@ class _LogisticVehiclesFilterSheetState extends State<LogisticVehiclesFilterShee
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
           children: [
-            const ListTile(visualDensity: VisualDensity.compact, title: Text('Status')),
+            ListTile(visualDensity: VisualDensity.compact, title: Text(localizations.statusFilterTitle)),
             Padding(
               padding: const EdgeInsets.fromLTRB(Spacing.normal, Spacing.none, Spacing.normal, Spacing.normal),
               child: ValueListenableBuilder(
@@ -88,14 +90,12 @@ class _LogisticVehiclesFilterSheetState extends State<LogisticVehiclesFilterShee
                     onChanged: (value) => _statusNotifier.value = value,
                     isExpanded: true,
                     decoration: InputDecoration(
-                      hintText: 'Select Status',
+                      hintText: localizations.selectStatusHint,
                       suffixIcon:
                           status == null
                               ? null
                               : IconButton(
-                                onPressed: () {
-                                  _statusNotifier.value = null;
-                                },
+                                onPressed: () => _statusNotifier.value = null,
                                 icon: const SvgIcon(SvgIcons.close),
                               ),
                     ),
@@ -104,7 +104,7 @@ class _LogisticVehiclesFilterSheetState extends State<LogisticVehiclesFilterShee
               ),
             ),
             const Divider(),
-            const ListTile(visualDensity: VisualDensity.compact, title: Text('Customer')),
+            ListTile(visualDensity: VisualDensity.compact, title: Text(localizations.customerFilterTitle)),
             Padding(
               padding: const EdgeInsets.fromLTRB(Spacing.normal, Spacing.none, Spacing.normal, Spacing.normal),
               child: ValueListenableBuilder(
@@ -124,14 +124,12 @@ class _LogisticVehiclesFilterSheetState extends State<LogisticVehiclesFilterShee
                     onChanged: (value) => _customerNotifier.value = value,
                     isExpanded: true,
                     decoration: InputDecoration(
-                      hintText: 'Select Customer',
+                      hintText: localizations.selectCustomerFieldHint,
                       suffixIcon:
                           customer == null
                               ? null
                               : IconButton(
-                                onPressed: () {
-                                  _customerNotifier.value = null;
-                                },
+                                onPressed: () => _customerNotifier.value = null,
                                 icon: const SvgIcon(SvgIcons.close),
                               ),
                     ),
@@ -140,7 +138,7 @@ class _LogisticVehiclesFilterSheetState extends State<LogisticVehiclesFilterShee
               ),
             ),
             const Divider(),
-            const ListTile(visualDensity: VisualDensity.compact, title: Text('Destination')),
+            ListTile(visualDensity: VisualDensity.compact, title: Text(localizations.destinationFilterTitle)),
             Padding(
               padding: const EdgeInsets.fromLTRB(Spacing.normal, Spacing.none, Spacing.normal, Spacing.normal),
               child: ValueListenableBuilder(
@@ -167,14 +165,12 @@ class _LogisticVehiclesFilterSheetState extends State<LogisticVehiclesFilterShee
                     onChanged: (value) => _destinationNotifier.value = value,
                     isExpanded: true,
                     decoration: InputDecoration(
-                      hintText: 'Select Destination',
+                      hintText: localizations.selectDestinationFieldHint,
                       suffixIcon:
                           destination == null
                               ? null
                               : IconButton(
-                                onPressed: () {
-                                  _destinationNotifier.value = null;
-                                },
+                                onPressed: () => _destinationNotifier.value = null,
                                 icon: const SvgIcon(SvgIcons.close),
                               ),
                     ),

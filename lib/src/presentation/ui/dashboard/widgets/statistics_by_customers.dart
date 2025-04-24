@@ -24,7 +24,7 @@ class StatisticsByCustomersView extends StatelessWidget {
           ListTile(
             contentPadding: const EdgeInsets.symmetric(horizontal: Spacing.medium),
             titleTextStyle: textTheme.titleLarge,
-            title: Text(AppLocalizations.of(context).statisticsByCustomersTitle),
+            title: Text(localizations.statisticsByCustomersTitle),
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(Spacing.medium, Spacing.none, Spacing.medium, Spacing.medium),
@@ -33,10 +33,10 @@ class StatisticsByCustomersView extends StatelessWidget {
               maxRowHeight: 48,
               minRowHeight: 48,
               columns: [
-                PaginationDataColumn(label: AppLocalizations.of(context).destinationColumnLabel),
-                PaginationDataColumn(label: AppLocalizations.of(context).notDeliveredColumnLabel, maxWidth: 84),
-                PaginationDataColumn(label: AppLocalizations.of(context).deliveredColumnLabel, maxWidth: 84),
-                PaginationDataColumn(label: AppLocalizations.of(context).totalQuantityColumnLabel, maxWidth: 84),
+                PaginationDataColumn(label: localizations.destinationColumnLabel),
+                PaginationDataColumn(label: localizations.notDeliveredColumnLabel, maxWidth: 84),
+                PaginationDataColumn(label: localizations.deliveredColumnLabel, maxWidth: 84),
+                PaginationDataColumn(label: localizations.totalQuantityColumnLabel, maxWidth: 84),
               ],
               rows: List.generate(data.customers.length, (index) {
                 final customer = data.customers[index];

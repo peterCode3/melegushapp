@@ -35,10 +35,12 @@ class _VehicleInfoView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final localizations = context.localizations;
+
     return Scaffold(
       appBar: AppToolbar(
         leading: BackIconButton(onPressed: () => context.navigator.pop()),
-        title: const Text('Vehicle Info'),
+        title: Text(localizations.vehicleInfoScreenTitle),
         actions: [
           BlocSelector<VehicleDetailCubit, VehicleDetailState, LogisticVehicleData?>(
             selector: (state) => state.data,
@@ -91,26 +93,41 @@ class _VehicleInfoContentView extends StatelessWidget {
                 InfoTable(
                   children: [
                     InfoTableRow(label: Text(localizations.idColumnLabel), child: Text(vehicleData.id.toString())),
-                    InfoTableRow(label: const Text('Manufacture'), child: Text(vehicleData.manufacturer)),
-                    InfoTableRow(label: const Text('Model'), child: Text(vehicleData.model)),
-                    InfoTableRow(label: const Text('VIN'), child: Text(vehicleData.vin)),
-                    InfoTableRow(label: const Text('Customer'), child: Text(vehicleData.customer?.fullName ?? '-')),
                     InfoTableRow(
-                      label: const Text('Delivery Destinations'),
+                      label: Text(localizations.manufactureColumnLabel),
+                      child: Text(vehicleData.manufacturer),
+                    ),
+                    InfoTableRow(label: Text(localizations.modelColumnLabel), child: Text(vehicleData.model)),
+                    InfoTableRow(label: Text(localizations.vinColumnLabel), child: Text(vehicleData.vin)),
+                    InfoTableRow(
+                      label: Text(localizations.customerColumnLabel),
+                      child: Text(vehicleData.customer?.fullName ?? '-'),
+                    ),
+                    InfoTableRow(
+                      label: Text(localizations.deliveryDestinationsColumnLabel),
                       child:
                           vehicleData.destination == null
-                              ? Text('Not Specified', style: TextStyle(color: colorScheme.error))
+                              ? Text(localizations.notSpecifiedLabel, style: TextStyle(color: colorScheme.error))
                               : Text(
                                 '${vehicleData.destination?.country.byLocale(languageCode)}, ${vehicleData.destination?.city.byLocale(languageCode)}',
                               ),
                     ),
                     InfoTableRow(
-                      label: const Text('Status'),
+                      label: Text(localizations.statusColumnLabel),
                       child: Text(vehicleData.status?.status?.name.byLocale(languageCode) ?? '-'),
                     ),
-                    InfoTableRow(label: const Text('Container Number'), child: Text(vehicleData.containerNo ?? '-')),
-                    InfoTableRow(label: const Text('Keys'), child: Text(vehicleData.isKey ? 'Yes' : 'No')),
-                    InfoTableRow(label: const Text('Hybrid'), child: Text(vehicleData.isHybrid ? 'Yes' : 'No')),
+                    InfoTableRow(
+                      label: Text(localizations.containerNumberColumnLabel),
+                      child: Text(vehicleData.containerNo ?? '-'),
+                    ),
+                    InfoTableRow(
+                      label: Text(localizations.keysColumnLabel),
+                      child: Text(vehicleData.isKey ? localizations.yesLabel : localizations.noLabel),
+                    ),
+                    InfoTableRow(
+                      label: Text(localizations.hybridColumnLabel),
+                      child: Text(vehicleData.isHybrid ? localizations.yesLabel : localizations.noLabel),
+                    ),
                   ],
                 ),
               ],
@@ -119,17 +136,23 @@ class _VehicleInfoContentView extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               spacing: Spacing.medium,
               children: [
-                Text('Vehicle Characteristics', style: textTheme.titleMedium),
+                Text(localizations.vehicleCharacteristicsTitle, style: textTheme.titleMedium),
                 InfoTable(
                   children: [
                     InfoTableRow(
-                      label: const Text('Years of Manufacture'),
+                      label: Text(localizations.yearsOfManufactureColumnLabel),
                       child: Text(vehicleData.characteristics?.year ?? '-'),
                     ),
-                    InfoTableRow(label: const Text('Color'), child: Text(vehicleData.characteristics?.color ?? '-')),
-                    InfoTableRow(label: const Text('Lot ID'), child: Text(vehicleData.characteristics?.lotId ?? '-')),
                     InfoTableRow(
-                      label: const Text('Buyer ID'),
+                      label: Text(localizations.colorColumnLabel),
+                      child: Text(vehicleData.characteristics?.color ?? '-'),
+                    ),
+                    InfoTableRow(
+                      label: Text(localizations.lotIdColumnLabel),
+                      child: Text(vehicleData.characteristics?.lotId ?? '-'),
+                    ),
+                    InfoTableRow(
+                      label: Text(localizations.buyerIdColumnLabel),
                       child: Text(vehicleData.characteristics?.buyerId ?? '-'),
                     ),
                   ],
@@ -140,26 +163,37 @@ class _VehicleInfoContentView extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               spacing: Spacing.medium,
               children: [
-                Text('Vehicle Title Information', style: textTheme.titleMedium),
+                Text(localizations.vehicleTitleInformationTitle, style: textTheme.titleMedium),
                 InfoTable(
                   children: [
                     InfoTableRow(
-                      label: const Text('Title'),
-                      child: Text((vehicleData.title?.isTitle ?? false) ? 'Yes' : 'No'),
+                      label: Text(localizations.titleColumnLabel),
+                      child: Text(
+                        (vehicleData.title?.isTitle ?? false) ? localizations.yesLabel : localizations.noLabel,
+                      ),
                     ),
                     InfoTableRow(
-                      label: const Text('Title Type'),
+                      label: Text(localizations.titleTypeColumnLabel),
                       child: Text(vehicleData.title?.titleType?.toUpperCase() ?? '-'),
                     ),
                     InfoTableRow(
-                      label: const Text('Title Received Date'),
+                      label: Text(localizations.titleReceivedDateColumnLabel),
                       child: Text(
                         vehicleData.title?.titleReceivedDate?.toLocalString(AppConstants.localDateFormat) ?? '-',
                       ),
                     ),
-                    InfoTableRow(label: const Text('Title Number'), child: Text(vehicleData.title?.titleNo ?? '-')),
-                    InfoTableRow(label: const Text('Title State'), child: Text(vehicleData.title?.titleState ?? '-')),
-                    InfoTableRow(label: const Text('Title Amount'), child: Text(vehicleData.title?.titleAmount ?? '-')),
+                    InfoTableRow(
+                      label: Text(localizations.titleNumberColumnLabel),
+                      child: Text(vehicleData.title?.titleNo ?? '-'),
+                    ),
+                    InfoTableRow(
+                      label: Text(localizations.titleStateColumnLabel),
+                      child: Text(vehicleData.title?.titleState ?? '-'),
+                    ),
+                    InfoTableRow(
+                      label: Text(localizations.titleAmountColumnLabel),
+                      child: Text(vehicleData.title?.titleAmount ?? '-'),
+                    ),
                   ],
                 ),
               ],
@@ -184,6 +218,7 @@ class _DeliveryHistory extends StatelessWidget {
   Widget build(BuildContext context) {
     final ThemeData(:colorScheme, :textTheme) = context.theme;
     final languageCode = context.locale.languageCode;
+    final localizations = context.localizations;
 
     return Card(
       child: Padding(
@@ -192,7 +227,7 @@ class _DeliveryHistory extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: Spacing.medium,
           children: [
-            Text('Delivery History', style: textTheme.titleMedium),
+            Text(localizations.deliveryHistoryTitle, style: textTheme.titleMedium),
             Column(
               spacing: Spacing.small,
               children: List.generate(history.length, (index) {
@@ -255,6 +290,7 @@ class _PhotosViewState extends State<_PhotosView> {
   Widget build(BuildContext context) {
     final ThemeData(:colorScheme, :textTheme) = context.theme;
     final languageCode = context.locale.languageCode;
+    final localizations = context.localizations;
 
     return DefaultTabController(
       length: _photoCategories.length,
@@ -265,7 +301,7 @@ class _PhotosViewState extends State<_PhotosView> {
           children: [
             Padding(
               padding: const EdgeInsets.fromLTRB(Spacing.medium, Spacing.medium, Spacing.medium, Spacing.none),
-              child: Text('Photos', style: textTheme.titleMedium),
+              child: Text(localizations.photosTitle, style: textTheme.titleMedium),
             ),
             TabBar(
               isScrollable: true,
@@ -337,6 +373,7 @@ class _DocumentView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ThemeData(:colorScheme, :textTheme) = context.theme;
+    final localizations = context.localizations;
 
     return Card(
       child: Padding(
@@ -345,7 +382,7 @@ class _DocumentView extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: Spacing.medium,
           children: [
-            Text('Documents', style: textTheme.titleMedium),
+            Text(localizations.documentsTitle, style: textTheme.titleMedium),
             Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               spacing: Spacing.small,

@@ -142,9 +142,9 @@ class _LogisticVehiclesContentViewState extends State<_LogisticVehiclesContentVi
                   PaginationDataTable(
                     columns: [
                       PaginationDataColumn(label: localizations.idColumnLabel),
-                      const PaginationDataColumn(label: 'Vehicle Make'),
-                      const PaginationDataColumn(label: 'VIN', hasCopyOption: true),
-                      const PaginationDataColumn(label: 'Delivery Destinations', maxWidth: 120),
+                      PaginationDataColumn(label: localizations.vehicleMakeColumnLabel),
+                      PaginationDataColumn(label: localizations.vinColumnLabel, hasCopyOption: true),
+                      PaginationDataColumn(label: localizations.deliveryDestinationsColumnLabel, maxWidth: 120),
                       PaginationDataColumn(label: localizations.customerColumnLabel, maxWidth: 120),
                       PaginationDataColumn(label: localizations.statusColumnLabel),
                       PaginationDataColumn(label: localizations.actionsColumnLabel),
@@ -172,7 +172,7 @@ class _LogisticVehiclesContentViewState extends State<_LogisticVehiclesContentVi
                             )
                           else
                             PaginationDataCell(
-                              child: Text('Not Specified', style: TextStyle(color: colorScheme.error)),
+                              child: Text(localizations.notSpecifiedLabel, style: TextStyle(color: colorScheme.error)),
                             ),
                           PaginationDataCell(label: data[index].customer?.fullName),
                           PaginationDataCell(label: data[index].status?.status?.name.byLocale(languageCode)),
