@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/model/logistic/delivery_status_model.dart';
+import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/resources/resources.dart';
 import 'package:melegush/src/utils/utils.dart';
@@ -68,6 +69,8 @@ class _DeliveryStatusInfoContentView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final languageCode = context.locale.languageCode;
+    final localizations = context.localizations;
+
     final deliveryStatusData = context.select<DeliveryStatusDetailCubit, LogisticDeliveryStatusData?>(
       (cubit) => cubit.state.data,
     );
@@ -81,10 +84,11 @@ class _DeliveryStatusInfoContentView extends StatelessWidget {
         minimum: const EdgeInsets.all(Spacing.medium),
         child: InfoTable(
           children: [
-            InfoTableRow(label: const Text('ID'), child: Text(deliveryStatusData.id.toString())),
-            InfoTableRow(label: const Text('Name'), child: Text(deliveryStatusData.name.byLocale(languageCode))),
+            InfoTableRow(label: Text(localizations.idColumnLabel), child: Text(deliveryStatusData.id.toString())),
+            InfoTableRow(label: Text(localizations.nameColumnLabel),
+                child: Text(deliveryStatusData.name.byLocale(languageCode))),
             InfoTableRow(
-              label: const Text('Icon'),
+              label: Text(localizations.iconColumnLabel),
               child: Builder(
                 builder: (context) {
                   final fileUrl = deliveryStatusData.icon?.file;

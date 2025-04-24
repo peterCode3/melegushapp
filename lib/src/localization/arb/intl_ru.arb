@@ -312,5 +312,15 @@
   "completionDateAndTimeFieldLabel": "Дата и время завершения",
   "errorCompletionDateAndTimeRequired": "Необходимо указать дату и время завершения!",
   "documentsTitle": "Документы",
-  "emptyDocumentsMessage": "Документы не выбраны!"
+  "emptyDocumentsMessage": "Документы не выбраны!",
+  "photoCategoryInfoScreenTitle": "Информация о категории фото",
+  "photoCategoryUpdatedSuccessMessage": "Категория фото успешно обновлена!",
+  "photoCategoryCreatedSuccessMessage": "Категория фото успешно создана!",
+  "editPhotoCategoryScreenTitle": "Редактировать категорию фото",
+  "newPhotoCategoryScreenTitle": "Новая категория фото",
+  "noteColumnLabel": "Примечание",
+  "vehicleColumnLabel": "Транспортное средство",
+  "taskTypeColumnLabel": "Тип задачи",
+  "taskInfoScreenTitle": "Информация о задаче",
+  "myTaskInfoScreenTitle": "Информация о моей задаче"
 }

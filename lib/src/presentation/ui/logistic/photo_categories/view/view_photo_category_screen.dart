@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/model/logistic/photo_category_model.dart';
+import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/resources/resources.dart';
 import 'package:melegush/src/utils/utils.dart';
@@ -36,9 +37,11 @@ class _PhotoCategoryInfoView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final localizations = context.localizations;
+
     return Scaffold(
       appBar: AppToolbar(
-        title: const Text('Photo Category Info'),
+        title: Text(localizations.photoCategoryInfoScreenTitle),
         actions: [
           BlocSelector<PhotoCategoryCubit, PhotoCategoryState, LogisticPhotoCategoryData?>(
             selector: (state) => state.data,
@@ -67,6 +70,8 @@ class _PhotoCategoryInfoContentView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final languageCode = context.locale.languageCode;
+    final localizations = context.localizations;
+
     final photoCategoryData = context.select<PhotoCategoryCubit, LogisticPhotoCategoryData?>(
       (cubit) => cubit.state.data,
     );
@@ -80,8 +85,11 @@ class _PhotoCategoryInfoContentView extends StatelessWidget {
         minimum: const EdgeInsets.all(Spacing.medium),
         child: InfoTable(
           children: [
-            InfoTableRow(label: const Text('ID'), child: Text(photoCategoryData.id.toString())),
-            InfoTableRow(label: const Text('Name'), child: Text(photoCategoryData.name.byLocale(languageCode))),
+            InfoTableRow(label: Text(localizations.idColumnLabel), child: Text(photoCategoryData.id.toString())),
+            InfoTableRow(
+              label: Text(localizations.nameColumnLabel),
+              child: Text(photoCategoryData.name.byLocale(languageCode)),
+            ),
           ],
         ),
       ),

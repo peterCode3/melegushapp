@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:melegush/src/core/base/progress_status.dart';
 import 'package:melegush/src/data/data.dart';
+import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/helpers/loading_dialog_handler.dart';
 import 'package:melegush/src/presentation/presentation.dart';
@@ -24,9 +25,9 @@ class ManageLogisticPhotoCategoryScreen extends StatelessWidget {
   Future<void> _onStatusChanged(BuildContext context, ManageLogisticPhotoCategoryState state) async {
     if (state.status case ProgressStatusSuccess<LogisticPhotoCategoryData>()) {
       if (state.isEdit) {
-        showSuccessMessage(context: context, content: 'Photo category updated successfully!');
+        showSuccessMessage(context: context, content: context.localizations.photoCategoryUpdatedSuccessMessage);
       } else {
-        showSuccessMessage(context: context, content: 'Photo category created successfully!');
+        showSuccessMessage(context: context, content: context.localizations.photoCategoryCreatedSuccessMessage);
       }
       context.read<LogisticPhotoCategoriesBloc>().add(const LogisticsPhotoCategoriesPageChanged(page: 1));
       context.navigator.pop();
@@ -59,10 +60,13 @@ class _ManageLogisticPhotoCategoryView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ThemeData(:colorScheme, :textTheme) = context.theme;
+    final localizations = context.localizations;
     final bool isEdit = context.select<ManageLogisticPhotoCategoryCubit, bool>((cubit) => cubit.state.isEdit);
 
     return Scaffold(
-      appBar: AppToolbar(title: Text(isEdit ? 'Edit Photo Category' : 'New Photo Category')),
+      appBar: AppToolbar(
+        title: Text(isEdit ? localizations.editPhotoCategoryScreenTitle : localizations.newPhotoCategoryScreenTitle),
+      ),
       bottomNavigationBar: Material(
         color: colorScheme.surfaceContainer,
         child: BottomPersistenceBar(
@@ -73,7 +77,7 @@ class _ManageLogisticPhotoCategoryView extends StatelessWidget {
                 return ElevatedButton(
                   style: ElevatedButtonPrimaryStyle(context),
                   onPressed: isValid ? () => context.read<ManageLogisticPhotoCategoryCubit>().save() : null,
-                  child: Text(isEdit ? 'Save' : 'Create'),
+                  child: Text(isEdit ? localizations.saveButtonLabel : localizations.createButtonLabel),
                 );
               },
             ),
@@ -113,6 +117,8 @@ class _ManageLogisticPhotoCategoryFormState extends State<_ManageLogisticPhotoCa
 
   @override
   Widget build(BuildContext context) {
+    final localizations = context.localizations;
+
     return SingleChildScrollView(
       child: SafeArea(
         minimum: const EdgeInsets.all(Spacing.medium),
@@ -134,11 +140,12 @@ class _ManageLogisticPhotoCategoryFormState extends State<_ManageLogisticPhotoCa
                         controller: _englishNameController,
                         keyboardType: TextInputType.name,
                         textInputAction: TextInputAction.next,
-                        onChanged: (value) => context.read<ManageLogisticPhotoCategoryCubit>().onEnglishNameChanged(value),
+                        onChanged:
+                            (value) => context.read<ManageLogisticPhotoCategoryCubit>().onEnglishNameChanged(value),
                         decoration: InputDecoration(
-                          labelText: 'Name (${Language.english.name})',
+                          labelText: '${localizations.nameFieldLabel} (${Language.english.name})',
                           errorText: switch (englishNameInput.displayError) {
-                            LogisticPhotoCategoryNameInputError.required => 'Name is required!',
+                            LogisticPhotoCategoryNameInputError.required => localizations.errorNameRequired,
                             null => null,
                           },
                         ),
@@ -156,11 +163,12 @@ class _ManageLogisticPhotoCategoryFormState extends State<_ManageLogisticPhotoCa
                         controller: _russianNameController,
                         keyboardType: TextInputType.name,
                         textInputAction: TextInputAction.next,
-                        onChanged: (value) => context.read<ManageLogisticPhotoCategoryCubit>().onRussianNameChanged(value),
+                        onChanged:
+                            (value) => context.read<ManageLogisticPhotoCategoryCubit>().onRussianNameChanged(value),
                         decoration: InputDecoration(
-                          labelText: 'Name (${Language.russian.name})',
+                          labelText: '${localizations.nameFieldLabel} (${Language.russian.name})',
                           errorText: switch (russianNameInput.displayError) {
-                            LogisticPhotoCategoryNameInputError.required => 'Name is required!',
+                            LogisticPhotoCategoryNameInputError.required => localizations.errorNameRequired,
                             null => null,
                           },
                         ),

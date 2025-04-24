@@ -312,5 +312,15 @@
   "completionDateAndTimeFieldLabel": "Completion Date and Time",
   "errorCompletionDateAndTimeRequired": "Completion Date and time is required!",
   "documentsTitle": "Documents",
-  "emptyDocumentsMessage": "No Documents Selected!"
+  "emptyDocumentsMessage": "No Documents Selected!",
+  "photoCategoryInfoScreenTitle": "Photo Category Info",
+  "photoCategoryUpdatedSuccessMessage": "Photo category updated successfully!",
+  "photoCategoryCreatedSuccessMessage": "Photo category created successfully!",
+  "editPhotoCategoryScreenTitle": "Edit Photo Category",
+  "newPhotoCategoryScreenTitle": "New Photo Category",
+  "noteColumnLabel": "Note",
+  "vehicleColumnLabel": "Vehicle",
+  "taskTypeColumnLabel": "Task Type",
+  "taskInfoScreenTitle": "Task Info",
+  "myTaskInfoScreenTitle": "My Task Info"
 }

@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/data.dart';
+import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/resources/resources.dart';
 import 'package:melegush/src/utils/utils.dart';
@@ -67,6 +68,8 @@ class _VehicleInfoContentView extends StatelessWidget {
   Widget build(BuildContext context) {
     final languageCode = context.locale.languageCode;
     final ThemeData(:colorScheme, :textTheme) = context.theme;
+    final localizations = context.localizations;
+
     final vehicleData = context.select<VehicleDetailCubit, LogisticVehicleData?>((cubit) => cubit.state.data);
     if (vehicleData == null) {
       final loading = context.select<VehicleDetailCubit, bool>((cubit) => cubit.state.loading);
@@ -84,10 +87,10 @@ class _VehicleInfoContentView extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               spacing: Spacing.medium,
               children: [
-                Text('Main Data', style: textTheme.titleMedium),
+                Text(localizations.mainDataTitle, style: textTheme.titleMedium),
                 InfoTable(
                   children: [
-                    InfoTableRow(label: const Text('Id'), child: Text(vehicleData.id.toString())),
+                    InfoTableRow(label: Text(localizations.idColumnLabel), child: Text(vehicleData.id.toString())),
                     InfoTableRow(label: const Text('Manufacture'), child: Text(vehicleData.manufacturer)),
                     InfoTableRow(label: const Text('Model'), child: Text(vehicleData.model)),
                     InfoTableRow(label: const Text('VIN'), child: Text(vehicleData.vin)),

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/model/logistic/vehicle_task_model.dart';
+import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/resources/resources.dart';
 import 'package:ui_components/ui_components.dart';
@@ -31,9 +32,11 @@ class _TaskInfoView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final localizations = context.localizations;
+
     return Scaffold(
       appBar: AppToolbar(
-        title: const Text('Task Info'),
+        title: Text(localizations.taskInfoScreenTitle),
         actions: [
           IconButton(
             onPressed: () {
@@ -54,6 +57,7 @@ class _TaskInfoContentView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final localizations = context.localizations;
     final taskData = context.select<TaskDetailCubit, LogisticVehicleTaskData?>((cubit) => cubit.state.data);
     if (taskData == null) {
       final loading = context.select<TaskDetailCubit, bool>((cubit) => cubit.state.loading);
@@ -65,10 +69,10 @@ class _TaskInfoContentView extends StatelessWidget {
         minimum: const EdgeInsets.all(Spacing.medium),
         child: InfoTable(
           children: [
-            InfoTableRow(label: const Text('ID'), child: Text(taskData.id.toString())),
-            InfoTableRow(label: const Text('Task Type'), child: Text(taskData.taskType)),
-            InfoTableRow(label: const Text('Vehicle'), child: Text(taskData.vehicle)),
-            InfoTableRow(label: const Text('Note'), child: Text(taskData.note)),
+            InfoTableRow(label: Text(localizations.idColumnLabel), child: Text(taskData.id.toString())),
+            InfoTableRow(label: Text(localizations.taskTypeColumnLabel), child: Text(taskData.taskType)),
+            InfoTableRow(label: Text(localizations.vehicleColumnLabel), child: Text(taskData.vehicle)),
+            InfoTableRow(label: Text(localizations.noteColumnLabel), child: Text(taskData.note)),
           ],
         ),
       ),
