@@ -5,12 +5,17 @@ import 'package:melegush/src/utils/utils.dart';
 import 'login_state.dart';
 
 base class LoginCubit extends BaseCubit<LoginState> {
-  LoginCubit({required AuthRepository authRepository, required LoadingHandler loadingHandler})
-    : _authRepository = authRepository,
-      _loadingHandler = loadingHandler,
-      super(const LoginState());
+  LoginCubit({
+    required AuthRepository authRepository,
+    required CommonRepository commonRepository,
+    required LoadingHandler loadingHandler,
+  }) : _authRepository = authRepository,
+       _commonRepository = commonRepository,
+       _loadingHandler = loadingHandler,
+       super(const LoginState());
 
   final AuthRepository _authRepository;
+  final CommonRepository _commonRepository;
   final LoadingHandler _loadingHandler;
 
   void onUsernameChanged(String value) {
@@ -19,6 +24,10 @@ base class LoginCubit extends BaseCubit<LoginState> {
 
   void onPasswordChanged(String value) {
     emit(state.copyWith(passwordInput: UserPasswordInput.dirty(value)));
+  }
+
+  void openContactForm() {
+    _commonRepository.openContactForm();
   }
 
   Future<void> onLogin() async {

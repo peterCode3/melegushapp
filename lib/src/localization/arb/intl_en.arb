@@ -124,5 +124,14 @@
   "addButtonLabel": "Add",
   "storagePermissionName": "Storage",
   "photosPermissionName": "Photos",
-  "notificationPermissionName": "Notification"
+  "notificationPermissionName": "Notification",
+  "loginScreenTitle": "Hi, Welcome back",
+  "signInInstructions": "Sign in to Melegush",
+  "loginButtonLabel": "Login",
+  "passwordFieldLabel": "Password",
+  "passwordFieldHint": "Enter your password",
+  "errorUsernameRequired": "Please enter username!",
+  "forgotPasswordLink": "Forgot your password? Get in touch with the admin",
+  "newUserLink": "New user?",
+  "contactAdminToCreateAccountLink": "contact us instead of "
 }

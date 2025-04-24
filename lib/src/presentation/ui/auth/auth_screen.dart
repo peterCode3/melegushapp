@@ -6,6 +6,7 @@ import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:melegush/src/core/core.dart';
 import 'package:melegush/src/data/data.dart';
+import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/helpers/loading_dialog_handler.dart';
 import 'package:melegush/src/presentation/logic/user_profile.dart';
@@ -31,6 +32,7 @@ class AuthScreen extends StatelessWidget {
       create: (context) {
         return LoginCubit(
           authRepository: RepositoryProvider.of(context),
+          commonRepository: RepositoryProvider.of(context),
           loadingHandler: LoadingDialogHandler(context: context),
         );
       },
@@ -84,6 +86,7 @@ class _AuthViewState extends State<_AuthView> {
   @override
   Widget build(BuildContext context) {
     final ThemeData(:colorScheme, :textTheme) = context.theme;
+    final localizations = context.localizations;
 
     return Scaffold(
       body: SingleChildScrollView(
@@ -96,21 +99,26 @@ class _AuthViewState extends State<_AuthView> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const Gap(Spacing.xxxLarge),
-                Text('Hi, Welcome back', style: textTheme.headlineLarge),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    const AppLogo(width: 120),
+                    Text(localizations.loginScreenTitle, style: textTheme.headlineLarge, textAlign: TextAlign.center,),
+                  ],
+                ),
                 const Gap(Spacing.xLarge),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   spacing: Spacing.xSmall,
                   children: [
-                    Text('Sign in to Melegush', style: textTheme.titleLarge),
+                    Text(localizations.signInInstructions, style: textTheme.titleLarge),
                     LinkText(
                       spans: [
-                        const TextSpan(text: 'New user?'),
+                        TextSpan(text: localizations.newUserLink),
                         const TextSpan(text: ' '),
                         LinkTextSpan(
-                          text: 'contact us instead of "Create an Account"',
-                          onPressed: () {},
+                          text: localizations.contactAdminToCreateAccountLink,
+                          onPressed: () => context.read<LoginCubit>().openContactForm(),
                           style: TextStyle(
                             color: colorScheme.primary,
                             fontWeight: FontWeight.w600,
@@ -138,10 +146,10 @@ class _AuthViewState extends State<_AuthView> {
                           onFieldSubmitted: (value) => _passwordFocusNode.requestFocus(),
                           inputFormatters: [FilteringTextInputFormatter.deny(AppConstants.emojiPatternRegExp)],
                           decoration: InputDecoration(
-                            hintText: 'Enter your username',
-                            labelText: 'Username',
+                            hintText: localizations.usernameFieldHint,
+                            labelText: localizations.usernameFieldLabel,
                             errorText: switch (usernameInput.displayError) {
-                              UsernameInputError.required => 'Please enter username!',
+                              UsernameInputError.required => localizations.errorUsernameRequired,
                               null => null,
                             },
                           ),
@@ -158,10 +166,10 @@ class _AuthViewState extends State<_AuthView> {
                           autofillHints: {AutofillHints.password},
                           onChanged: (value) => context.read<LoginCubit>().onPasswordChanged(value),
                           onFieldSubmitted: (value) => _passwordFocusNode.unfocus(),
-                          hintText: 'Enter your password',
-                          labelText: 'Password',
+                          hintText: localizations.passwordFieldHint,
+                          labelText: localizations.passwordFieldLabel,
                           errorText: switch (passwordInput.displayError) {
-                            UserPasswordInputError.required => 'Please enter password!',
+                            UserPasswordInputError.required => localizations.errorPasswordRequired,
                             _ => null,
                           },
                         );
@@ -173,16 +181,21 @@ class _AuthViewState extends State<_AuthView> {
                         return ElevatedButton(
                           style: ElevatedButtonPrimaryStyle(context),
                           onPressed: !isValid ? null : _onLogin,
-                          child: const Text('Login'),
+                          child: Text(localizations.loginButtonLabel),
                         );
                       },
                     ),
-                    const Text.rich(
-                      TextSpan(
-                        text: 'Forgot your password? Get in touch with the admin',
-                        style: TextStyle(fontWeight: FontWeight.w600, decoration: TextDecoration.underline),
-                      ),
+                    LinkText(
                       textAlign: TextAlign.center,
+                      spans: [
+                        LinkTextSpan(
+                          text: localizations.forgotPasswordLink,
+                          style: TextStyle(color: colorScheme.onSurface, decoration: TextDecoration.underline),
+                          onPressed: () {
+                            context.read<LoginCubit>().openContactForm();
+                          },
+                        ),
+                      ],
                     ),
                   ],
                 ),
