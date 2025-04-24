@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/data.dart';
+import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/resources/resources.dart';
 import 'package:ui_components/ui_components.dart';
@@ -36,9 +37,11 @@ class _ShipmentCompanyInfoView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final localizations = context.localizations;
+
     return Scaffold(
       appBar: AppToolbar(
-        title: const Text('Shipment Company Info'),
+        title: Text(localizations.shipmentCompanyInfoScreenTitle),
         actions: [
           BlocSelector<ShipmentCompanyDetailCubit, ShipmentCompanyDetailState, ShipmentCompanyData?>(
             selector: (state) => state.data,
@@ -74,15 +77,17 @@ class _ShipmentCompanyInfoContentView extends StatelessWidget {
       return Visibility(visible: loading, child: const LoadingIndicator());
     }
 
+    final localizations = context.localizations;
+
     return SingleChildScrollView(
       child: SafeArea(
         minimum: const EdgeInsets.all(Spacing.medium),
         child: InfoTable(
           children: [
-            InfoTableRow(label: const Text('ID'), child: Text(shipmentCompanyData.id.toString())),
-            InfoTableRow(label: const Text('Name'), child: Text(shipmentCompanyData.name)),
+            InfoTableRow(label: Text(localizations.idColumnLabel), child: Text(shipmentCompanyData.id.toString())),
+            InfoTableRow(label: Text(localizations.nameColumnLabel), child: Text(shipmentCompanyData.name)),
             InfoTableRow(
-              label: const Text('Icon'),
+              label: Text(localizations.iconColumnLabel),
               child: Builder(
                 builder: (context) {
                   final fileUrl = shipmentCompanyData.icon?.file;

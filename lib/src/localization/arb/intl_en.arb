@@ -270,5 +270,13 @@
   "initialStatusFieldHint": "Select Initial Status",
   "initialStatusFieldLabel": "Initial Status",
   "completeStatusFieldHint": "Select Complete Status",
-  "completeStatusFieldLabel": "Complete Status"
+  "completeStatusFieldLabel": "Complete Status",
+  "shipmentCompanyInfoScreenTitle": "Shipment Company Info",
+  "shipmentCompanyUpdatedSuccessMessage": "Shipment company updated successfully!",
+  "shipmentCompanyCreatedSuccessMessage": "Shipment company created successfully!",
+  "editShipmentCompanyScreenTitle": "Edit Shipment Company",
+  "newShipmentCompanyScreenTitle": "New Shipment Company",
+  "shipmentTypeFieldLabel": "Shipment Type",
+  "shipmentTypeFieldHint": "Shipment Type",
+  "errorShipmentTypeRequired": "Shipment Type is required!"
 }

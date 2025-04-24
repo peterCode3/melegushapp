@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:melegush/src/core/base/progress_status.dart';
 import 'package:melegush/src/data/data.dart';
+import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/helpers/loading_dialog_handler.dart';
 import 'package:melegush/src/presentation/resources/resources.dart';
@@ -25,9 +26,9 @@ class ManageShipmentCompanyScreen extends StatelessWidget {
   Future<void> _onStatusChanged(BuildContext context, ManageShipmentCompanyState state) async {
     if (state.status case ProgressStatusSuccess<ShipmentCompanyData>()) {
       if (state.isEdit) {
-        showSuccessMessage(context: context, content: 'Shipment company updated successfully!');
+        showSuccessMessage(context: context, content: context.localizations.shipmentCompanyUpdatedSuccessMessage);
       } else {
-        showSuccessMessage(context: context, content: 'Shipment company created successfully!');
+        showSuccessMessage(context: context, content: context.localizations.shipmentCompanyCreatedSuccessMessage);
       }
       context.read<ShipmentCompanyBloc>().add(const ShipmentCompanyPageChanged(page: 1));
       context.navigator.pop();
@@ -60,10 +61,15 @@ class _ManageShipmentCompanyView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ThemeData(:colorScheme, :textTheme) = context.theme;
+    final localizations = context.localizations;
     final bool isEdit = context.select<ManageShipmentCompanyCubit, bool>((cubit) => cubit.state.isEdit);
 
     return Scaffold(
-      appBar: AppToolbar(title: Text(isEdit ? 'Edit Shipment Company' : 'New Shipment Company')),
+      appBar: AppToolbar(
+        title: Text(
+          isEdit ? localizations.editShipmentCompanyScreenTitle : localizations.newShipmentCompanyScreenTitle,
+        ),
+      ),
       bottomNavigationBar: Material(
         color: colorScheme.surfaceContainer,
         child: BottomPersistenceBar(
@@ -74,7 +80,7 @@ class _ManageShipmentCompanyView extends StatelessWidget {
                 return ElevatedButton(
                   style: ElevatedButtonPrimaryStyle(context),
                   onPressed: isValid ? () => context.read<ManageShipmentCompanyCubit>().save() : null,
-                  child: Text(isEdit ? 'Save' : 'Create'),
+                  child: Text(isEdit ? localizations.saveButtonLabel : localizations.createButtonLabel),
                 );
               },
             ),
@@ -129,6 +135,7 @@ class _ManageShipmentCompanyFormState extends State<_ManageShipmentCompanyForm> 
   @override
   Widget build(BuildContext context) {
     final languageCode = context.locale.languageCode;
+    final localizations = context.localizations;
 
     return SingleChildScrollView(
       child: SafeArea(
@@ -149,9 +156,9 @@ class _ManageShipmentCompanyFormState extends State<_ManageShipmentCompanyForm> 
                         textInputAction: TextInputAction.next,
                         onChanged: (value) => context.read<ManageShipmentCompanyCubit>().onNameChanged(value),
                         decoration: InputDecoration(
-                          labelText: 'Name',
+                          labelText: localizations.nameFieldLabel,
                           errorText: switch (nameInput.displayError) {
-                            ShipmentCompanyNameInputError.required => 'Name is required!',
+                            ShipmentCompanyNameInputError.required => localizations.errorNameRequired,
                             null => null,
                           },
                         ),
@@ -166,11 +173,11 @@ class _ManageShipmentCompanyFormState extends State<_ManageShipmentCompanyForm> 
                         child: InputDecorator(
                           isEmpty: typeInput.value.isEmpty,
                           decoration: InputDecoration(
-                            labelText: 'Shipment Type',
-                            hintText: 'Shipment Type',
+                            labelText: localizations.shipmentTypeFieldLabel,
+                            hintText: localizations.shipmentTypeFieldHint,
                             floatingLabelBehavior: FloatingLabelBehavior.always,
                             errorText: switch (typeInput.displayError) {
-                              ShipmentTypesInputError.required => 'Shipment Type is required!',
+                              ShipmentTypesInputError.required => localizations.errorShipmentTypeRequired,
                               null => null,
                             },
                           ),
@@ -184,8 +191,9 @@ class _ManageShipmentCompanyFormState extends State<_ManageShipmentCompanyForm> 
                                 materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
                                 label: Text(shipmentType.name.byLocale(languageCode)),
                                 deleteIcon: const SvgIcon(SvgIcons.close),
-                                onDeleted:
-                                    () => context.read<ManageShipmentCompanyCubit>().onTypeRemoved(shipmentType.id),
+                                onDeleted: () {
+                                  context.read<ManageShipmentCompanyCubit>().onTypeRemoved(shipmentType.id);
+                                },
                               );
                             }),
                           ),
@@ -196,7 +204,7 @@ class _ManageShipmentCompanyFormState extends State<_ManageShipmentCompanyForm> 
                   Builder(
                     builder: (context) {
                       return FileInputField(
-                        label: 'Icon',
+                        label: localizations.iconFieldLabel,
                         attachment: context.select<ManageShipmentCompanyCubit, FileAttachment?>(
                           (cubit) => cubit.state.icon.value,
                         ),

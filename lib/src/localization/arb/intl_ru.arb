@@ -261,5 +261,22 @@
   "assignedToFieldLabel": "Ответственный",
   "assignedToFieldHint": "Ответственный",
   "errorAssignedToRequired": "Поле 'Ответственный' обязательно!",
-  "iconFieldLabel": "Иконка"
+  "iconFieldLabel": "Иконка",
+  "shipmentTypeInfoScreenTitle": "Информация о типе отправления",
+  "shipmentTypeUpdatedSuccessMessage": "Тип отправления успешно обновлён!",
+  "shipmentTypeCreatedSuccessMessage": "Тип отправления успешно создан!",
+  "editShipmentTypeScreenTitle": "Редактировать тип отправления",
+  "newShipmentTypeScreenTitle": "Новый тип отправления",
+  "initialStatusFieldHint": "Выберите начальный статус",
+  "initialStatusFieldLabel": "Начальный статус",
+  "completeStatusFieldHint": "Выберите конечный статус",
+  "completeStatusFieldLabel": "Конечный статус",
+  "shipmentCompanyInfoScreenTitle": "Информация о транспортной компании",
+  "shipmentCompanyUpdatedSuccessMessage": "Транспортная компания успешно обновлена!",
+  "shipmentCompanyCreatedSuccessMessage": "Транспортная компания успешно создана!",
+  "editShipmentCompanyScreenTitle": "Редактировать транспортную компанию",
+  "newShipmentCompanyScreenTitle": "Новая транспортная компания",
+  "shipmentTypeFieldLabel": "Тип отправления",
+  "shipmentTypeFieldHint": "Тип отправления",
+  "errorShipmentTypeRequired": "Тип отправления обязателен!"
 }
