@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/data.dart';
+import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/helpers/loading_dialog_handler.dart';
 import 'package:melegush/src/utils/utils.dart';
@@ -85,13 +86,14 @@ class FinanceInvoiceTemplateContentViewState extends State<FinanceInvoiceTemplat
     );
     final loading = context.select<FinanceInvoiceTemplateBloc, bool>((bloc) => bloc.state.loading);
     final ThemeData(:colorScheme, :textTheme) = context.theme;
+    final localizations = context.localizations;
 
     return Column(
       children: [
         ListTile(
           contentPadding: const EdgeInsets.symmetric(horizontal: Spacing.medium),
           titleTextStyle: textTheme.titleLarge,
-          title: const Text('Templates'),
+          title: Text(localizations.templatesScreenTitle),
           trailing: AddButton(
             onPressed: () async {
               final result = await context.push<bool>('/finance/customer-invoice/detail-template/create');
@@ -113,7 +115,7 @@ class FinanceInvoiceTemplateContentViewState extends State<FinanceInvoiceTemplat
                   SearchInputField(
                     controller: _searchController,
                     focusNode: _searchFocusNode,
-                    hintText: 'Search',
+                    hintText: localizations.searchFieldHint,
                     onChanged: (value) {
                       context.read<FinanceInvoiceTemplateBloc>().add(
                         FinanceInvoiceTemplateSearchQueryChanged(query: value),
@@ -134,9 +136,9 @@ class FinanceInvoiceTemplateContentViewState extends State<FinanceInvoiceTemplat
                   ),
                   PaginationDataTable(
                     columns: [
-                      const PaginationDataColumn(label: 'ID'),
-                      const PaginationDataColumn(label: 'Name'),
-                      const PaginationDataColumn(label: 'Actions'),
+                      PaginationDataColumn(label: localizations.idColumnLabel),
+                      PaginationDataColumn(label: localizations.nameColumnLabel),
+                      PaginationDataColumn(label: localizations.actionsColumnLabel),
                     ],
                     rows: List.generate(data.length, (index) {
                       return PaginationDataRow(

@@ -241,5 +241,14 @@
   "amountFieldLabel": "Сумма",
   "errorDescriptionRequired": "Описание обязательно!",
   "errorAmountRequired": "Сумма обязательна!",
-  "paymentsTitle": "Платежи"
+  "paymentsTitle": "Платежи",
+  "templatesScreenTitle": "Шаблоны",
+  "editTemplateScreenTitle": "Редактировать шаблон",
+  "newTemplateScreenTitle": "Новый шаблон",
+  "templateNameFieldHint": "Введите название шаблона",
+  "templateNameFieldLabel": "Название",
+  "errorTemplateNameRequired": "Название обязательно!",
+  "itemsTitle": "Элементы",
+  "templateUpdatedSuccessMessage": "Шаблон успешно обновлён!",
+  "templateCreatedSuccessMessage": "Шаблон успешно создан!"
 }

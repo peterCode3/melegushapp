@@ -241,5 +241,14 @@
   "amountFieldLabel": "Amount",
   "errorDescriptionRequired": "Description is required!",
   "errorAmountRequired": "Amount is required!",
-  "paymentsTitle": "Payments"
+  "paymentsTitle": "Payments",
+  "templatesScreenTitle": "Templates",
+  "editTemplateScreenTitle": "Edit Template",
+  "newTemplateScreenTitle": "New Template",
+  "templateNameFieldHint": "Enter template name",
+  "templateNameFieldLabel": "Name",
+  "errorTemplateNameRequired": "Name is required!",
+  "itemsTitle": "Items",
+  "templateUpdatedSuccessMessage": "Template updated successfully!",
+  "templateCreatedSuccessMessage": "Template created successfully!"
 }

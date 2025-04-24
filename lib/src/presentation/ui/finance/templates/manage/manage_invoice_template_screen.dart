@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:melegush/src/core/base/progress_status.dart';
 import 'package:melegush/src/data/data.dart';
+import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/helpers/loading_dialog_handler.dart';
 import 'package:melegush/src/presentation/resources/resources.dart';
@@ -21,9 +22,9 @@ class ManageFinanceInvoiceTemplateScreen extends StatelessWidget {
   Future<void> _onStatusChanged(BuildContext context, ManageFinanceInvoiceTemplateState state) async {
     if (state.status case ProgressStatusSuccess<FinanceInvoiceTemplateData>()) {
       if (state.isEdit) {
-        showSuccessMessage(context: context, content: 'Template updated successfully!');
+        showSuccessMessage(context: context, content: context.localizations.templateUpdatedSuccessMessage);
       } else {
-        showSuccessMessage(context: context, content: 'Template created successfully!');
+        showSuccessMessage(context: context, content: context.localizations.templateCreatedSuccessMessage);
       }
       context.navigator.pop(true);
     }
@@ -55,10 +56,13 @@ class _ManageFinanceInvoiceTemplateView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ThemeData(:colorScheme, :textTheme) = context.theme;
+    final localizations = context.localizations;
     final bool isEdit = context.select<ManageFinanceInvoiceTemplateCubit, bool>((cubit) => cubit.state.isEdit);
 
     return Scaffold(
-      appBar: AppToolbar(title: Text(isEdit ? 'Edit Template' : 'New Template')),
+      appBar: AppToolbar(
+        title: Text(isEdit ? localizations.editTemplateScreenTitle : localizations.newTemplateScreenTitle),
+      ),
       bottomNavigationBar: Material(
         color: colorScheme.surfaceContainer,
         child: BottomPersistenceBar(
@@ -69,7 +73,7 @@ class _ManageFinanceInvoiceTemplateView extends StatelessWidget {
                 return ElevatedButton(
                   style: ElevatedButtonPrimaryStyle(context),
                   onPressed: isValid ? () => context.read<ManageFinanceInvoiceTemplateCubit>().save() : null,
-                  child: const Text('Save'),
+                  child: Text(isEdit ? localizations.saveButtonLabel : localizations.createButtonLabel),
                 );
               },
             ),
@@ -106,6 +110,8 @@ class _ManageFinanceInvoiceTemplateFormState extends State<_ManageFinanceInvoice
 
   @override
   Widget build(BuildContext context) {
+    final localizations = context.localizations;
+
     return SingleChildScrollView(
       child: SafeArea(
         minimum: const EdgeInsets.all(Spacing.medium),
@@ -133,10 +139,10 @@ class _ManageFinanceInvoiceTemplateFormState extends State<_ManageFinanceInvoice
                             onChanged:
                                 (value) => context.read<ManageFinanceInvoiceTemplateCubit>().onNameChanged(value),
                             decoration: InputDecoration(
-                              labelText: 'Name',
-                              hintText: 'Enter template name',
+                              labelText: localizations.templateNameFieldLabel,
+                              hintText: localizations.templateNameFieldHint,
                               errorText: switch (nameInput.displayError) {
-                                TemplateNameInputError.required => 'Name is required!',
+                                TemplateNameInputError.required => localizations.errorTemplateNameRequired,
                                 null => null,
                               },
                             ),
@@ -150,7 +156,7 @@ class _ManageFinanceInvoiceTemplateFormState extends State<_ManageFinanceInvoice
               Card(
                 child: Column(
                   children: [
-                    const ListTile(title: Text('Items')),
+                    ListTile(title: Text(localizations.itemsTitle)),
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: Spacing.normal),
                       child: Builder(
@@ -171,7 +177,7 @@ class _ManageFinanceInvoiceTemplateFormState extends State<_ManageFinanceInvoice
                     TextButton.icon(
                       onPressed: () => context.read<ManageFinanceInvoiceTemplateCubit>().onAddItem(),
                       icon: const SvgIcon(SvgIcons.add),
-                      label: const Text('Add'),
+                      label: Text(localizations.addButtonLabel),
                     ),
                   ],
                 ),
@@ -211,6 +217,8 @@ class _TemplateItemViewState extends State<_TemplateItemView> {
 
   @override
   Widget build(BuildContext context) {
+    final localizations = context.localizations;
+
     return Row(
       spacing: Spacing.small,
       children: [
@@ -223,10 +231,10 @@ class _TemplateItemViewState extends State<_TemplateItemView> {
               context.read<ManageFinanceInvoiceTemplateCubit>().onItemNameChanged(widget.index, value);
             },
             decoration: InputDecoration(
-              labelText: 'Description',
-              hintText: 'Enter description',
+              labelText: localizations.descriptionFieldLabel,
+              hintText: localizations.descriptionFieldHint,
               errorText: switch (widget.itemNameInput.displayError) {
-                TemplateItemNameInputError.required => 'Description is required!',
+                TemplateItemNameInputError.required => localizations.errorDescriptionRequired,
                 null => null,
               },
             ),
