@@ -38,9 +38,11 @@ class _DestinationInfoView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final localizations = context.localizations;
+
     return Scaffold(
       appBar: AppToolbar(
-        title: const Text('Destination Info'),
+        title: Text(localizations.destinationInfoScreenTitle),
         actions: [
           BlocSelector<DestinationDetailCubit, DestinationDetailState, LogisticDestinationData?>(
             selector: (state) => state.data,
@@ -88,8 +90,14 @@ class _DestinationInfoContentView extends StatelessWidget {
         child: InfoTable(
           children: [
             InfoTableRow(label: Text(localizations.idColumnLabel), child: Text(destinationData.id.toString())),
-            InfoTableRow(label: const Text('Country'), child: Text(destinationData.country.byLocale(languageCode))),
-            InfoTableRow(label: const Text('City'), child: Text(destinationData.city.byLocale(languageCode))),
+            InfoTableRow(
+              label: Text(localizations.countryColumnLabel),
+              child: Text(destinationData.country.byLocale(languageCode)),
+            ),
+            InfoTableRow(
+              label: Text(localizations.cityColumnLabel),
+              child: Text(destinationData.city.byLocale(languageCode)),
+            ),
             InfoTableRow(
               label: Text(localizations.iconColumnLabel),
               child: Builder(

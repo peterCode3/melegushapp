@@ -38,9 +38,11 @@ class _DeliveryStatusInfoView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final localizations = context.localizations;
+
     return Scaffold(
       appBar: AppToolbar(
-        title: const Text('Delivery Status Info'),
+        title: Text(localizations.deliveryStatusInfoScreenTitle),
         actions: [
           BlocSelector<DeliveryStatusDetailCubit, DeliveryStatusDetailState, LogisticDeliveryStatusData?>(
             selector: (state) => state.data,
@@ -85,8 +87,10 @@ class _DeliveryStatusInfoContentView extends StatelessWidget {
         child: InfoTable(
           children: [
             InfoTableRow(label: Text(localizations.idColumnLabel), child: Text(deliveryStatusData.id.toString())),
-            InfoTableRow(label: Text(localizations.nameColumnLabel),
-                child: Text(deliveryStatusData.name.byLocale(languageCode))),
+            InfoTableRow(
+              label: Text(localizations.nameColumnLabel),
+              child: Text(deliveryStatusData.name.byLocale(languageCode)),
+            ),
             InfoTableRow(
               label: Text(localizations.iconColumnLabel),
               child: Builder(

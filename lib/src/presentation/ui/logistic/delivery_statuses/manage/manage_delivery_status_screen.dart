@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:melegush/src/core/base/progress_status.dart';
 import 'package:melegush/src/data/data.dart';
+import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/helpers/loading_dialog_handler.dart';
 import 'package:melegush/src/presentation/presentation.dart';
@@ -25,9 +26,9 @@ class ManageLogisticDeliveryStatusScreen extends StatelessWidget {
   Future<void> _onStatusChanged(BuildContext context, ManageLogisticDeliveryStatusState state) async {
     if (state.status case ProgressStatusSuccess<LogisticDeliveryStatusData>()) {
       if (state.isEdit) {
-        showSuccessMessage(context: context, content: 'Delivery status updated successfully!');
+        showSuccessMessage(context: context, content: context.localizations.deliveryStatusUpdatedSuccessMessage);
       } else {
-        showSuccessMessage(context: context, content: 'Delivery status created successfully!');
+        showSuccessMessage(context: context, content: context.localizations.deliveryStatusCreatedSuccessMessage);
       }
       context.read<LogisticDeliveryStatusBloc>().add(const LogisticsDeliveryStatusPageChanged(page: 1));
       context.navigator.pop();
@@ -60,10 +61,13 @@ class _ManageLogisticDeliveryStatusView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ThemeData(:colorScheme, :textTheme) = context.theme;
+    final localizations = context.localizations;
     final bool isEdit = context.select<ManageLogisticDeliveryStatusCubit, bool>((cubit) => cubit.state.isEdit);
 
     return Scaffold(
-      appBar: AppToolbar(title: Text(isEdit ? 'Edit Delivery Status' : 'New Delivery Status')),
+      appBar: AppToolbar(
+        title: Text(isEdit ? localizations.editDeliveryStatusScreenTitle : localizations.newDeliveryStatusScreenTitle),
+      ),
       bottomNavigationBar: Material(
         color: colorScheme.surfaceContainer,
         child: BottomPersistenceBar(
@@ -76,7 +80,7 @@ class _ManageLogisticDeliveryStatusView extends StatelessWidget {
                 return ElevatedButton(
                   style: ElevatedButtonPrimaryStyle(context),
                   onPressed: isValid ? () => context.read<ManageLogisticDeliveryStatusCubit>().save() : null,
-                  child: Text(isEdit ? 'Save' : 'Create'),
+                  child: Text(isEdit ? localizations.saveButtonLabel : localizations.createButtonLabel),
                 );
               },
             ),
@@ -116,6 +120,7 @@ class _ManageLogisticDeliveryStatusFormState extends State<_ManageLogisticDelive
 
   @override
   Widget build(BuildContext context) {
+    final localizations = context.localizations;
     return SingleChildScrollView(
       child: SafeArea(
         minimum: const EdgeInsets.all(Spacing.medium),
@@ -140,9 +145,9 @@ class _ManageLogisticDeliveryStatusFormState extends State<_ManageLogisticDelive
                         onChanged:
                             (value) => context.read<ManageLogisticDeliveryStatusCubit>().onEnglishNameChanged(value),
                         decoration: InputDecoration(
-                          labelText: 'Name (${Language.english.name})',
+                          labelText: '${localizations.nameFieldLabel} (${Language.english.name})',
                           errorText: switch (englishNameInput.displayError) {
-                            LogisticDeliveryStatusNameInputError.required => 'Name is required!',
+                            LogisticDeliveryStatusNameInputError.required => localizations.errorNameRequired,
                             null => null,
                           },
                         ),
@@ -163,9 +168,9 @@ class _ManageLogisticDeliveryStatusFormState extends State<_ManageLogisticDelive
                         onChanged:
                             (value) => context.read<ManageLogisticDeliveryStatusCubit>().onRussianNameChanged(value),
                         decoration: InputDecoration(
-                          labelText: 'Name (${Language.russian.name})',
+                          labelText: '${localizations.nameFieldLabel} (${Language.russian.name})',
                           errorText: switch (russianNameInput.displayError) {
-                            LogisticDeliveryStatusNameInputError.required => 'Name is required!',
+                            LogisticDeliveryStatusNameInputError.required => localizations.errorNameRequired,
                             null => null,
                           },
                         ),
@@ -175,7 +180,7 @@ class _ManageLogisticDeliveryStatusFormState extends State<_ManageLogisticDelive
                   Builder(
                     builder: (context) {
                       return FileInputField(
-                        label: 'Icon',
+                        label: localizations.iconFieldLabel,
                         attachment: context.select<ManageLogisticDeliveryStatusCubit, FileAttachment?>(
                           (cubit) => cubit.state.attachment.value,
                         ),

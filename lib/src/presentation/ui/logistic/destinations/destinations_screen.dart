@@ -110,8 +110,8 @@ class _LogisticDestinationContentViewState extends State<_LogisticDestinationCon
                   PaginationDataTable(
                     columns: [
                       PaginationDataColumn(label: localizations.idColumnLabel),
-                      const PaginationDataColumn(label: 'Country'),
-                      const PaginationDataColumn(label: 'City'),
+                      PaginationDataColumn(label: localizations.countryColumnLabel),
+                      PaginationDataColumn(label: localizations.cityColumnLabel),
                       PaginationDataColumn(label: localizations.iconColumnLabel),
                       PaginationDataColumn(label: localizations.actionsColumnLabel),
                     ],

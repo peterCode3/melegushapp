@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:melegush/src/core/base/progress_status.dart';
 import 'package:melegush/src/data/data.dart';
+import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/helpers/loading_dialog_handler.dart';
 import 'package:melegush/src/presentation/presentation.dart';
@@ -25,9 +26,9 @@ class ManageLogisticDestinationScreen extends StatelessWidget {
   Future<void> _onStatusChanged(BuildContext context, ManageLogisticDestinationState state) async {
     if (state.status case ProgressStatusSuccess<LogisticDestinationData>()) {
       if (state.isEdit) {
-        showSuccessMessage(context: context, content: 'Destination updated successfully!');
+        showSuccessMessage(context: context, content: context.localizations.destinationUpdatedSuccessMessage);
       } else {
-        showSuccessMessage(context: context, content: 'Destination created successfully!');
+        showSuccessMessage(context: context, content: context.localizations.destinationCreatedSuccessMessage);
       }
       context.read<LogisticDestinationBloc>().add(const LogisticsDestinationPageChanged(page: 1));
       context.navigator.pop();
@@ -60,10 +61,13 @@ class _ManageLogisticDestinationView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ThemeData(:colorScheme, :textTheme) = context.theme;
+    final localizations = context.localizations;
     final bool isEdit = context.select<ManageLogisticDestinationCubit, bool>((cubit) => cubit.state.isEdit);
 
     return Scaffold(
-      appBar: AppToolbar(title: Text(isEdit ? 'Edit Destination' : 'New Destination')),
+      appBar: AppToolbar(
+        title: Text(isEdit ? localizations.editDestinationScreenTitle : localizations.newDestinationScreenTitle),
+      ),
       bottomNavigationBar: Material(
         color: colorScheme.surfaceContainer,
         child: BottomPersistenceBar(
@@ -76,7 +80,7 @@ class _ManageLogisticDestinationView extends StatelessWidget {
                 return ElevatedButton(
                   style: ElevatedButtonPrimaryStyle(context),
                   onPressed: isValid ? () => context.read<ManageLogisticDestinationCubit>().save() : null,
-                  child: Text(isEdit ? 'Save' : 'Create'),
+                  child: Text(isEdit ? localizations.saveButtonLabel : localizations.createButtonLabel),
                 );
               },
             ),
@@ -122,6 +126,8 @@ class _ManageLogisticDestinationFormState extends State<_ManageLogisticDestinati
 
   @override
   Widget build(BuildContext context) {
+    final localizations = context.localizations;
+
     return SingleChildScrollView(
       child: SafeArea(
         minimum: const EdgeInsets.all(Spacing.medium),
@@ -146,9 +152,9 @@ class _ManageLogisticDestinationFormState extends State<_ManageLogisticDestinati
                         onChanged:
                             (value) => context.read<ManageLogisticDestinationCubit>().onEnglishCountryChanged(value),
                         decoration: InputDecoration(
-                          labelText: 'Country (${Language.english.name})',
+                          labelText: '${localizations.countryFieldLabel} (${Language.english.name})',
                           errorText: switch (englishCountryInput.displayError) {
-                            LogisticDestinationCountryInputError.required => 'Country is required!',
+                            LogisticDestinationCountryInputError.required => localizations.errorCountryRequired,
                             null => null,
                           },
                         ),
@@ -169,9 +175,9 @@ class _ManageLogisticDestinationFormState extends State<_ManageLogisticDestinati
                         onChanged:
                             (value) => context.read<ManageLogisticDestinationCubit>().onRussianCountryChanged(value),
                         decoration: InputDecoration(
-                          labelText: 'Name (${Language.russian.name})',
+                          labelText: '${localizations.countryFieldLabel} (${Language.russian.name})',
                           errorText: switch (russianCountryInput.displayError) {
-                            LogisticDestinationCountryInputError.required => 'Name is required!',
+                            LogisticDestinationCountryInputError.required => localizations.errorCountryRequired,
                             null => null,
                           },
                         ),
@@ -189,11 +195,12 @@ class _ManageLogisticDestinationFormState extends State<_ManageLogisticDestinati
                         controller: _englishCityController,
                         keyboardType: TextInputType.name,
                         textInputAction: TextInputAction.next,
-                        onChanged: (value) => context.read<ManageLogisticDestinationCubit>().onEnglishCityChanged(value),
+                        onChanged:
+                            (value) => context.read<ManageLogisticDestinationCubit>().onEnglishCityChanged(value),
                         decoration: InputDecoration(
-                          labelText: 'City (${Language.english.name})',
+                          labelText: '${localizations.cityFieldLabel} (${Language.english.name})',
                           errorText: switch (englishCityInput.displayError) {
-                            LogisticDestinationCityInputError.required => 'City is required!',
+                            LogisticDestinationCityInputError.required => localizations.errorCityRequired,
                             null => null,
                           },
                         ),
@@ -211,11 +218,12 @@ class _ManageLogisticDestinationFormState extends State<_ManageLogisticDestinati
                         controller: _russianCityController,
                         keyboardType: TextInputType.name,
                         textInputAction: TextInputAction.next,
-                        onChanged: (value) => context.read<ManageLogisticDestinationCubit>().onRussianCityChanged(value),
+                        onChanged:
+                            (value) => context.read<ManageLogisticDestinationCubit>().onRussianCityChanged(value),
                         decoration: InputDecoration(
-                          labelText: 'Name (${Language.russian.name})',
+                          labelText: '${localizations.cityFieldLabel} (${Language.russian.name})',
                           errorText: switch (russianCityInput.displayError) {
-                            LogisticDestinationCityInputError.required => 'Name is required!',
+                            LogisticDestinationCityInputError.required => localizations.errorCityRequired,
                             null => null,
                           },
                         ),
@@ -225,7 +233,7 @@ class _ManageLogisticDestinationFormState extends State<_ManageLogisticDestinati
                   Builder(
                     builder: (context) {
                       return FileInputField(
-                        label: 'Icon',
+                        label: localizations.iconFieldLabel,
                         attachment: context.select<ManageLogisticDestinationCubit, FileAttachment?>(
                           (cubit) => cubit.state.attachment.value,
                         ),

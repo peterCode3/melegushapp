@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:melegush/src/core/base/progress_status.dart';
 import 'package:melegush/src/data/data.dart';
+import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/helpers/loading_dialog_handler.dart';
 import 'package:melegush/src/presentation/resources/resources.dart';
@@ -24,9 +25,9 @@ class ManageLogisticCustomerInvoiceScreen extends StatelessWidget {
   Future<void> _onStatusChanged(BuildContext context, ManageLogisticCustomerInvoiceState state) async {
     if (state.status case ProgressStatusSuccess<LogisticCustomerInvoiceData>()) {
       if (state.isEdit) {
-        showSuccessMessage(context: context, content: 'Customer invoice updated successfully!');
+        showSuccessMessage(context: context, content: context.localizations.customerInvoiceUpdatedSuccessMessage);
       } else {
-        showSuccessMessage(context: context, content: 'Customer invoice created successfully!');
+        showSuccessMessage(context: context, content: context.localizations.customerInvoiceCreatedSuccessMessage);
       }
       context.read<LogisticCustomerInvoiceBloc>().add(const LogisticsCustomerInvoicePageChanged(page: 1));
       context.navigator.pop();
@@ -59,10 +60,12 @@ class _ManageLogisticCustomerInvoiceView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ThemeData(:colorScheme, :textTheme) = context.theme;
+    final localizations = context.localizations;
     final bool isEdit = context.select<ManageLogisticCustomerInvoiceCubit, bool>((cubit) => cubit.state.isEdit);
 
     return Scaffold(
-      appBar: AppToolbar(title: Text(isEdit ? 'Edit Customer Invoice' : 'New Customer Invoice')),
+      appBar: AppToolbar(title: Text(
+          isEdit ? localizations.editCustomerInvoiceScreenTitle : localizations.newCustomerInvoiceScreenTitle)),
       bottomNavigationBar: Material(
         color: colorScheme.surfaceContainer,
         child: BottomPersistenceBar(
@@ -75,7 +78,7 @@ class _ManageLogisticCustomerInvoiceView extends StatelessWidget {
                 return ElevatedButton(
                   style: ElevatedButtonPrimaryStyle(context),
                   onPressed: isValid ? () => context.read<ManageLogisticCustomerInvoiceCubit>().save() : null,
-                  child: Text(isEdit ? 'Save' : 'Create'),
+                  child: Text(isEdit ? localizations.saveButtonLabel : localizations.createButtonLabel),
                 );
               },
             ),
@@ -129,6 +132,8 @@ class _ManageLogisticCustomerInvoiceFormState extends State<_ManageLogisticCusto
 
   @override
   Widget build(BuildContext context) {
+    final localizations = context.localizations;
+    
     return SingleChildScrollView(
       child: SafeArea(
         minimum: const EdgeInsets.all(Spacing.medium),
@@ -161,10 +166,10 @@ class _ManageLogisticCustomerInvoiceFormState extends State<_ManageLogisticCusto
                           }
                         },
                         decoration: InputDecoration(
-                          hintText: 'Select Type',
-                          labelText: 'Type',
+                          hintText: localizations.selectTypeFieldHint,
+                          labelText: localizations.typeFieldLabel,
                           errorText: switch (typeInput.displayError) {
-                            LogisticCustomerInvoiceTypeInputError.required => 'Type is required!',
+                            LogisticCustomerInvoiceTypeInputError.required => localizations.errorTypeRequired,
                             null => null,
                           },
                         ),
@@ -183,10 +188,10 @@ class _ManageLogisticCustomerInvoiceFormState extends State<_ManageLogisticCusto
                         readOnly: true,
                         onTap: _chooseDate,
                         decoration: InputDecoration(
-                          hintText: 'dd/mm/yyyy',
-                          labelText: 'Date',
+                          hintText: localizations.dateFieldHint,
+                          labelText: localizations.dateFieldLabel,
                           errorText: switch (dateInput.displayError) {
-                            InvoiceDateInputError.required => 'Date is required!',
+                            InvoiceDateInputError.required => localizations.errorDateRequired,
                             null => null,
                           },
                           suffixIcon: IconButton(onPressed: _chooseDate, icon: const SvgIcon(SvgIcons.calendar)),

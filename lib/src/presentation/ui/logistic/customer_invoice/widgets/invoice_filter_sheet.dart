@@ -1,6 +1,7 @@
 import 'package:adaptive_layout/adaptive_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:melegush/src/data/data.dart';
+import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/utils/utils.dart';
 
@@ -56,13 +57,15 @@ class _LogisticCustomerInvoiceFilterSheetState extends State<LogisticCustomerInv
 
   @override
   Widget build(BuildContext context) {
+    final localizations = context.localizations;
+
     return BottomSheetLayout(
       content: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
           children: [
-            const ListTile(visualDensity: VisualDensity.compact, title: Text('Type')),
+            ListTile(visualDensity: VisualDensity.compact, title: Text(localizations.typeFilterTitle)),
             Padding(
               padding: const EdgeInsets.fromLTRB(Spacing.normal, Spacing.none, Spacing.normal, Spacing.normal),
               child: ValueListenableBuilder(

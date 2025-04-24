@@ -147,8 +147,8 @@ class _LogisticCustomerInvoiceContentViewState extends State<_LogisticCustomerIn
                   PaginationDataTable(
                     columns: [
                       PaginationDataColumn(label: localizations.idColumnLabel),
-                      const PaginationDataColumn(label: 'Type'),
-                      const PaginationDataColumn(label: 'Date'),
+                      PaginationDataColumn(label: localizations.typeColumnLabel),
+                      PaginationDataColumn(label: localizations.dateColumnLabel),
                       PaginationDataColumn(label: localizations.actionsColumnLabel),
                     ],
                     rows: List.generate(data.length, (index) {
