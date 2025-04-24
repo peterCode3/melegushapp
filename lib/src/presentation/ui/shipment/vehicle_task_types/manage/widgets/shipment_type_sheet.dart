@@ -2,6 +2,7 @@ import 'package:adaptive_layout/adaptive_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:melegush/src/data/data.dart';
+import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/resources/resources.dart';
 import 'package:melegush/src/utils/extensions/build_context_extensions.dart';
@@ -49,9 +50,10 @@ class _CustomerSelectionSheetState extends State<CustomerSelectionSheet> {
   @override
   Widget build(BuildContext context) {
     final ThemeData(:textTheme, :colorScheme) = context.theme;
+    final localizations = context.localizations;
 
     return BottomSheetLayout(
-      header: const BottomSheetHeader(title: Text('Select Assigned To')),
+      header: BottomSheetHeader(title: Text(localizations.selectAssignedToTitle)),
       content: ListView.separated(
         padding: const EdgeInsets.all(Spacing.normal),
         itemCount: widget.customers.length,
@@ -71,10 +73,7 @@ class _CustomerSelectionSheetState extends State<CustomerSelectionSheet> {
               }
               return Card(clipBehavior: Clip.antiAlias, child: child!);
             },
-            child: ListTile(
-              onTap: () => _onCustomerSelected(customer),
-              title: Text(customer.fullName),
-            ),
+            child: ListTile(onTap: () => _onCustomerSelected(customer), title: Text(customer.fullName)),
           );
         },
       ),
@@ -82,7 +81,11 @@ class _CustomerSelectionSheetState extends State<CustomerSelectionSheet> {
         color: colorScheme.surfaceContainer,
         child: BottomPersistenceBar(
           children: [
-            ElevatedButton(style: ElevatedButtonPrimaryStyle(context), onPressed: _onApply, child: const Text('Apply')),
+            ElevatedButton(
+              style: ElevatedButtonPrimaryStyle(context),
+              onPressed: _onApply,
+              child: Text(localizations.applyButtonLabel),
+            ),
           ],
         ),
       ),

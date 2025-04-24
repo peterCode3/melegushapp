@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/data.dart';
+import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/resources/resources.dart';
 import 'package:melegush/src/utils/utils.dart';
@@ -39,7 +40,7 @@ class _VehicleTaskTypeInfoView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppToolbar(
-        title: const Text('VehicleTask Type Info'),
+        title: Text(context.localizations.vehicleTaskTypeInfoScreenTitle),
         actions: [
           BlocSelector<VehicleTaskTypeDetailCubit, VehicleTaskTypeDetailState, VehicleTaskTypeData?>(
             selector: (state) => state.data,
@@ -68,6 +69,7 @@ class _VehicleTaskTypeInfoContentView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final languageCode = context.locale.languageCode;
+    final localizations = context.localizations;
 
     final vehicleTaskTypeData = context.select<VehicleTaskTypeDetailCubit, VehicleTaskTypeData?>(
       (cubit) => cubit.state.data,
@@ -82,10 +84,13 @@ class _VehicleTaskTypeInfoContentView extends StatelessWidget {
         minimum: const EdgeInsets.all(Spacing.medium),
         child: InfoTable(
           children: [
-            InfoTableRow(label: const Text('ID'), child: Text(vehicleTaskTypeData.id.toString())),
-            InfoTableRow(label: const Text('Name'), child: Text(vehicleTaskTypeData.name.byLocale(languageCode))),
+            InfoTableRow(label: Text(localizations.idColumnLabel), child: Text(vehicleTaskTypeData.id.toString())),
             InfoTableRow(
-              label: const Text('Icon'),
+              label: Text(localizations.nameColumnLabel),
+              child: Text(vehicleTaskTypeData.name.byLocale(languageCode)),
+            ),
+            InfoTableRow(
+              label: Text(localizations.iconColumnLabel),
               child: Builder(
                 builder: (context) {
                   final fileUrl = vehicleTaskTypeData.icon?.file;

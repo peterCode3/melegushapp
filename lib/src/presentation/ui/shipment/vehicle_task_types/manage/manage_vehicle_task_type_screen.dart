@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:melegush/src/core/base/progress_status.dart';
 import 'package:melegush/src/data/data.dart';
+import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/helpers/loading_dialog_handler.dart';
 import 'package:melegush/src/presentation/logic/localization.dart';
@@ -26,9 +27,9 @@ class ManageShipmentVehicleTaskTypeScreen extends StatelessWidget {
   Future<void> _onStatusChanged(BuildContext context, ManageShipmentVehicleTaskTypeState state) async {
     if (state.status case ProgressStatusSuccess<VehicleTaskTypeData>()) {
       if (state.isEdit) {
-        showSuccessMessage(context: context, content: 'Vehicle task type updated successfully!');
+        showSuccessMessage(context: context, content: context.localizations.vehicleTaskTypeUpdatedSuccessMessage);
       } else {
-        showSuccessMessage(context: context, content: 'Vehicle task type created successfully!');
+        showSuccessMessage(context: context, content: context.localizations.vehicleTaskTypeCreatedSuccessMessage);
       }
       context.read<VehicleTaskTypeBloc>().add(const VehicleTaskTypePageChanged(page: 1));
       context.navigator.pop();
@@ -61,10 +62,16 @@ class _ManageShipmentVehicleTaskTypeView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ThemeData(:colorScheme, :textTheme) = context.theme;
+    final localizations = context.localizations;
+
     final bool isEdit = context.select<ManageShipmentVehicleTaskTypeCubit, bool>((cubit) => cubit.state.isEdit);
 
     return Scaffold(
-      appBar: AppToolbar(title: Text(isEdit ? 'Edit Vehicle Task Type' : 'New Vehicle Task Type')),
+      appBar: AppToolbar(
+        title: Text(
+          isEdit ? localizations.editVehicleTaskTypeScreenTitle : localizations.newVehicleTaskTypeScreenTitle,
+        ),
+      ),
       bottomNavigationBar: Material(
         color: colorScheme.surfaceContainer,
         child: BottomPersistenceBar(
@@ -75,7 +82,7 @@ class _ManageShipmentVehicleTaskTypeView extends StatelessWidget {
                 return ElevatedButton(
                   style: ElevatedButtonPrimaryStyle(context),
                   onPressed: isValid ? () => context.read<ManageShipmentVehicleTaskTypeCubit>().save() : null,
-                  child: Text(isEdit ? 'Save' : 'Create'),
+                  child: Text(isEdit ? localizations.saveButtonLabel : localizations.createButtonLabel),
                 );
               },
             ),
@@ -132,6 +139,8 @@ class _ManageShipmentVehicleTaskTypeFormState extends State<_ManageShipmentVehic
 
   @override
   Widget build(BuildContext context) {
+    final localizations = context.localizations;
+
     return SingleChildScrollView(
       child: SafeArea(
         minimum: const EdgeInsets.all(Spacing.medium),
@@ -156,9 +165,9 @@ class _ManageShipmentVehicleTaskTypeFormState extends State<_ManageShipmentVehic
                         onChanged:
                             (value) => context.read<ManageShipmentVehicleTaskTypeCubit>().onEnglishNameChanged(value),
                         decoration: InputDecoration(
-                          labelText: 'Name (${Language.english.name})',
+                          labelText: '${localizations.nameFieldLabel} (${Language.english.name})',
                           errorText: switch (englishNameInput.displayError) {
-                            ShipmentVehicleTaskTypeNameInputError.required => 'Name is required!',
+                            ShipmentVehicleTaskTypeNameInputError.required => localizations.errorNameRequired,
                             null => null,
                           },
                         ),
@@ -179,9 +188,9 @@ class _ManageShipmentVehicleTaskTypeFormState extends State<_ManageShipmentVehic
                         onChanged:
                             (value) => context.read<ManageShipmentVehicleTaskTypeCubit>().onRussianNameChanged(value),
                         decoration: InputDecoration(
-                          labelText: 'Name (${Language.russian.name})',
+                          labelText: '${localizations.nameFieldLabel} (${Language.russian.name})',
                           errorText: switch (russianNameInput.displayError) {
-                            ShipmentVehicleTaskTypeNameInputError.required => 'Name is required!',
+                            ShipmentVehicleTaskTypeNameInputError.required => localizations.errorNameRequired,
                             null => null,
                           },
                         ),
@@ -201,11 +210,11 @@ class _ManageShipmentVehicleTaskTypeFormState extends State<_ManageShipmentVehic
                         child: InputDecorator(
                           isEmpty: assignedToInput.value.isEmpty,
                           decoration: InputDecoration(
-                            labelText: 'Assigned To',
-                            hintText: 'Assigned To',
+                            labelText: localizations.assignedToFieldLabel,
+                            hintText: localizations.assignedToFieldHint,
                             floatingLabelBehavior: FloatingLabelBehavior.always,
                             errorText: switch (assignedToInput.displayError) {
-                              ShipmentVehicleTaskAssignedToInputError.required => 'Assigned To is required!',
+                              ShipmentVehicleTaskAssignedToInputError.required => localizations.errorAssignedToRequired,
                               null => null,
                             },
                           ),
@@ -219,10 +228,9 @@ class _ManageShipmentVehicleTaskTypeFormState extends State<_ManageShipmentVehic
                                 materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
                                 label: Text(customer.fullName),
                                 deleteIcon: const SvgIcon(SvgIcons.close),
-                                onDeleted:
-                                    () => context.read<ManageShipmentVehicleTaskTypeCubit>().onAssignedToRemoved(
-                                      customer.id,
-                                    ),
+                                onDeleted: () {
+                                  context.read<ManageShipmentVehicleTaskTypeCubit>().onAssignedToRemoved(customer.id);
+                                },
                               );
                             }),
                           ),
@@ -234,7 +242,7 @@ class _ManageShipmentVehicleTaskTypeFormState extends State<_ManageShipmentVehic
                   Builder(
                     builder: (context) {
                       return FileInputField(
-                        label: 'Icon',
+                        label: localizations.iconFieldLabel,
                         attachment: context.select<ManageShipmentVehicleTaskTypeCubit, FileAttachment?>(
                           (cubit) => cubit.state.icon.value,
                         ),

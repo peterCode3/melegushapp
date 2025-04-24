@@ -250,5 +250,16 @@
   "errorTemplateNameRequired": "Название обязательно!",
   "itemsTitle": "Элементы",
   "templateUpdatedSuccessMessage": "Шаблон успешно обновлён!",
-  "templateCreatedSuccessMessage": "Шаблон успешно создан!"
+  "templateCreatedSuccessMessage": "Шаблон успешно создан!",
+  "iconColumnLabel": "Иконка",
+  "vehicleTaskTypeInfoScreenTitle": "Информация о типе задания для транспорта",
+  "selectAssignedToTitle": "Выберите ответственного",
+  "vehicleTaskTypeUpdatedSuccessMessage": "Тип задания для транспорта успешно обновлён!",
+  "vehicleTaskTypeCreatedSuccessMessage": "Тип задания для транспорта успешно создан!",
+  "editVehicleTaskTypeScreenTitle": "Редактировать тип задания для транспорта",
+  "newVehicleTaskTypeScreenTitle": "Новый тип задания для транспорта",
+  "assignedToFieldLabel": "Ответственный",
+  "assignedToFieldHint": "Ответственный",
+  "errorAssignedToRequired": "Поле 'Ответственный' обязательно!",
+  "iconFieldLabel": "Иконка"
 }

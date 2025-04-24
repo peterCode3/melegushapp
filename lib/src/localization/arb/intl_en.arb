@@ -250,5 +250,16 @@
   "errorTemplateNameRequired": "Name is required!",
   "itemsTitle": "Items",
   "templateUpdatedSuccessMessage": "Template updated successfully!",
-  "templateCreatedSuccessMessage": "Template created successfully!"
+  "templateCreatedSuccessMessage": "Template created successfully!",
+  "iconColumnLabel": "Icon",
+  "vehicleTaskTypeInfoScreenTitle": "Vehicle Task Type Info",
+  "selectAssignedToTitle": "Select Assigned To",
+  "vehicleTaskTypeUpdatedSuccessMessage": "Vehicle task type updated successfully!",
+  "vehicleTaskTypeCreatedSuccessMessage": "Vehicle task type created successfully!",
+  "editVehicleTaskTypeScreenTitle": "Edit Vehicle Task Type",
+  "newVehicleTaskTypeScreenTitle": "New Vehicle Task Type",
+  "assignedToFieldLabel": "Assigned To",
+  "assignedToFieldHint": "Assigned To",
+  "errorAssignedToRequired": "Assigned To is required!",
+  "iconFieldLabel": "Icon"
 }
