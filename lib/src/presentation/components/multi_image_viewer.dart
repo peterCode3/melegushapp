@@ -231,8 +231,10 @@ class _ImagePreviewsState extends State<_ImagePreviews> {
     _timer?.cancel();
     _timer = Timer.periodic(const Duration(seconds: 5), (timer) {
       if (_pageController?.hasClients == true) {
-        if (_currentIndex < widget.images.length) {
-          _onPageSelected(_currentIndex + 1);
+        if (_currentIndex < widget.images.length - 1) {
+          _pageController?.nextPage(duration: Durations.medium2, curve: Curves.ease);
+        } else {
+          _pageController?.jumpToPage(0);
         }
       }
     });
