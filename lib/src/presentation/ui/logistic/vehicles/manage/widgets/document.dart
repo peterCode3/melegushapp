@@ -1,6 +1,7 @@
 import 'package:adaptive_layout/adaptive_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/resources/resources.dart';
 import 'package:melegush/src/utils/utils.dart';
@@ -14,11 +15,12 @@ class VehicleDocumentsView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ThemeData(:colorScheme) = context.theme;
+    final localizations = context.localizations;
 
     return Card(
       child: Column(
         children: [
-          const ListTile(title: Text('Documents')),
+          ListTile(title: Text(localizations.documentsTitle)),
           const Divider(),
           Builder(
             builder: (context) {
@@ -29,7 +31,10 @@ class VehicleDocumentsView extends StatelessWidget {
               if (documents.isEmpty) {
                 return Padding(
                   padding: const EdgeInsets.all(Spacing.normal),
-                  child: Text('No Documents Selected!', style: TextStyle(color: colorScheme.onSurfaceVariant)),
+                  child: Text(
+                    localizations.emptyDocumentMessage,
+                    style: TextStyle(color: colorScheme.onSurfaceVariant),
+                  ),
                 );
               } else {
                 return ListView.separated(
@@ -59,7 +64,7 @@ class VehicleDocumentsView extends StatelessWidget {
           TextButton.icon(
             onPressed: () => context.read<ManageLogisticVehicleCubit>().addDocument(),
             icon: const SvgIcon(SvgIcons.add),
-            label: const Text('Add'),
+            label: Text(localizations.addButtonLabel),
           ),
         ],
       ),
@@ -102,6 +107,8 @@ class _VehicleDocumentFormState extends State<_VehicleDocumentForm> {
 
   @override
   Widget build(BuildContext context) {
+    final localizations = context.localizations;
+
     return Column(
       spacing: Spacing.normal,
       children: [
@@ -116,9 +123,9 @@ class _VehicleDocumentFormState extends State<_VehicleDocumentForm> {
                 onChanged:
                     (value) => context.read<ManageLogisticVehicleCubit>().onDocumentNameChanged(widget.index, value),
                 decoration: InputDecoration(
-                  labelText: 'Name',
+                  labelText: localizations.nameFieldLabel,
                   errorText: switch (widget.documentForm.nameInput.displayError) {
-                    DocumentNameInputError.required => 'Name is required!',
+                    DocumentNameInputError.required => localizations.errorNameRequired,
                     null => null,
                   },
                 ),

@@ -2,6 +2,7 @@ import 'package:adaptive_layout/adaptive_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/utils/form_inputs/vehicle_characteristics.dart';
 
 import '../logic/manage_vehicle_cubit.dart';
@@ -49,13 +50,15 @@ class _VehicleCharacteristicsViewState extends State<VehicleCharacteristicsView>
 
   @override
   Widget build(BuildContext context) {
+    final localizations = context.localizations;
+
     return BlocListener<ManageLogisticVehicleCubit, ManageLogisticVehicleState>(
       listenWhen: (previous, current) => previous.formData.data != current.formData.data,
       listener: _onFormDataChanged,
       child: Card(
         child: Column(
           children: [
-            const ListTile(title: Text('Vehicle Characteristics')),
+            ListTile(title: Text(localizations.vehicleCharacteristicsTitle)),
             Padding(
               padding: const EdgeInsets.fromLTRB(Spacing.normal, Spacing.none, Spacing.normal, Spacing.normal),
               child: Column(
@@ -73,10 +76,10 @@ class _VehicleCharacteristicsViewState extends State<VehicleCharacteristicsView>
                           context.read<ManageLogisticVehicleCubit>().onManufactureYearChanged(value);
                         },
                         decoration: InputDecoration(
-                          labelText: 'Year of Manufacture',
+                          labelText: localizations.yearOfManufactureFieldLabel,
                           errorText: switch (manufactureYearInput.displayError) {
-                            VehicleManufactureYearInputError.required => 'Manufacture Year is required!',
-                            VehicleManufactureYearInputError.invalid => 'Manufacture Year is invalid!',
+                            VehicleManufactureYearInputError.required => localizations.errorManufactureYearRequired,
+                            VehicleManufactureYearInputError.invalid => localizations.errorManufactureYearInvalid,
                             null => null,
                           },
                         ),
@@ -93,9 +96,9 @@ class _VehicleCharacteristicsViewState extends State<VehicleCharacteristicsView>
                           context.read<ManageLogisticVehicleCubit>().onColorChanged(value);
                         },
                         decoration: InputDecoration(
-                          labelText: 'Color',
+                          labelText: localizations.colorFieldLabel,
                           errorText: switch (colorInput.displayError) {
-                            VehicleColorInputError.required => 'Color is required!',
+                            VehicleColorInputError.required => localizations.errorColorRequired,
                             null => null,
                           },
                         ),
@@ -113,9 +116,9 @@ class _VehicleCharacteristicsViewState extends State<VehicleCharacteristicsView>
                           context.read<ManageLogisticVehicleCubit>().onLotIdChanged(value);
                         },
                         decoration: InputDecoration(
-                          labelText: 'Lot ID',
+                          labelText: localizations.lotIdFieldLabel,
                           errorText: switch (lotIdInput.displayError) {
-                            VehicleLotIdInputError.required => 'Lot ID is required!',
+                            VehicleLotIdInputError.required => localizations.errorLotIdRequired,
                             null => null,
                           },
                         ),
@@ -133,9 +136,9 @@ class _VehicleCharacteristicsViewState extends State<VehicleCharacteristicsView>
                           context.read<ManageLogisticVehicleCubit>().onBuyerIdChanged(value);
                         },
                         decoration: InputDecoration(
-                          labelText: 'Buyer ID',
+                          labelText: localizations.buyerIdFieldLabel,
                           errorText: switch (buyerIdInput.displayError) {
-                            VehicleBuyerIdInputError.required => 'Buyer ID is required!',
+                            VehicleBuyerIdInputError.required => localizations.errorBuyerIdRequired,
                             null => null,
                           },
                         ),

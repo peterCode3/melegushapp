@@ -1,6 +1,7 @@
 import 'package:adaptive_layout/adaptive_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/resources/resources.dart';
 import 'package:melegush/src/utils/constants.dart';
 import 'package:melegush/src/utils/extensions/date_time_extensions.dart';
@@ -75,13 +76,15 @@ class _VehicleTitleInformationViewState extends State<VehicleTitleInformationVie
 
   @override
   Widget build(BuildContext context) {
+    final localizations = context.localizations;
+    
     return BlocListener<ManageLogisticVehicleCubit, ManageLogisticVehicleState>(
       listenWhen: (previous, current) => previous.formData.data != current.formData.data,
       listener: _onFormDataChanged,
       child: Card(
         child: Column(
           children: [
-            const ListTile(title: Text('Vehicle Title Information')),
+            ListTile(title: Text(localizations.vehicleTitleInformationTitle)),
             Padding(
               padding: const EdgeInsets.fromLTRB(Spacing.normal, Spacing.none, Spacing.normal, Spacing.normal),
               child: Column(
@@ -93,13 +96,13 @@ class _VehicleTitleInformationViewState extends State<VehicleTitleInformationVie
                       return DropdownButtonFormField(
                         value: state.value,
                         items: [
-                          const DropdownMenuItem(value: true, child: Text('Yes')),
-                          const DropdownMenuItem(value: false, child: Text('No')),
+                          DropdownMenuItem(value: true, child: Text(localizations.yesLabel)),
+                          DropdownMenuItem(value: false, child: Text(localizations.noLabel)),
                         ],
                         onChanged: (value) {
                           if (value != null) context.read<ManageLogisticVehicleCubit>().onTitleChanged(value);
                         },
-                        decoration: const InputDecoration(labelText: 'Title'),
+                        decoration: InputDecoration(labelText: localizations.titleFieldLabel),
                       );
                     },
                   ),
@@ -118,7 +121,8 @@ class _VehicleTitleInformationViewState extends State<VehicleTitleInformationVie
                         onChanged: (value) {
                           if (value != null) context.read<ManageLogisticVehicleCubit>().onTitleTypeChanged(value);
                         },
-                        decoration: const InputDecoration(labelText: 'Title Type', hintText: 'Select Title Type'),
+                        decoration: InputDecoration(
+                            labelText: localizations.titleTypeFieldLabel, hintText: localizations.titleTypeFieldHint),
                       );
                     },
                   ),
@@ -130,8 +134,8 @@ class _VehicleTitleInformationViewState extends State<VehicleTitleInformationVie
                         readOnly: true,
                         onTap: _chooseDate,
                         decoration: InputDecoration(
-                          hintText: 'dd/mm/yyyy',
-                          labelText: 'Title Received Date',
+                          hintText: localizations.dateFieldHint,
+                          labelText: localizations.titleReceivedDateFieldLabel,
                           suffixIcon: IconButton(onPressed: _chooseDate, icon: const SvgIcon(SvgIcons.calendar)),
                         ),
                       );
@@ -144,7 +148,7 @@ class _VehicleTitleInformationViewState extends State<VehicleTitleInformationVie
                       return TextFormField(
                         controller: _titleNumberController,
                         onChanged: (value) => context.read<ManageLogisticVehicleCubit>().onTitleNumberChanged(value),
-                        decoration: const InputDecoration(labelText: 'Title Number'),
+                        decoration: InputDecoration(labelText: localizations.titleNumberFieldLabel),
                       );
                     },
                   ),
@@ -155,7 +159,7 @@ class _VehicleTitleInformationViewState extends State<VehicleTitleInformationVie
                       return TextFormField(
                         controller: _stateController,
                         onChanged: (value) => context.read<ManageLogisticVehicleCubit>().onTitleStateChanged(value),
-                        decoration: const InputDecoration(labelText: 'Title State'),
+                        decoration: InputDecoration(labelText: localizations.titleStateFieldLabel),
                       );
                     },
                   ),
@@ -168,7 +172,7 @@ class _VehicleTitleInformationViewState extends State<VehicleTitleInformationVie
                         textInputAction: TextInputAction.done,
                         keyboardType: const TextInputType.numberWithOptions(decimal: true),
                         onChanged: (value) => context.read<ManageLogisticVehicleCubit>().onTitleAmountChanged(value),
-                        decoration: const InputDecoration(labelText: 'Title Amount'),
+                        decoration: InputDecoration(labelText: localizations.titleAmountFieldLabel),
                       );
                     },
                   ),

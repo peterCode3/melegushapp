@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 import 'package:melegush/src/core/base/progress_status.dart';
 import 'package:melegush/src/data/data.dart';
+import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/helpers/loading_dialog_handler.dart';
 import 'package:melegush/src/presentation/helpers/permission_handler.dart';
@@ -30,9 +31,9 @@ class ManageLogisticVehicleScreen extends StatelessWidget {
   Future<void> _onStatusChanged(BuildContext context, ManageLogisticVehicleState state) async {
     if (state.status case ProgressStatusSuccess<PartialLogisticVehicleData>()) {
       if (state.isEdit) {
-        showSuccessMessage(context: context, content: 'Vehicle updated successfully!');
+        showSuccessMessage(context: context, content: context.localizations.vehicleUpdatedSuccessMessage);
       } else {
-        showSuccessMessage(context: context, content: 'Vehicle added successfully!');
+        showSuccessMessage(context: context, content: context.localizations.vehicleAddedSuccessMessage);
       }
       context.read<LogisticVehiclesBloc>().add(const LogisticVehiclesPageChanged(page: 1));
       context.navigator.pop();
@@ -66,10 +67,13 @@ class _ManageLogisticVehicleView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ThemeData(:colorScheme, :textTheme) = context.theme;
+    final localizations = context.localizations;
     bool isEdit = context.select<ManageLogisticVehicleCubit, bool>((cubit) => cubit.state.isEdit);
 
     return Scaffold(
-      appBar: AppToolbar(title: Text(isEdit ? 'Edit Vehicle' : 'New Vehicle')),
+      appBar: AppToolbar(
+        title: Text(isEdit ? localizations.editVehicleScreenTitle : localizations.newVehicleScreenTitle),
+      ),
       bottomNavigationBar: Material(
         color: colorScheme.surfaceContainer,
         child: BottomPersistenceBar(
@@ -80,7 +84,7 @@ class _ManageLogisticVehicleView extends StatelessWidget {
                 return ElevatedButton(
                   style: ElevatedButtonPrimaryStyle(context),
                   onPressed: isValid ? () => context.read<ManageLogisticVehicleCubit>().save() : null,
-                  child: Text(isEdit ? 'Save' : 'Create'),
+                  child: Text(isEdit ? localizations.saveButtonLabel : localizations.createButtonLabel),
                 );
               },
             ),
@@ -152,6 +156,7 @@ class _VehicleMainDataFormState extends State<_VehicleMainDataForm> {
   @override
   Widget build(BuildContext context) {
     final ThemeData(:colorScheme, :textTheme) = context.theme;
+    final localizations = context.localizations;
 
     return BlocListener<ManageLogisticVehicleCubit, ManageLogisticVehicleState>(
       listenWhen: (previous, current) => previous.formData.data != current.formData.data,
@@ -174,9 +179,9 @@ class _VehicleMainDataFormState extends State<_VehicleMainDataForm> {
                           context.read<ManageLogisticVehicleCubit>().onManufacturerChanged(value);
                         },
                         decoration: InputDecoration(
-                          labelText: 'Manufacturer',
+                          labelText: localizations.manufacturerFieldLabel,
                           errorText: switch (state.displayError) {
-                            VehicleManufacturerInputError.required => 'Manufacturer is required!',
+                            VehicleManufacturerInputError.required => localizations.errorManufacturerRequired,
                             null => null,
                           },
                         ),
@@ -194,9 +199,9 @@ class _VehicleMainDataFormState extends State<_VehicleMainDataForm> {
                           context.read<ManageLogisticVehicleCubit>().onModelChanged(value);
                         },
                         decoration: InputDecoration(
-                          labelText: 'Model',
+                          labelText: localizations.modelFieldLabel,
                           errorText: switch (modelInput.displayError) {
-                            VehicleModelInputError.required => 'Model is required!',
+                            VehicleModelInputError.required => localizations.errorModelRequired,
                             null => null,
                           },
                         ),
@@ -214,9 +219,9 @@ class _VehicleMainDataFormState extends State<_VehicleMainDataForm> {
                           context.read<ManageLogisticVehicleCubit>().onVinChanged(value);
                         },
                         decoration: InputDecoration(
-                          labelText: 'VIN Number',
+                          labelText: localizations.VinNumberFieldLabel,
                           errorText: switch (vinInput.displayError) {
-                            VehicleVinInputError.required => 'VIN Number is required!',
+                            VehicleVinInputError.required => localizations.errorVinNumberRequired,
                             null => null,
                           },
                         ),
@@ -244,9 +249,9 @@ class _VehicleMainDataFormState extends State<_VehicleMainDataForm> {
                           context.read<ManageLogisticVehicleCubit>().onCustomerChanged(value);
                         },
                         decoration: InputDecoration(
-                          labelText: 'Customer',
+                          labelText: localizations.customerFieldLabel,
                           errorText: switch (customerInput.displayError) {
-                            VehicleCustomerInputError.required => 'Customer is required!',
+                            VehicleCustomerInputError.required => localizations.errorCustomerRequired,
                             null => null,
                           },
                         ),
@@ -282,7 +287,7 @@ class _VehicleMainDataFormState extends State<_VehicleMainDataForm> {
                         onChanged: (value) {
                           context.read<ManageLogisticVehicleCubit>().onDestinationChanged(value);
                         },
-                        decoration: const InputDecoration(labelText: 'Delivery Destination'),
+                        decoration: InputDecoration(labelText: localizations.deliveryDestinationFieldLabel),
                       );
                     },
                   ),
@@ -296,9 +301,9 @@ class _VehicleMainDataFormState extends State<_VehicleMainDataForm> {
                           context.read<ManageLogisticVehicleCubit>().onContainerNumberChanged(value);
                         },
                         decoration: InputDecoration(
-                          labelText: 'Container Number',
+                          labelText: localizations.containerNumberFieldLabel,
                           errorText: switch (containerNumberInput.displayError) {
-                            VehicleContainerNumberInputError.required => 'Container Number is required!',
+                            VehicleContainerNumberInputError.required => localizations.errorContainerNumberRequired,
                             null => null,
                           },
                         ),
@@ -318,7 +323,7 @@ class _VehicleMainDataFormState extends State<_VehicleMainDataForm> {
                     controlAffinity: ListTileControlAffinity.trailing,
                     value: keys,
                     onChanged: (value) => context.read<ManageLogisticVehicleCubit>().onKeysChanged(value),
-                    title: const Text('Keys'),
+                    title: Text(localizations.keysLabel),
                   );
                 },
               ),
@@ -332,7 +337,7 @@ class _VehicleMainDataFormState extends State<_VehicleMainDataForm> {
                     controlAffinity: ListTileControlAffinity.trailing,
                     value: hybrid,
                     onChanged: (value) => context.read<ManageLogisticVehicleCubit>().onHybridChanged(value),
-                    title: const Text('Hybrid'),
+                    title: Text(localizations.hybridLabel),
                   );
                 },
               ),

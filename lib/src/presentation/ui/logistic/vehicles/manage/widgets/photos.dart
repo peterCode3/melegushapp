@@ -5,6 +5,7 @@ import 'package:cross_file/cross_file.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:melegush/src/data/data.dart';
+import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/resources/assets.dart';
 import 'package:melegush/src/presentation/ui/logistic/vehicles/manage/logic/manage_vehicle_state.dart';
@@ -20,6 +21,7 @@ class VehiclePhotosView extends StatelessWidget {
   Widget build(BuildContext context) {
     final ThemeData(:colorScheme) = context.theme;
     final languageCode = context.locale.languageCode;
+    final localizations = context.localizations;
 
     final photoCategories = context.select<ManageLogisticVehicleCubit, List<LogisticPhotoCategoryData>>(
       (cubit) => cubit.state.formData.data?.vehiclePhotoCategory ?? [],
@@ -32,7 +34,7 @@ class VehiclePhotosView extends StatelessWidget {
         length: photoCategories.length,
         child: Column(
           children: [
-            const ListTile(title: Text('Photos')),
+            ListTile(title: Text(localizations.photosTitle)),
             const Divider(),
             TabBar(
               isScrollable: true,

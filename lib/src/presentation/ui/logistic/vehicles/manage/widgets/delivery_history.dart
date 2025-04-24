@@ -2,6 +2,7 @@ import 'package:adaptive_layout/adaptive_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:melegush/src/data/data.dart';
+import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/resources/resources.dart';
 import 'package:melegush/src/utils/utils.dart';
@@ -15,11 +16,12 @@ class VehicleDeliveryHistoryView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ThemeData(:colorScheme) = context.theme;
+    final localizations = context.localizations;
 
     return Card(
       child: Column(
         children: [
-          const ListTile(title: Text('Delivery History')),
+          ListTile(title: Text(localizations.deliveryHistoryTitle)),
           const Divider(),
           Builder(
             builder: (context) {
@@ -30,7 +32,10 @@ class VehicleDeliveryHistoryView extends StatelessWidget {
               if (histories.isEmpty) {
                 return Padding(
                   padding: const EdgeInsets.all(Spacing.normal),
-                  child: Text('No history added!', style: TextStyle(color: colorScheme.onSurfaceVariant)),
+                  child: Text(
+                    localizations.emptyHistoryMessage,
+                    style: TextStyle(color: colorScheme.onSurfaceVariant),
+                  ),
                 );
               } else {
                 return ListView.separated(
@@ -62,7 +67,7 @@ class VehicleDeliveryHistoryView extends StatelessWidget {
               context.read<ManageLogisticVehicleCubit>().addDeliveryHistory();
             },
             icon: const SvgIcon(SvgIcons.add),
-            label: const Text('Add'),
+            label: Text(localizations.addButtonLabel),
           ),
         ],
       ),
@@ -125,6 +130,7 @@ class _VehicleDeliveryHistoryFormState extends State<_VehicleDeliveryHistoryForm
   @override
   Widget build(BuildContext context) {
     final languageCode = context.locale.languageCode;
+    final localizations = context.localizations;
 
     return Column(
       spacing: Spacing.normal,
@@ -153,9 +159,9 @@ class _VehicleDeliveryHistoryFormState extends State<_VehicleDeliveryHistoryForm
                       context.read<ManageLogisticVehicleCubit>().onDeliveryStatusChanged(widget.index, value);
                     },
                     decoration: InputDecoration(
-                      labelText: 'Status',
+                      labelText: localizations.statusFieldLabel,
                       errorText: switch (widget.historyForm.statusInput.displayError) {
-                        DeliveryStatusInputError.required => 'Status is required!',
+                        DeliveryStatusInputError.required => localizations.errorStatusRequired,
                         null => null,
                       },
                     ),
@@ -173,10 +179,10 @@ class _VehicleDeliveryHistoryFormState extends State<_VehicleDeliveryHistoryForm
           readOnly: true,
           onTap: _chooseDateTime,
           decoration: InputDecoration(
-            hintText: 'dd/mm/yyyy hh:mm',
-            labelText: 'Date and Time',
+            hintText: localizations.dateTimeFieldHint,
+            labelText: localizations.dateAndTimeFieldLabel,
             errorText: switch (widget.historyForm.dateTimeInput.displayError) {
-              DeliveryDateTimeInputError.required => 'Date and time is required!',
+              DeliveryDateTimeInputError.required => localizations.errorDateAndTimeRequired,
               null => null,
             },
             suffixIcon: IconButton(onPressed: _chooseDateTime, icon: const SvgIcon(SvgIcons.calendar)),
