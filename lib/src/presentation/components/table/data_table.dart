@@ -172,6 +172,7 @@ class _PaginationDataTableState extends State<PaginationDataTable> {
       child: Card(
         elevation: 0,
         clipBehavior: Clip.antiAlias,
+        color: colorScheme.surfaceContainerLowest,
         shape: Shapes.medium.copyWith(side: BorderSide(color: colorScheme.outline)),
         child: ScrollConfiguration(
           behavior: const _DataTableScrollBehavior(),

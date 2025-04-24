@@ -1,6 +1,7 @@
 import 'package:adaptive_layout/adaptive_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:melegush/src/data/data.dart';
+import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/resources/assets.dart';
 import 'package:melegush/src/utils/utils.dart';
@@ -9,7 +10,7 @@ import 'package:ui_components/ui_components.dart';
 import '../logic/my_invoice_state.dart';
 
 class InvoiceFilterSheet extends StatefulWidget {
-  const InvoiceFilterSheet({super.key, required this.filter, required this.hasFilter});
+  InvoiceFilterSheet({super.key, required this.filter, required this.hasFilter});
 
   final FinanceInvoiceFilter? filter;
   final bool hasFilter;
@@ -26,7 +27,7 @@ class _InvoiceFilterSheetState extends State<InvoiceFilterSheet> {
   @override
   void initState() {
     super.initState();
-    _statusNotifier = ValueNotifier(widget.filter?.status.toSet() ?? const <InvoiceStatus>{});
+    _statusNotifier = ValueNotifier(widget.filter?.status.toSet() ?? <InvoiceStatus>{});
     _startDateNotifier = ValueNotifier(widget.filter?.startDate);
     _endDateNotifier = ValueNotifier(widget.filter?.endDate);
   }
@@ -99,13 +100,15 @@ class _InvoiceFilterSheetState extends State<InvoiceFilterSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final localizations = context.localizations;
+
     return BottomSheetLayout(
       content: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
           children: [
-            const ListTile(visualDensity: VisualDensity.compact, title: Text('Status')),
+            ListTile(visualDensity: VisualDensity.compact, title: Text(localizations.statusFilterTitle)),
             Padding(
               padding: const EdgeInsets.fromLTRB(Spacing.normal, Spacing.none, Spacing.normal, Spacing.normal),
               child: ValueListenableBuilder(
@@ -117,17 +120,17 @@ class _InvoiceFilterSheetState extends State<InvoiceFilterSheet> {
                     children: [
                       SelectionChip(
                         selected: types.contains(InvoiceStatus.unpaid),
-                        label: 'Unpaid',
+                        label: localizations.unpaidStatusLabel,
                         onPressed: () => _onStatusSelected(InvoiceStatus.unpaid),
                       ),
                       SelectionChip(
                         selected: types.contains(InvoiceStatus.partiallyPaid),
-                        label: 'Partially Paid',
+                        label: localizations.partiallyPaidStatusLabel,
                         onPressed: () => _onStatusSelected(InvoiceStatus.partiallyPaid),
                       ),
                       SelectionChip(
                         selected: types.contains(InvoiceStatus.paid),
-                        label: 'Paid',
+                        label: localizations.paidStatusLabel,
                         onPressed: () => _onStatusSelected(InvoiceStatus.paid),
                       ),
                     ],
@@ -136,7 +139,7 @@ class _InvoiceFilterSheetState extends State<InvoiceFilterSheet> {
               ),
             ),
             const Divider(),
-            const ListTile(visualDensity: VisualDensity.compact, title: Text('Start Date')),
+            ListTile(visualDensity: VisualDensity.compact, title: Text(localizations.startDateFilterTitle)),
             Padding(
               padding: const EdgeInsets.fromLTRB(Spacing.normal, Spacing.none, Spacing.normal, Spacing.normal),
               child: ValueListenableBuilder(
@@ -147,7 +150,7 @@ class _InvoiceFilterSheetState extends State<InvoiceFilterSheet> {
                     child: InputDecorator(
                       isEmpty: startDate == null,
                       decoration: InputDecoration(
-                        hintText: 'Start Date',
+                        hintText: localizations.startDateFieldHint,
                         suffixIcon: IconButton(onPressed: _chooseStartDate, icon: const SvgIcon(SvgIcons.calendar)),
                       ),
                       child: startDate == null ? null : Text(startDate.toLocalString(AppConstants.localDateFormat)),
@@ -157,7 +160,7 @@ class _InvoiceFilterSheetState extends State<InvoiceFilterSheet> {
               ),
             ),
             const Divider(),
-            const ListTile(visualDensity: VisualDensity.compact, title: Text('End Date')),
+            ListTile(visualDensity: VisualDensity.compact, title: Text(localizations.endDateFilterTitle)),
             Padding(
               padding: const EdgeInsets.fromLTRB(Spacing.normal, Spacing.none, Spacing.normal, Spacing.normal),
               child: ValueListenableBuilder(
@@ -168,7 +171,7 @@ class _InvoiceFilterSheetState extends State<InvoiceFilterSheet> {
                     child: InputDecorator(
                       isEmpty: endDate == null,
                       decoration: InputDecoration(
-                        hintText: 'End Date',
+                        hintText: localizations.endDateFieldHint,
                         suffixIcon: IconButton(onPressed: _chooseEndDate, icon: const SvgIcon(SvgIcons.calendar)),
                       ),
                       child: endDate == null ? null : Text(endDate.toLocalString(AppConstants.localDateFormat)),

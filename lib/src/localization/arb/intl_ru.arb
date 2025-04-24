@@ -202,5 +202,15 @@
   "errorTitleRequired": "Требуется заголовок!",
   "errorNameRequired": "Требуется имя!",
   "nameFieldLabel": "Имя",
-  "nameFieldHint": "Имя"
+  "nameFieldHint": "Имя",
+  "myInvoicesScreenTitle": "Мои счета",
+  "amountColumnLabel": "Сумма",
+  "dateAndTimeColumnLabel": "Дата и время",
+  "unpaidStatusLabel": "Неоплачено",
+  "paidStatusLabel": "Оплачено",
+  "partiallyPaidStatusLabel": "Частично оплачено",
+  "startDateFilterTitle": "Дата начала",
+  "startDateFieldHint": "Дата начала",
+  "endDateFilterTitle": "Дата окончания",
+  "endDateFieldHint": "Дата окончания"
 }

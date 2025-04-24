@@ -614,17 +614,10 @@ class AppRoutes {
                   return FinanceCustomerInvoiceShellBuilder(child: child);
                 },
               ),
-              ShellRoute(
-                routes: [
-                  GoRoute(
-                    path: 'finance/my-invoice',
-                    builder: (context, state) {
-                      return const FinanceMyInvoiceScreen();
-                    },
-                  ),
-                ],
-                builder: (context, state, child) {
-                  return FinanceMyInvoiceShellBuilder(child: child);
+              GoRoute(
+                path: 'finance/my-invoice',
+                builder: (context, state) {
+                  return const FinanceMyInvoiceScreen();
                 },
               ),
 

@@ -11,7 +11,6 @@ export 'ui/finance/customer_invoice/customer_invoice_shell_builder.dart';
 export 'ui/finance/customer_invoice/manage/manage_customer_invoice_screen.dart';
 export 'ui/finance/customer_invoice/pdf/customer_invoice_pdf_screen.dart';
 export 'ui/finance/my_invoice/my_invoice_screen.dart';
-export 'ui/finance/my_invoice/my_invoice_shell_builder.dart';
 export 'ui/finance/templates/invoice_template_screen.dart';
 export 'ui/finance/templates/manage/manage_invoice_template_screen.dart';
 export 'ui/logistic/customer_invoice/customer_invoice_screen.dart';

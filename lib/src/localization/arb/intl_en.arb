@@ -202,5 +202,15 @@
   "errorTitleRequired": "Title is required!",
   "errorNameRequired": "Name is required!",
   "nameFieldLabel": "Name",
-  "nameFieldHint": "Name"
+  "nameFieldHint": "Name",
+  "myInvoicesScreenTitle": "My Invoices",
+  "amountColumnLabel": "Amount",
+  "dateAndTimeColumnLabel": "Date and Time",
+  "unpaidStatusLabel": "Unpaid",
+  "paidStatusLabel": "Paid",
+  "partiallyPaidStatusLabel": "Partially Paid",
+  "startDateFilterTitle": "Start Date",
+  "startDateFieldHint": "Start Date",
+  "endDateFilterTitle": "End Date",
+  "endDateFieldHint": "End Date"
 }

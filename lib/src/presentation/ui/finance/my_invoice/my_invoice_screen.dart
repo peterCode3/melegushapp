@@ -2,6 +2,7 @@ import 'package:adaptive_layout/adaptive_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:melegush/src/data/data.dart';
+import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/presentation.dart';
 import 'package:melegush/src/utils/utils.dart';
@@ -14,6 +15,20 @@ import 'widgets/invoice_filter_sheet.dart';
 class FinanceMyInvoiceScreen extends StatelessWidget {
   const FinanceMyInvoiceScreen({super.key});
 
+  @override
+  Widget build(BuildContext context) {
+    return BlocProvider(
+      create: (context) {
+        return FinanceInvoiceBloc(financeRepository: RepositoryProvider.of(context))..add(const FinanceInvoiceFetch());
+      },
+      child: const _FinanceMyInvoiceView(),
+    );
+  }
+}
+
+class _FinanceMyInvoiceView extends StatelessWidget {
+  const _FinanceMyInvoiceView();
+
   Future<void> _showFilterSheet(BuildContext context) async {
     final filter = context.read<FinanceInvoiceBloc>().state.filter;
 
@@ -21,7 +36,7 @@ class FinanceMyInvoiceScreen extends StatelessWidget {
       context: context,
       isScrollControlled: false,
       builder: (context) {
-        return InvoiceFilterSheet( filter: filter, hasFilter: filter != const FinanceInvoiceFilter());
+        return InvoiceFilterSheet(filter: filter, hasFilter: filter != const FinanceInvoiceFilter());
       },
     );
     if (result != null && context.mounted) {
@@ -86,13 +101,14 @@ class _FinanceInvoiceContentViewState extends State<_FinanceInvoiceContentView> 
     final data = context.select<FinanceInvoiceBloc, List<FinanceInvoiceData>>((bloc) => bloc.state.data);
     final loading = context.select<FinanceInvoiceBloc, bool>((bloc) => bloc.state.loading);
     final ThemeData(:colorScheme, :textTheme) = context.theme;
+    final localizations = context.localizations;
 
     return Column(
       children: [
         ListTile(
           contentPadding: const EdgeInsets.symmetric(horizontal: Spacing.medium),
           titleTextStyle: textTheme.titleLarge,
-          title: const Text('My Invoices'),
+          title: Text(localizations.myInvoicesScreenTitle),
         ),
         Expanded(
           child: SingleChildScrollView(
@@ -106,7 +122,7 @@ class _FinanceInvoiceContentViewState extends State<_FinanceInvoiceContentView> 
                   SearchInputField(
                     controller: _searchController,
                     focusNode: _searchFocusNode,
-                    hintText: 'Search',
+                    hintText: localizations.searchFieldHint,
                     onChanged: (value) {
                       context.read<FinanceInvoiceBloc>().add(FinanceInvoiceSearchQueryChanged(query: value));
                     },
@@ -121,13 +137,13 @@ class _FinanceInvoiceContentViewState extends State<_FinanceInvoiceContentView> 
                   ),
                   PaginationDataTable(
                     columns: [
-                      const PaginationDataColumn(label: 'ID'),
-                      const PaginationDataColumn(label: 'Name'),
-                      const PaginationDataColumn(label: 'Status'),
-                      const PaginationDataColumn(label: 'Amount'),
-                      const PaginationDataColumn(label: 'Paid'),
-                      const PaginationDataColumn(label: 'Balance'),
-                      const PaginationDataColumn(label: 'Date and Time'),
+                      PaginationDataColumn(label: localizations.idColumnLabel),
+                      PaginationDataColumn(label: localizations.nameColumnLabel),
+                      PaginationDataColumn(label: localizations.statusColumnLabel),
+                      PaginationDataColumn(label: localizations.amountColumnLabel),
+                      PaginationDataColumn(label: localizations.paidColumnLabel),
+                      PaginationDataColumn(label: localizations.balanceColumnLabel),
+                      PaginationDataColumn(label: localizations.dateAndTimeColumnLabel),
                     ],
                     rows: List.generate(data.length, (index) {
                       return PaginationDataRow(
@@ -136,9 +152,9 @@ class _FinanceInvoiceContentViewState extends State<_FinanceInvoiceContentView> 
                           PaginationDataCell(label: data[index].name),
                           PaginationDataCell(
                             label: switch (data[index].status) {
-                              InvoiceStatus.unpaid => 'Unpaid',
-                              InvoiceStatus.paid => 'Paid',
-                              InvoiceStatus.partiallyPaid => 'Partially Paid',
+                              InvoiceStatus.unpaid => localizations.unpaidStatusLabel,
+                              InvoiceStatus.paid => localizations.paidStatusLabel,
+                              InvoiceStatus.partiallyPaid => localizations.partiallyPaidStatusLabel,
                             },
                           ),
                           PaginationDataCell(label: '${data[index].totalAmountInDefault} ${data[index].currency.code}'),
