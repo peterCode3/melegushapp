@@ -221,7 +221,8 @@ class _CustomerInvoiceFilterSheetState extends State<CustomerInvoiceFilterSheet>
                       decoration: InputDecoration(
                         filled: true,
                         hintText: localizations.searchCustomersFieldHint,
-                        prefixIcon: Padding(padding: EdgeInsets.all(Spacing.medium), child: SvgIcon(SvgIcons.search)),
+                        prefixIcon: const Padding(padding: EdgeInsets.all(Spacing.medium), child: SvgIcon(
+                            SvgIcons.search)),
                       ),
                     ),
                     ValueListenableBuilder(

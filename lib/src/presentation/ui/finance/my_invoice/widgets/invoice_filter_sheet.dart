@@ -10,7 +10,7 @@ import 'package:ui_components/ui_components.dart';
 import '../logic/my_invoice_state.dart';
 
 class InvoiceFilterSheet extends StatefulWidget {
-  InvoiceFilterSheet({super.key, required this.filter, required this.hasFilter});
+  const InvoiceFilterSheet({super.key, required this.filter, required this.hasFilter});
 
   final FinanceInvoiceFilter? filter;
   final bool hasFilter;
