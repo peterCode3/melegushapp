@@ -180,7 +180,6 @@ class _InvoiceFilterSheetState extends State<InvoiceFilterSheet> {
                 },
               ),
             ),
-
             const Divider(),
           ],
         ),

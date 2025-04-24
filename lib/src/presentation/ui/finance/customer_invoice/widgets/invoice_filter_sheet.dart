@@ -1,6 +1,7 @@
 import 'package:adaptive_layout/adaptive_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:melegush/src/data/data.dart';
+import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/resources/assets.dart';
 import 'package:melegush/src/utils/utils.dart';
@@ -126,13 +127,15 @@ class _CustomerInvoiceFilterSheetState extends State<CustomerInvoiceFilterSheet>
 
   @override
   Widget build(BuildContext context) {
+    final localizations = context.localizations;
+
     return BottomSheetLayout(
       content: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
           children: [
-            const ListTile(visualDensity: VisualDensity.compact, title: Text('Status')),
+            ListTile(visualDensity: VisualDensity.compact, title: Text(localizations.statusFilterTitle)),
             Padding(
               padding: const EdgeInsets.fromLTRB(Spacing.normal, Spacing.none, Spacing.normal, Spacing.normal),
               child: ValueListenableBuilder(
@@ -144,17 +147,17 @@ class _CustomerInvoiceFilterSheetState extends State<CustomerInvoiceFilterSheet>
                     children: [
                       SelectionChip(
                         selected: types.contains(InvoiceStatus.unpaid),
-                        label: 'Unpaid',
+                        label: localizations.unpaidStatusLabel,
                         onPressed: () => _onStatusSelected(InvoiceStatus.unpaid),
                       ),
                       SelectionChip(
                         selected: types.contains(InvoiceStatus.partiallyPaid),
-                        label: 'Partially Paid',
+                        label: localizations.partiallyPaidStatusLabel,
                         onPressed: () => _onStatusSelected(InvoiceStatus.partiallyPaid),
                       ),
                       SelectionChip(
                         selected: types.contains(InvoiceStatus.paid),
-                        label: 'Paid',
+                        label: localizations.paidStatusLabel,
                         onPressed: () => _onStatusSelected(InvoiceStatus.paid),
                       ),
                     ],
@@ -163,7 +166,7 @@ class _CustomerInvoiceFilterSheetState extends State<CustomerInvoiceFilterSheet>
               ),
             ),
             const Divider(),
-            const ListTile(visualDensity: VisualDensity.compact, title: Text('Start Date')),
+            ListTile(visualDensity: VisualDensity.compact, title: Text(localizations.startDateFilterTitle)),
             Padding(
               padding: const EdgeInsets.fromLTRB(Spacing.normal, Spacing.none, Spacing.normal, Spacing.normal),
               child: ValueListenableBuilder(
@@ -174,7 +177,7 @@ class _CustomerInvoiceFilterSheetState extends State<CustomerInvoiceFilterSheet>
                     child: InputDecorator(
                       isEmpty: startDate == null,
                       decoration: InputDecoration(
-                        hintText: 'Start Date',
+                        hintText: localizations.startDateFieldHint,
                         suffixIcon: IconButton(onPressed: _chooseStartDate, icon: const SvgIcon(SvgIcons.calendar)),
                       ),
                       child: startDate == null ? null : Text(startDate.toLocalString(AppConstants.localDateFormat)),
@@ -184,7 +187,7 @@ class _CustomerInvoiceFilterSheetState extends State<CustomerInvoiceFilterSheet>
               ),
             ),
             const Divider(),
-            const ListTile(visualDensity: VisualDensity.compact, title: Text('End Date')),
+            ListTile(visualDensity: VisualDensity.compact, title: Text(localizations.endDateFilterTitle)),
             Padding(
               padding: const EdgeInsets.fromLTRB(Spacing.normal, Spacing.none, Spacing.normal, Spacing.normal),
               child: ValueListenableBuilder(
@@ -195,7 +198,7 @@ class _CustomerInvoiceFilterSheetState extends State<CustomerInvoiceFilterSheet>
                     child: InputDecorator(
                       isEmpty: endDate == null,
                       decoration: InputDecoration(
-                        hintText: 'End Date',
+                        hintText: localizations.endDateFieldHint,
                         suffixIcon: IconButton(onPressed: _chooseEndDate, icon: const SvgIcon(SvgIcons.calendar)),
                       ),
                       child: endDate == null ? null : Text(endDate.toLocalString(AppConstants.localDateFormat)),
@@ -204,10 +207,9 @@ class _CustomerInvoiceFilterSheetState extends State<CustomerInvoiceFilterSheet>
                 },
               ),
             ),
-
             const Divider(),
             if (widget.filterData?.customer.isNotEmpty ?? false) ...[
-              const ListTile(visualDensity: VisualDensity.compact, title: Text('Customers')),
+              ListTile(visualDensity: VisualDensity.compact, title: Text(localizations.customersFilterTitle)),
               Padding(
                 padding: const EdgeInsets.fromLTRB(Spacing.normal, Spacing.none, Spacing.normal, Spacing.normal),
                 child: Column(
@@ -216,9 +218,9 @@ class _CustomerInvoiceFilterSheetState extends State<CustomerInvoiceFilterSheet>
                     TextFormField(
                       onTap: _showCustomersSearchSheet,
                       readOnly: true,
-                      decoration: const InputDecoration(
+                      decoration: InputDecoration(
                         filled: true,
-                        hintText: 'Search Customers',
+                        hintText: localizations.searchCustomersFieldHint,
                         prefixIcon: Padding(padding: EdgeInsets.all(Spacing.medium), child: SvgIcon(SvgIcons.search)),
                       ),
                     ),

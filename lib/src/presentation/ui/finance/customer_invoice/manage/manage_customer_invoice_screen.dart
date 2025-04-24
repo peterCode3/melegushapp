@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:melegush/src/core/base/progress_status.dart';
 import 'package:melegush/src/data/data.dart';
+import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/helpers/loading_dialog_handler.dart';
 import 'package:melegush/src/presentation/resources/resources.dart';
@@ -23,9 +24,9 @@ class ManageFinanceCustomerInvoiceScreen extends StatelessWidget {
   Future<void> _onStatusChanged(BuildContext context, ManageFinanceCustomerInvoiceState state) async {
     if (state.status case ProgressStatusSuccess<bool>()) {
       if (state.isEdit) {
-        showSuccessMessage(context: context, content: 'Invoice updated successfully!');
+        showSuccessMessage(context: context, content: context.localizations.invoiceUpdatedSuccessMessage);
       } else {
-        showSuccessMessage(context: context, content: 'Invoice created successfully!');
+        showSuccessMessage(context: context, content: context.localizations.invoiceCreatedSuccessMessage);
       }
       context.read<FinanceCustomerInvoiceBloc>().add(const FinancesCustomerInvoicePageChanged(page: 1));
       context.navigator.pop();
@@ -58,10 +59,15 @@ class _ManageFinanceCustomerInvoiceView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ThemeData(:colorScheme, :textTheme) = context.theme;
+    final localizations = context.localizations;
     final isEdit = context.select<ManageFinanceCustomerInvoiceCubit, bool>((cubit) => cubit.state.isEdit);
 
     return Scaffold(
-      appBar: AppToolbar(title: Text(isEdit ? 'Edit Customer Invoice' : 'New Customer Invoice')),
+      appBar: AppToolbar(
+        title: Text(
+          isEdit ? localizations.editCustomerInvoiceScreenTitle : localizations.newCustomerInvoiceScreenTitle,
+        ),
+      ),
       bottomNavigationBar: Material(
         color: colorScheme.surfaceContainer,
         child: BottomPersistenceBar(
@@ -72,7 +78,7 @@ class _ManageFinanceCustomerInvoiceView extends StatelessWidget {
                 return ElevatedButton(
                   style: ElevatedButtonPrimaryStyle(context),
                   onPressed: isValid ? () => context.read<ManageFinanceCustomerInvoiceCubit>().save() : null,
-                  child: Text(isEdit ? 'Save' : 'Create'),
+                  child: Text(isEdit ? localizations.saveButtonLabel : localizations.createButtonLabel),
                 );
               },
             ),
@@ -151,6 +157,8 @@ class _ManageFinanceCustomerInvoiceFormState extends State<_ManageFinanceCustome
 
   @override
   Widget build(BuildContext context) {
+    final localizations = context.localizations;
+
     return BlocListener<ManageFinanceCustomerInvoiceCubit, ManageFinanceCustomerInvoiceState>(
       listenWhen: (previous, current) => previous.formData.data != current.formData.data,
       listener: _onFormDataUpdated,
@@ -180,10 +188,10 @@ class _ManageFinanceCustomerInvoiceFormState extends State<_ManageFinanceCustome
                             onChanged:
                                 (value) => context.read<ManageFinanceCustomerInvoiceCubit>().onNameChanged(value),
                             decoration: InputDecoration(
-                              labelText: 'Name',
-                              hintText: 'Enter name',
+                              labelText: localizations.nameFieldLabel,
+                              hintText: localizations.nameFieldHint,
                               errorText: switch (nameInput.displayError) {
-                                InvoiceNameInputError.required => 'Name is required!',
+                                InvoiceNameInputError.required => localizations.errorNameRequired,
                                 null => null,
                               },
                             ),
@@ -212,10 +220,10 @@ class _ManageFinanceCustomerInvoiceFormState extends State<_ManageFinanceCustome
                             onChanged:
                                 (value) => context.read<ManageFinanceCustomerInvoiceCubit>().onCustomerChanged(value),
                             decoration: InputDecoration(
-                              hintText: 'Select Customer',
-                              labelText: 'Customer',
+                              hintText: localizations.selectCustomerFieldHint,
+                              labelText: localizations.customerFieldLabel,
                               errorText: switch (customerInput.displayError) {
-                                InvoiceCustomerInputError.required => 'Customer is required!',
+                                InvoiceCustomerInputError.required => localizations.errorCustomerRequired,
                                 null => null,
                               },
                             ),
@@ -234,10 +242,10 @@ class _ManageFinanceCustomerInvoiceFormState extends State<_ManageFinanceCustome
                             readOnly: true,
                             onTap: _chooseDateAndTime,
                             decoration: InputDecoration(
-                              hintText: 'dd/mm/yyyy hh:mm',
-                              labelText: 'Date and Time',
+                              hintText: localizations.dateTimeFieldHint,
+                              labelText: localizations.dateAndTimeFieldLabel,
                               errorText: switch (dateTimeInput.displayError) {
-                                InvoiceDateTimeInputError.required => 'Date and time is required!',
+                                InvoiceDateTimeInputError.required => localizations.errorDateAndTimeRequired,
                                 null => null,
                               },
                               suffixIcon: IconButton(
@@ -275,10 +283,10 @@ class _ManageFinanceCustomerInvoiceFormState extends State<_ManageFinanceCustome
                             onChanged:
                                 (value) => context.read<ManageFinanceCustomerInvoiceCubit>().onHeaderChanged(value),
                             decoration: InputDecoration(
-                              labelText: 'Invoice Header',
-                              hintText: 'Enter header content ...',
+                              labelText: localizations.invoiceHeaderFieldLabel,
+                              hintText: localizations.invoiceHeaderFieldHint,
                               errorText: switch (headerInput.displayError) {
-                                InvoiceHeaderInputError.required => 'Invoice header is required!',
+                                InvoiceHeaderInputError.required => localizations.errorInvoiceHeaderRequired,
                                 null => null,
                               },
                             ),
@@ -301,10 +309,10 @@ class _ManageFinanceCustomerInvoiceFormState extends State<_ManageFinanceCustome
                             onChanged:
                                 (value) => context.read<ManageFinanceCustomerInvoiceCubit>().onFooterChanged(value),
                             decoration: InputDecoration(
-                              labelText: 'Invoice Footer',
-                              hintText: 'Enter footer content ...',
+                              labelText: localizations.invoiceFooterFieldLabel,
+                              hintText: localizations.invoiceFooterFieldHint,
                               errorText: switch (footerInput.displayError) {
-                                InvoiceFooterInputError.required => 'Invoice footer is required!',
+                                InvoiceFooterInputError.required => localizations.errorInvoiceFooterRequired,
                                 null => null,
                               },
                             ),
@@ -331,6 +339,8 @@ class _InvoiceDetailsView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ThemeData(:colorScheme, :textTheme) = context.theme;
+    final localizations = context.localizations;
+
     final details = context.select<ManageFinanceCustomerInvoiceCubit, List<InvoiceDetailsInputData>>(
       (cubit) => cubit.state.details,
     );
@@ -338,7 +348,7 @@ class _InvoiceDetailsView extends StatelessWidget {
     return Column(
       children: [
         ListTile(
-          title: const Text('Details'),
+          title: Text(localizations.detailsTitle),
           contentPadding: const EdgeInsets.symmetric(horizontal: Spacing.normal),
           trailing: Builder(
             builder: (context) {
@@ -368,7 +378,10 @@ class _InvoiceDetailsView extends StatelessWidget {
                   padding: EdgeInsets.zero,
                   child: Padding(
                     padding: const EdgeInsets.all(Spacing.medium),
-                    child: Text('Template', style: textTheme.labelMedium?.copyWith(color: colorScheme.onPrimary)),
+                    child: Text(
+                      localizations.templateButtonLabel,
+                      style: textTheme.labelMedium?.copyWith(color: colorScheme.onPrimary),
+                    ),
                   ),
                 ),
               );
@@ -397,7 +410,7 @@ class _InvoiceDetailsView extends StatelessWidget {
         TextButton.icon(
           onPressed: () => context.read<ManageFinanceCustomerInvoiceCubit>().addDetails(),
           icon: const SvgIcon(SvgIcons.add),
-          label: const Text('Add'),
+          label: Text(localizations.addButtonLabel),
         ),
       ],
     );
@@ -445,6 +458,7 @@ class _InvoiceDetailFormState extends State<_InvoiceDetailForm> {
 
   @override
   Widget build(BuildContext context) {
+    final localizations = context.localizations;
     final primaryCurrency = context.select<ManageFinanceCustomerInvoiceCubit, String>(
       (cubit) => cubit.state.formData.data?.primaryCurrency.code ?? '',
     );
@@ -460,10 +474,10 @@ class _InvoiceDetailFormState extends State<_InvoiceDetailForm> {
             context.read<ManageFinanceCustomerInvoiceCubit>().onDetailsDescriptionChanged(widget.index, value);
           },
           decoration: InputDecoration(
-            labelText: 'Description',
-            hintText: 'Enter description',
+            labelText: localizations.descriptionFieldLabel,
+            hintText: localizations.descriptionFieldHint,
             errorText: switch (widget.data.descriptionInput.displayError) {
-              InvoiceDescriptionInputError.required => 'Description is required!',
+              InvoiceDescriptionInputError.required => localizations.errorDescriptionRequired,
               null => null,
             },
           ),
@@ -480,10 +494,10 @@ class _InvoiceDetailFormState extends State<_InvoiceDetailForm> {
                   context.read<ManageFinanceCustomerInvoiceCubit>().onDetailsPriceChanged(widget.index, value);
                 },
                 decoration: InputDecoration(
-                  labelText: 'Amount',
+                  labelText: localizations.amountFieldLabel,
                   prefixText: '$primaryCurrency ',
                   errorText: switch (widget.data.descriptionInput.displayError) {
-                    InvoiceDescriptionInputError.required => 'Amount is required!',
+                    InvoiceDescriptionInputError.required => localizations.errorAmountRequired,
                     null => null,
                   },
                 ),
@@ -507,6 +521,7 @@ class _InvoicePaymentsView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ThemeData(:colorScheme, :textTheme) = context.theme;
+    final localizations = context.localizations;
     final payments = context.select<ManageFinanceCustomerInvoiceCubit, List<InvoicePaymentsInputData>>(
       (cubit) => cubit.state.payments,
     );
@@ -514,7 +529,7 @@ class _InvoicePaymentsView extends StatelessWidget {
     return Column(
       children: [
         ListTile(
-          title: const Text('Payments'),
+          title: Text(localizations.paymentsTitle),
           contentPadding: const EdgeInsets.symmetric(horizontal: Spacing.normal),
           trailing: Builder(
             builder: (context) {
@@ -544,7 +559,10 @@ class _InvoicePaymentsView extends StatelessWidget {
                   padding: EdgeInsets.zero,
                   child: Padding(
                     padding: const EdgeInsets.all(Spacing.medium),
-                    child: Text('Template', style: textTheme.labelMedium?.copyWith(color: colorScheme.onPrimary)),
+                    child: Text(
+                      localizations.templateButtonLabel,
+                      style: textTheme.labelMedium?.copyWith(color: colorScheme.onPrimary),
+                    ),
                   ),
                 ),
               );
@@ -573,7 +591,7 @@ class _InvoicePaymentsView extends StatelessWidget {
         TextButton.icon(
           onPressed: () => context.read<ManageFinanceCustomerInvoiceCubit>().addPayments(),
           icon: const SvgIcon(SvgIcons.add),
-          label: const Text('Add'),
+          label: Text(localizations.addButtonLabel),
         ),
       ],
     );
@@ -653,6 +671,7 @@ class _InvoicePaymentFormState extends State<_InvoicePaymentForm> {
 
   @override
   Widget build(BuildContext context) {
+    final localizations = context.localizations;
     final primaryCurrency = context.select<ManageFinanceCustomerInvoiceCubit, String>(
       (cubit) => cubit.state.formData.data?.primaryCurrency.code ?? '',
     );
@@ -668,10 +687,10 @@ class _InvoicePaymentFormState extends State<_InvoicePaymentForm> {
             context.read<ManageFinanceCustomerInvoiceCubit>().onPaymentsDescriptionChanged(widget.index, value);
           },
           decoration: InputDecoration(
-            labelText: 'Description',
-            hintText: 'Enter description',
+            labelText: localizations.descriptionFieldLabel,
+            hintText: localizations.descriptionFieldHint,
             errorText: switch (widget.data.descriptionInput.displayError) {
-              InvoiceDescriptionInputError.required => 'Description is required!',
+              InvoiceDescriptionInputError.required => localizations.errorDescriptionRequired,
               null => null,
             },
           ),
@@ -681,10 +700,10 @@ class _InvoicePaymentFormState extends State<_InvoicePaymentForm> {
           readOnly: true,
           onTap: _chooseDateAndTime,
           decoration: InputDecoration(
-            hintText: 'dd/mm/yyyy hh:mm',
-            labelText: 'Date and Time',
+            hintText: localizations.dateTimeFieldHint,
+            labelText: localizations.dateAndTimeFieldLabel,
             errorText: switch (widget.data.dateTimeInput.displayError) {
-              InvoiceDateTimeInputError.required => 'Date and time is required!',
+              InvoiceDateTimeInputError.required => localizations.errorDateAndTimeRequired,
               null => null,
             },
             suffixIcon: IconButton(onPressed: _chooseDateAndTime, icon: const SvgIcon(SvgIcons.calendar)),
@@ -702,10 +721,10 @@ class _InvoicePaymentFormState extends State<_InvoicePaymentForm> {
                   context.read<ManageFinanceCustomerInvoiceCubit>().onPaymentsPriceChanged(widget.index, value);
                 },
                 decoration: InputDecoration(
-                  labelText: 'Amount',
+                  labelText: localizations.amountFieldLabel,
                   prefixText: '$primaryCurrency ',
                   errorText: switch (widget.data.descriptionInput.displayError) {
-                    InvoiceDescriptionInputError.required => 'Amount is required!',
+                    InvoiceDescriptionInputError.required => localizations.errorAmountRequired,
                     null => null,
                   },
                 ),

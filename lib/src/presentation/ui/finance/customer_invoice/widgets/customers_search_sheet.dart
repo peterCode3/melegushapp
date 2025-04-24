@@ -4,6 +4,7 @@ import 'package:adaptive_layout/adaptive_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:melegush/src/data/data.dart';
+import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/resources/resources.dart';
 import 'package:melegush/src/utils/extensions/build_context_extensions.dart';
@@ -97,6 +98,7 @@ class _CustomersSearchSheetState extends State<CustomersSearchSheet> {
   @override
   Widget build(BuildContext context) {
     final ThemeData(:textTheme, :colorScheme) = context.theme;
+    final localizations = context.localizations;
 
     return BottomSheetLayout(
       content: SafeArea(
@@ -112,7 +114,7 @@ class _CustomersSearchSheetState extends State<CustomersSearchSheet> {
                 SearchInputField(
                   controller: _controller,
                   focusNode: _focusNode,
-                  hintText: 'Search Customer',
+                  hintText: localizations.searchCustomerFieldHint,
                   onChanged: _onSearchQueryChanged,
                   onSearch: _onSearchQueryChanged,
                   onClear: () {},

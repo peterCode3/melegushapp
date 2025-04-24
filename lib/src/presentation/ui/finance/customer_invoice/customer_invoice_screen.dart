@@ -40,6 +40,7 @@ class FinanceCustomerInvoiceScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final hasMetadata = context.select<FinanceCustomerInvoiceBloc, bool>((bloc) => bloc.state.metadata.totalPages > 0);
+    final localizations = context.localizations;
 
     return Scaffold(
       appBar: AppToolbar(
@@ -49,7 +50,7 @@ class FinanceCustomerInvoiceScreen extends StatelessWidget {
             onPressed: () {
               context.push('/finance/customer-invoice/detail-template');
             },
-            tooltip: 'Templates',
+            tooltip: localizations.templatesTooltip,
             icon: const SvgIcon(SvgIcons.template),
           ),
           Builder(
@@ -134,7 +135,7 @@ class _FinanceCustomerInvoiceContentViewState extends State<_FinanceCustomerInvo
                   SearchInputField(
                     controller: _searchController,
                     focusNode: _searchFocusNode,
-                    hintText: 'Search',
+                    hintText: localizations.searchFieldHint,
                     onChanged:
                         (value) => context.read<FinanceCustomerInvoiceBloc>().add(
                           FinanceCustomerInvoiceSearchQueryChanged(query: value),
@@ -153,16 +154,16 @@ class _FinanceCustomerInvoiceContentViewState extends State<_FinanceCustomerInvo
                   ),
                   PaginationDataTable(
                     columns: [
-                      const PaginationDataColumn(label: 'ID'),
-                      const PaginationDataColumn(label: 'Name'),
-                      const PaginationDataColumn(label: 'Customer'),
-                      const PaginationDataColumn(label: 'Template'),
-                      const PaginationDataColumn(label: 'Status'),
-                      const PaginationDataColumn(label: 'Amount'),
-                      const PaginationDataColumn(label: 'Paid'),
-                      const PaginationDataColumn(label: 'Balance'),
-                      const PaginationDataColumn(label: 'Date and Time'),
-                      const PaginationDataColumn(label: 'Actions'),
+                      PaginationDataColumn(label: localizations.idColumnLabel),
+                      PaginationDataColumn(label: localizations.nameColumnLabel),
+                      PaginationDataColumn(label: localizations.customerColumnLabel),
+                      PaginationDataColumn(label: localizations.templateColumnLabel),
+                      PaginationDataColumn(label: localizations.statusColumnLabel),
+                      PaginationDataColumn(label: localizations.amountColumnLabel),
+                      PaginationDataColumn(label: localizations.paidColumnLabel),
+                      PaginationDataColumn(label: localizations.balanceColumnLabel),
+                      PaginationDataColumn(label: localizations.dateAndTimeColumnLabel),
+                      PaginationDataColumn(label: localizations.actionsColumnLabel),
                     ],
                     rows: List.generate(data.length, (index) {
                       return PaginationDataRow(
@@ -173,9 +174,9 @@ class _FinanceCustomerInvoiceContentViewState extends State<_FinanceCustomerInvo
                           PaginationDataCell(label: data[index].template),
                           PaginationDataCell(
                             label: switch (data[index].status) {
-                              InvoiceStatus.unpaid => 'Unpaid',
-                              InvoiceStatus.paid => 'Paid',
-                              InvoiceStatus.partiallyPaid => 'Partially Paid',
+                              InvoiceStatus.unpaid => localizations.unpaidStatusLabel,
+                              InvoiceStatus.paid => localizations.paidStatusLabel,
+                              InvoiceStatus.partiallyPaid => localizations.partiallyPaidStatusLabel,
                             },
                           ),
                           PaginationDataCell(label: '${data[index].totalAmountInDefault} ${data[index].currency.code}'),
