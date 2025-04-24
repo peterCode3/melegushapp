@@ -127,7 +127,7 @@ class _LogisticCustomerInvoiceContentViewState extends State<_LogisticCustomerIn
                   SearchInputField(
                     controller: _searchController,
                     focusNode: _searchFocusNode,
-                    hintText: 'Search',
+                    hintText: localizations.searchFieldHint,
                     onChanged:
                         (value) => context.read<LogisticCustomerInvoiceBloc>().add(
                           LogisticCustomerInvoiceSearchQueryChanged(query: value),
@@ -146,10 +146,10 @@ class _LogisticCustomerInvoiceContentViewState extends State<_LogisticCustomerIn
                   ),
                   PaginationDataTable(
                     columns: [
-                      const PaginationDataColumn(label: 'ID'),
+                      PaginationDataColumn(label: localizations.idColumnLabel),
                       const PaginationDataColumn(label: 'Type'),
                       const PaginationDataColumn(label: 'Date'),
-                      const PaginationDataColumn(label: 'Actions'),
+                      PaginationDataColumn(label: localizations.actionsColumnLabel),
                     ],
                     rows: List.generate(data.length, (index) {
                       return PaginationDataRow(

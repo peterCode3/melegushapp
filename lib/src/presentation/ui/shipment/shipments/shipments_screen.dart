@@ -97,7 +97,7 @@ class _ShipmentsContentViewState extends State<_ShipmentsContentView> {
                   SearchInputField(
                     controller: _searchController,
                     focusNode: _searchFocusNode,
-                    hintText: 'Search',
+                    hintText: localizations.searchFieldHint,
                     onChanged: (value) => context.read<ShipmentsBloc>().add(ShipmentSearchQueryChanged(query: value)),
                     onSearch: (value) => context.read<ShipmentsBloc>().add(ShipmentSearchQueryChanged(query: value)),
                     onClear: () {
@@ -108,13 +108,13 @@ class _ShipmentsContentViewState extends State<_ShipmentsContentView> {
                   ),
                   PaginationDataTable(
                     columns: [
-                      const PaginationDataColumn(label: 'ID'),
+                      PaginationDataColumn(label: localizations.idColumnLabel),
                       const PaginationDataColumn(label: 'Shipment Type'),
                       const PaginationDataColumn(label: 'Transport Company'),
                       const PaginationDataColumn(label: 'Vehicles', minWidth: 84),
                       const PaginationDataColumn(label: 'Date and Time'),
                       const PaginationDataColumn(label: 'Completed'),
-                      const PaginationDataColumn(label: 'Actions'),
+                      PaginationDataColumn(label: localizations.actionsColumnLabel),
                     ],
                     rows: List.generate(data.length, (index) {
                       return PaginationDataRow(

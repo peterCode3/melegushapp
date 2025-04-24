@@ -91,7 +91,7 @@ class _LogisticPhotoCategoriesContentViewState extends State<_LogisticPhotoCateg
                   SearchInputField(
                     controller: _searchController,
                     focusNode: _searchFocusNode,
-                    hintText: 'Search',
+                    hintText: localizations.searchFieldHint,
                     onChanged:
                         (value) => context.read<LogisticPhotoCategoriesBloc>().add(
                           LogisticPhotoCategoriesSearchQueryChanged(query: value),
@@ -110,9 +110,9 @@ class _LogisticPhotoCategoriesContentViewState extends State<_LogisticPhotoCateg
                   ),
                   PaginationDataTable(
                     columns: [
-                      const PaginationDataColumn(label: 'ID'),
-                      const PaginationDataColumn(label: 'Name'),
-                      const PaginationDataColumn(label: 'Actions'),
+                      PaginationDataColumn(label: localizations.idColumnLabel),
+                      PaginationDataColumn(label: localizations.nameColumnLabel),
+                      PaginationDataColumn(label: localizations.actionsColumnLabel),
                     ],
                     rows: List.generate(data.length, (index) {
                       return PaginationDataRow(

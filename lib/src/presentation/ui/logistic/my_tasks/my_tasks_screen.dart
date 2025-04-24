@@ -92,7 +92,7 @@ class _LogisticMyVehicleTasksContentViewState extends State<_LogisticMyVehicleTa
                   SearchInputField(
                     controller: _searchController,
                     focusNode: _searchFocusNode,
-                    hintText: 'Search',
+                    hintText: localizations.searchFieldHint,
                     onChanged:
                         (value) => context.read<LogisticMyVehicleTasksBloc>().add(
                           LogisticMyVehicleTasksSearchQueryChanged(query: value),
@@ -111,12 +111,12 @@ class _LogisticMyVehicleTasksContentViewState extends State<_LogisticMyVehicleTa
                   ),
                   PaginationDataTable(
                     columns: [
-                      const PaginationDataColumn(label: 'ID'),
+                      PaginationDataColumn(label: localizations.idColumnLabel),
                       const PaginationDataColumn(label: 'Task Type'),
                       const PaginationDataColumn(label: 'Vehicle'),
                       const PaginationDataColumn(label: 'Note'),
-                      const PaginationDataColumn(label: 'Status'),
-                      const PaginationDataColumn(label: 'Actions'),
+                      PaginationDataColumn(label: localizations.statusColumnLabel),
+                      PaginationDataColumn(label: localizations.actionsColumnLabel),
                     ],
                     rows: List.generate(data.length, (index) {
                       return PaginationDataRow(

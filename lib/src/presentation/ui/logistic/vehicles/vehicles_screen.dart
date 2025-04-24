@@ -126,7 +126,7 @@ class _LogisticVehiclesContentViewState extends State<_LogisticVehiclesContentVi
                   SearchInputField(
                     controller: _searchController,
                     focusNode: _searchFocusNode,
-                    hintText: 'Search',
+                    hintText: localizations.searchFieldHint,
                     onChanged:
                         (value) =>
                             context.read<LogisticVehiclesBloc>().add(LogisticVehicleSearchQueryChanged(query: value)),
@@ -141,13 +141,13 @@ class _LogisticVehiclesContentViewState extends State<_LogisticVehiclesContentVi
                   ),
                   PaginationDataTable(
                     columns: [
-                      const PaginationDataColumn(label: 'ID'),
+                      PaginationDataColumn(label: localizations.idColumnLabel),
                       const PaginationDataColumn(label: 'Vehicle Make'),
                       const PaginationDataColumn(label: 'VIN', hasCopyOption: true),
                       const PaginationDataColumn(label: 'Delivery Destinations', maxWidth: 120),
-                      const PaginationDataColumn(label: 'Customer', maxWidth: 120),
-                      const PaginationDataColumn(label: 'Status'),
-                      const PaginationDataColumn(label: 'Actions'),
+                      PaginationDataColumn(label: localizations.customerColumnLabel, maxWidth: 120),
+                      PaginationDataColumn(label: localizations.statusColumnLabel),
+                      PaginationDataColumn(label: localizations.actionsColumnLabel),
                     ],
                     rows: List.generate(data.length, (index) {
                       return PaginationDataRow(

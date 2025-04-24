@@ -90,7 +90,7 @@ class _LogisticDestinationContentViewState extends State<_LogisticDestinationCon
                   SearchInputField(
                     controller: _searchController,
                     focusNode: _searchFocusNode,
-                    hintText: 'Search',
+                    hintText: localizations.searchFieldHint,
                     onChanged:
                         (value) => context.read<LogisticDestinationBloc>().add(
                           LogisticDestinationSearchQueryChanged(query: value),
@@ -109,11 +109,11 @@ class _LogisticDestinationContentViewState extends State<_LogisticDestinationCon
                   ),
                   PaginationDataTable(
                     columns: [
-                      const PaginationDataColumn(label: 'ID'),
+                      PaginationDataColumn(label: localizations.idColumnLabel),
                       const PaginationDataColumn(label: 'Country'),
                       const PaginationDataColumn(label: 'City'),
-                      const PaginationDataColumn(label: 'Icon'),
-                      const PaginationDataColumn(label: 'Actions'),
+                      PaginationDataColumn(label: localizations.iconColumnLabel),
+                      PaginationDataColumn(label: localizations.actionsColumnLabel),
                     ],
                     rows: List.generate(data.length, (index) {
                       return PaginationDataRow(
