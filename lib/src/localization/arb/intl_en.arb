@@ -188,5 +188,19 @@
   "phoneNumberHintLabel": "Phone number",
   "groupsFieldHint": "Groups",
   "groupsFieldLabel": "Groups",
-  "errorAvatarFileSizeLimit": "File size should be less than 3 MB"
+  "errorAvatarFileSizeLimit": "File size should be less than 3 MB",
+  "groupsScreenTitle": "Groups",
+  "newGroupButtonLabel": "New Group",
+  "titleColumnLabel": "Title",
+  "groupInfoScreenTitle": "Group Info",
+  "groupUpdatedSuccessMessage": "Group updated successfully!",
+  "groupCreatedSuccessMessage": "Group created successfully!",
+  "editGroupScreenTitle": "Edit Group",
+  "newGroupScreenTitle": "New Group",
+  "titleFieldHint": "Title",
+  "titleFieldLabel": "Title",
+  "errorTitleRequired": "Title is required!",
+  "errorNameRequired": "Name is required!",
+  "nameFieldLabel": "Name",
+  "nameFieldHint": "Name"
 }

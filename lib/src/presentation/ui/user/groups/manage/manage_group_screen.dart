@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:melegush/src/core/base/progress_status.dart';
 import 'package:melegush/src/data/data.dart';
+import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/helpers/loading_dialog_handler.dart';
 import 'package:melegush/src/presentation/resources/resources.dart';
@@ -23,9 +24,9 @@ class ManageGroupScreen extends StatelessWidget {
   Future<void> _onStatusChanged(BuildContext context, ManageGroupState state) async {
     if (state.status case ProgressStatusSuccess<GroupData>()) {
       if (state.isEdit) {
-        showSuccessMessage(context: context, content: 'Group updated successfully!');
+        showSuccessMessage(context: context, content: context.localizations.groupUpdatedSuccessMessage);
       } else {
-        showSuccessMessage(context: context, content: 'Group created successfully!');
+        showSuccessMessage(context: context, content: context.localizations.groupCreatedSuccessMessage);
       }
       context.read<UserGroupsBloc>().add(const UserGroupsPageChanged(page: 1));
       context.navigator.pop();
@@ -58,10 +59,11 @@ class _ManageGroupView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ThemeData(:colorScheme, :textTheme) = context.theme;
+    final localizations = context.localizations;
     final bool isEdit = context.select<ManageGroupCubit, bool>((cubit) => cubit.state.isEdit);
 
     return Scaffold(
-      appBar: AppToolbar(title: Text(isEdit ? 'Edit Group' : 'New Group')),
+      appBar: AppToolbar(title: Text(isEdit ? localizations.editGroupScreenTitle : localizations.newGroupScreenTitle)),
       bottomNavigationBar: Material(
         color: colorScheme.surfaceContainer,
         child: BottomPersistenceBar(
@@ -72,7 +74,7 @@ class _ManageGroupView extends StatelessWidget {
                 return ElevatedButton(
                   style: ElevatedButtonPrimaryStyle(context),
                   onPressed: isValid ? () => context.read<ManageGroupCubit>().save() : null,
-                  child: Text(isEdit ? 'Save' : 'Create'),
+                  child: Text(isEdit ? localizations.saveButtonLabel : localizations.createButtonLabel),
                 );
               },
             ),
@@ -112,6 +114,8 @@ class _ManageGroupFormState extends State<_ManageGroupForm> {
 
   @override
   Widget build(BuildContext context) {
+    final localizations = context.localizations;
+
     return SingleChildScrollView(
       child: SafeArea(
         minimum: const EdgeInsets.all(Spacing.medium),
@@ -131,10 +135,10 @@ class _ManageGroupFormState extends State<_ManageGroupForm> {
                         textInputAction: TextInputAction.next,
                         onChanged: (value) => context.read<ManageGroupCubit>().onTitleChanged(value),
                         decoration: InputDecoration(
-                          hintText: 'Title',
-                          labelText: 'Title',
+                          hintText: localizations.titleFieldHint,
+                          labelText: localizations.titleFieldLabel,
                           errorText: switch (titleInput.displayError) {
-                            GroupTitleInputError.required => 'Title is required!',
+                            GroupTitleInputError.required => localizations.errorTitleRequired,
                             _ => null,
                           },
                         ),
@@ -150,10 +154,10 @@ class _ManageGroupFormState extends State<_ManageGroupForm> {
                         textInputAction: TextInputAction.done,
                         onChanged: (value) => context.read<ManageGroupCubit>().onNameChanged(value),
                         decoration: InputDecoration(
-                          hintText: 'Name',
-                          labelText: 'Name',
+                          hintText: localizations.nameFieldHint,
+                          labelText: localizations.nameFieldLabel,
                           errorText: switch (nameInput.displayError) {
-                            GroupNameInputError.required => 'Name is required!',
+                            GroupNameInputError.required => localizations.errorNameRequired,
                             _ => null,
                           },
                         ),

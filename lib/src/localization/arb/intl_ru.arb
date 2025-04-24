@@ -188,5 +188,19 @@
   "phoneNumberHintLabel": "Номер телефона",
   "groupsFieldHint": "Группы",
   "groupsFieldLabel": "Группы",
-  "errorAvatarFileSizeLimit": "Размер файла должен быть менее 3 МБ"
+  "errorAvatarFileSizeLimit": "Размер файла должен быть менее 3 МБ",
+  "groupsScreenTitle": "Группы",
+  "newGroupButtonLabel": "Новая группа",
+  "titleColumnLabel": "Заголовок",
+  "groupInfoScreenTitle": "Информация о группе",
+  "groupUpdatedSuccessMessage": "Группа успешно обновлена!",
+  "groupCreatedSuccessMessage": "Группа успешно создана!",
+  "editGroupScreenTitle": "Редактировать группу",
+  "newGroupScreenTitle": "Новая группа",
+  "titleFieldHint": "Заголовок",
+  "titleFieldLabel": "Заголовок",
+  "errorTitleRequired": "Требуется заголовок!",
+  "errorNameRequired": "Требуется имя!",
+  "nameFieldLabel": "Имя",
+  "nameFieldHint": "Имя"
 }

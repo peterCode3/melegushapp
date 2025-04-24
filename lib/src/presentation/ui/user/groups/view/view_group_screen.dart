@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/data.dart';
+import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/resources/assets.dart';
 import 'package:ui_components/ui_components.dart';
@@ -33,7 +34,7 @@ class _GroupInfoView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppToolbar(
-        title: const Text('Group Info'),
+        title: Text(context.localizations.groupInfoScreenTitle),
         actions: [
           BlocSelector<GroupDetailCubit, GroupDetailState, GroupData?>(
             selector: (state) => state.data,
@@ -67,14 +68,16 @@ class _GroupInfoContentView extends StatelessWidget {
       return Visibility(visible: loading, child: const LoadingIndicator());
     }
 
+    final localizations = context.localizations;
+
     return SingleChildScrollView(
       child: SafeArea(
         minimum: const EdgeInsets.all(Spacing.medium),
         child: InfoTable(
           children: [
-            InfoTableRow(label: const Text('ID'), child: Text(groupData.id.toString())),
-            InfoTableRow(label: const Text('Title'), child: Text(groupData.title)),
-            InfoTableRow(label: const Text('Name'), child: Text(groupData.name)),
+            InfoTableRow(label: Text(localizations.idColumnLabel), child: Text(groupData.id.toString())),
+            InfoTableRow(label: Text(localizations.titleColumnLabel), child: Text(groupData.title)),
+            InfoTableRow(label: Text(localizations.nameColumnLabel), child: Text(groupData.name)),
           ],
         ),
       ),

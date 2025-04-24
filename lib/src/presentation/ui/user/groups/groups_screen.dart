@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/data.dart';
+import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/presentation.dart';
 import 'package:melegush/src/utils/utils.dart';
@@ -64,6 +65,7 @@ class _UserGroupsContentViewState extends State<_UserGroupsContentView> {
   @override
   Widget build(BuildContext context) {
     final ThemeData(:colorScheme, :textTheme) = context.theme;
+    final localizations = context.localizations;
     final data = context.select<UserGroupsBloc, List<GroupData>>((bloc) => bloc.state.data);
     final loading = context.select<UserGroupsBloc, bool>((bloc) => bloc.state.loading);
 
@@ -72,8 +74,11 @@ class _UserGroupsContentViewState extends State<_UserGroupsContentView> {
         ListTile(
           contentPadding: const EdgeInsets.symmetric(horizontal: Spacing.medium),
           titleTextStyle: textTheme.titleLarge,
-          title: const Text('Groups'),
-          trailing: AddButton(onPressed: () => context.push('/user/group/create'), label: 'New Group'),
+          title: Text(localizations.groupsScreenTitle),
+          trailing: AddButton(
+            onPressed: () => context.push('/user/group/create'),
+            label: localizations.newGroupButtonLabel,
+          ),
         ),
         Expanded(
           child: SingleChildScrollView(
@@ -87,7 +92,7 @@ class _UserGroupsContentViewState extends State<_UserGroupsContentView> {
                   SearchInputField(
                     controller: _searchController,
                     focusNode: _searchFocusNode,
-                    hintText: 'Search',
+                    hintText: localizations.searchFieldHint,
                     onChanged:
                         (value) => context.read<UserGroupsBloc>().add(UserGroupsSearchQueryChanged(query: value)),
                     onSearch: (value) => context.read<UserGroupsBloc>().add(UserGroupsSearchQueryChanged(query: value)),
@@ -99,10 +104,10 @@ class _UserGroupsContentViewState extends State<_UserGroupsContentView> {
                   ),
                   PaginationDataTable(
                     columns: [
-                      const PaginationDataColumn(label: 'ID'),
-                      const PaginationDataColumn(label: 'Title'),
-                      const PaginationDataColumn(label: 'Name'),
-                      const PaginationDataColumn(label: 'Actions'),
+                      PaginationDataColumn(label: localizations.idColumnLabel),
+                      PaginationDataColumn(label: localizations.titleColumnLabel),
+                      PaginationDataColumn(label: localizations.nameColumnLabel),
+                      PaginationDataColumn(label: localizations.actionsColumnLabel),
                     ],
                     rows: List.generate(data.length, (index) {
                       return PaginationDataRow(
