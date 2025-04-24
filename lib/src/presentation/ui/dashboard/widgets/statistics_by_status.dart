@@ -2,6 +2,7 @@ import 'package:adaptive_layout/adaptive_layout.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:melegush/src/data/data.dart';
+import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/utils/utils.dart';
 
@@ -14,6 +15,7 @@ class StatisticsByStatusView extends StatelessWidget {
   Widget build(BuildContext context) {
     final ThemeData(:colorScheme, :textTheme) = context.theme;
     final languageCode = context.locale.languageCode;
+    final localizations = context.localizations;
 
     return Card(
       color: colorScheme.surfaceContainer,
@@ -22,7 +24,7 @@ class StatisticsByStatusView extends StatelessWidget {
           ListTile(
             contentPadding: const EdgeInsets.symmetric(horizontal: Spacing.medium),
             titleTextStyle: textTheme.titleLarge,
-            title: const Text('Statistics by status'),
+            title: Text(localizations.statisticsByStatusTitle),
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(Spacing.medium, Spacing.none, Spacing.medium, Spacing.medium),
@@ -30,12 +32,15 @@ class StatisticsByStatusView extends StatelessWidget {
               loading: false,
               maxRowHeight: 48,
               minRowHeight: 48,
-              columns: [const PaginationDataColumn(label: 'Status'), const PaginationDataColumn(label: 'Count')],
+              columns: [
+                PaginationDataColumn(label: localizations.statusColumnLabel),
+                PaginationDataColumn(label: localizations.countColumnLabel),
+              ],
               rows: List.generate(data.statuses.length, (index) {
                 return PaginationDataRow(
                   children: [
                     PaginationDataCell(label: data.statuses[index].name.byLocale(languageCode)),
-                    PaginationDataCell(label: '${data.statuses[index].vehicleCount} pcs.'),
+                    PaginationDataCell(label: '${data.statuses[index].vehicleCount} ${localizations.piecesUnit}'),
                   ],
                 );
               }),

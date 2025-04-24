@@ -1,6 +1,7 @@
 import 'package:adaptive_layout/adaptive_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:melegush/src/data/data.dart';
+import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/resources/resources.dart';
 import 'package:melegush/src/utils/utils.dart';
@@ -14,6 +15,7 @@ class CustomerFinanceView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ThemeData(:colorScheme, :textTheme, :statusColor) = context.theme;
+    final localizations = context.localizations;
 
     return Card(
       color: colorScheme.surfaceContainer,
@@ -22,7 +24,7 @@ class CustomerFinanceView extends StatelessWidget {
           ListTile(
             contentPadding: const EdgeInsets.symmetric(horizontal: Spacing.medium),
             titleTextStyle: textTheme.titleLarge,
-            title: const Text('Customer Finances'),
+            title: Text(localizations.customerFinancesTitle),
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(Spacing.medium, Spacing.none, Spacing.medium, Spacing.medium),
@@ -31,10 +33,10 @@ class CustomerFinanceView extends StatelessWidget {
               maxRowHeight: 48,
               minRowHeight: 48,
               columns: [
-                const PaginationDataColumn(label: 'Customer', maxWidth: 120),
-                const PaginationDataColumn(label: 'Total Amount', maxWidth: 120),
-                const PaginationDataColumn(label: 'Paid', maxWidth: 120),
-                const PaginationDataColumn(label: 'Balance', maxWidth: 120),
+                PaginationDataColumn(label: localizations.customerColumnLabel, maxWidth: 120),
+                PaginationDataColumn(label: localizations.totalAmountColumnLabel, maxWidth: 120),
+                PaginationDataColumn(label: localizations.paidColumnLabel, maxWidth: 120),
+                PaginationDataColumn(label: localizations.balanceColumnLabel, maxWidth: 120),
               ],
               rows: List.generate(data.length, (index) {
                 final financeData = data[index];

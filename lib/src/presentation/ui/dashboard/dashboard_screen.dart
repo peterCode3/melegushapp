@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 import 'package:melegush/src/data/data.dart';
+import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/presentation.dart';
 import 'package:melegush/src/utils/utils.dart';
@@ -52,6 +53,8 @@ class _DashboardContentView extends StatelessWidget {
       return const SizedBox.shrink();
     }
 
+    final localizations = context.localizations;
+
     return RefreshIndicator(
       onRefresh: () {
         context.read<DashboardBloc>().add(const DashboardFetch());
@@ -71,9 +74,21 @@ class _DashboardContentView extends StatelessWidget {
                 crossAxisSpacing: Spacing.medium,
               ),
               delegate: SliverChildListDelegate([
-                DashboardCard(count: data.totalVehicles, label: 'Total vehicles', unit: 'pcs.'),
-                DashboardCard(count: data.totalCustomers, label: 'Total customers', unit: 'pcs.'),
-                DashboardCard(count: data.totalShipments, label: 'Total shipments', unit: 'pcs.'),
+                DashboardCard(
+                  count: data.totalVehicles,
+                  label: localizations.totalVehiclesLabel,
+                  unit: localizations.piecesUnit,
+                ),
+                DashboardCard(
+                  count: data.totalCustomers,
+                  label: localizations.totalCustomersLabel,
+                  unit: localizations.piecesUnit,
+                ),
+                DashboardCard(
+                  count: data.totalShipments,
+                  label: localizations.totalShipmentsLabel,
+                  unit: localizations.piecesUnit,
+                ),
               ]),
             ),
           ),
