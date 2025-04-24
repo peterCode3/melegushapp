@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:melegush/src/core/base/progress_status.dart';
 import 'package:melegush/src/data/data.dart';
+import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/helpers/loading_dialog_handler.dart';
 import 'package:melegush/src/presentation/resources/resources.dart';
@@ -20,7 +21,7 @@ class CreateShipmentScreen extends StatelessWidget {
 
   Future<void> _onStatusChanged(BuildContext context, CreateShipmentState state) async {
     if (state.status case ProgressStatusSuccess<PartialShipmentData>(result: PartialShipmentData data)) {
-      showSuccessMessage(context: context, content: 'Shipment created successfully!');
+      showSuccessMessage(context: context, content: context.localizations.shipmentCreatedSuccessMessage);
       context.read<ShipmentsBloc>().add(const ShipmentPageChanged(page: 1));
       context.replace('/shipment/shipment/edit/${data.id}');
     }
@@ -50,9 +51,10 @@ class _CreateShipmentView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ThemeData(:colorScheme, :textTheme) = context.theme;
+    final localizations = context.localizations;
 
     return Scaffold(
-      appBar: const AppToolbar(title: Text('New Shipment')),
+      appBar: AppToolbar(title: Text(localizations.newShipmentScreenTitle)),
       bottomNavigationBar: Material(
         color: colorScheme.surfaceContainer,
         child: BottomPersistenceBar(
@@ -63,7 +65,7 @@ class _CreateShipmentView extends StatelessWidget {
                 return ElevatedButton(
                   style: ElevatedButtonPrimaryStyle(context),
                   onPressed: isValid ? () => context.read<CreateShipmentCubit>().save() : null,
-                  child: const Text('Create'),
+                  child: Text(localizations.createButtonLabel),
                 );
               },
             ),
@@ -86,6 +88,7 @@ class _CreateShipmentFormState extends State<_CreateShipmentForm> {
   @override
   Widget build(BuildContext context) {
     final languageCode = context.locale.languageCode;
+    final localizations = context.localizations;
 
     return SingleChildScrollView(
       child: SafeArea(
@@ -126,10 +129,10 @@ class _CreateShipmentFormState extends State<_CreateShipmentForm> {
                           }
                         },
                         decoration: InputDecoration(
-                          hintText: 'Select Shipment Type',
-                          labelText: 'Shipment Type',
+                          hintText: localizations.selectShipmentTypeFieldHint,
+                          labelText: localizations.shipmentTypeFieldLabel,
                           errorText: switch (typeInput.displayError) {
-                            ShipmentTypeInputError.required => 'Shipment type is required!',
+                            ShipmentTypeInputError.required => localizations.errorShipmentTypeRequired,
                             null => null,
                           },
                         ),

@@ -2,6 +2,7 @@ import 'package:adaptive_layout/adaptive_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
+import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/utils/utils.dart';
 
@@ -72,6 +73,7 @@ class _SearchVehicleSheetState extends State<_SearchVehicleSheet> {
   @override
   Widget build(BuildContext context) {
     final ThemeData(:colorScheme, :textTheme) = context.theme;
+    final localizations = context.localizations;
 
     return BottomSheetLayout(
       content: SafeArea(
@@ -86,7 +88,7 @@ class _SearchVehicleSheetState extends State<_SearchVehicleSheet> {
                 SearchInputField(
                   controller: _controller,
                   focusNode: _focusNode,
-                  hintText: 'Search VIN',
+                  hintText: localizations.searchVinFieldHint,
                   onSearch: _onSearch,
                   onClear: _onClear,
                 ),
@@ -95,7 +97,7 @@ class _SearchVehicleSheetState extends State<_SearchVehicleSheet> {
                   contentPadding: EdgeInsets.zero,
                   visualDensity: VisualDensity.compact,
                   inactiveThumbColor: colorScheme.onSurfaceVariant,
-                  title: Text('Vehicles without current Shipment Type', style: textTheme.bodyMedium),
+                  title: Text(localizations.vehiclesWithoutCurrentShipmentTypeLabel, style: textTheme.bodyMedium),
                   value: _withoutShipmentType,
                   onChanged: (value) {
                     setState(() {
@@ -120,10 +122,7 @@ class _SearchVehicleSheetState extends State<_SearchVehicleSheet> {
                         itemBuilder: (context, index) {
                           final vehicle = state.data[index];
 
-                          return VehicleTile(
-                            vehicleData: vehicle,
-                            onPressed: () => context.navigator.pop(vehicle),
-                          );
+                          return VehicleTile(vehicleData: vehicle, onPressed: () => context.navigator.pop(vehicle));
                         },
                       );
                     }

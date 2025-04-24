@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:melegush/src/core/base/progress_status.dart';
 import 'package:melegush/src/data/data.dart';
+import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/helpers/loading_dialog_handler.dart';
 import 'package:melegush/src/presentation/resources/resources.dart';
@@ -23,7 +24,7 @@ class EditShipmentScreen extends StatelessWidget {
 
   Future<void> _onStatusChanged(BuildContext context, EditShipmentState state) async {
     if (state.status case ProgressStatusSuccess<bool>()) {
-      showSuccessMessage(context: context, content: 'Shipment updated successfully!');
+      showSuccessMessage(context: context, content: context.localizations.shipmentUpdatedSuccessMessage);
       context.read<ShipmentsBloc>().add(const ShipmentPageChanged(page: 1));
       context.navigator.pop();
     }
@@ -55,9 +56,10 @@ class _EditShipmentView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ThemeData(:colorScheme, :textTheme) = context.theme;
+    final localizations = context.localizations;
 
     return Scaffold(
-      appBar: const AppToolbar(title: Text('Edit Shipment')),
+      appBar: AppToolbar(title: Text(localizations.editShipmentScreenTitle)),
       bottomNavigationBar: Material(
         color: colorScheme.surfaceContainer,
         child: BottomPersistenceBar(
@@ -68,7 +70,7 @@ class _EditShipmentView extends StatelessWidget {
                 return ElevatedButton(
                   style: ElevatedButtonPrimaryStyle(context),
                   onPressed: isValid ? () => context.read<EditShipmentCubit>().save() : null,
-                  child: const Text('Save'),
+                  child: Text(localizations.saveButtonLabel),
                 );
               },
             ),
@@ -170,6 +172,7 @@ class _EditShipmentFormState extends State<_EditShipmentForm> {
   @override
   Widget build(BuildContext context) {
     final ThemeData(:colorScheme, :textTheme) = context.theme;
+    final localizations = context.localizations;
     final languageCode = context.locale.languageCode;
 
     return BlocListener<EditShipmentCubit, EditShipmentState>(
@@ -212,12 +215,8 @@ class _EditShipmentFormState extends State<_EditShipmentForm> {
                             onChanged: null,
                             isExpanded: true,
                             decoration: InputDecoration(
-                              hintText: 'Shipment Type',
-                              labelText: 'Shipment Type',
-                              errorText: switch (typeInput.displayError) {
-                                ShipmentTypeInputError.required => 'Shipment company is required!',
-                                null => null,
-                              },
+                              hintText: localizations.shipmentTypeFieldHint,
+                              labelText: localizations.shipmentTypeFieldLabel,
                             ),
                           );
                         },
@@ -247,10 +246,10 @@ class _EditShipmentFormState extends State<_EditShipmentForm> {
                             },
                             isExpanded: true,
                             decoration: InputDecoration(
-                              hintText: 'Transport Company',
-                              labelText: 'Transport Company',
+                              hintText: localizations.transportCompanyFieldHint,
+                              labelText: localizations.transportCompanyFieldLabel,
                               errorText: switch (companyInput.displayError) {
-                                ShipmentCompanyInputError.required => 'Transport company is required!',
+                                ShipmentCompanyInputError.required => localizations.errorTransportCompanyRequired,
                                 null => null,
                               },
                             ),
@@ -265,10 +264,10 @@ class _EditShipmentFormState extends State<_EditShipmentForm> {
                             readOnly: true,
                             onTap: _chooseShipmentDateAndTime,
                             decoration: InputDecoration(
-                              hintText: 'dd/mm/yyyy hh:mm',
-                              labelText: 'Date and Time',
+                              hintText: localizations.dateTimeFieldHint,
+                              labelText: localizations.dateAndTimeFieldLabel,
                               errorText: switch (dateTimeInput.displayError) {
-                                ShipmentDateTimeInputError.required => 'Date and time is required!',
+                                ShipmentDateTimeInputError.required => localizations.errorDateAndTimeRequired,
                                 null => null,
                               },
                               suffixIcon: IconButton(
@@ -287,10 +286,10 @@ class _EditShipmentFormState extends State<_EditShipmentForm> {
                             readOnly: true,
                             onTap: _chooseCompleteDateAndTime,
                             decoration: InputDecoration(
-                              hintText: 'dd/mm/yyyy hh:mm',
-                              labelText: 'Completion Date and Time',
+                              hintText: localizations.dateTimeFieldHint,
+                              labelText: localizations.completionDateAndTimeFieldLabel,
                               errorText: switch (dateTimeInput.displayError) {
-                                ShipmentDateTimeInputError.required => 'Completion Date and time is required!',
+                                ShipmentDateTimeInputError.required => localizations.errorCompletionDateAndTimeRequired,
                                 null => null,
                               },
                               suffixIcon: IconButton(
@@ -311,7 +310,7 @@ class _EditShipmentFormState extends State<_EditShipmentForm> {
                             controlAffinity: ListTileControlAffinity.trailing,
                             value: completed,
                             onChanged: (value) => context.read<EditShipmentCubit>().onCompleteChanged(value),
-                            title: const Text('Completed'),
+                            title: Text(localizations.completedLabel),
                           );
                         },
                       ),
@@ -346,11 +345,12 @@ class _ShipmentDocumentsView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ThemeData(:colorScheme) = context.theme;
+    final localizations = context.localizations;
 
     return Card(
       child: Column(
         children: [
-          const ListTile(title: Text('Documents')),
+          ListTile(title: Text(localizations.documentsTitle)),
           const Divider(),
           Builder(
             builder: (context) {
@@ -359,7 +359,10 @@ class _ShipmentDocumentsView extends StatelessWidget {
               if (documents.isEmpty) {
                 return Padding(
                   padding: const EdgeInsets.all(Spacing.normal),
-                  child: Text('No Documents Selected!', style: TextStyle(color: colorScheme.onSurfaceVariant)),
+                  child: Text(
+                    localizations.emptyDocumentsMessage,
+                    style: TextStyle(color: colorScheme.onSurfaceVariant),
+                  ),
                 );
               } else {
                 return ListView.separated(
@@ -391,7 +394,7 @@ class _ShipmentDocumentsView extends StatelessWidget {
               context.read<EditShipmentCubit>().addDocument();
             },
             icon: const SvgIcon(SvgIcons.add),
-            label: const Text('Add'),
+            label: Text(localizations.addButtonLabel),
           ),
         ],
       ),
@@ -434,6 +437,8 @@ class _ShipmentDocumentFormState extends State<_ShipmentDocumentForm> {
 
   @override
   Widget build(BuildContext context) {
+    final localizations = context.localizations;
+
     return Column(
       spacing: Spacing.normal,
       children: [
@@ -447,9 +452,9 @@ class _ShipmentDocumentFormState extends State<_ShipmentDocumentForm> {
                 textInputAction: TextInputAction.next,
                 onChanged: (value) => context.read<EditShipmentCubit>().onDocumentNameChanged(widget.index, value),
                 decoration: InputDecoration(
-                  labelText: 'Name',
+                  labelText: localizations.nameFieldLabel,
                   errorText: switch (widget.documentForm.nameInput.displayError) {
-                    DocumentNameInputError.required => 'Name is required!',
+                    DocumentNameInputError.required => localizations.errorNameRequired,
                     null => null,
                   },
                 ),

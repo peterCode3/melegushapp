@@ -278,5 +278,39 @@
   "newShipmentCompanyScreenTitle": "Новая транспортная компания",
   "shipmentTypeFieldLabel": "Тип отправления",
   "shipmentTypeFieldHint": "Тип отправления",
-  "errorShipmentTypeRequired": "Тип отправления обязателен!"
+  "errorShipmentTypeRequired": "Тип отправления обязателен!",
+  "shipmentTypeColumnLabel": "Тип отправления",
+  "completedColumnLabel": "Завершено",
+  "vehiclesColumnLabel": "Транспорт",
+  "transportCompanyColumnLabel": "Транспортная компания",
+  "vehiclesCountLabel": "'{count} транспортных средств'",
+  "@vehiclesCountLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shipmentInfoScreenTitle": "Информация об отправлении",
+  "mainDataTitle": "Основные данные",
+  "vehicleInformationTitle": "Информация о транспортном средстве",
+  "destinationsLabel": "Пункты назначения",
+  "vinLabel": "VIN",
+  "customerLabel": "Клиент",
+  "shipmentCreatedSuccessMessage": "Отправление успешно создано!",
+  "newShipmentScreenTitle": "Новое отправление",
+  "selectShipmentTypeFieldHint": "Выберите тип отправления",
+  "searchVinFieldHint": "Поиск по VIN",
+  "vehiclesWithoutCurrentShipmentTypeLabel": "Транспорт без текущего типа отправления",
+  "vehiclesSheetTitle": "Транспорт",
+  "shipmentUpdatedSuccessMessage": "Отправление успешно обновлено!",
+  "editShipmentScreenTitle": "Редактировать отправление",
+  "transportCompanyFieldHint": "Транспортная компания",
+  "transportCompanyFieldLabel": "Транспортная компания",
+  "errorTransportCompanyRequired": "Необходимо указать транспортную компанию!",
+  "completedLabel": "Завершено",
+  "completionDateAndTimeFieldLabel": "Дата и время завершения",
+  "errorCompletionDateAndTimeRequired": "Необходимо указать дату и время завершения!",
+  "documentsTitle": "Документы",
+  "emptyDocumentsMessage": "Документы не выбраны!"
 }

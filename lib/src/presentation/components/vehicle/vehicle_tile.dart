@@ -1,6 +1,7 @@
 import 'package:adaptive_layout/adaptive_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:melegush/src/data/data.dart';
+import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/utils/utils.dart';
 
 class VehicleTile extends StatelessWidget {
@@ -12,6 +13,7 @@ class VehicleTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ThemeData(:colorScheme) = context.theme;
+    final localizations = context.localizations;
     final languageCode = context.locale.languageCode;
 
     return Card(
@@ -33,11 +35,12 @@ class VehicleTile extends StatelessWidget {
         subtitle: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('VIN : ${vehicleData.vin}'),
-            if (vehicleData.customer != null) Text('Customer : ${vehicleData.customer!.fullName}'),
+            Text('${localizations.vinLabel} : ${vehicleData.vin}'),
+            if (vehicleData.customer != null)
+              Text('${localizations.customerLabel} : ${vehicleData.customer!.fullName}'),
             if (vehicleData.destination != null)
               Text(
-                'Destinations : ${vehicleData.destination!.country.byLocale(languageCode)}, '
+                '${localizations.destinationsLabel} : ${vehicleData.destination!.country.byLocale(languageCode)}, '
                 '${vehicleData.destination!.city.byLocale(languageCode)}',
               ),
           ],

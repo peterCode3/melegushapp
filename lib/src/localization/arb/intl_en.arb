@@ -278,5 +278,39 @@
   "newShipmentCompanyScreenTitle": "New Shipment Company",
   "shipmentTypeFieldLabel": "Shipment Type",
   "shipmentTypeFieldHint": "Shipment Type",
-  "errorShipmentTypeRequired": "Shipment Type is required!"
+  "errorShipmentTypeRequired": "Shipment Type is required!",
+  "shipmentTypeColumnLabel": "Shipment Type",
+  "completedColumnLabel": "Completed",
+  "vehiclesColumnLabel": "Vehicles",
+  "transportCompanyColumnLabel": "Transport Company",
+  "vehiclesCountLabel": "'{count} Vehicles'",
+  "@vehiclesCountLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shipmentInfoScreenTitle": "Shipment Info",
+  "mainDataTitle": "Main Data",
+  "vehicleInformationTitle": "Vehicle Information",
+  "destinationsLabel": "Destinations",
+  "vinLabel": "VIN",
+  "customerLabel": "Customer",
+  "shipmentCreatedSuccessMessage": "Shipment created successfully!",
+  "newShipmentScreenTitle": "New Shipment",
+  "selectShipmentTypeFieldHint": "Select Shipment Type",
+  "searchVinFieldHint": "Search VIN",
+  "vehiclesWithoutCurrentShipmentTypeLabel": "Vehicles without current Shipment Type",
+  "vehiclesSheetTitle": "Vehicles",
+  "shipmentUpdatedSuccessMessage": "Shipment updated successfully!",
+  "editShipmentScreenTitle": "Edit Shipment",
+  "transportCompanyFieldHint": "Transport Company",
+  "transportCompanyFieldLabel": "Transport Company",
+  "errorTransportCompanyRequired": "Transport company is required!",
+  "completedLabel": "Completed",
+  "completionDateAndTimeFieldLabel": "Completion Date and Time",
+  "errorCompletionDateAndTimeRequired": "Completion Date and time is required!",
+  "documentsTitle": "Documents",
+  "emptyDocumentsMessage": "No Documents Selected!"
 }

@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/model/shipment/shipment_model.dart';
+import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/resources/resources.dart';
 import 'package:melegush/src/utils/utils.dart';
@@ -37,9 +38,11 @@ class _ShipmentInfoView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final localizations = context.localizations;
+    
     return Scaffold(
       appBar: AppToolbar(
-        title: const Text('Shipment Info'),
+        title: Text(localizations.shipmentInfoScreenTitle),
         actions: [
           BlocSelector<ShipmentDetailCubit, ShipmentDetailState, ShipmentData?>(
             selector: (state) => state.data,
@@ -69,6 +72,8 @@ class _ShipmentInfoContentView extends StatelessWidget {
   Widget build(BuildContext context) {
     final ThemeData(:colorScheme, :textTheme, :extension) = context.theme;
     final statusColor = extension<StatusColor>()!;
+    final localizations = context.localizations;
+    
     final shipmentData = context.select<ShipmentDetailCubit, ShipmentData?>((cubit) => cubit.state.data);
     if (shipmentData == null) {
       final loading = context.select<ShipmentDetailCubit, bool>((cubit) => cubit.state.loading);
@@ -82,21 +87,22 @@ class _ShipmentInfoContentView extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: Spacing.normal,
           children: [
-            Text('Main Data', style: textTheme.titleLarge),
+            Text(localizations.mainDataTitle, style: textTheme.titleLarge),
             InfoTable(
               children: [
-                InfoTableRow(label: const Text('ID'), child: Text(shipmentData.id.toString())),
+                InfoTableRow(label: Text(localizations.idColumnLabel), child: Text(shipmentData.id.toString())),
                 InfoTableRow(
-                  label: const Text('Shipment Type'),
+                  label: Text(localizations.shipmentTypeColumnLabel),
                   child: Text(shipmentData.shipmentType.name.defaultValue),
                 ),
-                InfoTableRow(label: const Text('Transport Company'), child: Text(shipmentData.company?.name ?? '-')),
+                InfoTableRow(label: Text(localizations.transportCompanyColumnLabel),
+                    child: Text(shipmentData.company?.name ?? '-')),
                 InfoTableRow(
-                  label: const Text('Date and Time'),
+                  label: Text(localizations.dateAndTimeColumnLabel),
                   child: Text(shipmentData.datetime.toLocalString(AppConstants.localDateTimeFormat)),
                 ),
                 InfoTableRow(
-                  label: const Text('Completed'),
+                  label: Text(localizations.completedColumnLabel),
                   child: CircleAvatar(
                     radius: 12,
                     backgroundColor: shipmentData.completed ? statusColor.success : statusColor.inProgress,
@@ -107,7 +113,7 @@ class _ShipmentInfoContentView extends StatelessWidget {
               ],
             ),
             if (shipmentData.vehicles.isNotEmpty) ...[
-              Text('Vehicle Information', style: textTheme.titleLarge),
+              Text(localizations.vehicleInformationTitle, style: textTheme.titleLarge),
               ListView.separated(
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
@@ -116,9 +122,12 @@ class _ShipmentInfoContentView extends StatelessWidget {
                 separatorBuilder: (context, index) => const Gap(Spacing.small),
                 itemBuilder: (context, index) {
                   final vehicleData = shipmentData.vehicles[index].vehicle;
-                  return VehicleTile(vehicleData: vehicleData, onPressed: () {
-                    context.push('/logistic/vehicle/view/${vehicleData.id}', extra: {'vehicleData': vehicleData});
-                  });
+                  return VehicleTile(
+                    vehicleData: vehicleData,
+                    onPressed: () {
+                      context.push('/logistic/vehicle/view/${vehicleData.id}', extra: {'vehicleData': vehicleData});
+                    },
+                  );
                 },
               ),
             ],

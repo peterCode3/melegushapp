@@ -109,11 +109,11 @@ class _ShipmentsContentViewState extends State<_ShipmentsContentView> {
                   PaginationDataTable(
                     columns: [
                       PaginationDataColumn(label: localizations.idColumnLabel),
-                      const PaginationDataColumn(label: 'Shipment Type'),
-                      const PaginationDataColumn(label: 'Transport Company'),
-                      const PaginationDataColumn(label: 'Vehicles', minWidth: 84),
-                      const PaginationDataColumn(label: 'Date and Time'),
-                      const PaginationDataColumn(label: 'Completed'),
+                      PaginationDataColumn(label: AppLocalizations.of(context).shipmentTypeColumnLabel),
+                      PaginationDataColumn(label: AppLocalizations.of(context).transportCompanyColumnLabel),
+                      PaginationDataColumn(label: AppLocalizations.of(context).vehiclesColumnLabel, minWidth: 84),
+                      PaginationDataColumn(label: AppLocalizations.of(context).dateAndTimeColumnLabel),
+                      PaginationDataColumn(label: AppLocalizations.of(context).completedColumnLabel),
                       PaginationDataColumn(label: localizations.actionsColumnLabel),
                     ],
                     rows: List.generate(data.length, (index) {
@@ -129,7 +129,7 @@ class _ShipmentsContentViewState extends State<_ShipmentsContentView> {
                             const PaginationDataCell(child: Text('-'))
                           else
                             PaginationDataCell(
-                              label: '${data[index].vehicles.length} Vehicles',
+                              label: localizations.vehiclesCountLabel(data[index].vehicles.length),
                               onPressed: () {
                                 _showVehicles(data[index].vehicles.map((e) => e.vehicle).toList(growable: false));
                               },

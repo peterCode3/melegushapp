@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/data.dart';
+import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/utils/extensions/build_context_extensions.dart';
 
@@ -13,10 +14,11 @@ class VehicleListSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final localizations = context.localizations;
     final padding = const EdgeInsets.all(Spacing.normal) + EdgeInsets.only(bottom: context.mediaQueryPadding.bottom);
 
     return BottomSheetLayout(
-      header: const BottomSheetHeader(title: Text('Vehicles')),
+      header: BottomSheetHeader(title: Text(localizations.vehiclesSheetTitle)),
       content: ListView.separated(
         padding: padding,
         itemCount: vehicles.length,
