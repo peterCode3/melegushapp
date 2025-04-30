@@ -71,13 +71,25 @@ class _LogisticPhotoCategoriesContentViewState extends State<_LogisticPhotoCateg
     final localizations = context.localizations;
     final ThemeData(:colorScheme, :textTheme) = context.theme;
 
+    final userPermissions = context.select<UserProfileBloc, List<String>>((bloc) => bloc.state.data?.permissions ?? []);
+    final isSuperUser = context.select<UserProfileBloc, bool>((bloc) => bloc.state.data?.isSuperuser ?? false);
+
+    bool hasPermission(String permissionName) {
+      if (isSuperUser) return true;
+      final permissionRegex = RegExp(permissionName, caseSensitive: false);
+      return userPermissions.any(permissionRegex.hasMatch);
+    }
+
     return Column(
       children: [
         ListTile(
           contentPadding: const EdgeInsets.symmetric(horizontal: Spacing.medium),
           titleTextStyle: textTheme.titleLarge,
           title: Text(localizations.photoCategoriesScreenTitle),
-          trailing: AddButton(onPressed: () => context.push('/logistic/vehicle-photo-category/create')),
+          trailing:
+              hasPermission('logistic.add_vehiclephotocategory')
+                  ? AddButton(onPressed: () => context.push('/logistic/vehicle-photo-category/create'))
+                  : null,
         ),
         Expanded(
           child: SingleChildScrollView(
@@ -131,15 +143,17 @@ class _LogisticPhotoCategoriesContentViewState extends State<_LogisticPhotoCateg
                                     );
                                   },
                                 ),
-                                EditIconButton(
-                                  onPressed: () {
-                                    context.push(
-                                      '/logistic/vehicle-photo-category/edit/${data[index].id}',
-                                      extra: {'photoCategory': data[index]},
-                                    );
-                                  },
-                                ),
-                                DeleteIconButton(onPressed: () => _delete(context, data[index].id)),
+                                if (hasPermission('logistic.change_vehiclephotocategory'))
+                                  EditIconButton(
+                                    onPressed: () {
+                                      context.push(
+                                        '/logistic/vehicle-photo-category/edit/${data[index].id}',
+                                        extra: {'photoCategory': data[index]},
+                                      );
+                                    },
+                                  ),
+                                if (hasPermission('logistic.delete_vehiclephotocategory'))
+                                  DeleteIconButton(onPressed: () => _delete(context, data[index].id)),
                               ],
                             ),
                           ),

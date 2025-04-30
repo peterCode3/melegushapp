@@ -76,13 +76,25 @@ class _LogisticInvoicesContentViewState extends State<_LogisticInvoicesContentVi
     final localizations = context.localizations;
     final ThemeData(:colorScheme, :textTheme) = context.theme;
 
+    final userPermissions = context.select<UserProfileBloc, List<String>>((bloc) => bloc.state.data?.permissions ?? []);
+    final isSuperUser = context.select<UserProfileBloc, bool>((bloc) => bloc.state.data?.isSuperuser ?? false);
+
+    bool hasPermission(String permissionName) {
+      if (isSuperUser) return true;
+      final permissionRegex = RegExp(permissionName, caseSensitive: false);
+      return userPermissions.any(permissionRegex.hasMatch);
+    }
+
     return Column(
       children: [
         ListTile(
           contentPadding: const EdgeInsets.symmetric(horizontal: Spacing.medium),
           titleTextStyle: textTheme.titleLarge,
           title: Text(localizations.invoicesScreenTitle),
-          trailing: AddButton(onPressed: () => context.push('/logistic/invoice/create')),
+          trailing:
+              hasPermission('logistic.add_invoice')
+                  ? AddButton(onPressed: () => context.push('/logistic/invoice/create'))
+                  : null,
         ),
         Expanded(
           child: SingleChildScrollView(
@@ -138,20 +150,23 @@ class _LogisticInvoicesContentViewState extends State<_LogisticInvoicesContentVi
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                ViewIconButton(
-                                  onPressed: () {
-                                    context.push('/logistic/invoice/pdf/${data[index].id}');
-                                  },
-                                ),
-                                EditIconButton(
-                                  onPressed: () {
-                                    context.push(
-                                      '/logistic/invoice/edit/${data[index].id}',
-                                      extra: {'invoice': data[index]},
-                                    );
-                                  },
-                                ),
-                                DeleteIconButton(onPressed: () => _delete(context, data[index].id)),
+                                if (hasPermission('logistic.generate_invoice'))
+                                  ViewIconButton(
+                                    onPressed: () {
+                                      context.push('/logistic/invoice/pdf/${data[index].id}');
+                                    },
+                                  ),
+                                if (hasPermission('logistic.change_invoice'))
+                                  EditIconButton(
+                                    onPressed: () {
+                                      context.push(
+                                        '/logistic/invoice/edit/${data[index].id}',
+                                        extra: {'invoice': data[index]},
+                                      );
+                                    },
+                                  ),
+                                if (hasPermission('logistic.delete_invoice'))
+                                  DeleteIconButton(onPressed: () => _delete(context, data[index].id)),
                               ],
                             ),
                           ),

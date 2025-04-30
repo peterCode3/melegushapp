@@ -42,9 +42,9 @@ class MainDrawer extends StatelessWidget {
         DrawerSubItemView(title: localizations.drawerSubItemDestinations, path: '/logistic/destination'),
       if (hasPermission('logistic.view_deliverystatus'))
         DrawerSubItemView(title: localizations.drawerSubItemDeliveryStatues, path: '/logistic/delivery-status'),
-      if (hasPermission('logistic.view_deliverystatus'))
+      if (hasPermission('logistic.view_vehiclephotocategory'))
         DrawerSubItemView(title: localizations.drawerSubItemPhotoCategories, path: '/logistic/vehicle-photo-category'),
-      if (hasPermission('logistic.view_deliverystatus'))
+      if (hasPermission('logistic.view_invoice'))
         DrawerSubItemView(title: localizations.drawerSubItemInvoices, path: '/logistic/invoice'),
       /*
       TODO: Implement it whenever it is ready

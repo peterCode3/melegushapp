@@ -72,13 +72,25 @@ class _LogisticDeliveryStatusContentViewState extends State<_LogisticDeliverySta
     final localizations = context.localizations;
     final ThemeData(:colorScheme, :textTheme) = context.theme;
 
+    final userPermissions = context.select<UserProfileBloc, List<String>>((bloc) => bloc.state.data?.permissions ?? []);
+    final isSuperUser = context.select<UserProfileBloc, bool>((bloc) => bloc.state.data?.isSuperuser ?? false);
+
+    bool hasPermission(String permissionName) {
+      if (isSuperUser) return true;
+      final permissionRegex = RegExp(permissionName, caseSensitive: false);
+      return userPermissions.any(permissionRegex.hasMatch);
+    }
+
     return Column(
       children: [
         ListTile(
           contentPadding: const EdgeInsets.symmetric(horizontal: Spacing.medium),
           titleTextStyle: textTheme.titleLarge,
           title: Text(localizations.deliveryStatusScreenTitle),
-          trailing: AddButton(onPressed: () => context.push('/logistic/delivery-status/create')),
+          trailing:
+              hasPermission('logistic.add_deliverystatus')
+                  ? AddButton(onPressed: () => context.push('/logistic/delivery-status/create'))
+                  : null,
         ),
         Expanded(
           child: SingleChildScrollView(
@@ -155,15 +167,17 @@ class _LogisticDeliveryStatusContentViewState extends State<_LogisticDeliverySta
                                     );
                                   },
                                 ),
-                                EditIconButton(
-                                  onPressed: () {
-                                    context.push(
-                                      '/logistic/delivery-status/edit/${data[index].id}',
-                                      extra: {'deliveryStatus': data[index]},
-                                    );
-                                  },
-                                ),
-                                DeleteIconButton(onPressed: () => _delete(context, data[index].id)),
+                                if (hasPermission('logistic.change_deliverystatus'))
+                                  EditIconButton(
+                                    onPressed: () {
+                                      context.push(
+                                        '/logistic/delivery-status/edit/${data[index].id}',
+                                        extra: {'deliveryStatus': data[index]},
+                                      );
+                                    },
+                                  ),
+                                if (hasPermission('logistic.delete_deliverystatus'))
+                                  DeleteIconButton(onPressed: () => _delete(context, data[index].id)),
                               ],
                             ),
                           ),
