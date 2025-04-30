@@ -6,6 +6,8 @@ import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
+import 'package:melegush/src/presentation/helpers/user_permission_helper.dart';
+import 'package:melegush/src/presentation/logic/user_profile.dart';
 import 'package:melegush/src/presentation/resources/resources.dart';
 import 'package:ui_components/ui_components.dart';
 
@@ -39,24 +41,27 @@ class _ShipmentCompanyInfoView extends StatelessWidget {
   Widget build(BuildContext context) {
     final localizations = context.localizations;
 
+    final hasPermission = context.select<UserProfileBloc, UserPermissionChecker>((bloc) => bloc.permissionChecker);
+
     return Scaffold(
       appBar: AppToolbar(
         title: Text(localizations.shipmentCompanyInfoScreenTitle),
         actions: [
-          BlocSelector<ShipmentCompanyDetailCubit, ShipmentCompanyDetailState, ShipmentCompanyData?>(
-            selector: (state) => state.data,
-            builder: (context, data) {
-              return Visibility(
-                visible: data != null,
-                child: IconButton(
-                  onPressed: () {
-                    context.push('/shipment/shipment-company/edit/${data!.id}', extra: {'shipmentCompanyData': data});
-                  },
-                  icon: const SvgIcon(SvgIcons.edit),
-                ),
-              );
-            },
-          ),
+          if (hasPermission('logistic.change_shipmentcompany'))
+            BlocSelector<ShipmentCompanyDetailCubit, ShipmentCompanyDetailState, ShipmentCompanyData?>(
+              selector: (state) => state.data,
+              builder: (context, data) {
+                return Visibility(
+                  visible: data != null,
+                  child: IconButton(
+                    onPressed: () {
+                      context.push('/shipment/shipment-company/edit/${data!.id}', extra: {'shipmentCompanyData': data});
+                    },
+                    icon: const SvgIcon(SvgIcons.edit),
+                  ),
+                );
+              },
+            ),
         ],
       ),
       body: const _ShipmentCompanyInfoContentView(),

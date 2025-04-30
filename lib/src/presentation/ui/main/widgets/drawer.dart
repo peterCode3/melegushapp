@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
+import 'package:melegush/src/presentation/helpers/user_permission_helper.dart';
 import 'package:melegush/src/presentation/logic/user_profile.dart';
 import 'package:melegush/src/presentation/resources/assets.dart';
 import 'package:melegush/src/presentation/ui/main/main_route_shell.dart';
@@ -25,15 +26,7 @@ class MainDrawer extends StatelessWidget {
     final mediaQuerySize = context.mediaQuerySize;
     final drawerWidth = (mediaQuerySize.width * 0.8).clamp(240.0, 360.0);
 
-    final userPermissions = context.select<UserProfileBloc, List<String>>((bloc) => bloc.state.data?.permissions ?? []);
-    final isSuperUser = context.select<UserProfileBloc, bool>((bloc) => bloc.state.data?.isSuperuser ?? false);
-
-    bool hasPermission(String permissionName) {
-      return true;
-      if (isSuperUser) return true;
-      final permissionRegex = RegExp(permissionName, caseSensitive: false);
-      return userPermissions.any(permissionRegex.hasMatch);
-    }
+    final hasPermission = context.select<UserProfileBloc, UserPermissionChecker>((bloc) => bloc.permissionChecker);
 
     final logisticOptions = <Widget>[
       if (hasPermission('logistic.view_vehicle'))
@@ -65,7 +58,7 @@ class MainDrawer extends StatelessWidget {
         DrawerSubItemView(title: localizations.drawerSubItemShipmentTypes, path: '/shipment/shipment-type'),
       if (hasPermission('logistic.view_shipmentcompany'))
         DrawerSubItemView(title: localizations.drawerSubItemShipmentCompanies, path: '/shipment/shipment-company'),
-      if (hasPermission('logistic.view_vehicletask'))
+      if (hasPermission('logistic.view_vehicletasktype'))
         DrawerSubItemView(title: localizations.drawerSubItemVehicleTaskTypes, path: '/shipment/vehicle-task-type'),
     ];
 

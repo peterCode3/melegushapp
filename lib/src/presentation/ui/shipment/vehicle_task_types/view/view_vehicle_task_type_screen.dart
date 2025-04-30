@@ -6,6 +6,8 @@ import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
+import 'package:melegush/src/presentation/helpers/user_permission_helper.dart';
+import 'package:melegush/src/presentation/logic/user_profile.dart';
 import 'package:melegush/src/presentation/resources/resources.dart';
 import 'package:melegush/src/utils/utils.dart';
 import 'package:ui_components/ui_components.dart';
@@ -38,24 +40,30 @@ class _VehicleTaskTypeInfoView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final hasPermission = context.select<UserProfileBloc, UserPermissionChecker>((bloc) => bloc.permissionChecker);
+
     return Scaffold(
       appBar: AppToolbar(
         title: Text(context.localizations.vehicleTaskTypeInfoScreenTitle),
         actions: [
-          BlocSelector<VehicleTaskTypeDetailCubit, VehicleTaskTypeDetailState, VehicleTaskTypeData?>(
-            selector: (state) => state.data,
-            builder: (context, data) {
-              return Visibility(
-                visible: data != null,
-                child: IconButton(
-                  onPressed: () {
-                    context.push('/shipment/vehicle-task-type/edit/${data?.id}', extra: {'vehicleTaskTypeData': data});
-                  },
-                  icon: const SvgIcon(SvgIcons.edit),
-                ),
-              );
-            },
-          ),
+          if (hasPermission('logistic.change_vehicletasktype'))
+            BlocSelector<VehicleTaskTypeDetailCubit, VehicleTaskTypeDetailState, VehicleTaskTypeData?>(
+              selector: (state) => state.data,
+              builder: (context, data) {
+                return Visibility(
+                  visible: data != null,
+                  child: IconButton(
+                    onPressed: () {
+                      context.push(
+                        '/shipment/vehicle-task-type/edit/${data?.id}',
+                        extra: {'vehicleTaskTypeData': data},
+                      );
+                    },
+                    icon: const SvgIcon(SvgIcons.edit),
+                  ),
+                );
+              },
+            ),
         ],
       ),
       body: const _VehicleTaskTypeInfoContentView(),

@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
+import 'package:melegush/src/presentation/helpers/user_permission_helper.dart';
 import 'package:melegush/src/presentation/presentation.dart';
 import 'package:melegush/src/presentation/ui/shipment/vehicle_task_types/logic/vehicle_task_type_event.dart';
 import 'package:melegush/src/utils/utils.dart';
@@ -71,13 +72,18 @@ class _VehicleTaskTypeTypeContentViewState extends State<_VehicleTaskTypeTypeCon
     final localizations = context.localizations;
     final languageCode = context.locale.languageCode;
 
+    final hasPermission = context.select<UserProfileBloc, UserPermissionChecker>((bloc) => bloc.permissionChecker);
+
     return Column(
       children: [
         ListTile(
           contentPadding: const EdgeInsets.symmetric(horizontal: Spacing.medium),
           titleTextStyle: textTheme.titleLarge,
           title: Text(localizations.vehicleTaskTypeScreenTitle),
-          trailing: AddButton(onPressed: () => context.push('/shipment/vehicle-task-type/create')),
+          trailing:
+              hasPermission('logistic.add_vehicletasktype')
+                  ? AddButton(onPressed: () => context.push('/shipment/vehicle-task-type/create'))
+                  : null,
         ),
         Expanded(
           child: SingleChildScrollView(
@@ -150,15 +156,17 @@ class _VehicleTaskTypeTypeContentViewState extends State<_VehicleTaskTypeTypeCon
                                     );
                                   },
                                 ),
-                                EditIconButton(
-                                  onPressed: () {
-                                    context.push(
-                                      '/shipment/vehicle-task-type/edit/${data[index].id}',
-                                      extra: {'vehicleTaskTypeData': data[index]},
-                                    );
-                                  },
-                                ),
-                                DeleteIconButton(onPressed: () => _delete(context, data[index].id)),
+                                if (hasPermission('logistic.change_vehicletasktype'))
+                                  EditIconButton(
+                                    onPressed: () {
+                                      context.push(
+                                        '/shipment/vehicle-task-type/edit/${data[index].id}',
+                                        extra: {'vehicleTaskTypeData': data[index]},
+                                      );
+                                    },
+                                  ),
+                                if (hasPermission('logistic.delete_vehicletasktype'))
+                                  DeleteIconButton(onPressed: () => _delete(context, data[index].id)),
                               ],
                             ),
                           ),

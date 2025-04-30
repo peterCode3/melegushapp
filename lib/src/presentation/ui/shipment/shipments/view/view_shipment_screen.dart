@@ -6,6 +6,8 @@ import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/model/shipment/shipment_model.dart';
 import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
+import 'package:melegush/src/presentation/helpers/user_permission_helper.dart';
+import 'package:melegush/src/presentation/logic/user_profile.dart';
 import 'package:melegush/src/presentation/resources/resources.dart';
 import 'package:melegush/src/utils/utils.dart';
 import 'package:ui_components/ui_components.dart';
@@ -39,25 +41,28 @@ class _ShipmentInfoView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final localizations = context.localizations;
-    
+
+    final hasPermission = context.select<UserProfileBloc, UserPermissionChecker>((bloc) => bloc.permissionChecker);
+
     return Scaffold(
       appBar: AppToolbar(
         title: Text(localizations.shipmentInfoScreenTitle),
         actions: [
-          BlocSelector<ShipmentDetailCubit, ShipmentDetailState, ShipmentData?>(
-            selector: (state) => state.data,
-            builder: (context, data) {
-              return Visibility(
-                visible: data != null,
-                child: IconButton(
-                  onPressed: () {
-                    context.push('/shipment/shipment/edit/${data!.id}', extra: {'shipmentData': data});
-                  },
-                  icon: const SvgIcon(SvgIcons.edit),
-                ),
-              );
-            },
-          ),
+          if (hasPermission('logistic.change_shipment'))
+            BlocSelector<ShipmentDetailCubit, ShipmentDetailState, ShipmentData?>(
+              selector: (state) => state.data,
+              builder: (context, data) {
+                return Visibility(
+                  visible: data != null,
+                  child: IconButton(
+                    onPressed: () {
+                      context.push('/shipment/shipment/edit/${data!.id}', extra: {'shipmentData': data});
+                    },
+                    icon: const SvgIcon(SvgIcons.edit),
+                  ),
+                );
+              },
+            ),
         ],
       ),
       body: const _ShipmentInfoContentView(),
@@ -73,7 +78,7 @@ class _ShipmentInfoContentView extends StatelessWidget {
     final ThemeData(:colorScheme, :textTheme, :extension) = context.theme;
     final statusColor = extension<StatusColor>()!;
     final localizations = context.localizations;
-    
+
     final shipmentData = context.select<ShipmentDetailCubit, ShipmentData?>((cubit) => cubit.state.data);
     if (shipmentData == null) {
       final loading = context.select<ShipmentDetailCubit, bool>((cubit) => cubit.state.loading);
@@ -95,8 +100,10 @@ class _ShipmentInfoContentView extends StatelessWidget {
                   label: Text(localizations.shipmentTypeColumnLabel),
                   child: Text(shipmentData.shipmentType.name.defaultValue),
                 ),
-                InfoTableRow(label: Text(localizations.transportCompanyColumnLabel),
-                    child: Text(shipmentData.company?.name ?? '-')),
+                InfoTableRow(
+                  label: Text(localizations.transportCompanyColumnLabel),
+                  child: Text(shipmentData.company?.name ?? '-'),
+                ),
                 InfoTableRow(
                   label: Text(localizations.dateAndTimeColumnLabel),
                   child: Text(shipmentData.datetime.toLocalString(AppConstants.localDateTimeFormat)),

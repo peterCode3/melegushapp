@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
+import 'package:melegush/src/presentation/helpers/user_permission_helper.dart';
 import 'package:melegush/src/presentation/presentation.dart';
 import 'package:melegush/src/utils/utils.dart';
 
@@ -70,13 +71,18 @@ class _ShipmentTypeContentViewState extends State<_ShipmentTypeContentView> {
     final loading = context.select<ShipmentTypeBloc, bool>((bloc) => bloc.state.loading);
     final localizations = context.localizations;
 
+    final hasPermission = context.select<UserProfileBloc, UserPermissionChecker>((bloc) => bloc.permissionChecker);
+
     return Column(
       children: [
         ListTile(
           contentPadding: const EdgeInsets.symmetric(horizontal: Spacing.medium),
           titleTextStyle: textTheme.titleLarge,
           title: Text(localizations.shipmentTypeScreenTitle),
-          trailing: AddButton(onPressed: () => context.push('/shipment/shipment-type/create')),
+          trailing:
+              hasPermission('logistic.add_shipmenttype')
+                  ? AddButton(onPressed: () => context.push('/shipment/shipment-type/create'))
+                  : null,
         ),
         Expanded(
           child: SingleChildScrollView(
@@ -149,15 +155,17 @@ class _ShipmentTypeContentViewState extends State<_ShipmentTypeContentView> {
                                     );
                                   },
                                 ),
-                                EditIconButton(
-                                  onPressed: () {
-                                    context.push(
-                                      '/shipment/shipment-type/edit/${data[index].id}',
-                                      extra: {'shipmentTypeData': data[index]},
-                                    );
-                                  },
-                                ),
-                                DeleteIconButton(onPressed: () => _delete(context, data[index].id)),
+                                if (hasPermission('logistic.change_shipmenttype'))
+                                  EditIconButton(
+                                    onPressed: () {
+                                      context.push(
+                                        '/shipment/shipment-type/edit/${data[index].id}',
+                                        extra: {'shipmentTypeData': data[index]},
+                                      );
+                                    },
+                                  ),
+                                if (hasPermission('logistic.delete_shipmenttype'))
+                                  DeleteIconButton(onPressed: () => _delete(context, data[index].id)),
                               ],
                             ),
                           ),
