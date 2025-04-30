@@ -11,6 +11,8 @@ import 'package:melegush/src/utils/utils.dart';
 import 'logic/dashboard_bloc.dart';
 import 'logic/dashboard_event.dart';
 import 'widgets/customer_finance.dart';
+import 'widgets/delivery_statistics.dart';
+import 'widgets/finance.dart';
 import 'widgets/statistics_by_customers.dart';
 import 'widgets/statistics_by_destinations.dart';
 import 'widgets/statistics_by_status.dart';
@@ -54,6 +56,7 @@ class _DashboardContentView extends StatelessWidget {
     }
 
     final localizations = context.localizations;
+    final isCustomer = context.select<UserProfileBloc, bool>((bloc) => bloc.state.data?.isCustomer ?? false);
 
     return RefreshIndicator(
       onRefresh: () {
@@ -101,9 +104,16 @@ class _DashboardContentView extends StatelessWidget {
                 spacing: Spacing.medium,
                 children: [
                   StatisticsByStatusView(data: data.statusesWithVehicleCount),
-                  CustomerFinanceView(data: data.userFinances, currency: data.primaryCurrency),
+                  if (isCustomer) ...[
+                    if (data.vehiclesByDestination.destinations.isNotEmpty)
+                      MyDeliveryStatisticsView(data: data.vehiclesByDestination.destinations.first),
+                    if (data.userFinances.isNotEmpty)
+                      MyFinanceView(data: data.userFinances.first, currency: data.primaryCurrency),
+                  ] else ...[
+                    CustomerFinanceView(data: data.userFinances, currency: data.primaryCurrency),
+                  ],
                   StatisticsByDestinationsView(data: data.vehiclesByDestination),
-                  StatisticsByCustomersView(data: data.usersByVehiclesCount),
+                  if (!isCustomer) StatisticsByCustomersView(data: data.usersByVehiclesCount),
                 ],
               ),
             ),

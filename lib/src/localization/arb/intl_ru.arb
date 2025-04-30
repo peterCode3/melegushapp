@@ -424,5 +424,7 @@
   "errorModelRequired": "Модель обязательна!",
   "modelFieldLabel": "Модель",
   "manufacturerFieldLabel": "Производитель",
-  "errorManufacturerRequired": "Производитель обязателен!"
+  "errorManufacturerRequired": "Производитель обязателен!",
+  "myDeliveryStatisticsTitle": "Моя статистика доставки",
+  "myFinancesTitle": "Мои финансы"
 }

@@ -50,6 +50,8 @@ final class UserProfileData extends BaseEntity {
     avatar,
   ];
 
+  bool get isCustomer => !isStaff && !isSuperuser;
+
   Map<String, dynamic> toJson() => _$UserProfileDataToJson(this);
 
   UserProfileData copyWith({

@@ -424,5 +424,7 @@
   "errorModelRequired": "Model is required!",
   "modelFieldLabel": "Model",
   "manufacturerFieldLabel": "Manufacturer",
-  "errorManufacturerRequired": "Manufacturer is required!"
+  "errorManufacturerRequired": "Manufacturer is required!",
+  "myDeliveryStatisticsTitle": "My Delivery Statistics",
+  "myFinancesTitle": "My Finances"
 }
