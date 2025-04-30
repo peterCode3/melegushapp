@@ -6,6 +6,8 @@ import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/helpers/loading_dialog_handler.dart';
+import 'package:melegush/src/presentation/helpers/user_permission_helper.dart';
+import 'package:melegush/src/presentation/logic/user_profile.dart';
 import 'package:melegush/src/utils/utils.dart';
 
 import 'logic/finance_invoice_template_bloc.dart';
@@ -88,20 +90,27 @@ class FinanceInvoiceTemplateContentViewState extends State<FinanceInvoiceTemplat
     final ThemeData(:colorScheme, :textTheme) = context.theme;
     final localizations = context.localizations;
 
+    final hasPermission = context.select<UserProfileBloc, UserPermissionChecker>((bloc) => bloc.permissionChecker);
+
     return Column(
       children: [
         ListTile(
           contentPadding: const EdgeInsets.symmetric(horizontal: Spacing.medium),
           titleTextStyle: textTheme.titleLarge,
           title: Text(localizations.templatesScreenTitle),
-          trailing: AddButton(
-            onPressed: () async {
-              final result = await context.push<bool>('/finance/customer-invoice/detail-template/create');
-              if ((result ?? false) && context.mounted) {
-                context.read<FinanceInvoiceTemplateBloc>().add(const FinanceInvoiceTemplatePageChanged(page: 1));
-              }
-            },
-          ),
+          trailing:
+              hasPermission('finance.add_customerinvoicedetailtemplate')
+                  ? AddButton(
+                    onPressed: () async {
+                      final result = await context.push<bool>('/finance/customer-invoice/detail-template/create');
+                      if ((result ?? false) && context.mounted) {
+                        context.read<FinanceInvoiceTemplateBloc>().add(
+                          const FinanceInvoiceTemplatePageChanged(page: 1),
+                        );
+                      }
+                    },
+                  )
+                  : null,
         ),
         Expanded(
           child: SingleChildScrollView(
@@ -149,20 +158,22 @@ class FinanceInvoiceTemplateContentViewState extends State<FinanceInvoiceTemplat
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                EditIconButton(
-                                  onPressed: () async {
-                                    final result = await context.push<bool>(
-                                      '/finance/customer-invoice/detail-template/edit/${data[index].id}',
-                                      extra: {'template': data[index]},
-                                    );
-                                    if ((result ?? false) && context.mounted) {
-                                      context.read<FinanceInvoiceTemplateBloc>().add(
-                                        const FinanceInvoiceTemplatePageChanged(page: 1),
+                                if (hasPermission('finance.change_customerinvoicedetailtemplate'))
+                                  EditIconButton(
+                                    onPressed: () async {
+                                      final result = await context.push<bool>(
+                                        '/finance/customer-invoice/detail-template/edit/${data[index].id}',
+                                        extra: {'template': data[index]},
                                       );
-                                    }
-                                  },
-                                ),
-                                DeleteIconButton(onPressed: () => _delete(context, data[index].id)),
+                                      if ((result ?? false) && context.mounted) {
+                                        context.read<FinanceInvoiceTemplateBloc>().add(
+                                          const FinanceInvoiceTemplatePageChanged(page: 1),
+                                        );
+                                      }
+                                    },
+                                  ),
+                                if (hasPermission('finance.delete_customerinvoicedetailtemplate'))
+                                  DeleteIconButton(onPressed: () => _delete(context, data[index].id)),
                               ],
                             ),
                           ),

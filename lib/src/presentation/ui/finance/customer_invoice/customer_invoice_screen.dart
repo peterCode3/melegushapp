@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
+import 'package:melegush/src/presentation/helpers/user_permission_helper.dart';
 import 'package:melegush/src/presentation/presentation.dart';
 import 'package:melegush/src/presentation/resources/resources.dart';
 import 'package:melegush/src/presentation/ui/finance/customer_invoice/logic/customer_invoice_state.dart';
@@ -42,17 +43,20 @@ class FinanceCustomerInvoiceScreen extends StatelessWidget {
     final hasMetadata = context.select<FinanceCustomerInvoiceBloc, bool>((bloc) => bloc.state.metadata.totalPages > 0);
     final localizations = context.localizations;
 
+    final hasPermission = context.select<UserProfileBloc, UserPermissionChecker>((bloc) => bloc.permissionChecker);
+
     return Scaffold(
       appBar: AppToolbar(
         leading: const MainDrawerButton(),
         actions: [
-          IconButton(
-            onPressed: () {
-              context.push('/finance/customer-invoice/detail-template');
-            },
-            tooltip: localizations.templatesTooltip,
-            icon: const SvgIcon(SvgIcons.template),
-          ),
+          if (hasPermission('finance.view_customerinvoicedetailtemplate'))
+            IconButton(
+              onPressed: () {
+                context.push('/finance/customer-invoice/detail-template');
+              },
+              tooltip: localizations.templatesTooltip,
+              icon: const SvgIcon(SvgIcons.template),
+            ),
           Builder(
             builder: (context) {
               bool hasFilters = context.select<FinanceCustomerInvoiceBloc, bool>(
@@ -115,13 +119,18 @@ class _FinanceCustomerInvoiceContentViewState extends State<_FinanceCustomerInvo
     final ThemeData(:colorScheme, :textTheme) = context.theme;
     final localizations = context.localizations;
 
+    final hasPermission = context.select<UserProfileBloc, UserPermissionChecker>((bloc) => bloc.permissionChecker);
+
     return Column(
       children: [
         ListTile(
           contentPadding: const EdgeInsets.symmetric(horizontal: Spacing.medium),
           titleTextStyle: textTheme.titleLarge,
           title: Text(localizations.customerInvoicesScreenTitle),
-          trailing: AddButton(onPressed: () => context.push('/finance/customer-invoice/create')),
+          trailing:
+              hasPermission('finance.add_customerinvoice')
+                  ? AddButton(onPressed: () => context.push('/finance/customer-invoice/create'))
+                  : null,
         ),
         Expanded(
           child: SingleChildScrollView(
@@ -187,24 +196,27 @@ class _FinanceCustomerInvoiceContentViewState extends State<_FinanceCustomerInvo
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                ViewIconButton(
-                                  onPressed: () {
-                                    context.push('/finance/customer-invoice/pdf/${data[index].id}');
-                                  },
-                                ),
-                                EditIconButton(
-                                  onPressed: () {
-                                    context.push(
-                                      '/finance/customer-invoice/edit/${data[index].id}',
-                                      extra: {'invoice': data[index]},
-                                    );
-                                  },
-                                ),
-                                DeleteIconButton(
-                                  onPressed: () {
-                                    _delete(context, data[index].id);
-                                  },
-                                ),
+                                if (hasPermission('finance.generate_customerinvoice'))
+                                  ViewIconButton(
+                                    onPressed: () {
+                                      context.push('/finance/customer-invoice/pdf/${data[index].id}');
+                                    },
+                                  ),
+                                if (hasPermission('finance.change_customerinvoice'))
+                                  EditIconButton(
+                                    onPressed: () {
+                                      context.push(
+                                        '/finance/customer-invoice/edit/${data[index].id}',
+                                        extra: {'invoice': data[index]},
+                                      );
+                                    },
+                                  ),
+                                if (hasPermission('finance.delete_customerinvoice'))
+                                  DeleteIconButton(
+                                    onPressed: () {
+                                      _delete(context, data[index].id);
+                                    },
+                                  ),
                               ],
                             ),
                           ),
