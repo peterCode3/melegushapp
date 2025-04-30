@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:adaptive_layout/adaptive_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/localization/localization.dart';
@@ -14,8 +15,21 @@ import 'package:melegush/src/presentation/ui/main/main_route_shell.dart';
 import 'package:melegush/src/utils/utils.dart';
 import 'package:ui_components/ui_components.dart';
 
+import '../../profile/widgets/logout_sheet.dart';
+
 class MainDrawer extends StatelessWidget {
   const MainDrawer({super.key});
+
+  Future<void> _showLogoutSheet(BuildContext context) async {
+    final result = await showCommonBottomSheet<bool>(
+      context: context,
+      isScrollControlled: false,
+      builder: (context) => const LogoutSheet(),
+    );
+    if ((result ?? false) && context.mounted) {
+      context.read<UserProfileBloc>().add(const UserLoggedOut());
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -24,6 +38,7 @@ class MainDrawer extends StatelessWidget {
     final margin = AdaptiveLayout.marginOf(context) / 2;
 
     final mediaQuerySize = context.mediaQuerySize;
+    final mediaQueryPadding = context.mediaQueryPadding;
     final drawerWidth = (mediaQuerySize.width * 0.8).clamp(240.0, 360.0);
 
     final hasPermission = context.select<UserProfileBloc, UserPermissionChecker>((bloc) => bloc.permissionChecker);
@@ -99,6 +114,7 @@ class MainDrawer extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(vertical: Spacing.small),
                 child: SafeArea(
                   top: false,
+                  bottom: false,
                   minimum: EdgeInsets.symmetric(horizontal: margin),
                   child: Column(
                     children: [
@@ -131,17 +147,33 @@ class MainDrawer extends StatelessWidget {
                           path: '/user',
                           children: userOptions,
                         ),
-                      DrawerItemView(
-                        icon: MainNavIcons.profile,
-                        title: localizations.drawerItemMyProfile,
-                        path: '/profile',
-                      ),
+                      if (hasPermission('user.change_profile'))
+                        DrawerItemView(
+                          icon: MainNavIcons.profile,
+                          title: localizations.drawerItemMyProfile,
+                          path: '/profile',
+                        ),
                       const DrawerItemView(icon: MainNavIcons.settings, title: 'Settings', path: '/settings'),
                     ],
                   ),
                 ),
               ),
             ),
+            const Divider(indent: Spacing.small, endIndent: Spacing.small),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: margin),
+              child: ListTile(
+                onTap: () => _showLogoutSheet(context),
+                splashColor: colorScheme.error.withValues(alpha: 0.1),
+                hoverColor: colorScheme.error.withValues(alpha: 0.1),
+                focusColor: colorScheme.error.withValues(alpha: 0.1),
+                textColor: colorScheme.error,
+                iconColor: colorScheme.error,
+                leading: const SvgIcon(MainNavIcons.logout),
+                title: const Text('Logout'),
+              ),
+            ),
+            Gap(mediaQueryPadding.bottom),
           ],
         ),
       ),

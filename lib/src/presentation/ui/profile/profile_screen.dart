@@ -41,28 +41,17 @@ class ProfileScreen extends StatelessWidget {
     final localizations = context.localizations;
     final mediaQueryPadding = context.mediaQueryPadding;
 
-    final userPermissions = context.select<UserProfileBloc, List<String>>((bloc) => bloc.state.data?.permissions ?? []);
-    final isSuperUser = context.select<UserProfileBloc, bool>((bloc) => bloc.state.data?.isSuperuser ?? false);
-
-    bool hasPermission(String permissionName) {
-      if (isSuperUser) return true;
-      final permissionRegex = RegExp(permissionName, caseSensitive: false);
-      return userPermissions.any(permissionRegex.hasMatch);
-    }
-
     final menuItems = [
-      if (hasPermission('user.change_profile')) ...[
-        MenuTile(
-          title: Text(localizations.editProfileMenuLabel),
-          icon: const SvgIcon(SvgIcons.editProfile),
-          onPressed: () => _openEditProfile(context),
-        ),
-        MenuTile(
-          title: Text(localizations.changePasswordMenuLabel),
-          icon: const SvgIcon(SvgIcons.password),
-          onPressed: () => _openChangePassword(context),
-        ),
-      ],
+      MenuTile(
+        title: Text(localizations.editProfileMenuLabel),
+        icon: const SvgIcon(SvgIcons.editProfile),
+        onPressed: () => _openEditProfile(context),
+      ),
+      MenuTile(
+        title: Text(localizations.changePasswordMenuLabel),
+        icon: const SvgIcon(SvgIcons.password),
+        onPressed: () => _openChangePassword(context),
+      ),
       MenuTile(
         title: Text(localizations.logoutMenuLabel),
         icon: const SvgIcon(SvgIcons.logout),
