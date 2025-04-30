@@ -63,7 +63,7 @@ class MelegushAppTheme {
       onSecondary: const Color(0xFF111111),
       error: const Color(0xFFEC3E33),
       onError: const Color(0xFFFFFFFF),
-      surface: const Color(0xFFF9FAFB),
+      surface: const Color(0xFFF5F7FC),
       onSurface: const Color(0xFF212B36),
       surfaceContainerLowest: const Color(0xFFFFFFFF),
       surfaceContainerLow: const Color(0xFFF5F7FC),
@@ -162,7 +162,7 @@ class MelegushAppTheme {
   }
 
   CardThemeData _cardThemeData(ColorScheme colorScheme) {
-    return CardThemeData(elevation: 0, margin: EdgeInsets.zero, color: colorScheme.surfaceContainer);
+    return CardThemeData(elevation: 0, margin: EdgeInsets.zero, color: colorScheme.surfaceContainerLowest);
   }
 
   AppBarTheme _appBarTheme(ColorScheme colorScheme) {
@@ -211,7 +211,8 @@ class MelegushAppTheme {
 
     return InputDecorationTheme(
       constraints: LayoutConstraints.formField,
-      contentPadding: const EdgeInsets.all(Spacing.normal),
+      contentPadding: const EdgeInsets.all(Spacing.medium),
+      hintStyle: TextStyle(fontSize: 14, color: colorScheme.onSurfaceVariant, fontWeight: FontWeight.w400),
       border: border,
       errorMaxLines: 3,
       helperMaxLines: 3,
@@ -319,9 +320,7 @@ class MelegushAppTheme {
       headingRowAlignment: MainAxisAlignment.spaceBetween,
       decoration: BoxDecoration(
         color: colorScheme.surfaceContainerLowest,
-        border: Border(
-          bottom: BorderSide(color: colorScheme.outlineVariant),
-        ),
+        border: Border(bottom: BorderSide(color: colorScheme.outlineVariant)),
       ),
       columnSpacing: Spacing.xLarge,
       horizontalMargin: Spacing.medium,

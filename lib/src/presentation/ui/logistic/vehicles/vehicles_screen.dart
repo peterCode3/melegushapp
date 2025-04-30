@@ -106,13 +106,25 @@ class _LogisticVehiclesContentViewState extends State<_LogisticVehiclesContentVi
     final languageCode = context.locale.languageCode;
     final localizations = context.localizations;
 
+    final userPermissions = context.select<UserProfileBloc, List<String>>((bloc) => bloc.state.data?.permissions ?? []);
+    final isSuperUser = context.select<UserProfileBloc, bool>((bloc) => bloc.state.data?.isSuperuser ?? false);
+
+    bool hasPermission(String permissionName) {
+      if (isSuperUser) return true;
+      final permissionRegex = RegExp(permissionName, caseSensitive: false);
+      return userPermissions.any(permissionRegex.hasMatch);
+    }
+
     return Column(
       children: [
         ListTile(
           contentPadding: const EdgeInsets.symmetric(horizontal: Spacing.medium),
           titleTextStyle: textTheme.titleLarge,
           title: Text(localizations.vehiclesScreenTitle),
-          trailing: AddButton(onPressed: () => context.push('/logistic/vehicle/create')),
+          trailing:
+              hasPermission('logistic.add_vehicle')
+                  ? AddButton(onPressed: () => context.push('/logistic/pricing/create'))
+                  : null,
         ),
         Expanded(
           child: SingleChildScrollView(
@@ -180,14 +192,15 @@ class _LogisticVehiclesContentViewState extends State<_LogisticVehiclesContentVi
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                ViewIconButton(
-                                  onPressed: () {
-                                    context.push(
-                                      '/logistic/vehicle/view/${data[index].id}',
-                                      extra: {'vehicleData': data[index]},
-                                    );
-                                  },
-                                ),
+                                if (hasPermission('logistic.change_vehicle'))
+                                  ViewIconButton(
+                                    onPressed: () {
+                                      context.push(
+                                        '/logistic/vehicle/view/${data[index].id}',
+                                        extra: {'vehicleData': data[index]},
+                                      );
+                                    },
+                                  ),
                                 EditIconButton(
                                   onPressed: () {
                                     context.push(
@@ -196,7 +209,8 @@ class _LogisticVehiclesContentViewState extends State<_LogisticVehiclesContentVi
                                     );
                                   },
                                 ),
-                                DeleteIconButton(onPressed: () => _delete(context, data[index].id)),
+                                if (hasPermission('logistic.delete_vehicle'))
+                                  DeleteIconButton(onPressed: () => _delete(context, data[index].id)),
                               ],
                             ),
                           ),

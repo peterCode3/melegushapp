@@ -92,6 +92,21 @@ class AddButton extends StatelessWidget {
   }
 }
 
+class AddIconButton extends StatelessWidget {
+  const AddIconButton({super.key, required this.onPressed});
+
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return IconButton(
+      padding: const EdgeInsets.all(Spacing.medium),
+      onPressed: onPressed,
+      icon: const SvgIcon(SvgIcons.add),
+    );
+  }
+}
+
 class ViewIconButton extends StatelessWidget {
   const ViewIconButton({super.key, required this.onPressed});
 

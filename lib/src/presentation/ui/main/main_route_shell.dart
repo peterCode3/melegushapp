@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/logic/main_navigation.dart';
+import 'package:melegush/src/presentation/logic/user_profile.dart';
 
 import 'widgets/drawer.dart';
 
@@ -12,6 +13,11 @@ class MainRouteShell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isSuperUser = context.select<UserProfileBloc, bool>((bloc) => bloc.state.data?.isSuperuser ?? false);
+    final isStaff = context.select<UserProfileBloc, bool>((bloc) => bloc.state.data?.isStaff ?? false);
+
+    final bool isCustomer = !isSuperUser && !isStaff;
+
     return BlocProvider(
       create: (context) => MainNavigationBloc(),
       child: BlocSelector<MainNavigationBloc, MainNavigationState, MainNavDestination>(

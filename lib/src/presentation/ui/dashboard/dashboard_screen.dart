@@ -69,7 +69,7 @@ class _DashboardContentView extends StatelessWidget {
             sliver: SliverGrid(
               gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
                 maxCrossAxisExtent: 240,
-                childAspectRatio: 1.5,
+                mainAxisExtent: 140,
                 mainAxisSpacing: Spacing.medium,
                 crossAxisSpacing: Spacing.medium,
               ),

@@ -24,23 +24,28 @@ class InfoTable extends StatelessWidget {
 
     return Card(
       elevation: 0,
-      shape: Shapes.medium.copyWith(side: BorderSide(color: colorScheme.outline)),
       clipBehavior: Clip.antiAlias,
-      child: Table(
-        border: TableBorder(
-          horizontalInside: BorderSide(color: colorScheme.outline),
-          verticalInside: BorderSide(color: colorScheme.outline),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: Spacing.small),
+        child: Table(
+          defaultVerticalAlignment: TableCellVerticalAlignment.middle,
+          defaultColumnWidth: const FixedColumnWidth(120),
+          columnWidths: {
+            0: const MinColumnWidth(FixedColumnWidth(120), FlexColumnWidth(1)),
+            1: const FixedColumnWidth(16),
+            2: const FlexColumnWidth(2),
+          },
+          children: List.generate(children.length, (index) {
+            final InfoTableRow row = children[index];
+            return TableRow(
+              children: [
+                _TableCell(child: DefaultTextStyle.merge(style: textTheme.labelLarge, child: row.label)),
+                _TableCell(child: DefaultTextStyle.merge(style: textTheme.labelLarge, child: const Text(':'))),
+                _TableCell(child: DefaultTextStyle.merge(style: textTheme.bodyMedium, child: row.child)),
+              ],
+            );
+          }, growable: false),
         ),
-        columnWidths: {0: const MinColumnWidth(FixedColumnWidth(120), FlexColumnWidth(1)), 1: const FlexColumnWidth(2)},
-        children: List.generate(children.length, (index) {
-          final InfoTableRow row = children[index];
-          return TableRow(
-            children: [
-              _TableCell(child: DefaultTextStyle.merge(style: textTheme.labelLarge, child: row.label)),
-              _TableCell(child: DefaultTextStyle.merge(style: textTheme.bodyMedium, child: row.child)),
-            ],
-          );
-        }, growable: false),
       ),
     );
   }
@@ -55,7 +60,6 @@ class _TableCell extends StatelessWidget {
   Widget build(BuildContext context) {
     return TableCell(
       child: Container(
-        constraints: const BoxConstraints(minHeight: 48),
         padding: const EdgeInsets.symmetric(horizontal: Spacing.medium, vertical: Spacing.small),
         alignment: AlignmentDirectional.centerStart,
         child: child,

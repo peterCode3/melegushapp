@@ -25,6 +25,63 @@ class MainDrawer extends StatelessWidget {
     final mediaQuerySize = context.mediaQuerySize;
     final drawerWidth = (mediaQuerySize.width * 0.8).clamp(240.0, 360.0);
 
+    final userPermissions = context.select<UserProfileBloc, List<String>>((bloc) => bloc.state.data?.permissions ?? []);
+    final isSuperUser = context.select<UserProfileBloc, bool>((bloc) => bloc.state.data?.isSuperuser ?? false);
+
+    bool hasPermission(String permissionName) {
+      if (isSuperUser) return true;
+      final permissionRegex = RegExp(permissionName, caseSensitive: false);
+      return userPermissions.any(permissionRegex.hasMatch);
+    }
+
+    final logisticOptions = <Widget>[
+      if (hasPermission('logistic.view_vehicle'))
+        DrawerSubItemView(title: localizations.drawerSubItemVehicles, path: '/logistic/vehicle'),
+      if (hasPermission('logistic.view_deliverydestination'))
+        DrawerSubItemView(title: localizations.drawerSubItemDestinations, path: '/logistic/destination'),
+      if (hasPermission('logistic.view_deliverystatus'))
+        DrawerSubItemView(title: localizations.drawerSubItemDeliveryStatues, path: '/logistic/delivery-status'),
+      if (hasPermission('logistic.view_deliverystatus'))
+        DrawerSubItemView(title: localizations.drawerSubItemPhotoCategories, path: '/logistic/vehicle-photo-category'),
+      if (hasPermission('logistic.view_deliverystatus'))
+        DrawerSubItemView(title: localizations.drawerSubItemInvoices, path: '/logistic/invoice'),
+      /*
+      TODO: Implement it whenever it is ready
+      DrawerSubItemView(title: localizations.drawerSubItemTasks, path: '/logistic/vehicle-task'),
+      DrawerSubItemView(
+        title: localizations.drawerSubItemMyTasks,
+        path: '/logistic/my-vehicle-task',
+      ),
+      */
+      if (hasPermission('logistic.view_pricing'))
+        DrawerSubItemView(title: localizations.drawerSubItemCustomerInvoices, path: '/logistic/pricing'),
+    ];
+
+    final shipmentOptions = <Widget>[
+      if (hasPermission('logistic.view_shipment'))
+        DrawerSubItemView(title: localizations.drawerSubItemShipments, path: '/shipment/shipment'),
+      if (hasPermission('logistic.view_shipmenttype'))
+        DrawerSubItemView(title: localizations.drawerSubItemShipmentTypes, path: '/shipment/shipment-type'),
+      if (hasPermission('logistic.view_shipmentcompany'))
+        DrawerSubItemView(title: localizations.drawerSubItemShipmentCompanies, path: '/shipment/shipment-company'),
+      if (hasPermission('logistic.view_vehicletask'))
+        DrawerSubItemView(title: localizations.drawerSubItemVehicleTaskTypes, path: '/shipment/vehicle-task-type'),
+    ];
+
+    final financeOptions = <Widget>[
+      if (hasPermission('finance.view_customerinvoice'))
+        DrawerSubItemView(title: localizations.drawerSubItemCustomerInvoices, path: '/finance/customer-invoice'),
+      if (hasPermission('finance.view_my_invoices'))
+        DrawerSubItemView(title: localizations.drawerSubItemMyInvoices, path: '/finance/my-invoice'),
+    ];
+
+    final userOptions = <Widget>[
+      if (hasPermission('user.view_user'))
+        DrawerSubItemView(title: localizations.drawerSubItemUsers, path: '/user/user'),
+      if (hasPermission('user.view_group'))
+        DrawerSubItemView(title: localizations.drawerSubItemGroups, path: '/user/group'),
+    ];
+
     return Drawer(
       width: drawerWidth,
       child: ListTileTheme.merge(
@@ -52,80 +109,34 @@ class MainDrawer extends StatelessWidget {
                   child: Column(
                     children: [
                       DrawerItemView(icon: MainNavIcons.dashboard, title: localizations.drawerItemDashboard, path: '/'),
-                      DrawerItemView(
-                        icon: MainNavIcons.logistics,
-                        title: localizations.drawerItemLogistics,
-                        path: '/logistic',
-                        children: [
-                          DrawerSubItemView(title: localizations.drawerSubItemVehicles, path: '/logistic/vehicle'),
-                          DrawerSubItemView(
-                            title: localizations.drawerSubItemDestinations,
-                            path: '/logistic/destination',
-                          ),
-                          DrawerSubItemView(
-                            title: localizations.drawerSubItemDeliveryStatues,
-                            path: '/logistic/delivery-status',
-                          ),
-                          DrawerSubItemView(
-                            title: localizations.drawerSubItemPhotoCategories,
-                            path: '/logistic/vehicle-photo-category',
-                          ),
-                          DrawerSubItemView(title: localizations.drawerSubItemInvoices, path: '/logistic/invoice'),
-                          /*
-                          TODO: Implement it whenever it is ready
-                          DrawerSubItemView(title: localizations.drawerSubItemTasks, path: '/logistic/vehicle-task'),
-                          DrawerSubItemView(
-                            title: localizations.drawerSubItemMyTasks,
-                            path: '/logistic/my-vehicle-task',
-                          ),
-                          */
-                          DrawerSubItemView(
-                            title: localizations.drawerSubItemCustomerInvoices,
-                            path: '/logistic/pricing',
-                          ),
-                        ],
-                      ),
-                      DrawerItemView(
-                        icon: MainNavIcons.shipment,
-                        title: localizations.drawerItemShipments,
-                        path: '/shipment',
-                        children: [
-                          DrawerSubItemView(title: localizations.drawerSubItemShipments, path: '/shipment/shipment'),
-                          DrawerSubItemView(
-                            title: localizations.drawerSubItemShipmentTypes,
-                            path: '/shipment/shipment-type',
-                          ),
-                          DrawerSubItemView(
-                            title: localizations.drawerSubItemShipmentCompanies,
-                            path: '/shipment/shipment-company',
-                          ),
-                          DrawerSubItemView(
-                            title: localizations.drawerSubItemVehicleTaskTypes,
-                            path: '/shipment/vehicle-task-type',
-                          ),
-                        ],
-                      ),
-                      DrawerItemView(
-                        icon: MainNavIcons.finance,
-                        title: localizations.drawerItemFinance,
-                        path: '/finance',
-                        children: [
-                          DrawerSubItemView(
-                            title: localizations.drawerSubItemCustomerInvoices,
-                            path: '/finance/customer-invoice',
-                          ),
-                          DrawerSubItemView(title: localizations.drawerSubItemMyInvoices, path: '/finance/my-invoice'),
-                        ],
-                      ),
-                      DrawerItemView(
-                        icon: MainNavIcons.users,
-                        title: localizations.drawerItemUsers,
-                        path: '/user',
-                        children: [
-                          DrawerSubItemView(title: localizations.drawerSubItemUsers, path: '/user/user'),
-                          DrawerSubItemView(title: localizations.drawerSubItemGroups, path: '/user/group'),
-                        ],
-                      ),
+                      if (logisticOptions.isNotEmpty)
+                        DrawerItemView(
+                          icon: MainNavIcons.logistics,
+                          title: localizations.drawerItemLogistics,
+                          path: '/logistic',
+                          children: logisticOptions,
+                        ),
+                      if (shipmentOptions.isNotEmpty)
+                        DrawerItemView(
+                          icon: MainNavIcons.shipment,
+                          title: localizations.drawerItemShipments,
+                          path: '/shipment',
+                          children: shipmentOptions,
+                        ),
+                      if (financeOptions.isNotEmpty)
+                        DrawerItemView(
+                          icon: MainNavIcons.finance,
+                          title: localizations.drawerItemFinance,
+                          path: '/finance',
+                          children: financeOptions,
+                        ),
+                      if (userOptions.isNotEmpty)
+                        DrawerItemView(
+                          icon: MainNavIcons.users,
+                          title: localizations.drawerItemUsers,
+                          path: '/user',
+                          children: userOptions,
+                        ),
                       DrawerItemView(
                         icon: MainNavIcons.profile,
                         title: localizations.drawerItemMyProfile,
