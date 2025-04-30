@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
+import 'package:melegush/src/presentation/helpers/user_permission_helper.dart';
 import 'package:melegush/src/presentation/presentation.dart';
 import 'package:melegush/src/presentation/ui/vehicle_list/vehicle_list_sheet.dart';
 import 'package:melegush/src/utils/constants.dart';
@@ -76,14 +77,7 @@ class _LogisticInvoicesContentViewState extends State<_LogisticInvoicesContentVi
     final localizations = context.localizations;
     final ThemeData(:colorScheme, :textTheme) = context.theme;
 
-    final userPermissions = context.select<UserProfileBloc, List<String>>((bloc) => bloc.state.data?.permissions ?? []);
-    final isSuperUser = context.select<UserProfileBloc, bool>((bloc) => bloc.state.data?.isSuperuser ?? false);
-
-    bool hasPermission(String permissionName) {
-      if (isSuperUser) return true;
-      final permissionRegex = RegExp(permissionName, caseSensitive: false);
-      return userPermissions.any(permissionRegex.hasMatch);
-    }
+    final hasPermission = context.select<UserProfileBloc, UserPermissionChecker>((bloc) => bloc.permissionChecker);
 
     return Column(
       children: [

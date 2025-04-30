@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/model/logistic/destination_model.dart';
 import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
+import 'package:melegush/src/presentation/helpers/user_permission_helper.dart';
 import 'package:melegush/src/presentation/logic/user_profile.dart';
 import 'package:melegush/src/presentation/resources/resources.dart';
 import 'package:melegush/src/utils/utils.dart';
@@ -41,14 +42,7 @@ class _DestinationInfoView extends StatelessWidget {
   Widget build(BuildContext context) {
     final localizations = context.localizations;
 
-    final userPermissions = context.select<UserProfileBloc, List<String>>((bloc) => bloc.state.data?.permissions ?? []);
-    final isSuperUser = context.select<UserProfileBloc, bool>((bloc) => bloc.state.data?.isSuperuser ?? false);
-
-    bool hasPermission(String permissionName) {
-      if (isSuperUser) return true;
-      final permissionRegex = RegExp(permissionName, caseSensitive: false);
-      return userPermissions.any(permissionRegex.hasMatch);
-    }
+    final hasPermission = context.select<UserProfileBloc, UserPermissionChecker>((bloc) => bloc.permissionChecker);
 
     return Scaffold(
       appBar: AppToolbar(
