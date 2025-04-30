@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
+import 'package:melegush/src/presentation/logic/user_profile.dart';
 import 'package:melegush/src/presentation/resources/resources.dart';
 import 'package:melegush/src/utils/utils.dart';
 import 'package:ui_components/ui_components.dart';
@@ -37,25 +38,35 @@ class _VehicleInfoView extends StatelessWidget {
   Widget build(BuildContext context) {
     final localizations = context.localizations;
 
+    final userPermissions = context.select<UserProfileBloc, List<String>>((bloc) => bloc.state.data?.permissions ?? []);
+    final isSuperUser = context.select<UserProfileBloc, bool>((bloc) => bloc.state.data?.isSuperuser ?? false);
+
+    bool hasPermission(String permissionName) {
+      if (isSuperUser) return true;
+      final permissionRegex = RegExp(permissionName, caseSensitive: false);
+      return userPermissions.any(permissionRegex.hasMatch);
+    }
+
     return Scaffold(
       appBar: AppToolbar(
         leading: BackIconButton(onPressed: () => context.navigator.pop()),
         title: Text(localizations.vehicleInfoScreenTitle),
         actions: [
-          BlocSelector<VehicleDetailCubit, VehicleDetailState, LogisticVehicleData?>(
-            selector: (state) => state.data,
-            builder: (context, data) {
-              return Visibility(
-                visible: data != null,
-                child: IconButton(
-                  onPressed: () {
-                    context.push('/logistic/vehicle/edit/${data!.id}', extra: {'vehicleData': data});
-                  },
-                  icon: const SvgIcon(SvgIcons.edit),
-                ),
-              );
-            },
-          ),
+          if (hasPermission('logistic.change_vehicle'))
+            BlocSelector<VehicleDetailCubit, VehicleDetailState, LogisticVehicleData?>(
+              selector: (state) => state.data,
+              builder: (context, data) {
+                return Visibility(
+                  visible: data != null,
+                  child: IconButton(
+                    onPressed: () {
+                      context.push('/logistic/vehicle/edit/${data!.id}', extra: {'vehicleData': data});
+                    },
+                    icon: const SvgIcon(SvgIcons.edit),
+                  ),
+                );
+              },
+            ),
         ],
       ),
       body: const _VehicleInfoContentView(),

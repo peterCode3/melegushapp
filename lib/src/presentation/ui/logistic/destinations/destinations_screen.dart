@@ -70,13 +70,25 @@ class _LogisticDestinationContentViewState extends State<_LogisticDestinationCon
     final localizations = context.localizations;
     final ThemeData(:colorScheme, :textTheme) = context.theme;
 
+    final userPermissions = context.select<UserProfileBloc, List<String>>((bloc) => bloc.state.data?.permissions ?? []);
+    final isSuperUser = context.select<UserProfileBloc, bool>((bloc) => bloc.state.data?.isSuperuser ?? false);
+
+    bool hasPermission(String permissionName) {
+      if (isSuperUser) return true;
+      final permissionRegex = RegExp(permissionName, caseSensitive: false);
+      return userPermissions.any(permissionRegex.hasMatch);
+    }
+
     return Column(
       children: [
         ListTile(
           contentPadding: const EdgeInsets.symmetric(horizontal: Spacing.medium),
           titleTextStyle: textTheme.titleLarge,
           title: Text(localizations.destinationsScreenTitle),
-          trailing: AddButton(onPressed: () => context.push('/logistic/destination/create')),
+          trailing:
+              hasPermission('logistic.add_deliverydestination')
+                  ? AddButton(onPressed: () => context.push('/logistic/destination/create'))
+                  : null,
         ),
         Expanded(
           child: SingleChildScrollView(
@@ -155,15 +167,17 @@ class _LogisticDestinationContentViewState extends State<_LogisticDestinationCon
                                     );
                                   },
                                 ),
-                                EditIconButton(
-                                  onPressed: () {
-                                    context.push(
-                                      '/logistic/destination/edit/${data[index].id}',
-                                      extra: {'destination': data[index]},
-                                    );
-                                  },
-                                ),
-                                DeleteIconButton(onPressed: () => _delete(context, data[index].id)),
+                                if (hasPermission('logistic.change_deliverydestination'))
+                                  EditIconButton(
+                                    onPressed: () {
+                                      context.push(
+                                        '/logistic/destination/edit/${data[index].id}',
+                                        extra: {'destination': data[index]},
+                                      );
+                                    },
+                                  ),
+                                if (hasPermission('logistic.delete_deliverydestination'))
+                                  DeleteIconButton(onPressed: () => _delete(context, data[index].id)),
                               ],
                             ),
                           ),

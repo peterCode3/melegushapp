@@ -192,23 +192,23 @@ class _LogisticVehiclesContentViewState extends State<_LogisticVehiclesContentVi
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                if (hasPermission('logistic.change_vehicle'))
-                                  ViewIconButton(
-                                    onPressed: () {
-                                      context.push(
-                                        '/logistic/vehicle/view/${data[index].id}',
-                                        extra: {'vehicleData': data[index]},
-                                      );
-                                    },
-                                  ),
-                                EditIconButton(
+                                ViewIconButton(
                                   onPressed: () {
                                     context.push(
-                                      '/logistic/vehicle/edit/${data[index].id}',
+                                      '/logistic/vehicle/view/${data[index].id}',
                                       extra: {'vehicleData': data[index]},
                                     );
                                   },
                                 ),
+                                if (hasPermission('logistic.change_vehicle'))
+                                  EditIconButton(
+                                    onPressed: () {
+                                      context.push(
+                                        '/logistic/vehicle/edit/${data[index].id}',
+                                        extra: {'vehicleData': data[index]},
+                                      );
+                                    },
+                                  ),
                                 if (hasPermission('logistic.delete_vehicle'))
                                   DeleteIconButton(onPressed: () => _delete(context, data[index].id)),
                               ],
