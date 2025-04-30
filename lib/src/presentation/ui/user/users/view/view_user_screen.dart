@@ -5,6 +5,8 @@ import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
+import 'package:melegush/src/presentation/helpers/user_permission_helper.dart';
+import 'package:melegush/src/presentation/logic/user_profile.dart';
 import 'package:melegush/src/presentation/resources/resources.dart';
 import 'package:melegush/src/utils/utils.dart';
 import 'package:ui_components/ui_components.dart';
@@ -33,24 +35,27 @@ class _UserInfoView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final hasPermission = context.select<UserProfileBloc, UserPermissionChecker>((bloc) => bloc.permissionChecker);
+
     return Scaffold(
       appBar: AppToolbar(
         title: Text(context.localizations.userInfoScreenTitle),
         actions: [
-          BlocSelector<UserDetailCubit, UserDetailState, UserData?>(
-            selector: (state) => state.data,
-            builder: (context, userData) {
-              return Visibility(
-                visible: userData != null,
-                child: IconButton(
-                  onPressed: () {
-                    context.push('/user/user/edit/${userData!.id}', extra: {'user': userData});
-                  },
-                  icon: const SvgIcon(SvgIcons.edit),
-                ),
-              );
-            },
-          ),
+          if (hasPermission('user.change_user'))
+            BlocSelector<UserDetailCubit, UserDetailState, UserData?>(
+              selector: (state) => state.data,
+              builder: (context, userData) {
+                return Visibility(
+                  visible: userData != null,
+                  child: IconButton(
+                    onPressed: () {
+                      context.push('/user/user/edit/${userData!.id}', extra: {'user': userData});
+                    },
+                    icon: const SvgIcon(SvgIcons.edit),
+                  ),
+                );
+              },
+            ),
         ],
       ),
       body: const _UserInfoContentView(),

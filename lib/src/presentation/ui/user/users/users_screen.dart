@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
+import 'package:melegush/src/presentation/helpers/user_permission_helper.dart';
 import 'package:melegush/src/presentation/presentation.dart';
 import 'package:melegush/src/presentation/resources/resources.dart';
 import 'package:melegush/src/presentation/ui/user/users/logic/users_state.dart';
@@ -106,16 +107,21 @@ class _UsersContentViewState extends State<_UsersContentView> {
     final data = context.select<UsersBloc, List<UserData>>((bloc) => bloc.state.data);
     final loading = context.select<UsersBloc, bool>((bloc) => bloc.state.loading);
 
+    final hasPermission = context.select<UserProfileBloc, UserPermissionChecker>((bloc) => bloc.permissionChecker);
+
     return Column(
       children: [
         ListTile(
           contentPadding: const EdgeInsets.symmetric(horizontal: Spacing.medium),
           titleTextStyle: textTheme.titleLarge,
           title: Text(localizations.usersScreenTitle),
-          trailing: AddButton(
-            onPressed: () => context.push('/user/user/create'),
-            label: localizations.newUserButtonLabel,
-          ),
+          trailing:
+              hasPermission('user.add_user')
+                  ? AddButton(
+                    onPressed: () => context.push('/user/user/create'),
+                    label: localizations.newUserButtonLabel,
+                  )
+                  : null,
         ),
         Expanded(
           child: SingleChildScrollView(
@@ -179,12 +185,14 @@ class _UsersContentViewState extends State<_UsersContentView> {
                                     context.push('/user/user/view/${data[index].id}', extra: {'user': data[index]});
                                   },
                                 ),
-                                EditIconButton(
-                                  onPressed: () {
-                                    context.push('/user/user/edit/${data[index].id}', extra: {'user': data[index]});
-                                  },
-                                ),
-                                DeleteIconButton(onPressed: () => _delete(context, data[index].id)),
+                                if (hasPermission('user.change_user'))
+                                  EditIconButton(
+                                    onPressed: () {
+                                      context.push('/user/user/edit/${data[index].id}', extra: {'user': data[index]});
+                                    },
+                                  ),
+                                if (hasPermission('user.delete_user'))
+                                  DeleteIconButton(onPressed: () => _delete(context, data[index].id)),
                               ],
                             ),
                           ),

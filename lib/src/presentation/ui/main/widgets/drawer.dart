@@ -72,7 +72,7 @@ class MainDrawer extends StatelessWidget {
     final userOptions = <Widget>[
       if (hasPermission('user.view_user'))
         DrawerSubItemView(title: localizations.drawerSubItemUsers, path: '/user/user'),
-      if (hasPermission('user.view_group'))
+      if (hasPermission('user.view_groupextension'))
         DrawerSubItemView(title: localizations.drawerSubItemGroups, path: '/user/group'),
     ];
 

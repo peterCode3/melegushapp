@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
+import 'package:melegush/src/presentation/helpers/user_permission_helper.dart';
 import 'package:melegush/src/presentation/presentation.dart';
 import 'package:melegush/src/utils/utils.dart';
 
@@ -69,16 +70,21 @@ class _UserGroupsContentViewState extends State<_UserGroupsContentView> {
     final data = context.select<UserGroupsBloc, List<GroupData>>((bloc) => bloc.state.data);
     final loading = context.select<UserGroupsBloc, bool>((bloc) => bloc.state.loading);
 
+    final hasPermission = context.select<UserProfileBloc, UserPermissionChecker>((bloc) => bloc.permissionChecker);
+
     return Column(
       children: [
         ListTile(
           contentPadding: const EdgeInsets.symmetric(horizontal: Spacing.medium),
           titleTextStyle: textTheme.titleLarge,
           title: Text(localizations.groupsScreenTitle),
-          trailing: AddButton(
-            onPressed: () => context.push('/user/group/create'),
-            label: localizations.newGroupButtonLabel,
-          ),
+          trailing:
+              hasPermission('user.add_groupextension')
+                  ? AddButton(
+                    onPressed: () => context.push('/user/group/create'),
+                    label: localizations.newGroupButtonLabel,
+                  )
+                  : null,
         ),
         Expanded(
           child: SingleChildScrollView(
@@ -124,12 +130,14 @@ class _UserGroupsContentViewState extends State<_UserGroupsContentView> {
                                     context.push('/user/group/view/${data[index].id}', extra: {'group': data[index]});
                                   },
                                 ),
-                                EditIconButton(
-                                  onPressed: () {
-                                    context.push('/user/group/edit/${data[index].id}', extra: {'group': data[index]});
-                                  },
-                                ),
-                                DeleteIconButton(onPressed: () => _delete(context, data[index].id)),
+                                if (hasPermission('user.change_groupextension'))
+                                  EditIconButton(
+                                    onPressed: () {
+                                      context.push('/user/group/edit/${data[index].id}', extra: {'group': data[index]});
+                                    },
+                                  ),
+                                if (hasPermission('user.delete_groupextension'))
+                                  DeleteIconButton(onPressed: () => _delete(context, data[index].id)),
                               ],
                             ),
                           ),
