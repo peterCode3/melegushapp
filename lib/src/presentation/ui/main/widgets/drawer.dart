@@ -44,15 +44,15 @@ class MainDrawer extends StatelessWidget {
     final hasPermission = context.select<UserProfileBloc, UserPermissionChecker>((bloc) => bloc.permissionChecker);
 
     final logisticOptions = <Widget>[
-      if (hasPermission('logistic.view_vehicle'))
+      if (hasPermission(UserPermissionConstants.viewLogisticVehicles))
         DrawerSubItemView(title: localizations.drawerSubItemVehicles, path: '/logistic/vehicle'),
-      if (hasPermission('logistic.view_deliverydestination'))
+      if (hasPermission(UserPermissionConstants.viewLogisticDestinations))
         DrawerSubItemView(title: localizations.drawerSubItemDestinations, path: '/logistic/destination'),
-      if (hasPermission('logistic.view_deliverystatus'))
+      if (hasPermission(UserPermissionConstants.viewLogisticDeliveryStatus))
         DrawerSubItemView(title: localizations.drawerSubItemDeliveryStatues, path: '/logistic/delivery-status'),
-      if (hasPermission('logistic.view_vehiclephotocategory'))
+      if (hasPermission(UserPermissionConstants.viewLogisticVehiclePhotoCategory))
         DrawerSubItemView(title: localizations.drawerSubItemPhotoCategories, path: '/logistic/vehicle-photo-category'),
-      if (hasPermission('logistic.view_invoice'))
+      if (hasPermission(UserPermissionConstants.viewLogisticInvoices))
         DrawerSubItemView(title: localizations.drawerSubItemInvoices, path: '/logistic/invoice'),
       /*
       TODO: Implement it whenever it is ready
@@ -62,32 +62,32 @@ class MainDrawer extends StatelessWidget {
         path: '/logistic/my-vehicle-task',
       ),
       */
-      if (hasPermission('logistic.view_pricing'))
+      if (hasPermission(UserPermissionConstants.viewLogisticPricing))
         DrawerSubItemView(title: localizations.drawerSubItemCustomerInvoices, path: '/logistic/pricing'),
     ];
 
     final shipmentOptions = <Widget>[
-      if (hasPermission('logistic.view_shipment'))
+      if (hasPermission(UserPermissionConstants.viewShipment))
         DrawerSubItemView(title: localizations.drawerSubItemShipments, path: '/shipment/shipment'),
-      if (hasPermission('logistic.view_shipmenttype'))
+      if (hasPermission(UserPermissionConstants.viewShipmentType))
         DrawerSubItemView(title: localizations.drawerSubItemShipmentTypes, path: '/shipment/shipment-type'),
-      if (hasPermission('logistic.view_shipmentcompany'))
+      if (hasPermission(UserPermissionConstants.viewShipmentCompany))
         DrawerSubItemView(title: localizations.drawerSubItemShipmentCompanies, path: '/shipment/shipment-company'),
-      if (hasPermission('logistic.view_vehicletasktype'))
+      if (hasPermission(UserPermissionConstants.viewVehicleTaskType))
         DrawerSubItemView(title: localizations.drawerSubItemVehicleTaskTypes, path: '/shipment/vehicle-task-type'),
     ];
 
     final financeOptions = <Widget>[
-      if (hasPermission('finance.view_customerinvoice'))
+      if (hasPermission(UserPermissionConstants.viewFinanceCustomerInvoices))
         DrawerSubItemView(title: localizations.drawerSubItemCustomerInvoices, path: '/finance/customer-invoice'),
-      if (hasPermission('finance.view_my_invoices'))
+      if (hasPermission(UserPermissionConstants.viewFinanceMyInvoices))
         DrawerSubItemView(title: localizations.drawerSubItemMyInvoices, path: '/finance/my-invoice'),
     ];
 
     final userOptions = <Widget>[
-      if (hasPermission('user.view_user'))
+      if (hasPermission(UserPermissionConstants.viewUsers))
         DrawerSubItemView(title: localizations.drawerSubItemUsers, path: '/user/user'),
-      if (hasPermission('user.view_groupextension'))
+      if (hasPermission(UserPermissionConstants.viewGroups))
         DrawerSubItemView(title: localizations.drawerSubItemGroups, path: '/user/group'),
     ];
 
@@ -147,7 +147,7 @@ class MainDrawer extends StatelessWidget {
                           path: '/user',
                           children: userOptions,
                         ),
-                      if (hasPermission('user.change_profile'))
+                      if (hasPermission(UserPermissionConstants.updateProfile))
                         DrawerItemView(
                           icon: MainNavIcons.profile,
                           title: localizations.drawerItemMyProfile,

@@ -1,8 +1,10 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/data.dart';
+import 'package:melegush/src/presentation/helpers/user_permission_helper.dart';
 import 'package:melegush/src/presentation/presentation.dart';
 import 'package:melegush/src/utils/utils.dart';
 
@@ -49,6 +51,14 @@ class AppRoutes {
     return '/auth';
   }
 
+  GoRouterRedirect _requirePermission(String permissionName, {String? redirectPath}) {
+    return (context, state) {
+      bool hasPermission = context.read<UserProfileBloc>().permissionChecker(permissionName);
+      if (!hasPermission) return redirectPath ?? '/access-denied';
+      return null;
+    };
+  }
+
   late final GoRouter _goRouter = GoRouter(
     navigatorKey: navigatorKey,
     debugLogDiagnostics: true,
@@ -70,18 +80,15 @@ class AppRoutes {
           GoRoute(
             path: '/',
             redirect: _checkUserAuthorized,
-            builder: (context, state) {
-              return const DashboardScreen();
-            },
+            builder: (context, state) => const DashboardScreen(),
             routes: [
               // logistic routes
               ShellRoute(
                 routes: [
                   GoRoute(
                     path: 'logistic/vehicle',
-                    builder: (context, state) {
-                      return const LogisticVehiclesScreen();
-                    },
+                    builder: (context, state) => const LogisticVehiclesScreen(),
+                    redirect: _requirePermission(UserPermissionConstants.viewLogisticVehicles),
                     routes: [
                       GoRoute(
                         path: 'view/:id',
@@ -96,9 +103,8 @@ class AppRoutes {
                       ),
                       GoRoute(
                         path: 'create',
-                        builder: (context, state) {
-                          return const ManageLogisticVehicleScreen();
-                        },
+                        builder: (context, state) => const ManageLogisticVehicleScreen(),
+                        redirect: _requirePermission(UserPermissionConstants.addLogisticVehicles),
                       ),
                       GoRoute(
                         path: 'edit/:id',
@@ -110,22 +116,20 @@ class AppRoutes {
                           }
                           return ManageLogisticVehicleScreen(id: id, data: vehicleData);
                         },
+                        redirect: _requirePermission(UserPermissionConstants.editLogisticVehicles),
                       ),
                     ],
                   ),
                 ],
-                builder: (context, state, child) {
-                  return LogisticVehiclesShellBuilder(child: child);
-                },
+                builder: (context, state, child) => LogisticVehiclesShellBuilder(child: child),
               ),
 
               ShellRoute(
                 routes: [
                   GoRoute(
                     path: 'logistic/destination',
-                    builder: (context, state) {
-                      return const LogisticDestinationsScreen();
-                    },
+                    builder: (context, state) => const LogisticDestinationsScreen(),
+                    redirect: _requirePermission(UserPermissionConstants.viewLogisticDestinations),
                     routes: [
                       GoRoute(
                         path: 'view/:id',
@@ -140,9 +144,8 @@ class AppRoutes {
                       ),
                       GoRoute(
                         path: 'create',
-                        builder: (context, state) {
-                          return const ManageLogisticDestinationScreen();
-                        },
+                        builder: (context, state) => const ManageLogisticDestinationScreen(),
+                        redirect: _requirePermission(UserPermissionConstants.addLogisticDestinations),
                       ),
                       GoRoute(
                         path: 'edit/:id',
@@ -154,22 +157,20 @@ class AppRoutes {
                           }
                           return ManageLogisticDestinationScreen(id: id, data: destinationData);
                         },
+                        redirect: _requirePermission(UserPermissionConstants.editLogisticDestinations),
                       ),
                     ],
                   ),
                 ],
-                builder: (context, state, child) {
-                  return LogisticDestinationsShellBuilder(child: child);
-                },
+                builder: (context, state, child) => LogisticDestinationsShellBuilder(child: child),
               ),
 
               ShellRoute(
                 routes: [
                   GoRoute(
                     path: 'logistic/delivery-status',
-                    builder: (context, state) {
-                      return const LogisticDeliveryStatusesScreen();
-                    },
+                    builder: (context, state) => const LogisticDeliveryStatusesScreen(),
+                    redirect: _requirePermission(UserPermissionConstants.viewLogisticDeliveryStatus),
                     routes: [
                       GoRoute(
                         path: 'view/:id',
@@ -184,9 +185,8 @@ class AppRoutes {
                       ),
                       GoRoute(
                         path: 'create',
-                        builder: (context, state) {
-                          return const ManageLogisticDeliveryStatusScreen();
-                        },
+                        builder: (context, state) => const ManageLogisticDeliveryStatusScreen(),
+                        redirect: _requirePermission(UserPermissionConstants.addLogisticDeliveryStatus),
                       ),
                       GoRoute(
                         path: 'edit/:id',
@@ -198,22 +198,20 @@ class AppRoutes {
                           }
                           return ManageLogisticDeliveryStatusScreen(id: id, data: deliveryStatusData);
                         },
+                        redirect: _requirePermission(UserPermissionConstants.editLogisticDeliveryStatus),
                       ),
                     ],
                   ),
                 ],
-                builder: (context, state, child) {
-                  return LogisticDeliveryStatusShellBuilder(child: child);
-                },
+                builder: (context, state, child) => LogisticDeliveryStatusShellBuilder(child: child),
               ),
 
               ShellRoute(
                 routes: [
                   GoRoute(
                     path: 'logistic/vehicle-photo-category',
-                    builder: (context, state) {
-                      return const LogisticPhotoCategoriesScreen();
-                    },
+                    builder: (context, state) => const LogisticPhotoCategoriesScreen(),
+                    redirect: _requirePermission(UserPermissionConstants.viewLogisticVehiclePhotoCategory),
                     routes: [
                       GoRoute(
                         path: 'view/:id',
@@ -228,9 +226,8 @@ class AppRoutes {
                       ),
                       GoRoute(
                         path: 'create',
-                        builder: (context, state) {
-                          return const ManageLogisticPhotoCategoryScreen();
-                        },
+                        builder: (context, state) => const ManageLogisticPhotoCategoryScreen(),
+                        redirect: _requirePermission(UserPermissionConstants.addLogisticVehiclePhotoCategory),
                       ),
                       GoRoute(
                         path: 'edit/:id',
@@ -242,28 +239,25 @@ class AppRoutes {
                           }
                           return ManageLogisticPhotoCategoryScreen(id: id, data: categoryData);
                         },
+                        redirect: _requirePermission(UserPermissionConstants.editLogisticVehiclePhotoCategory),
                       ),
                     ],
                   ),
                 ],
-                builder: (context, state, child) {
-                  return LogisticPhotoCategoryShellBuilder(child: child);
-                },
+                builder: (context, state, child) => LogisticPhotoCategoryShellBuilder(child: child),
               ),
 
               ShellRoute(
                 routes: [
                   GoRoute(
                     path: 'logistic/invoice',
-                    builder: (context, state) {
-                      return const LogisticInvoicesScreen();
-                    },
+                    builder: (context, state) => const LogisticInvoicesScreen(),
+                    redirect: _requirePermission(UserPermissionConstants.viewLogisticInvoices),
                     routes: [
                       GoRoute(
                         path: 'create',
-                        builder: (context, state) {
-                          return const CreateLogisticInvoiceScreen();
-                        },
+                        builder: (context, state) => const CreateLogisticInvoiceScreen(),
+                        redirect: _requirePermission(UserPermissionConstants.addLogisticInvoices),
                       ),
                       GoRoute(
                         path: 'edit/:id',
@@ -275,6 +269,7 @@ class AppRoutes {
                           }
                           return EditLogisticInvoiceScreen(id: id, data: invoiceData);
                         },
+                        redirect: _requirePermission(UserPermissionConstants.editLogisticInvoices),
                       ),
                       GoRoute(
                         path: 'pdf/:id',
@@ -286,13 +281,12 @@ class AppRoutes {
                             child: LogisticInvoicePdfScreen(id: id),
                           );
                         },
+                        redirect: _requirePermission(UserPermissionConstants.generateLogisticInvoices),
                       ),
                     ],
                   ),
                 ],
-                builder: (context, state, child) {
-                  return LogisticInvoicesShellBuilder(child: child);
-                },
+                builder: (context, state, child) => LogisticInvoicesShellBuilder(child: child),
               ),
 
               GoRoute(
@@ -339,15 +333,13 @@ class AppRoutes {
                 routes: [
                   GoRoute(
                     path: 'logistic/pricing',
-                    builder: (context, state) {
-                      return const LogisticCustomerInvoiceScreen();
-                    },
+                    builder: (context, state) => const LogisticCustomerInvoiceScreen(),
+                    redirect: _requirePermission(UserPermissionConstants.viewLogisticPricing),
                     routes: [
                       GoRoute(
                         path: 'create',
-                        builder: (context, state) {
-                          return const ManageLogisticCustomerInvoiceScreen();
-                        },
+                        builder: (context, state) => const ManageLogisticCustomerInvoiceScreen(),
+                        redirect: _requirePermission(UserPermissionConstants.addLogisticPricing),
                       ),
                       GoRoute(
                         path: 'edit/:id',
@@ -359,13 +351,12 @@ class AppRoutes {
                           }
                           return ManageLogisticCustomerInvoiceScreen(id: id, invoiceData: invoiceData);
                         },
+                        redirect: _requirePermission(UserPermissionConstants.editLogisticPricing),
                       ),
                     ],
                   ),
                 ],
-                builder: (context, state, child) {
-                  return LogisticCustomerInvoiceShellBuilder(child: child);
-                },
+                builder: (context, state, child) => LogisticCustomerInvoiceShellBuilder(child: child),
               ),
 
               // shipment routes
@@ -373,9 +364,8 @@ class AppRoutes {
                 routes: [
                   GoRoute(
                     path: 'shipment/shipment',
-                    builder: (context, state) {
-                      return const ShipmentsScreen();
-                    },
+                    builder: (context, state) => const ShipmentsScreen(),
+                    redirect: _requirePermission(UserPermissionConstants.viewShipment),
                     routes: [
                       GoRoute(
                         path: 'view/:id',
@@ -390,9 +380,8 @@ class AppRoutes {
                       ),
                       GoRoute(
                         path: 'create',
-                        builder: (context, state) {
-                          return const CreateShipmentScreen();
-                        },
+                        builder: (context, state) => const CreateShipmentScreen(),
+                        redirect: _requirePermission(UserPermissionConstants.addShipment),
                       ),
                       GoRoute(
                         path: 'edit/:id',
@@ -404,22 +393,20 @@ class AppRoutes {
                           }
                           return EditShipmentScreen(id: id, data: shipmentData);
                         },
+                        redirect: _requirePermission(UserPermissionConstants.editShipment),
                       ),
                     ],
                   ),
                 ],
-                builder: (context, state, child) {
-                  return ShipmentsShellBuilder(child: child);
-                },
+                builder: (context, state, child) => ShipmentsShellBuilder(child: child),
               ),
 
               ShellRoute(
                 routes: [
                   GoRoute(
                     path: 'shipment/shipment-type',
-                    builder: (context, state) {
-                      return const ShipmentTypesScreen();
-                    },
+                    builder: (context, state) => const ShipmentTypesScreen(),
+                    redirect: _requirePermission(UserPermissionConstants.viewShipmentType),
                     routes: [
                       GoRoute(
                         path: 'view/:id',
@@ -434,9 +421,8 @@ class AppRoutes {
                       ),
                       GoRoute(
                         path: 'create',
-                        builder: (context, state) {
-                          return const ManageShipmentTypeScreen();
-                        },
+                        builder: (context, state) => const ManageShipmentTypeScreen(),
+                        redirect: _requirePermission(UserPermissionConstants.addShipmentType),
                       ),
                       GoRoute(
                         path: 'edit/:id',
@@ -448,22 +434,20 @@ class AppRoutes {
                           }
                           return ManageShipmentTypeScreen(id: id, data: shipmentTypeData);
                         },
+                        redirect: _requirePermission(UserPermissionConstants.editShipmentType),
                       ),
                     ],
                   ),
                 ],
-                builder: (context, state, child) {
-                  return ShipmentTypesShellBuilder(child: child);
-                },
+                builder: (context, state, child) => ShipmentTypesShellBuilder(child: child),
               ),
 
               ShellRoute(
                 routes: [
                   GoRoute(
                     path: 'shipment/shipment-company',
-                    builder: (context, state) {
-                      return const ShipmentCompanyScreen();
-                    },
+                    builder: (context, state) => const ShipmentCompanyScreen(),
+                    redirect: _requirePermission(UserPermissionConstants.viewShipmentCompany),
                     routes: [
                       GoRoute(
                         path: 'view/:id',
@@ -478,9 +462,8 @@ class AppRoutes {
                       ),
                       GoRoute(
                         path: 'create',
-                        builder: (context, state) {
-                          return const ManageShipmentCompanyScreen();
-                        },
+                        builder: (context, state) => const ManageShipmentCompanyScreen(),
+                        redirect: _requirePermission(UserPermissionConstants.addShipmentCompany),
                       ),
                       GoRoute(
                         path: 'edit/:id',
@@ -492,22 +475,20 @@ class AppRoutes {
                           }
                           return ManageShipmentCompanyScreen(id: id, data: shipmentCompanyData);
                         },
+                        redirect: _requirePermission(UserPermissionConstants.editShipmentCompany),
                       ),
                     ],
                   ),
                 ],
-                builder: (context, state, child) {
-                  return ShipmentCompaniesShellBuilder(child: child);
-                },
+                builder: (context, state, child) => ShipmentCompaniesShellBuilder(child: child),
               ),
 
               ShellRoute(
                 routes: [
                   GoRoute(
                     path: 'shipment/vehicle-task-type',
-                    builder: (context, state) {
-                      return const ShipmentVehicleTaskTypesScreen();
-                    },
+                    builder: (context, state) => const ShipmentVehicleTaskTypesScreen(),
+                    redirect: _requirePermission(UserPermissionConstants.viewVehicleTaskType),
                     routes: [
                       GoRoute(
                         path: 'view/:id',
@@ -522,9 +503,8 @@ class AppRoutes {
                       ),
                       GoRoute(
                         path: 'create',
-                        builder: (context, state) {
-                          return const ManageShipmentVehicleTaskTypeScreen();
-                        },
+                        builder: (context, state) => const ManageShipmentVehicleTaskTypeScreen(),
+                        redirect: _requirePermission(UserPermissionConstants.addVehicleTaskType),
                       ),
                       GoRoute(
                         path: 'edit/:id',
@@ -536,13 +516,12 @@ class AppRoutes {
                           }
                           return ManageShipmentVehicleTaskTypeScreen(id: id, data: vehicleTaskTypeData);
                         },
+                        redirect: _requirePermission(UserPermissionConstants.editVehicleTaskType),
                       ),
                     ],
                   ),
                 ],
-                builder: (context, state, child) {
-                  return ShipmentVehicleTaskTypesShellBuilder(child: child);
-                },
+                builder: (context, state, child) => ShipmentVehicleTaskTypesShellBuilder(child: child),
               ),
 
               // finance routes
@@ -550,15 +529,13 @@ class AppRoutes {
                 routes: [
                   GoRoute(
                     path: 'finance/customer-invoice',
-                    builder: (context, state) {
-                      return const FinanceCustomerInvoiceScreen();
-                    },
+                    builder: (context, state) => const FinanceCustomerInvoiceScreen(),
+                    redirect: _requirePermission(UserPermissionConstants.viewFinanceCustomerInvoices),
                     routes: [
                       GoRoute(
                         path: 'create',
-                        builder: (context, state) {
-                          return const ManageFinanceCustomerInvoiceScreen();
-                        },
+                        builder: (context, state) => const ManageFinanceCustomerInvoiceScreen(),
+                        redirect: _requirePermission(UserPermissionConstants.addFinanceCustomerInvoices),
                       ),
                       GoRoute(
                         path: 'pdf/:id',
@@ -570,6 +547,7 @@ class AppRoutes {
                             child: FinanceCustomerInvoicePdfScreen(id: id),
                           );
                         },
+                        redirect: _requirePermission(UserPermissionConstants.generateFinanceCustomerInvoices),
                       ),
                       GoRoute(
                         path: 'edit/:id',
@@ -581,18 +559,17 @@ class AppRoutes {
                           }
                           return ManageFinanceCustomerInvoiceScreen(id: id, data: invoiceData);
                         },
+                        redirect: _requirePermission(UserPermissionConstants.editFinanceCustomerInvoices),
                       ),
                       GoRoute(
                         path: 'detail-template',
-                        builder: (context, state) {
-                          return const FinanceInvoiceTemplateScreen();
-                        },
+                        builder: (context, state) => const FinanceInvoiceTemplateScreen(),
+                        redirect: _requirePermission(UserPermissionConstants.viewFinanceCustomerInvoicesTemplate),
                         routes: [
                           GoRoute(
                             path: 'create',
-                            builder: (context, state) {
-                              return const ManageFinanceInvoiceTemplateScreen();
-                            },
+                            builder: (context, state) => const ManageFinanceInvoiceTemplateScreen(),
+                            redirect: _requirePermission(UserPermissionConstants.addFinanceCustomerInvoicesTemplate),
                           ),
                           GoRoute(
                             path: 'edit/:id',
@@ -604,21 +581,19 @@ class AppRoutes {
                               }
                               return ManageFinanceInvoiceTemplateScreen(id: id, data: templateData);
                             },
+                            redirect: _requirePermission(UserPermissionConstants.editFinanceCustomerInvoicesTemplate),
                           ),
                         ],
                       ),
                     ],
                   ),
                 ],
-                builder: (context, state, child) {
-                  return FinanceCustomerInvoiceShellBuilder(child: child);
-                },
+                builder: (context, state, child) => FinanceCustomerInvoiceShellBuilder(child: child),
               ),
               GoRoute(
                 path: 'finance/my-invoice',
-                builder: (context, state) {
-                  return const FinanceMyInvoiceScreen();
-                },
+                builder: (context, state) => const FinanceMyInvoiceScreen(),
+                redirect: _requirePermission(UserPermissionConstants.viewFinanceMyInvoices),
               ),
 
               // user routes
@@ -626,15 +601,13 @@ class AppRoutes {
                 routes: [
                   GoRoute(
                     path: 'user/user',
-                    builder: (context, state) {
-                      return const UsersScreen();
-                    },
+                    builder: (context, state) => const UsersScreen(),
+                    redirect: _requirePermission(UserPermissionConstants.viewUsers),
                     routes: [
                       GoRoute(
                         path: 'create',
-                        builder: (context, state) {
-                          return const ManageUserScreen();
-                        },
+                        builder: (context, state) => const ManageUserScreen(),
+                        redirect: _requirePermission(UserPermissionConstants.addUsers),
                       ),
                       GoRoute(
                         path: 'view/:id',
@@ -657,27 +630,24 @@ class AppRoutes {
                           }
                           return ManageUserScreen(id: id, userData: userData);
                         },
+                        redirect: _requirePermission(UserPermissionConstants.editUsers),
                       ),
                     ],
                   ),
                 ],
-                builder: (context, state, child) {
-                  return UsersShellBuilder(child: child);
-                },
+                builder: (context, state, child) => UsersShellBuilder(child: child),
               ),
               ShellRoute(
                 routes: [
                   GoRoute(
                     path: 'user/group',
-                    builder: (context, state) {
-                      return const UserGroupsScreen();
-                    },
+                    builder: (context, state) => const UserGroupsScreen(),
+                    redirect: _requirePermission(UserPermissionConstants.viewGroups),
                     routes: [
                       GoRoute(
                         path: 'create',
-                        builder: (context, state) {
-                          return const ManageGroupScreen();
-                        },
+                        builder: (context, state) => const ManageGroupScreen(),
+                        redirect: _requirePermission(UserPermissionConstants.addGroups),
                       ),
                       GoRoute(
                         path: 'view/:id',
@@ -700,28 +670,21 @@ class AppRoutes {
                           }
                           return ManageGroupScreen(id: id, groupData: groupData);
                         },
+                        redirect: _requirePermission(UserPermissionConstants.editGroups),
                       ),
                     ],
                   ),
                 ],
-                builder: (context, state, child) {
-                  return GroupsShellBuilder(child: child);
-                },
+                builder: (context, state, child) => GroupsShellBuilder(child: child),
               ),
 
               // profile routes
               GoRoute(
                 path: 'profile',
-                builder: (context, state) {
-                  return const ProfileScreen();
-                },
+                builder: (context, state) => const ProfileScreen(),
+                redirect: _requirePermission(UserPermissionConstants.updateProfile),
               ),
-              GoRoute(
-                path: 'settings',
-                builder: (context, state) {
-                  return const SettingsScreen();
-                },
-              ),
+              GoRoute(path: 'settings', builder: (context, state) => const SettingsScreen()),
             ],
           ),
         ],
