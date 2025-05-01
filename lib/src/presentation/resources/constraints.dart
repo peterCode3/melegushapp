@@ -15,8 +15,8 @@ abstract interface class LayoutConstraints {
   static const BoxConstraints fullScreenDialog = BoxConstraints(maxWidth: 1200, maxHeight: 720);
   static const BoxConstraints bottomNavigation = BoxConstraints(
     maxWidth: AdaptiveLayoutBreakpoints.compat,
-    maxHeight: 72,
-    minHeight: 72,
+    maxHeight: 64,
+    minHeight: 64,
   );
   static const BoxConstraints compat = BoxConstraints(maxWidth: AdaptiveLayoutBreakpoints.compat);
   static const BoxConstraints medium = BoxConstraints(maxWidth: AdaptiveLayoutBreakpoints.medium);

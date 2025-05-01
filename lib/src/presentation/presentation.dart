@@ -1,6 +1,5 @@
 export 'logic/app_theme.dart';
 export 'logic/localization.dart';
-export 'logic/main_navigation.dart';
 export 'logic/pagination.dart';
 export 'logic/user_profile.dart';
 export 'presentation.dart';
