@@ -30,9 +30,10 @@ class _UserAvatarPlaceholder extends StatelessWidget {
 }
 
 class UserAvatarView extends StatelessWidget {
-  const UserAvatarView({super.key, this.size = 48});
+  const UserAvatarView({super.key, this.size = 48, this.onPressed});
 
   final double size;
+  final VoidCallback? onPressed;
 
   @override
   Widget build(BuildContext context) {
@@ -42,6 +43,7 @@ class UserAvatarView extends StatelessWidget {
     return NetworkImageBuilder.circle(
       imageUrl: userAvatarUrl,
       size: size,
+      onPressed: onPressed,
       placeholderBuilder: (context) {
         return _UserAvatarPlaceholder(nameCharacter: firstName.characters.take(1).toString(), size: size);
       },

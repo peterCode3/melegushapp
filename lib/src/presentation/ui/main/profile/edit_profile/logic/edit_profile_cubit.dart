@@ -3,9 +3,9 @@ import 'package:flutter/foundation.dart';
 import 'package:image_picker/image_picker.dart' hide XFile;
 import 'package:melegush/src/core/core.dart';
 import 'package:melegush/src/data/data.dart';
+import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/utils/utils.dart';
 
-import '../../../../../localization/generated/l10n.dart';
 import 'edit_profile_state.dart';
 
 final class EditProfileCubit extends BaseCubit<EditProfileState> {

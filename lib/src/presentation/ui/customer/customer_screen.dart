@@ -2,9 +2,11 @@ import 'package:animations/animations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/logic/customer_navigation.dart';
 
-import 'bottom_navigation.dart';
+import 'widgets/bottom_navigation.dart';
+import 'widgets/profile_menu_sheet.dart';
 
 class CustomerScreen extends StatelessWidget {
   const CustomerScreen({super.key});
@@ -17,6 +19,14 @@ class CustomerScreen extends StatelessWidget {
 
 class _CustomerView extends StatelessWidget {
   const _CustomerView();
+
+  void _openProfileMenuSheet(BuildContext context) {
+    showCommonBottomSheet<void>(
+      context: context,
+      isScrollControlled: false,
+      builder: (context) => const ProfileMenuSheet(),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -33,6 +43,7 @@ class _CustomerView extends StatelessWidget {
     };
 
     return Scaffold(
+      appBar: AppToolbar(actions: [UserAvatarView(onPressed: () => _openProfileMenuSheet(context))]),
       body: PageTransitionSwitcher(
         transitionBuilder: (child, primaryAnimation, secondaryAnimation) {
           return SharedAxisTransition(

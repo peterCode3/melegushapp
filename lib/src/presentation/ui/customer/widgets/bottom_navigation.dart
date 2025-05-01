@@ -121,13 +121,13 @@ class _BottomNavItemView extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
-    final selectedColor = theme.colorScheme.primary;
+    final selectedColor = theme.colorScheme.onPrimaryContainer;
     final unselectedColor = theme.colorScheme.onSurfaceVariant;
 
     return Material(
       type: MaterialType.transparency,
       shape: LinearBorder(
-        side: BorderSide(width: 2, color: theme.colorScheme.primary),
+        side: BorderSide(width: 2, color: theme.colorScheme.onPrimaryContainer),
         top: selected ? const LinearBorderEdge(size: 0.8) : null,
       ),
       child: InkWell(

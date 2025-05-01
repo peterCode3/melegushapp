@@ -12,7 +12,6 @@ import 'package:ui_components/ui_components.dart';
 
 import 'change_password/change_password_sheet.dart';
 import 'edit_profile/edit_profile_sheet.dart';
-import 'widgets/logout_sheet.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});

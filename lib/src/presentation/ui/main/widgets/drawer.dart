@@ -15,8 +15,6 @@ import 'package:melegush/src/presentation/ui/main/main_route_shell.dart';
 import 'package:melegush/src/utils/utils.dart';
 import 'package:ui_components/ui_components.dart';
 
-import '../../profile/widgets/logout_sheet.dart';
-
 class MainDrawer extends StatelessWidget {
   const MainDrawer({super.key});
 

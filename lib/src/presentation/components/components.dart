@@ -22,6 +22,7 @@ export 'table/data_footer.dart';
 export 'table/data_table.dart';
 export 'table/info_table.dart';
 export 'text_span.dart';
+export 'user/logout_sheet.dart';
 export 'user/user_avatar.dart';
 export 'vehicle/vehicle_selection_card.dart';
 export 'vehicle/vehicle_tile.dart';
