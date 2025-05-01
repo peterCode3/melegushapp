@@ -2,11 +2,14 @@ import 'package:animations/animations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/logic/customer_navigation.dart';
 
 import 'widgets/bottom_navigation.dart';
-import 'widgets/profile_menu_sheet.dart';
+import 'widgets/dashboard_view.dart';
+import 'widgets/finance_view.dart';
+import 'widgets/logistics_view.dart';
+import 'widgets/shipments_view.dart';
+import 'widgets/users_view.dart';
 
 class CustomerScreen extends StatelessWidget {
   const CustomerScreen({super.key});
@@ -20,14 +23,6 @@ class CustomerScreen extends StatelessWidget {
 class _CustomerView extends StatelessWidget {
   const _CustomerView();
 
-  void _openProfileMenuSheet(BuildContext context) {
-    showCommonBottomSheet<void>(
-      context: context,
-      isScrollControlled: false,
-      builder: (context) => const ProfileMenuSheet(),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     final selectedDestination = context.select<CustomerNavigationBloc, CustomerNavDestination>(
@@ -35,15 +30,14 @@ class _CustomerView extends StatelessWidget {
     );
 
     final content = switch (selectedDestination) {
-      CustomerNavDestination.dashboard => const Placeholder(),
-      CustomerNavDestination.logistics => const Placeholder(),
-      CustomerNavDestination.shipments => const Placeholder(),
-      CustomerNavDestination.finance => const Placeholder(),
-      CustomerNavDestination.users => const Placeholder(),
+      CustomerNavDestination.dashboard => const CustomerDashboardView(),
+      CustomerNavDestination.logistics => const CustomerLogisticsView(),
+      CustomerNavDestination.shipments => const CustomerShipmentsView(),
+      CustomerNavDestination.finance => const CustomerFinanceView(),
+      CustomerNavDestination.users => const CustomerUsersView(),
     };
 
     return Scaffold(
-      appBar: AppToolbar(actions: [UserAvatarView(onPressed: () => _openProfileMenuSheet(context))]),
       body: PageTransitionSwitcher(
         transitionBuilder: (child, primaryAnimation, secondaryAnimation) {
           return SharedAxisTransition(

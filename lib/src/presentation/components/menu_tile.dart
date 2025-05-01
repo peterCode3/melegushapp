@@ -101,3 +101,35 @@ class SliverMenuList extends StatelessWidget {
     properties.add(IterableProperty<Widget>('items', items));
   }
 }
+
+class GridMenuTile extends StatelessWidget {
+  const GridMenuTile({super.key, required this.title, required this.onPressed});
+
+  final Widget title;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final ThemeData(:colorScheme, :textTheme) = Theme.of(context);
+
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onPressed,
+        child: Padding(
+          padding: const EdgeInsets.all(Spacing.medium),
+          child: Center(
+            child: DefaultTextStyle.merge(style: textTheme.bodyLarge, textAlign: TextAlign.center, child: title),
+          ),
+        ),
+      ),
+    );
+  }
+
+  @override
+  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+    super.debugFillProperties(properties);
+    properties.add(DiagnosticsProperty<Widget>('title', title));
+    properties.add(ObjectFlagProperty<VoidCallback>.has('onPressed', onPressed));
+  }
+}

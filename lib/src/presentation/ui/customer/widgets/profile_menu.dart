@@ -12,8 +12,25 @@ import 'package:melegush/src/presentation/ui/settings/widgets/theme_settings_she
 import 'package:melegush/src/utils/utils.dart';
 import 'package:ui_components/ui_components.dart';
 
-class ProfileMenuSheet extends StatelessWidget {
-  const ProfileMenuSheet({super.key});
+class ProfileMenuButton extends StatelessWidget {
+  const ProfileMenuButton({super.key});
+
+  void _openProfileMenuSheet(BuildContext context) {
+    showCommonBottomSheet<void>(
+      context: context,
+      isScrollControlled: false,
+      builder: (context) => const _ProfileMenuSheet(),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return UserAvatarView(onPressed: () => _openProfileMenuSheet(context));
+  }
+}
+
+class _ProfileMenuSheet extends StatelessWidget {
+  const _ProfileMenuSheet({super.key});
 
   void _openThemeSettings(BuildContext context) {
     showCommonBottomSheet<void>(
