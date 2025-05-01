@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -8,11 +6,8 @@ import 'package:melegush/src/presentation/helpers/user_permission_helper.dart';
 import 'package:melegush/src/presentation/presentation.dart';
 import 'package:melegush/src/utils/utils.dart';
 
-class AppRoutes {
-  AppRoutes({required this.navigatorKey, bool userAuthorized = false})
-    : _userAuthorized = userAuthorized,
-      _hasForceUpdate = false,
-      _isUnderMaintenance = false;
+class AppRoutes with ChangeNotifier {
+  AppRoutes({required this.navigatorKey, bool userAuthorized = false}) : _userAuthorized = userAuthorized;
 
   final GlobalKey<NavigatorState> navigatorKey;
   bool _userAuthorized;
@@ -25,31 +20,10 @@ class AppRoutes {
     } else {
       _goRouter.go('/auth');
     }
-  }
-
-  bool _hasForceUpdate;
-
-  set hasForceUpdate(bool value) {
-    _hasForceUpdate = value;
-  }
-
-  bool _isUnderMaintenance;
-
-  set isUnderMaintenance(bool value) {
-    _isUnderMaintenance = value;
+    notifyListeners();
   }
 
   RouterConfig<Object> get routerConfig => _goRouter;
-
-  FutureOr<String?> _checkAuthRedirect(BuildContext context, GoRouterState state) {
-    if (_userAuthorized) return '/';
-    return null;
-  }
-
-  String? _checkUserAuthorized(BuildContext context, GoRouterState state) {
-    if (_userAuthorized) return null;
-    return '/auth';
-  }
 
   GoRouterRedirect _requirePermission(String permissionName, {String? redirectPath}) {
     return (context, state) {
@@ -62,25 +36,37 @@ class AppRoutes {
   late final GoRouter _goRouter = GoRouter(
     navigatorKey: navigatorKey,
     debugLogDiagnostics: true,
-    redirect: (context, state) {
-      if (_hasForceUpdate) return '/force-update';
-      if (_isUnderMaintenance) return '/maintenance';
-      return null;
-    },
+    refreshListenable: this,
     routes: [
       GoRoute(
         path: '/auth',
-        redirect: _checkAuthRedirect,
         builder: (context, state) {
           return const AuthScreen();
+        },
+        redirect: (context, state) {
+          if (_userAuthorized) return '/';
+          return null;
+        },
+      ),
+      GoRoute(
+        path: '/access-denied',
+        builder: (context, state) {
+          return const AccessDeniedScreen();
         },
       ),
       ShellRoute(
         routes: [
           GoRoute(
             path: '/',
-            redirect: _checkUserAuthorized,
             builder: (context, state) => const DashboardScreen(),
+            redirect: (context, state) {
+              if (!_userAuthorized) return '/auth';
+
+              bool isCustomer = context.read<UserProfileBloc>().state.data?.isCustomer ?? true;
+              if (isCustomer) return '/customer';
+
+              return null;
+            },
             routes: [
               // logistic routes
               ShellRoute(
@@ -690,6 +676,18 @@ class AppRoutes {
         ],
         builder: (context, state, child) {
           return MainRouteShell(child: child);
+        },
+      ),
+      GoRoute(
+        path: '/customer',
+        builder: (context, state) => const CustomerScreen(),
+        redirect: (context, state) {
+          if (!_userAuthorized) return '/auth';
+
+          bool isCustomer = context.read<UserProfileBloc>().state.data?.isCustomer ?? true;
+          if (!isCustomer) return '/';
+
+          return null;
         },
       ),
     ],

@@ -37,6 +37,12 @@ class MelegushAppState extends State<MelegushApp> {
     if (userProfileState.isUserAuthorized) context.read<UserProfileBloc>().add(const FetchUserProfile());
   }
 
+  @override
+  void dispose() {
+    _appRouteGenerator.dispose();
+    super.dispose();
+  }
+
   void _onUserAuthorizedStatusChanged(BuildContext context, UserProfileState state) {
     _appRouteGenerator.userAuthorized = state.isUserAuthorized;
   }
