@@ -41,7 +41,7 @@ class _UserInfoView extends StatelessWidget {
       appBar: AppToolbar(
         title: Text(context.localizations.userInfoScreenTitle),
         actions: [
-          if (hasPermission('user.change_user'))
+          if (hasPermission(UserPermissionConstants.editUsers))
             BlocSelector<UserDetailCubit, UserDetailState, UserData?>(
               selector: (state) => state.data,
               builder: (context, userData) {

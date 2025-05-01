@@ -79,7 +79,7 @@ class _UserGroupsContentViewState extends State<_UserGroupsContentView> {
           titleTextStyle: textTheme.titleLarge,
           title: Text(localizations.groupsScreenTitle),
           trailing:
-              hasPermission('user.add_groupextension')
+              hasPermission(UserPermissionConstants.addGroups)
                   ? AddButton(
                     onPressed: () => context.push('/user/group/create'),
                     label: localizations.newGroupButtonLabel,
@@ -130,13 +130,13 @@ class _UserGroupsContentViewState extends State<_UserGroupsContentView> {
                                     context.push('/user/group/view/${data[index].id}', extra: {'group': data[index]});
                                   },
                                 ),
-                                if (hasPermission('user.change_groupextension'))
+                                if (hasPermission(UserPermissionConstants.editGroups))
                                   EditIconButton(
                                     onPressed: () {
                                       context.push('/user/group/edit/${data[index].id}', extra: {'group': data[index]});
                                     },
                                   ),
-                                if (hasPermission('user.delete_groupextension'))
+                                if (hasPermission(UserPermissionConstants.deleteGroups))
                                   DeleteIconButton(onPressed: () => _delete(context, data[index].id)),
                               ],
                             ),

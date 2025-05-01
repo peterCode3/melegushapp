@@ -49,7 +49,7 @@ class FinanceCustomerInvoiceScreen extends StatelessWidget {
       appBar: AppToolbar(
         leading: const MainDrawerButton(),
         actions: [
-          if (hasPermission('finance.view_customerinvoicedetailtemplate'))
+          if (hasPermission(UserPermissionConstants.viewFinanceCustomerInvoicesTemplate))
             IconButton(
               onPressed: () {
                 context.push('/finance/customer-invoice/detail-template');
@@ -128,7 +128,7 @@ class _FinanceCustomerInvoiceContentViewState extends State<_FinanceCustomerInvo
           titleTextStyle: textTheme.titleLarge,
           title: Text(localizations.customerInvoicesScreenTitle),
           trailing:
-              hasPermission('finance.add_customerinvoice')
+              hasPermission(UserPermissionConstants.addFinanceCustomerInvoices)
                   ? AddButton(onPressed: () => context.push('/finance/customer-invoice/create'))
                   : null,
         ),
@@ -196,13 +196,13 @@ class _FinanceCustomerInvoiceContentViewState extends State<_FinanceCustomerInvo
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                if (hasPermission('finance.generate_customerinvoice'))
+                                if (hasPermission(UserPermissionConstants.generateFinanceCustomerInvoices))
                                   ViewIconButton(
                                     onPressed: () {
                                       context.push('/finance/customer-invoice/pdf/${data[index].id}');
                                     },
                                   ),
-                                if (hasPermission('finance.change_customerinvoice'))
+                                if (hasPermission(UserPermissionConstants.editFinanceCustomerInvoices))
                                   EditIconButton(
                                     onPressed: () {
                                       context.push(
@@ -211,7 +211,7 @@ class _FinanceCustomerInvoiceContentViewState extends State<_FinanceCustomerInvo
                                       );
                                     },
                                   ),
-                                if (hasPermission('finance.delete_customerinvoice'))
+                                if (hasPermission(UserPermissionConstants.deleteFinanceCustomerInvoices))
                                   DeleteIconButton(
                                     onPressed: () {
                                       _delete(context, data[index].id);

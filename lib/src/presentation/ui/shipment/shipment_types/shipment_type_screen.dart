@@ -80,7 +80,7 @@ class _ShipmentTypeContentViewState extends State<_ShipmentTypeContentView> {
           titleTextStyle: textTheme.titleLarge,
           title: Text(localizations.shipmentTypeScreenTitle),
           trailing:
-              hasPermission('logistic.add_shipmenttype')
+              hasPermission(UserPermissionConstants.addShipmentType)
                   ? AddButton(onPressed: () => context.push('/shipment/shipment-type/create'))
                   : null,
         ),
@@ -155,7 +155,7 @@ class _ShipmentTypeContentViewState extends State<_ShipmentTypeContentView> {
                                     );
                                   },
                                 ),
-                                if (hasPermission('logistic.change_shipmenttype'))
+                                if (hasPermission(UserPermissionConstants.editShipmentType))
                                   EditIconButton(
                                     onPressed: () {
                                       context.push(
@@ -164,7 +164,7 @@ class _ShipmentTypeContentViewState extends State<_ShipmentTypeContentView> {
                                       );
                                     },
                                   ),
-                                if (hasPermission('logistic.delete_shipmenttype'))
+                                if (hasPermission(UserPermissionConstants.deleteShipmentType))
                                   DeleteIconButton(onPressed: () => _delete(context, data[index].id)),
                               ],
                             ),

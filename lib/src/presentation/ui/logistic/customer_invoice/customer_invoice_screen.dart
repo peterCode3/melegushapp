@@ -117,7 +117,7 @@ class _LogisticCustomerInvoiceContentViewState extends State<_LogisticCustomerIn
           titleTextStyle: textTheme.titleLarge,
           title: Text(localizations.customerInvoicesScreenTitle),
           trailing:
-              hasPermission('logistic.add_pricing')
+              hasPermission(UserPermissionConstants.addLogisticPricing)
                   ? AddButton(onPressed: () => context.push('/logistic/pricing/create'))
                   : null,
         ),
@@ -167,7 +167,7 @@ class _LogisticCustomerInvoiceContentViewState extends State<_LogisticCustomerIn
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                if (hasPermission('logistic.change_pricing'))
+                                if (hasPermission(UserPermissionConstants.editLogisticPricing))
                                   EditIconButton(
                                     onPressed: () {
                                       context.push(
@@ -176,7 +176,7 @@ class _LogisticCustomerInvoiceContentViewState extends State<_LogisticCustomerIn
                                       );
                                     },
                                   ),
-                                if (hasPermission('logistic.delete_pricing'))
+                                if (hasPermission(UserPermissionConstants.deleteLogisticPricing))
                                   DeleteIconButton(onPressed: () => _delete(context, data[index].id)),
                               ],
                             ),

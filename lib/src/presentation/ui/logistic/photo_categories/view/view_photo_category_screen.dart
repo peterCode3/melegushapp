@@ -47,7 +47,7 @@ class _PhotoCategoryInfoView extends StatelessWidget {
       appBar: AppToolbar(
         title: Text(localizations.photoCategoryInfoScreenTitle),
         actions: [
-          if (hasPermission('logistic.change_vehiclephotocategory'))
+          if (hasPermission(UserPermissionConstants.editLogisticVehiclePhotoCategory))
             BlocSelector<PhotoCategoryCubit, PhotoCategoryState, LogisticPhotoCategoryData?>(
               selector: (state) => state.data,
               builder: (context, data) {

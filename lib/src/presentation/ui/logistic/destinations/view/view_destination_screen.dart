@@ -48,7 +48,7 @@ class _DestinationInfoView extends StatelessWidget {
       appBar: AppToolbar(
         title: Text(localizations.destinationInfoScreenTitle),
         actions: [
-          if (hasPermission('logistic.change_deliverydestination'))
+          if (hasPermission(UserPermissionConstants.editLogisticDestinations))
             BlocSelector<DestinationDetailCubit, DestinationDetailState, LogisticDestinationData?>(
               selector: (state) => state.data,
               builder: (context, data) {

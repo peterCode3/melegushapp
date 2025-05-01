@@ -82,7 +82,7 @@ class _LogisticDeliveryStatusContentViewState extends State<_LogisticDeliverySta
           titleTextStyle: textTheme.titleLarge,
           title: Text(localizations.deliveryStatusScreenTitle),
           trailing:
-              hasPermission('logistic.add_deliverystatus')
+              hasPermission(UserPermissionConstants.addLogisticDeliveryStatus)
                   ? AddButton(onPressed: () => context.push('/logistic/delivery-status/create'))
                   : null,
         ),
@@ -161,7 +161,7 @@ class _LogisticDeliveryStatusContentViewState extends State<_LogisticDeliverySta
                                     );
                                   },
                                 ),
-                                if (hasPermission('logistic.change_deliverystatus'))
+                                if (hasPermission(UserPermissionConstants.editLogisticDeliveryStatus))
                                   EditIconButton(
                                     onPressed: () {
                                       context.push(
@@ -170,7 +170,7 @@ class _LogisticDeliveryStatusContentViewState extends State<_LogisticDeliverySta
                                       );
                                     },
                                   ),
-                                if (hasPermission('logistic.delete_deliverystatus'))
+                                if (hasPermission(UserPermissionConstants.deleteLogisticDeliveryStatus))
                                   DeleteIconButton(onPressed: () => _delete(context, data[index].id)),
                               ],
                             ),

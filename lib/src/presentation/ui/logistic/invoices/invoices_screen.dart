@@ -86,7 +86,7 @@ class _LogisticInvoicesContentViewState extends State<_LogisticInvoicesContentVi
           titleTextStyle: textTheme.titleLarge,
           title: Text(localizations.invoicesScreenTitle),
           trailing:
-              hasPermission('logistic.add_invoice')
+              hasPermission(UserPermissionConstants.addLogisticInvoices)
                   ? AddButton(onPressed: () => context.push('/logistic/invoice/create'))
                   : null,
         ),
@@ -144,13 +144,13 @@ class _LogisticInvoicesContentViewState extends State<_LogisticInvoicesContentVi
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                if (hasPermission('logistic.generate_invoice'))
+                                if (hasPermission(UserPermissionConstants.generateLogisticInvoices))
                                   ViewIconButton(
                                     onPressed: () {
                                       context.push('/logistic/invoice/pdf/${data[index].id}');
                                     },
                                   ),
-                                if (hasPermission('logistic.change_invoice'))
+                                if (hasPermission(UserPermissionConstants.editLogisticInvoices))
                                   EditIconButton(
                                     onPressed: () {
                                       context.push(
@@ -159,7 +159,7 @@ class _LogisticInvoicesContentViewState extends State<_LogisticInvoicesContentVi
                                       );
                                     },
                                   ),
-                                if (hasPermission('logistic.delete_invoice'))
+                                if (hasPermission(UserPermissionConstants.deleteLogisticInvoices))
                                   DeleteIconButton(onPressed: () => _delete(context, data[index].id)),
                               ],
                             ),

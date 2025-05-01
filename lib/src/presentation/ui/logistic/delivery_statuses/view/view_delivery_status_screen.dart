@@ -48,7 +48,7 @@ class _DeliveryStatusInfoView extends StatelessWidget {
       appBar: AppToolbar(
         title: Text(localizations.deliveryStatusInfoScreenTitle),
         actions: [
-          if (hasPermission('logistic.change_deliverystatus'))
+          if (hasPermission(UserPermissionConstants.editLogisticDeliveryStatus))
             BlocSelector<DeliveryStatusDetailCubit, DeliveryStatusDetailState, LogisticDeliveryStatusData?>(
               selector: (state) => state.data,
               builder: (context, data) {

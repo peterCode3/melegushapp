@@ -80,7 +80,7 @@ class _LogisticDestinationContentViewState extends State<_LogisticDestinationCon
           titleTextStyle: textTheme.titleLarge,
           title: Text(localizations.destinationsScreenTitle),
           trailing:
-              hasPermission('logistic.add_deliverydestination')
+              hasPermission(UserPermissionConstants.addLogisticDestinations)
                   ? AddButton(onPressed: () => context.push('/logistic/destination/create'))
                   : null,
         ),
@@ -161,7 +161,7 @@ class _LogisticDestinationContentViewState extends State<_LogisticDestinationCon
                                     );
                                   },
                                 ),
-                                if (hasPermission('logistic.change_deliverydestination'))
+                                if (hasPermission(UserPermissionConstants.editLogisticDestinations))
                                   EditIconButton(
                                     onPressed: () {
                                       context.push(
@@ -170,7 +170,7 @@ class _LogisticDestinationContentViewState extends State<_LogisticDestinationCon
                                       );
                                     },
                                   ),
-                                if (hasPermission('logistic.delete_deliverydestination'))
+                                if (hasPermission(UserPermissionConstants.deleteLogisticDestinations))
                                   DeleteIconButton(onPressed: () => _delete(context, data[index].id)),
                               ],
                             ),

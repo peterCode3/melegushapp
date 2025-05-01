@@ -46,7 +46,7 @@ class _VehicleTaskTypeInfoView extends StatelessWidget {
       appBar: AppToolbar(
         title: Text(context.localizations.vehicleTaskTypeInfoScreenTitle),
         actions: [
-          if (hasPermission('logistic.change_vehicletasktype'))
+          if (hasPermission(UserPermissionConstants.editVehicleTaskType))
             BlocSelector<VehicleTaskTypeDetailCubit, VehicleTaskTypeDetailState, VehicleTaskTypeData?>(
               selector: (state) => state.data,
               builder: (context, data) {

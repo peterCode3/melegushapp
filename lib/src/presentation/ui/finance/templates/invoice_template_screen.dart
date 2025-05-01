@@ -99,7 +99,7 @@ class FinanceInvoiceTemplateContentViewState extends State<FinanceInvoiceTemplat
           titleTextStyle: textTheme.titleLarge,
           title: Text(localizations.templatesScreenTitle),
           trailing:
-              hasPermission('finance.add_customerinvoicedetailtemplate')
+              hasPermission(UserPermissionConstants.addFinanceCustomerInvoicesTemplate)
                   ? AddButton(
                     onPressed: () async {
                       final result = await context.push<bool>('/finance/customer-invoice/detail-template/create');
@@ -158,7 +158,7 @@ class FinanceInvoiceTemplateContentViewState extends State<FinanceInvoiceTemplat
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                if (hasPermission('finance.change_customerinvoicedetailtemplate'))
+                                if (hasPermission(UserPermissionConstants.editFinanceCustomerInvoicesTemplate))
                                   EditIconButton(
                                     onPressed: () async {
                                       final result = await context.push<bool>(
@@ -172,7 +172,7 @@ class FinanceInvoiceTemplateContentViewState extends State<FinanceInvoiceTemplat
                                       }
                                     },
                                   ),
-                                if (hasPermission('finance.delete_customerinvoicedetailtemplate'))
+                                if (hasPermission(UserPermissionConstants.deleteFinanceCustomerInvoicesTemplate))
                                   DeleteIconButton(onPressed: () => _delete(context, data[index].id)),
                               ],
                             ),

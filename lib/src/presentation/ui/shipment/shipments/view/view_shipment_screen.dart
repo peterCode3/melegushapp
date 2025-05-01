@@ -48,7 +48,7 @@ class _ShipmentInfoView extends StatelessWidget {
       appBar: AppToolbar(
         title: Text(localizations.shipmentInfoScreenTitle),
         actions: [
-          if (hasPermission('logistic.change_shipment'))
+          if (hasPermission(UserPermissionConstants.editShipment))
             BlocSelector<ShipmentDetailCubit, ShipmentDetailState, ShipmentData?>(
               selector: (state) => state.data,
               builder: (context, data) {

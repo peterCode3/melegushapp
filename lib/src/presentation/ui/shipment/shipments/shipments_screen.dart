@@ -87,7 +87,7 @@ class _ShipmentsContentViewState extends State<_ShipmentsContentView> {
           titleTextStyle: textTheme.titleLarge,
           title: Text(localizations.shipmentScreenTitle),
           trailing:
-              hasPermission('logistic.add_shipment')
+              hasPermission(UserPermissionConstants.addShipment)
                   ? AddButton(onPressed: () => context.push('/shipment/shipment/create'))
                   : null,
         ),
@@ -165,7 +165,7 @@ class _ShipmentsContentViewState extends State<_ShipmentsContentView> {
                                     );
                                   },
                                 ),
-                                if (hasPermission('logistic.change_shipment'))
+                                if (hasPermission(UserPermissionConstants.editShipment))
                                   EditIconButton(
                                     onPressed: () {
                                       context.push(
@@ -174,7 +174,7 @@ class _ShipmentsContentViewState extends State<_ShipmentsContentView> {
                                       );
                                     },
                                   ),
-                                if (hasPermission('logistic.delete_shipment'))
+                                if (hasPermission(UserPermissionConstants.deleteShipment))
                                   DeleteIconButton(onPressed: () => _delete(context, data[index].id)),
                               ],
                             ),

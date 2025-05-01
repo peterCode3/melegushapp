@@ -116,7 +116,7 @@ class _UsersContentViewState extends State<_UsersContentView> {
           titleTextStyle: textTheme.titleLarge,
           title: Text(localizations.usersScreenTitle),
           trailing:
-              hasPermission('user.add_user')
+              hasPermission(UserPermissionConstants.addUsers)
                   ? AddButton(
                     onPressed: () => context.push('/user/user/create'),
                     label: localizations.newUserButtonLabel,
@@ -185,13 +185,13 @@ class _UsersContentViewState extends State<_UsersContentView> {
                                     context.push('/user/user/view/${data[index].id}', extra: {'user': data[index]});
                                   },
                                 ),
-                                if (hasPermission('user.change_user'))
+                                if (hasPermission(UserPermissionConstants.editUsers))
                                   EditIconButton(
                                     onPressed: () {
                                       context.push('/user/user/edit/${data[index].id}', extra: {'user': data[index]});
                                     },
                                   ),
-                                if (hasPermission('user.delete_user'))
+                                if (hasPermission(UserPermissionConstants.deleteUsers))
                                   DeleteIconButton(onPressed: () => _delete(context, data[index].id)),
                               ],
                             ),

@@ -116,7 +116,7 @@ class _LogisticVehiclesContentViewState extends State<_LogisticVehiclesContentVi
           titleTextStyle: textTheme.titleLarge,
           title: Text(localizations.vehiclesScreenTitle),
           trailing:
-              hasPermission('logistic.add_vehicle')
+              hasPermission(UserPermissionConstants.addLogisticVehicles)
                   ? AddButton(onPressed: () => context.push('/logistic/pricing/create'))
                   : null,
         ),
@@ -194,7 +194,7 @@ class _LogisticVehiclesContentViewState extends State<_LogisticVehiclesContentVi
                                     );
                                   },
                                 ),
-                                if (hasPermission('logistic.change_vehicle'))
+                                if (hasPermission(UserPermissionConstants.editLogisticVehicles))
                                   EditIconButton(
                                     onPressed: () {
                                       context.push(
@@ -203,7 +203,7 @@ class _LogisticVehiclesContentViewState extends State<_LogisticVehiclesContentVi
                                       );
                                     },
                                   ),
-                                if (hasPermission('logistic.delete_vehicle'))
+                                if (hasPermission(UserPermissionConstants.deleteLogisticVehicles))
                                   DeleteIconButton(onPressed: () => _delete(context, data[index].id)),
                               ],
                             ),

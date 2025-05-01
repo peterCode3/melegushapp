@@ -80,7 +80,7 @@ class _ShipmentCompanyContentViewState extends State<_ShipmentCompanyContentView
           titleTextStyle: textTheme.titleLarge,
           title: Text(localizations.shipmentCompanyScreenTitle),
           trailing:
-              hasPermission('logistic.add_shipmentcompany')
+              hasPermission(UserPermissionConstants.addShipmentCompany)
                   ? AddButton(onPressed: () => context.push('/shipment/shipment-company/create'))
                   : null,
         ),
@@ -155,7 +155,7 @@ class _ShipmentCompanyContentViewState extends State<_ShipmentCompanyContentView
                                     );
                                   },
                                 ),
-                                if (hasPermission('logistic.change_shipmentcompany'))
+                                if (hasPermission(UserPermissionConstants.editShipmentCompany))
                                   EditIconButton(
                                     onPressed: () {
                                       context.push(
@@ -164,7 +164,7 @@ class _ShipmentCompanyContentViewState extends State<_ShipmentCompanyContentView
                                       );
                                     },
                                   ),
-                                if (hasPermission('logistic.delete_shipmentcompany'))
+                                if (hasPermission(UserPermissionConstants.deleteShipmentCompany))
                                   DeleteIconButton(onPressed: () => _delete(context, data[index].id)),
                               ],
                             ),

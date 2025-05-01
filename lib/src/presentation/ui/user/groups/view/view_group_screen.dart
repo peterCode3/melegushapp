@@ -40,7 +40,7 @@ class _GroupInfoView extends StatelessWidget {
       appBar: AppToolbar(
         title: Text(context.localizations.groupInfoScreenTitle),
         actions: [
-          if (hasPermission('user.change_groupextension'))
+          if (hasPermission(UserPermissionConstants.editGroups))
             BlocSelector<GroupDetailCubit, GroupDetailState, GroupData?>(
               selector: (state) => state.data,
               builder: (context, groupData) {

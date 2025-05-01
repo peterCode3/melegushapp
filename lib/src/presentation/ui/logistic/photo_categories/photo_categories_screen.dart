@@ -81,7 +81,7 @@ class _LogisticPhotoCategoriesContentViewState extends State<_LogisticPhotoCateg
           titleTextStyle: textTheme.titleLarge,
           title: Text(localizations.photoCategoriesScreenTitle),
           trailing:
-              hasPermission('logistic.add_vehiclephotocategory')
+              hasPermission(UserPermissionConstants.addLogisticVehiclePhotoCategory)
                   ? AddButton(onPressed: () => context.push('/logistic/vehicle-photo-category/create'))
                   : null,
         ),
@@ -137,7 +137,7 @@ class _LogisticPhotoCategoriesContentViewState extends State<_LogisticPhotoCateg
                                     );
                                   },
                                 ),
-                                if (hasPermission('logistic.change_vehiclephotocategory'))
+                                if (hasPermission(UserPermissionConstants.editLogisticVehiclePhotoCategory))
                                   EditIconButton(
                                     onPressed: () {
                                       context.push(
@@ -146,7 +146,7 @@ class _LogisticPhotoCategoriesContentViewState extends State<_LogisticPhotoCateg
                                       );
                                     },
                                   ),
-                                if (hasPermission('logistic.delete_vehiclephotocategory'))
+                                if (hasPermission(UserPermissionConstants.deleteLogisticVehiclePhotoCategory))
                                   DeleteIconButton(onPressed: () => _delete(context, data[index].id)),
                               ],
                             ),

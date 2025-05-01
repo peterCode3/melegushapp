@@ -81,7 +81,7 @@ class _VehicleTaskTypeTypeContentViewState extends State<_VehicleTaskTypeTypeCon
           titleTextStyle: textTheme.titleLarge,
           title: Text(localizations.vehicleTaskTypeScreenTitle),
           trailing:
-              hasPermission('logistic.add_vehicletasktype')
+              hasPermission(UserPermissionConstants.addVehicleTaskType)
                   ? AddButton(onPressed: () => context.push('/shipment/vehicle-task-type/create'))
                   : null,
         ),
@@ -156,7 +156,7 @@ class _VehicleTaskTypeTypeContentViewState extends State<_VehicleTaskTypeTypeCon
                                     );
                                   },
                                 ),
-                                if (hasPermission('logistic.change_vehicletasktype'))
+                                if (hasPermission(UserPermissionConstants.editVehicleTaskType))
                                   EditIconButton(
                                     onPressed: () {
                                       context.push(
@@ -165,7 +165,7 @@ class _VehicleTaskTypeTypeContentViewState extends State<_VehicleTaskTypeTypeCon
                                       );
                                     },
                                   ),
-                                if (hasPermission('logistic.delete_vehicletasktype'))
+                                if (hasPermission(UserPermissionConstants.deleteVehicleTaskType))
                                   DeleteIconButton(onPressed: () => _delete(context, data[index].id)),
                               ],
                             ),

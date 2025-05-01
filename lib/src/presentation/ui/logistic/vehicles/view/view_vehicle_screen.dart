@@ -46,7 +46,7 @@ class _VehicleInfoView extends StatelessWidget {
         leading: BackIconButton(onPressed: () => context.navigator.pop()),
         title: Text(localizations.vehicleInfoScreenTitle),
         actions: [
-          if (hasPermission('logistic.change_vehicle'))
+          if (hasPermission(UserPermissionConstants.editLogisticVehicles))
             BlocSelector<VehicleDetailCubit, VehicleDetailState, LogisticVehicleData?>(
               selector: (state) => state.data,
               builder: (context, data) {
