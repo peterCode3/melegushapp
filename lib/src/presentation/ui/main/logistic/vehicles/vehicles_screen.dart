@@ -7,11 +7,11 @@ import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/helpers/user_permission_helper.dart';
 import 'package:melegush/src/presentation/presentation.dart';
-import 'package:melegush/src/presentation/ui/logistic/vehicles/logic/vehicles_state.dart';
 import 'package:melegush/src/utils/utils.dart';
 
 import 'logic/vehicles_bloc.dart';
 import 'logic/vehicles_event.dart';
+import 'logic/vehicles_state.dart';
 import 'widgets/vehicles_filter_sheet.dart';
 
 class LogisticVehiclesScreen extends StatelessWidget {

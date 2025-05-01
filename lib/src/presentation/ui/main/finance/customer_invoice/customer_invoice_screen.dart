@@ -8,12 +8,12 @@ import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/helpers/user_permission_helper.dart';
 import 'package:melegush/src/presentation/presentation.dart';
 import 'package:melegush/src/presentation/resources/resources.dart';
-import 'package:melegush/src/presentation/ui/finance/customer_invoice/logic/customer_invoice_state.dart';
 import 'package:melegush/src/utils/utils.dart';
 import 'package:ui_components/ui_components.dart';
 
 import 'logic/customer_invoice_bloc.dart';
 import 'logic/customer_invoice_event.dart';
+import 'logic/customer_invoice_state.dart';
 import 'widgets/invoice_filter_sheet.dart';
 
 class FinanceCustomerInvoiceScreen extends StatelessWidget {

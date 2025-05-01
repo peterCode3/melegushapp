@@ -1,39 +1,41 @@
 import 'package:adaptive_layout/adaptive_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/helpers/user_permission_helper.dart';
 import 'package:melegush/src/presentation/presentation.dart';
-import 'package:melegush/src/presentation/ui/logistic/photo_categories/logic/photo_categories_bloc.dart';
-import 'package:melegush/src/presentation/ui/logistic/photo_categories/logic/photo_categories_event.dart';
-import 'package:melegush/src/utils/extensions/build_context_extensions.dart';
+import 'package:melegush/src/utils/utils.dart';
 
-class LogisticPhotoCategoriesScreen extends StatelessWidget {
-  const LogisticPhotoCategoriesScreen({super.key});
+import 'logic/delivery_statuses_bloc.dart';
+import 'logic/delivery_statuses_event.dart';
+
+class LogisticDeliveryStatusesScreen extends StatelessWidget {
+  const LogisticDeliveryStatusesScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final hasMetadata = context.select<LogisticPhotoCategoriesBloc, bool>((bloc) => bloc.state.metadata.totalPages > 0);
+    final hasMetadata = context.select<LogisticDeliveryStatusBloc, bool>((bloc) => bloc.state.metadata.totalPages > 0);
 
     return Scaffold(
       appBar: const AppToolbar(leading: MainDrawerButton()),
-      body: const _LogisticPhotoCategoriesContentView(),
+      body: const _LogisticDeliveryStatusContentView(),
       bottomNavigationBar: hasMetadata ? const _BottomBar() : null,
     );
   }
 }
 
-class _LogisticPhotoCategoriesContentView extends StatefulWidget {
-  const _LogisticPhotoCategoriesContentView();
+class _LogisticDeliveryStatusContentView extends StatefulWidget {
+  const _LogisticDeliveryStatusContentView();
 
   @override
-  State<_LogisticPhotoCategoriesContentView> createState() => _LogisticPhotoCategoriesContentViewState();
+  State<_LogisticDeliveryStatusContentView> createState() => _LogisticDeliveryStatusContentViewState();
 }
 
-class _LogisticPhotoCategoriesContentViewState extends State<_LogisticPhotoCategoriesContentView> {
+class _LogisticDeliveryStatusContentViewState extends State<_LogisticDeliveryStatusContentView> {
   late final TextEditingController _searchController;
   late final FocusNode _searchFocusNode;
 
@@ -58,16 +60,16 @@ class _LogisticPhotoCategoriesContentViewState extends State<_LogisticPhotoCateg
       builder: (context) => const DeleteSheet(),
     );
     if ((result ?? false) && context.mounted) {
-      context.read<LogisticPhotoCategoriesBloc>().add(LogisticPhotoCategoriesDeleted(id));
+      context.read<LogisticDeliveryStatusBloc>().add(LogisticDeliveryStatusDeleted(id));
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    final data = context.select<LogisticPhotoCategoriesBloc, List<LogisticPhotoCategoryData>>(
+    final data = context.select<LogisticDeliveryStatusBloc, List<LogisticDeliveryStatusData>>(
       (bloc) => bloc.state.data,
     );
-    final loading = context.select<LogisticPhotoCategoriesBloc, bool>((bloc) => bloc.state.loading);
+    final loading = context.select<LogisticDeliveryStatusBloc, bool>((bloc) => bloc.state.loading);
     final languageCode = context.locale.languageCode;
     final localizations = context.localizations;
     final ThemeData(:colorScheme, :textTheme) = context.theme;
@@ -79,10 +81,10 @@ class _LogisticPhotoCategoriesContentViewState extends State<_LogisticPhotoCateg
         ListTile(
           contentPadding: const EdgeInsets.symmetric(horizontal: Spacing.medium),
           titleTextStyle: textTheme.titleLarge,
-          title: Text(localizations.photoCategoriesScreenTitle),
+          title: Text(localizations.deliveryStatusScreenTitle),
           trailing:
-              hasPermission(UserPermissionConstants.addLogisticVehiclePhotoCategory)
-                  ? AddButton(onPressed: () => context.push('/logistic/vehicle-photo-category/create'))
+              hasPermission(UserPermissionConstants.addLogisticDeliveryStatus)
+                  ? AddButton(onPressed: () => context.push('/logistic/delivery-status/create'))
                   : null,
         ),
         Expanded(
@@ -99,18 +101,18 @@ class _LogisticPhotoCategoriesContentViewState extends State<_LogisticPhotoCateg
                     focusNode: _searchFocusNode,
                     hintText: localizations.searchFieldHint,
                     onChanged:
-                        (value) => context.read<LogisticPhotoCategoriesBloc>().add(
-                          LogisticPhotoCategoriesSearchQueryChanged(query: value),
+                        (value) => context.read<LogisticDeliveryStatusBloc>().add(
+                          LogisticDeliveryStatusSearchQueryChanged(query: value),
                         ),
                     onSearch:
-                        (value) => context.read<LogisticPhotoCategoriesBloc>().add(
-                          LogisticPhotoCategoriesSearchQueryChanged(query: value),
+                        (value) => context.read<LogisticDeliveryStatusBloc>().add(
+                          LogisticDeliveryStatusSearchQueryChanged(query: value),
                         ),
                     onClear: () {
                       _searchController.clear();
                       _searchFocusNode.unfocus();
-                      context.read<LogisticPhotoCategoriesBloc>().add(
-                        const LogisticPhotoCategoriesSearchQueryChanged(query: ' '),
+                      context.read<LogisticDeliveryStatusBloc>().add(
+                        const LogisticDeliveryStatusSearchQueryChanged(query: ' '),
                       );
                     },
                   ),
@@ -118,6 +120,7 @@ class _LogisticPhotoCategoriesContentViewState extends State<_LogisticPhotoCateg
                     columns: [
                       PaginationDataColumn(label: localizations.idColumnLabel),
                       PaginationDataColumn(label: localizations.nameColumnLabel),
+                      PaginationDataColumn(label: localizations.iconColumnLabel),
                       PaginationDataColumn(label: localizations.actionsColumnLabel),
                     ],
                     rows: List.generate(data.length, (index) {
@@ -126,27 +129,49 @@ class _LogisticPhotoCategoriesContentViewState extends State<_LogisticPhotoCateg
                           PaginationDataCell(child: Text(data[index].id.toString())),
                           PaginationDataCell(label: data[index].name.byLocale(languageCode)),
                           PaginationDataCell(
+                            child: Builder(
+                              builder: (context) {
+                                final fileUrl = data[index].icon?.file;
+
+                                if (fileUrl == null) {
+                                  return const Text('-');
+                                }
+
+                                if (fileUrl.endsWith('svg')) {
+                                  return SvgPicture.network(fileUrl, fit: BoxFit.cover, height: 32);
+                                }
+
+                                return NetworkImageBuilder(
+                                  imageUrl: fileUrl,
+                                  fit: BoxFit.cover,
+                                  height: 32,
+                                  placeholderBuilder: (context) => const CommonShimmer(child: Material()),
+                                );
+                              },
+                            ),
+                          ),
+                          PaginationDataCell(
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 ViewIconButton(
                                   onPressed: () {
                                     context.push(
-                                      '/logistic/vehicle-photo-category/view/${data[index].id}',
-                                      extra: {'photoCategory': data[index]},
+                                      '/logistic/delivery-status/view/${data[index].id}',
+                                      extra: {'deliveryStatus': data[index]},
                                     );
                                   },
                                 ),
-                                if (hasPermission(UserPermissionConstants.editLogisticVehiclePhotoCategory))
+                                if (hasPermission(UserPermissionConstants.editLogisticDeliveryStatus))
                                   EditIconButton(
                                     onPressed: () {
                                       context.push(
-                                        '/logistic/vehicle-photo-category/edit/${data[index].id}',
-                                        extra: {'photoCategory': data[index]},
+                                        '/logistic/delivery-status/edit/${data[index].id}',
+                                        extra: {'deliveryStatus': data[index]},
                                       );
                                     },
                                   ),
-                                if (hasPermission(UserPermissionConstants.deleteLogisticVehiclePhotoCategory))
+                                if (hasPermission(UserPermissionConstants.deleteLogisticDeliveryStatus))
                                   DeleteIconButton(onPressed: () => _delete(context, data[index].id)),
                               ],
                             ),
@@ -171,20 +196,20 @@ class _BottomBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final metadata = context.select<LogisticPhotoCategoriesBloc, PageMetadata>((bloc) => bloc.state.metadata);
-    final currentPage = context.select<LogisticPhotoCategoriesBloc, int>((bloc) => bloc.state.currentPage);
+    final metadata = context.select<LogisticDeliveryStatusBloc, PageMetadata>((bloc) => bloc.state.metadata);
+    final currentPage = context.select<LogisticDeliveryStatusBloc, int>((bloc) => bloc.state.currentPage);
 
     return PaginationDataTableFooter(
       totalPages: metadata.totalPages,
       currentPage: currentPage,
       onPageChanged: (page) {
-        context.read<LogisticPhotoCategoriesBloc>().add(LogisticsPhotoCategoriesPageChanged(page: page));
+        context.read<LogisticDeliveryStatusBloc>().add(LogisticsDeliveryStatusPageChanged(page: page));
       },
       onPreviousPage: () {
-        context.read<LogisticPhotoCategoriesBloc>().add(const LogisticsPhotoCategoriesPreviousPage());
+        context.read<LogisticDeliveryStatusBloc>().add(const LogisticsDeliveryStatusPreviousPage());
       },
       onNextPage: () {
-        context.read<LogisticPhotoCategoriesBloc>().add(const LogisticsPhotoCategoriesNextPage());
+        context.read<LogisticDeliveryStatusBloc>().add(const LogisticsDeliveryStatusNextPage());
       },
     );
   }

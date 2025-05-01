@@ -8,11 +8,11 @@ import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/helpers/user_permission_helper.dart';
 import 'package:melegush/src/presentation/presentation.dart';
 import 'package:melegush/src/presentation/resources/resources.dart';
-import 'package:melegush/src/presentation/ui/user/users/logic/users_state.dart';
 import 'package:melegush/src/utils/utils.dart';
 
 import 'logic/users_bloc.dart';
 import 'logic/users_event.dart';
+import 'logic/users_state.dart';
 import 'widgets/users_filter_sheet.dart';
 
 class UsersScreen extends StatelessWidget {

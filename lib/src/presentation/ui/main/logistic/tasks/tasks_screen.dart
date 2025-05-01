@@ -6,49 +6,48 @@ import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/presentation.dart';
-import 'package:melegush/src/presentation/ui/logistic/my_tasks/logic/my_tasks_bloc.dart';
 import 'package:melegush/src/utils/utils.dart';
 
-import 'logic/my_tasks_event.dart';
+import 'logic/tasks_bloc.dart';
+import 'logic/tasks_event.dart';
 
-class LogisticMyVehicleTasksScreen extends StatelessWidget {
-  const LogisticMyVehicleTasksScreen({super.key});
+class LogisticVehicleTasksScreen extends StatelessWidget {
+  const LogisticVehicleTasksScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) {
-        return LogisticMyVehicleTasksBloc(logisticRepository: RepositoryProvider.of(context))
-          ..add(const LogisticMyVehicleTasksFetch());
+        return LogisticTasksBloc(logisticRepository: RepositoryProvider.of(context))..add(const LogisticTasksFetch());
       },
-      child: const _LogisticMyVehicleTasksView(),
+      child: const _LogisticTasksView(),
     );
   }
 }
 
-class _LogisticMyVehicleTasksView extends StatelessWidget {
-  const _LogisticMyVehicleTasksView();
+class _LogisticTasksView extends StatelessWidget {
+  const _LogisticTasksView();
 
   @override
   Widget build(BuildContext context) {
-    final hasMetadata = context.select<LogisticMyVehicleTasksBloc, bool>((bloc) => bloc.state.metadata.totalPages > 0);
+    final hasMetadata = context.select<LogisticTasksBloc, bool>((bloc) => bloc.state.metadata.totalPages > 0);
 
     return Scaffold(
       appBar: const AppToolbar(leading: MainDrawerButton()),
-      body: const _LogisticMyVehicleTasksContentView(),
+      body: const _LogisticTasksContentView(),
       bottomNavigationBar: hasMetadata ? const _BottomBar() : null,
     );
   }
 }
 
-class _LogisticMyVehicleTasksContentView extends StatefulWidget {
-  const _LogisticMyVehicleTasksContentView();
+class _LogisticTasksContentView extends StatefulWidget {
+  const _LogisticTasksContentView();
 
   @override
-  State<_LogisticMyVehicleTasksContentView> createState() => _LogisticMyVehicleTasksContentViewState();
+  State<_LogisticTasksContentView> createState() => _LogisticTasksContentViewState();
 }
 
-class _LogisticMyVehicleTasksContentViewState extends State<_LogisticMyVehicleTasksContentView> {
+class _LogisticTasksContentViewState extends State<_LogisticTasksContentView> {
   late final TextEditingController _searchController;
   late final FocusNode _searchFocusNode;
 
@@ -68,8 +67,8 @@ class _LogisticMyVehicleTasksContentViewState extends State<_LogisticMyVehicleTa
 
   @override
   Widget build(BuildContext context) {
-    final data = context.select<LogisticMyVehicleTasksBloc, List<LogisticMyVehicleTaskData>>((bloc) => bloc.state.data);
-    final loading = context.select<LogisticMyVehicleTasksBloc, bool>((bloc) => bloc.state.loading);
+    final data = context.select<LogisticTasksBloc, List<LogisticVehicleTaskData>>((bloc) => bloc.state.data);
+    final loading = context.select<LogisticTasksBloc, bool>((bloc) => bloc.state.loading);
     final ThemeData(:colorScheme, :textTheme) = context.theme;
     final localizations = context.localizations;
 
@@ -78,7 +77,7 @@ class _LogisticMyVehicleTasksContentViewState extends State<_LogisticMyVehicleTa
         ListTile(
           contentPadding: const EdgeInsets.symmetric(horizontal: Spacing.medium),
           titleTextStyle: textTheme.titleLarge,
-          title: Text(localizations.myTasksScreenTitle),
+          title: Text(localizations.tasksScreenTitle),
         ),
         Expanded(
           child: SingleChildScrollView(
@@ -94,19 +93,13 @@ class _LogisticMyVehicleTasksContentViewState extends State<_LogisticMyVehicleTa
                     focusNode: _searchFocusNode,
                     hintText: localizations.searchFieldHint,
                     onChanged:
-                        (value) => context.read<LogisticMyVehicleTasksBloc>().add(
-                          LogisticMyVehicleTasksSearchQueryChanged(query: value),
-                        ),
+                        (value) => context.read<LogisticTasksBloc>().add(LogisticTasksSearchQueryChanged(query: value)),
                     onSearch:
-                        (value) => context.read<LogisticMyVehicleTasksBloc>().add(
-                          LogisticMyVehicleTasksSearchQueryChanged(query: value),
-                        ),
+                        (value) => context.read<LogisticTasksBloc>().add(LogisticTasksSearchQueryChanged(query: value)),
                     onClear: () {
                       _searchController.clear();
                       _searchFocusNode.unfocus();
-                      context.read<LogisticMyVehicleTasksBloc>().add(
-                        const LogisticMyVehicleTasksSearchQueryChanged(query: ' '),
-                      );
+                      context.read<LogisticTasksBloc>().add(const LogisticTasksSearchQueryChanged(query: ' '));
                     },
                   ),
                   PaginationDataTable(
@@ -115,7 +108,6 @@ class _LogisticMyVehicleTasksContentViewState extends State<_LogisticMyVehicleTa
                       PaginationDataColumn(label: localizations.taskTypeColumnLabel),
                       PaginationDataColumn(label: localizations.vehicleColumnLabel),
                       PaginationDataColumn(label: localizations.noteColumnLabel),
-                      PaginationDataColumn(label: localizations.statusColumnLabel),
                       PaginationDataColumn(label: localizations.actionsColumnLabel),
                     ],
                     rows: List.generate(data.length, (index) {
@@ -125,7 +117,6 @@ class _LogisticMyVehicleTasksContentViewState extends State<_LogisticMyVehicleTa
                           PaginationDataCell(label: data[index].taskType),
                           PaginationDataCell(label: data[index].vehicle),
                           PaginationDataCell(label: data[index].note),
-                          PaginationDataCell(label: data[index].status),
                           PaginationDataCell(
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
@@ -133,13 +124,11 @@ class _LogisticMyVehicleTasksContentViewState extends State<_LogisticMyVehicleTa
                                 ViewIconButton(
                                   onPressed: () {
                                     context.push(
-                                      '/logistic/my-vehicle-task/view/${data[index].id}',
-                                      extra: {'myTaskData': data[index]},
+                                      '/logistic/vehicle-task/view/${data[index].id}',
+                                      extra: {'taskData': data[index]},
                                     );
                                   },
                                 ),
-                                EditIconButton(onPressed: () {}),
-                                DeleteIconButton(onPressed: () {}),
                               ],
                             ),
                           ),
@@ -163,20 +152,20 @@ class _BottomBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final metadata = context.select<LogisticMyVehicleTasksBloc, PageMetadata>((bloc) => bloc.state.metadata);
-    final currentPage = context.select<LogisticMyVehicleTasksBloc, int>((bloc) => bloc.state.currentPage);
+    final metadata = context.select<LogisticTasksBloc, PageMetadata>((bloc) => bloc.state.metadata);
+    final currentPage = context.select<LogisticTasksBloc, int>((bloc) => bloc.state.currentPage);
 
     return PaginationDataTableFooter(
       totalPages: metadata.totalPages,
       currentPage: currentPage,
       onPageChanged: (page) {
-        context.read<LogisticMyVehicleTasksBloc>().add(LogisticsMyVehicleTasksPageChanged(page: page));
+        context.read<LogisticTasksBloc>().add(LogisticsTasksPageChanged(page: page));
       },
       onPreviousPage: () {
-        context.read<LogisticMyVehicleTasksBloc>().add(const LogisticsMyVehicleTasksPreviousPage());
+        context.read<LogisticTasksBloc>().add(const LogisticsTasksPreviousPage());
       },
       onNextPage: () {
-        context.read<LogisticMyVehicleTasksBloc>().add(const LogisticsMyVehicleTasksNextPage());
+        context.read<LogisticTasksBloc>().add(const LogisticsTasksNextPage());
       },
     );
   }

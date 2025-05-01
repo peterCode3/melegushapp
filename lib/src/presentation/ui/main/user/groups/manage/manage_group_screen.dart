@@ -7,11 +7,11 @@ import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/helpers/loading_dialog_handler.dart';
 import 'package:melegush/src/presentation/resources/resources.dart';
-import 'package:melegush/src/presentation/ui/user/groups/logic/groups_bloc.dart';
-import 'package:melegush/src/presentation/ui/user/groups/logic/groups_event.dart';
 import 'package:melegush/src/utils/extensions/build_context_extensions.dart';
 import 'package:ui_components/ui_components.dart';
 
+import '../logic/groups_bloc.dart';
+import '../logic/groups_event.dart';
 import 'logic/manage_group_cubit.dart';
 import 'logic/manage_group_state.dart';
 

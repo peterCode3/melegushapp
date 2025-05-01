@@ -1,41 +1,41 @@
 import 'package:adaptive_layout/adaptive_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/svg.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/helpers/user_permission_helper.dart';
 import 'package:melegush/src/presentation/presentation.dart';
-import 'package:melegush/src/presentation/ui/shipment/vehicle_task_types/logic/vehicle_task_type_event.dart';
-import 'package:melegush/src/utils/utils.dart';
+import 'package:melegush/src/utils/extensions/build_context_extensions.dart';
 
-import 'logic/vehicle_task_type_bloc.dart';
+import 'logic/destination_bloc.dart';
+import 'logic/destination_event.dart';
 
-class ShipmentVehicleTaskTypesScreen extends StatelessWidget {
-  const ShipmentVehicleTaskTypesScreen({super.key});
+class LogisticDestinationsScreen extends StatelessWidget {
+  const LogisticDestinationsScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final hasMetadata = context.select<VehicleTaskTypeBloc, bool>((bloc) => bloc.state.metadata.totalPages > 0);
+    final hasMetadata = context.select<LogisticDestinationBloc, bool>((bloc) => bloc.state.metadata.totalPages > 0);
 
     return Scaffold(
       appBar: const AppToolbar(leading: MainDrawerButton()),
-      body: const _VehicleTaskTypeTypeContentView(),
+      body: const _LogisticDestinationContentView(),
       bottomNavigationBar: hasMetadata ? const _BottomBar() : null,
     );
   }
 }
 
-class _VehicleTaskTypeTypeContentView extends StatefulWidget {
-  const _VehicleTaskTypeTypeContentView();
+class _LogisticDestinationContentView extends StatefulWidget {
+  const _LogisticDestinationContentView();
 
   @override
-  State<_VehicleTaskTypeTypeContentView> createState() => _VehicleTaskTypeTypeContentViewState();
+  State<_LogisticDestinationContentView> createState() => _LogisticDestinationContentViewState();
 }
 
-class _VehicleTaskTypeTypeContentViewState extends State<_VehicleTaskTypeTypeContentView> {
+class _LogisticDestinationContentViewState extends State<_LogisticDestinationContentView> {
   late final TextEditingController _searchController;
   late final FocusNode _searchFocusNode;
 
@@ -60,17 +60,17 @@ class _VehicleTaskTypeTypeContentViewState extends State<_VehicleTaskTypeTypeCon
       builder: (context) => const DeleteSheet(),
     );
     if ((result ?? false) && context.mounted) {
-      context.read<VehicleTaskTypeBloc>().add(VehicleTaskTypeDelete(id));
+      context.read<LogisticDestinationBloc>().add(LogisticDestinationDeleted(id));
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    final ThemeData(:colorScheme, :textTheme) = context.theme;
-    final data = context.select<VehicleTaskTypeBloc, List<VehicleTaskTypeData>>((bloc) => bloc.state.data);
-    final loading = context.select<VehicleTaskTypeBloc, bool>((bloc) => bloc.state.loading);
-    final localizations = context.localizations;
+    final data = context.select<LogisticDestinationBloc, List<LogisticDestinationData>>((bloc) => bloc.state.data);
+    final loading = context.select<LogisticDestinationBloc, bool>((bloc) => bloc.state.loading);
     final languageCode = context.locale.languageCode;
+    final localizations = context.localizations;
+    final ThemeData(:colorScheme, :textTheme) = context.theme;
 
     final hasPermission = context.select<UserProfileBloc, UserPermissionChecker>((bloc) => bloc.permissionChecker);
 
@@ -79,10 +79,10 @@ class _VehicleTaskTypeTypeContentViewState extends State<_VehicleTaskTypeTypeCon
         ListTile(
           contentPadding: const EdgeInsets.symmetric(horizontal: Spacing.medium),
           titleTextStyle: textTheme.titleLarge,
-          title: Text(localizations.vehicleTaskTypeScreenTitle),
+          title: Text(localizations.destinationsScreenTitle),
           trailing:
-              hasPermission(UserPermissionConstants.addVehicleTaskType)
-                  ? AddButton(onPressed: () => context.push('/shipment/vehicle-task-type/create'))
+              hasPermission(UserPermissionConstants.addLogisticDestinations)
+                  ? AddButton(onPressed: () => context.push('/logistic/destination/create'))
                   : null,
         ),
         Expanded(
@@ -99,29 +99,35 @@ class _VehicleTaskTypeTypeContentViewState extends State<_VehicleTaskTypeTypeCon
                     focusNode: _searchFocusNode,
                     hintText: localizations.searchFieldHint,
                     onChanged:
-                        (value) =>
-                            context.read<VehicleTaskTypeBloc>().add(VehicleTaskTypeSearchQueryChanged(query: value)),
+                        (value) => context.read<LogisticDestinationBloc>().add(
+                          LogisticDestinationSearchQueryChanged(query: value),
+                        ),
                     onSearch:
-                        (value) =>
-                            context.read<VehicleTaskTypeBloc>().add(VehicleTaskTypeSearchQueryChanged(query: value)),
+                        (value) => context.read<LogisticDestinationBloc>().add(
+                          LogisticDestinationSearchQueryChanged(query: value),
+                        ),
                     onClear: () {
                       _searchController.clear();
                       _searchFocusNode.unfocus();
-                      context.read<VehicleTaskTypeBloc>().add(const VehicleTaskTypeSearchQueryChanged(query: ' '));
+                      context.read<LogisticDestinationBloc>().add(
+                        const LogisticDestinationSearchQueryChanged(query: ' '),
+                      );
                     },
                   ),
                   PaginationDataTable(
                     columns: [
                       PaginationDataColumn(label: localizations.idColumnLabel),
-                      PaginationDataColumn(label: localizations.nameColumnLabel),
+                      PaginationDataColumn(label: localizations.countryColumnLabel),
+                      PaginationDataColumn(label: localizations.cityColumnLabel),
                       PaginationDataColumn(label: localizations.iconColumnLabel),
                       PaginationDataColumn(label: localizations.actionsColumnLabel),
                     ],
                     rows: List.generate(data.length, (index) {
                       return PaginationDataRow(
                         children: [
-                          PaginationDataCell(child: Text(data[index].id.toString(), style: textTheme.titleSmall)),
-                          PaginationDataCell(label: data[index].name.byLocale(languageCode)),
+                          PaginationDataCell(child: Text(data[index].id.toString())),
+                          PaginationDataCell(label: data[index].country.byLocale(languageCode)),
+                          PaginationDataCell(label: data[index].city.byLocale(languageCode)),
                           PaginationDataCell(
                             child: Builder(
                               builder: (context) {
@@ -131,12 +137,12 @@ class _VehicleTaskTypeTypeContentViewState extends State<_VehicleTaskTypeTypeCon
                                   return const Text('-');
                                 }
 
-                                if (fileUrl.toString().endsWith('svg')) {
-                                  return SvgPicture.network(fileUrl.toString(), fit: BoxFit.cover, height: 32);
+                                if (fileUrl.endsWith('svg')) {
+                                  return SvgPicture.network(fileUrl, fit: BoxFit.cover, height: 32);
                                 }
 
                                 return NetworkImageBuilder(
-                                  imageUrl: fileUrl.toString(),
+                                  imageUrl: fileUrl,
                                   fit: BoxFit.cover,
                                   height: 32,
                                   placeholderBuilder: (context) => const CommonShimmer(child: Material()),
@@ -151,21 +157,21 @@ class _VehicleTaskTypeTypeContentViewState extends State<_VehicleTaskTypeTypeCon
                                 ViewIconButton(
                                   onPressed: () {
                                     context.push(
-                                      '/shipment/vehicle-task-type/view/${data[index].id}',
-                                      extra: {'vehicleTaskTypeData': data[index]},
+                                      '/logistic/destination/view/${data[index].id}',
+                                      extra: {'destination': data[index]},
                                     );
                                   },
                                 ),
-                                if (hasPermission(UserPermissionConstants.editVehicleTaskType))
+                                if (hasPermission(UserPermissionConstants.editLogisticDestinations))
                                   EditIconButton(
                                     onPressed: () {
                                       context.push(
-                                        '/shipment/vehicle-task-type/edit/${data[index].id}',
-                                        extra: {'vehicleTaskTypeData': data[index]},
+                                        '/logistic/destination/edit/${data[index].id}',
+                                        extra: {'destination': data[index]},
                                       );
                                     },
                                   ),
-                                if (hasPermission(UserPermissionConstants.deleteVehicleTaskType))
+                                if (hasPermission(UserPermissionConstants.deleteLogisticDestinations))
                                   DeleteIconButton(onPressed: () => _delete(context, data[index].id)),
                               ],
                             ),
@@ -190,15 +196,21 @@ class _BottomBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final metadata = context.select<VehicleTaskTypeBloc, PageMetadata>((bloc) => bloc.state.metadata);
-    final currentPage = context.select<VehicleTaskTypeBloc, int>((bloc) => bloc.state.currentPage);
+    final metadata = context.select<LogisticDestinationBloc, PageMetadata>((bloc) => bloc.state.metadata);
+    final currentPage = context.select<LogisticDestinationBloc, int>((bloc) => bloc.state.currentPage);
 
     return PaginationDataTableFooter(
       totalPages: metadata.totalPages,
       currentPage: currentPage,
-      onPageChanged: (page) => context.read<VehicleTaskTypeBloc>().add(VehicleTaskTypePageChanged(page: page)),
-      onPreviousPage: () => context.read<VehicleTaskTypeBloc>().add(const VehicleTaskTypePreviousPage()),
-      onNextPage: () => context.read<VehicleTaskTypeBloc>().add(const VehicleTaskTypeNextPage()),
+      onPageChanged: (page) {
+        context.read<LogisticDestinationBloc>().add(LogisticsDestinationPageChanged(page: page));
+      },
+      onPreviousPage: () {
+        context.read<LogisticDestinationBloc>().add(const LogisticsDestinationPreviousPage());
+      },
+      onNextPage: () {
+        context.read<LogisticDestinationBloc>().add(const LogisticsDestinationNextPage());
+      },
     );
   }
 }

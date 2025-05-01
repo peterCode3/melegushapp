@@ -11,11 +11,11 @@ import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/helpers/loading_dialog_handler.dart';
 import 'package:melegush/src/presentation/helpers/permission_handler.dart';
 import 'package:melegush/src/presentation/resources/resources.dart';
-import 'package:melegush/src/presentation/ui/user/users/logic/users_bloc.dart';
-import 'package:melegush/src/presentation/ui/user/users/logic/users_event.dart';
 import 'package:melegush/src/utils/utils.dart';
 import 'package:ui_components/ui_components.dart';
 
+import '../logic/users_bloc.dart';
+import '../logic/users_event.dart';
 import '../widgets/groups_search_sheet.dart';
 import 'logic/manage_user_cubit.dart';
 import 'logic/manage_user_state.dart';

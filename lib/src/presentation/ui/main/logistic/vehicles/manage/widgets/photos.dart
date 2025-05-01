@@ -8,11 +8,11 @@ import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/resources/assets.dart';
-import 'package:melegush/src/presentation/ui/logistic/vehicles/manage/logic/manage_vehicle_state.dart';
 import 'package:melegush/src/utils/utils.dart';
 import 'package:ui_components/ui_components.dart';
 
 import '../logic/manage_vehicle_cubit.dart';
+import '../logic/manage_vehicle_state.dart';
 
 class VehiclePhotosView extends StatelessWidget {
   const VehiclePhotosView({super.key});
