@@ -160,7 +160,8 @@ class _FinanceInvoiceContentViewState extends State<_FinanceInvoiceContentView> 
                           PaginationDataCell(label: '${data[index].totalAmountInDefault} ${data[index].currency.code}'),
                           PaginationDataCell(label: '${data[index].paidInDefault} ${data[index].currency.code}'),
                           PaginationDataCell(label: data[index].balance.toString()),
-                          PaginationDataCell(label: data[index].datetime.toLocalString(AppConstants.localDateFormat)),
+                          PaginationDataCell(
+                              label: data[index].datetime.toLocalString(AppConstants.localDateTimeFormat)),
                         ],
                       );
                     }),

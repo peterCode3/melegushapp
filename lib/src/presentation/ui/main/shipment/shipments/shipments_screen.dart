@@ -144,14 +144,33 @@ class _ShipmentsContentViewState extends State<_ShipmentsContentView> {
                             label: data[index].datetime.toLocalString(AppConstants.localDateTimeFormat),
                           ),
                           PaginationDataCell(
-                            child: Center(
-                              child: CircleAvatar(
-                                radius: 12,
-                                backgroundColor: data[index].completed ? statusColor.success : statusColor.inProgress,
-                                foregroundColor: Colors.white,
-                                child: SvgIcon(data[index].completed ? SvgIcons.check : SvgIcons.close, size: 16),
-                              ),
-                            ),
+                            child:
+                                data[index].completed
+                                    ? Row(
+                                      spacing: Spacing.small,
+                                      children: [
+                                        CircleAvatar(
+                                          radius: 12,
+                                          backgroundColor: statusColor.success,
+                                          foregroundColor: Colors.white,
+                                          child: const SvgIcon(SvgIcons.check, size: 16),
+                                        ),
+                                        if (data[index].completeDatetime != null)
+                                          Flexible(
+                                            child: Text(
+                                              data[index].completeDatetime!.toLocalString(
+                                                AppConstants.localDateTimeFormat,
+                                              ),
+                                            ),
+                                          ),
+                                      ],
+                                    )
+                                    : CircleAvatar(
+                                      radius: 12,
+                                      backgroundColor: statusColor.inProgress,
+                                      foregroundColor: Colors.white,
+                                      child: const SvgIcon(SvgIcons.close, size: 16),
+                                    ),
                           ),
                           PaginationDataCell(
                             child: Row(
