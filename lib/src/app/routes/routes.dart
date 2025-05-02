@@ -65,6 +65,7 @@ class AppRoutes with ChangeNotifier {
               bool isCustomer = context.read<UserProfileBloc>().state.data?.isCustomer ?? true;
               if (isCustomer) return '/customer';
 
+              return '/customer';
               return null;
             },
             routes: [
@@ -684,11 +685,53 @@ class AppRoutes with ChangeNotifier {
         redirect: (context, state) {
           if (!_userAuthorized) return '/auth';
 
-          bool isCustomer = context.read<UserProfileBloc>().state.data?.isCustomer ?? true;
-          if (!isCustomer) return '/';
+          // bool isCustomer = context.read<UserProfileBloc>().state.data?.isCustomer ?? true;
+          // if (!isCustomer) return '/';
 
           return null;
         },
+        routes: [
+          GoRoute(
+            path: 'shipment/shipment',
+            builder: (context, state) => const ShipmentListScreen(),
+            redirect: _requirePermission(UserPermissionConstants.viewShipment),
+          ),
+          GoRoute(
+            path: 'shipment/shipment-type',
+            builder: (context, state) => const ShipmentTypeListScreen(),
+            redirect: _requirePermission(UserPermissionConstants.viewShipmentType),
+          ),
+          GoRoute(
+            path: 'shipment/shipment-company',
+            builder: (context, state) => const ShipmentCompanyListScreen(),
+            redirect: _requirePermission(UserPermissionConstants.viewShipmentCompany),
+          ),
+          GoRoute(
+            path: 'shipment/vehicle-task-type',
+            builder: (context, state) => const VehicleTaskTypeListScreen(),
+            redirect: _requirePermission(UserPermissionConstants.viewVehicleTaskType),
+          ),
+          GoRoute(
+            path: 'finance/customer-invoice',
+            builder: (context, state) => const FinanceCustomerInvoicesListScreen(),
+            redirect: _requirePermission(UserPermissionConstants.viewFinanceCustomerInvoices),
+          ),
+          GoRoute(
+            path: 'finance/my-invoice',
+            builder: (context, state) => const FinanceMyInvoicesListScreen(),
+            redirect: _requirePermission(UserPermissionConstants.viewFinanceMyInvoices),
+          ),
+          GoRoute(
+            path: 'user/user',
+            builder: (context, state) => const UsersListScreen(),
+            redirect: _requirePermission(UserPermissionConstants.viewUsers),
+          ),
+          GoRoute(
+            path: 'user/group',
+            builder: (context, state) => const GroupsListScreen(),
+            redirect: _requirePermission(UserPermissionConstants.viewGroups),
+          ),
+        ],
       ),
     ],
   );
