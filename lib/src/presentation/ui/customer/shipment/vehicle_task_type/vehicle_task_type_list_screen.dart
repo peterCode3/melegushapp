@@ -34,7 +34,7 @@ class _VehicleTaskTypeListView extends StatelessWidget {
     final localizations = context.localizations;
 
     return Scaffold(
-      appBar: AppToolbar(title: Text(localizations.shipmentTypeScreenTitle)),
+      appBar: AppToolbar(title: Text(localizations.vehicleTaskTypeScreenTitle)),
       body: const _VehicleTaskTypeListContentView(),
     );
   }

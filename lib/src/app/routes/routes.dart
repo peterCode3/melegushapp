@@ -276,6 +276,7 @@ class AppRoutes with ChangeNotifier {
                 builder: (context, state, child) => LogisticInvoicesShellBuilder(child: child),
               ),
 
+              /*
               GoRoute(
                 path: 'logistic/vehicle-task',
                 builder: (context, state) {
@@ -315,7 +316,7 @@ class AppRoutes with ChangeNotifier {
                   ),
                 ],
               ),
-
+              */
               ShellRoute(
                 routes: [
                   GoRoute(
@@ -691,6 +692,37 @@ class AppRoutes with ChangeNotifier {
           return null;
         },
         routes: [
+          GoRoute(
+            path: 'logistic/vehicle',
+            builder: (context, state) => const LogisticVehiclesScreen(),
+            redirect: _requirePermission(UserPermissionConstants.viewLogisticVehicles),
+          ),
+          GoRoute(
+            path: 'logistic/destination',
+            builder: (context, state) => const LogisticDestinationListScreen(),
+            redirect: _requirePermission(UserPermissionConstants.viewLogisticDestinations),
+          ),
+          GoRoute(
+            path: 'logistic/delivery-status',
+            builder: (context, state) => const LogisticDeliveryStatusListScreen(),
+            redirect: _requirePermission(UserPermissionConstants.viewLogisticDeliveryStatus),
+          ),
+          GoRoute(
+            path: 'logistic/vehicle-photo-category',
+            builder: (context, state) => const LogisticPhotoCategoryListScreen(),
+            redirect: _requirePermission(UserPermissionConstants.viewLogisticVehiclePhotoCategory),
+          ),
+          GoRoute(
+            path: 'logistic/invoice',
+            builder: (context, state) => const LogisticInvoicesScreen(),
+            redirect: _requirePermission(UserPermissionConstants.viewLogisticInvoices),
+          ),
+          GoRoute(
+            path: 'logistic/pricing',
+            builder: (context, state) => const LogisticCustomerInvoiceListScreen(),
+            redirect: _requirePermission(UserPermissionConstants.viewLogisticPricing),
+          ),
+
           GoRoute(
             path: 'shipment/shipment',
             builder: (context, state) => const ShipmentListScreen(),
