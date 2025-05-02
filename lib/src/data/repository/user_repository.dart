@@ -24,18 +24,18 @@ final class UserRepository extends BaseRepository {
     int page = 1,
     int pageSize = 10,
     String? searchQuery,
-    required UserStatus status,
-    required Set<UserType> types,
-    required Iterable<int> groups,
+    UserStatus? status,
+    Set<UserType>? types,
+    Iterable<int>? groups,
   }) async {
     final responseData = await _apiService.getUsersList(
       UserListRequest(
         page: page,
         pageSize: pageSize,
         search: searchQuery?.isEmpty ?? true ? null : searchQuery,
-        status: status.value,
-        type: types.isEmpty ? null : types.map((e) => e.value).join(','),
-        groups: groups.isEmpty ? null : groups.join(','),
+        status: status?.value ?? UserStatus.all.value,
+        type: types?.isEmpty ?? true ? null : types?.map((e) => e.value).join(','),
+        groups: groups?.isEmpty ?? true ? null : groups?.join(','),
       ),
     );
     return responseData;

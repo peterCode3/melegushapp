@@ -13,8 +13,8 @@ class UserList extends Equatable {
 
   factory UserList.fromJson(Map<String, dynamic> json) => _$UserListFromJson(json);
 
-  final PageMetadata? page;
-  final List<UserData>? results;
+  final PageMetadata page;
+  final List<UserData> results;
 
   @override
   List<Object?> get props => [page, results];

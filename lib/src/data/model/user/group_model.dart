@@ -11,8 +11,8 @@ class GroupList extends Equatable {
 
   factory GroupList.fromJson(Map<String, dynamic> json) => _$GroupListFromJson(json);
 
-  final PageMetadata? page;
-  final List<GroupData>? results;
+  final PageMetadata page;
+  final List<GroupData> results;
 
   @override
   List<Object?> get props => [page, results];
