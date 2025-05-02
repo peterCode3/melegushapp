@@ -283,11 +283,12 @@
   "completedColumnLabel": "Completed",
   "vehiclesColumnLabel": "Vehicles",
   "transportCompanyColumnLabel": "Transport Company",
-  "vehiclesCountLabel": "'{count} Vehicles'",
+  "vehiclesCountLabel": "{count, plural, =0{No Vehicle} =1{1 Vehicle} other{{count} Vehicles}}",
   "@vehiclesCountLabel": {
     "placeholders": {
       "count": {
-        "type": "int"
+        "type": "int",
+        "format": "compact"
       }
     }
   },
