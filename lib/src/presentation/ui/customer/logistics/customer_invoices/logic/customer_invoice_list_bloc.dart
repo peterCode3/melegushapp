@@ -13,7 +13,7 @@ final class LogisticCustomerInvoiceListBloc extends PaginationListBloc<LogisticC
     required int page,
     required String searchQuery,
   }) async {
-    final response = await logisticRepository.getCustomerInvoice(page: page, searchQuery: searchQuery);
+    final response = await logisticRepository.getCustomerInvoice(page: page, pageSize: 20, searchQuery: searchQuery);
     return PaginationListResult(results: response.results, page: response.page);
   }
 }

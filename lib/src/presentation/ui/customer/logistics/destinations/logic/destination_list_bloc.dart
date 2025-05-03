@@ -13,7 +13,7 @@ final class LogisticDestinationListBloc extends PaginationListBloc<LogisticDesti
     required int page,
     required String searchQuery,
   }) async {
-    final response = await logisticRepository.getDestinations(page: page, searchQuery: searchQuery);
+    final response = await logisticRepository.getDestinations(page: page, pageSize: 20, searchQuery: searchQuery);
     return PaginationListResult(results: response.results, page: response.page);
   }
 }

@@ -10,7 +10,7 @@ final class ShipmentCompanyListBloc extends PaginationListBloc<ShipmentCompanyDa
 
   @override
   Future<PaginationListResult<ShipmentCompanyData>> fetchData({required int page, required String searchQuery}) async {
-    final response = await shipmentRepository.getShipmentsCompany(page: page, searchQuery: searchQuery);
+    final response = await shipmentRepository.getShipmentsCompany(page: page, pageSize: 20, searchQuery: searchQuery);
     return PaginationListResult(results: response.results, page: response.page);
   }
 }

@@ -10,7 +10,7 @@ final class VehicleTaskTypeListBloc extends PaginationListBloc<VehicleTaskTypeDa
 
   @override
   Future<PaginationListResult<VehicleTaskTypeData>> fetchData({required int page, required String searchQuery}) async {
-    final response = await shipmentRepository.getVehicleTaskTypes(page: page, searchQuery: searchQuery);
+    final response = await shipmentRepository.getVehicleTaskTypes(page: page, pageSize: 20, searchQuery: searchQuery);
     return PaginationListResult(results: response.results, page: response.page);
   }
 }

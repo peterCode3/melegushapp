@@ -714,7 +714,7 @@ class AppRoutes with ChangeNotifier {
           ),
           GoRoute(
             path: 'logistic/invoice',
-            builder: (context, state) => const LogisticInvoicesScreen(),
+            builder: (context, state) => const LogisticInvoiceListScreen(),
             redirect: _requirePermission(UserPermissionConstants.viewLogisticInvoices),
           ),
           GoRoute(

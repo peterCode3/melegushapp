@@ -13,7 +13,7 @@ final class LogisticPhotoCategoryListBloc extends PaginationListBloc<LogisticPho
     required int page,
     required String searchQuery,
   }) async {
-    final response = await logisticRepository.getPhotoCategories(page: page, searchQuery: searchQuery);
+    final response = await logisticRepository.getPhotoCategories(page: page, pageSize: 20, searchQuery: searchQuery);
     return PaginationListResult(results: response.results, page: response.page);
   }
 }

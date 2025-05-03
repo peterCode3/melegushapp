@@ -10,7 +10,7 @@ final class FinanceMyInvoicesListBloc extends PaginationListBloc<FinanceInvoiceD
 
   @override
   Future<PaginationListResult<FinanceInvoiceData>> fetchData({required int page, required String searchQuery}) async {
-    final response = await financeRepository.getMyInvoiceList(page: page, searchQuery: searchQuery);
+    final response = await financeRepository.getMyInvoiceList(page: page, pageSize: 20, searchQuery: searchQuery);
     return PaginationListResult(results: response.results, page: response.page);
   }
 }

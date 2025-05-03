@@ -125,6 +125,7 @@ class _ProfileHeader extends StatelessWidget {
     if (userData != null) {
       content = Row(
         spacing: Spacing.medium,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const UserAvatarView(),
           Expanded(
@@ -143,6 +144,7 @@ class _ProfileHeader extends StatelessWidget {
     } else {
       content = Row(
         spacing: Spacing.medium,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const CommonShimmer(child: CircleAvatar(radius: 24)),
           Expanded(
