@@ -19,6 +19,8 @@ class CustomerFinanceView extends StatelessWidget {
 
     final hasPermission = context.select<UserProfileBloc, UserPermissionChecker>((bloc) => bloc.permissionChecker);
 
+    print(hasPermission(UserPermissionConstants.viewFinanceCustomerInvoices));
+
     final menuItems = [
       if (hasPermission(UserPermissionConstants.viewFinanceCustomerInvoices))
         GridMenuTile(

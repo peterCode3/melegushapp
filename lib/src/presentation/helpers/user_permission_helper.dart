@@ -10,7 +10,7 @@ extension UserPermissionExt on UserProfileBloc {
     if (profileData.isSuperuser) return (permissionName) => true;
 
     return (permissionName) {
-      final permissionRegex = RegExp(permissionName, caseSensitive: false);
+      final permissionRegex = RegExp('^$permissionName\$', caseSensitive: false);
       return profileData.permissions.any(permissionRegex.hasMatch);
     };
   }

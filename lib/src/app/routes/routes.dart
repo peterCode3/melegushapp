@@ -694,7 +694,7 @@ class AppRoutes with ChangeNotifier {
         routes: [
           GoRoute(
             path: 'logistic/vehicle',
-            builder: (context, state) => const LogisticVehiclesScreen(),
+            builder: (context, state) => const LogisticVehicleListScreen(),
             redirect: _requirePermission(UserPermissionConstants.viewLogisticVehicles),
           ),
           GoRoute(
