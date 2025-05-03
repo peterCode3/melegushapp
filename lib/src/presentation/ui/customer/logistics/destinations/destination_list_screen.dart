@@ -116,6 +116,13 @@ class _LogisticDestinationListContentViewState extends State<_LogisticDestinatio
                     return _DestinationItemView(data: destinationData);
                   },
                 ),
+              )
+            else if (!loading)
+              SliverSafeArea(
+                top: false,
+                bottom: false,
+                minimum: const EdgeInsets.all(Spacing.normal),
+                sliver: SliverToBoxAdapter(child: EmptyDataView(title: context.localizations.noDataFoundMessage)),
               ),
             if (loading)
               const SliverSafeArea(

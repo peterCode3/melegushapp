@@ -13,6 +13,7 @@ export 'ui/customer/logistics/delivery_statuses/delivery_status_list_screen.dart
 export 'ui/customer/logistics/destinations/destination_list_screen.dart';
 export 'ui/customer/logistics/invoices/invoice_list_screen.dart';
 export 'ui/customer/logistics/photo_categories/photo_category_list_screen.dart';
+export 'ui/customer/logistics/vehicles/info/vehicle_info_screen.dart';
 export 'ui/customer/logistics/vehicles/vehicle_list_screen.dart';
 export 'ui/customer/shipment/shipment_company/shipment_company_list_screen.dart';
 export 'ui/customer/shipment/shipment_type/shipment_type_list_screen.dart';

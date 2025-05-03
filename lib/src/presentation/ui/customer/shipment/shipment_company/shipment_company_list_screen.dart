@@ -116,6 +116,13 @@ class _ShipmentCompanyListContentViewState extends State<_ShipmentCompanyListCon
                     return _ShipmentCompanyItemView(data: shipmentCompany);
                   },
                 ),
+              )
+            else if (!loading)
+              SliverSafeArea(
+                top: false,
+                bottom: false,
+                minimum: const EdgeInsets.all(Spacing.normal),
+                sliver: SliverToBoxAdapter(child: EmptyDataView(title: context.localizations.noDataFoundMessage)),
               ),
             if (loading)
               const SliverSafeArea(

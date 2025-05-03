@@ -9,7 +9,10 @@ final class LogisticVehicleListBloc extends PaginationListBloc<LogisticVehicleDa
   final LogisticRepository logisticRepository;
 
   @override
-  Future<PaginationListResult<LogisticVehicleData>> fetchData({required int page, required String searchQuery}) async {
+  Future<PaginationListResult<LogisticVehicleData>> fetchData({
+    required int page,
+    required String searchQuery,
+  }) async {
     final response = await logisticRepository.getVehicles(page: page, pageSize: 20, searchQuery: searchQuery);
     return PaginationListResult(results: response.results, page: response.page);
   }

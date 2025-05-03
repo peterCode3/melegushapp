@@ -116,6 +116,13 @@ class _VehicleTaskTypeListContentViewState extends State<_VehicleTaskTypeListCon
                     return _VehicleTaskTypeItemView(data: taskTypeData);
                   },
                 ),
+              )
+            else if (!loading)
+              SliverSafeArea(
+                top: false,
+                bottom: false,
+                minimum: const EdgeInsets.all(Spacing.normal),
+                sliver: SliverToBoxAdapter(child: EmptyDataView(title: context.localizations.noDataFoundMessage)),
               ),
             if (loading)
               const SliverSafeArea(

@@ -115,6 +115,13 @@ class _UsersListContentViewState extends State<_UsersListContentView> {
                     return _UserItemView(data: userData);
                   },
                 ),
+              )
+            else if (!loading)
+              SliverSafeArea(
+                top: false,
+                bottom: false,
+                minimum: const EdgeInsets.all(Spacing.normal),
+                sliver: SliverToBoxAdapter(child: EmptyDataView(title: context.localizations.noDataFoundMessage)),
               ),
             if (loading)
               const SliverSafeArea(

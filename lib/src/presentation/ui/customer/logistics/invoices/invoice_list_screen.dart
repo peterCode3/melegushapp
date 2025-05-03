@@ -116,6 +116,13 @@ class _LogisticInvoiceListContentViewState extends State<_LogisticInvoiceListCon
                     return _PhotoCategoryItemView(data: photoCategory);
                   },
                 ),
+              )
+            else if (!loading)
+              SliverSafeArea(
+                top: false,
+                bottom: false,
+                minimum: const EdgeInsets.all(Spacing.normal),
+                sliver: SliverToBoxAdapter(child: EmptyDataView(title: context.localizations.noDataFoundMessage)),
               ),
             if (loading)
               const SliverSafeArea(

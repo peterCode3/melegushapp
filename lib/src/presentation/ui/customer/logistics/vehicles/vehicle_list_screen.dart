@@ -2,6 +2,7 @@ import 'package:adaptive_layout/adaptive_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
+import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
@@ -115,6 +116,14 @@ class _LogisticVehicleListContentViewState extends State<_LogisticVehicleListCon
                     return _VehicleItemView(data: vehicleData);
                   },
                 ),
+              )
+            else
+              if (!loading)
+                SliverSafeArea(
+                  top: false,
+                  bottom: false,
+                  minimum: const EdgeInsets.all(Spacing.normal),
+                  sliver: SliverToBoxAdapter(child: EmptyDataView(title: context.localizations.noDataFoundMessage)),
               ),
             if (loading)
               const SliverSafeArea(
@@ -143,88 +152,95 @@ class _VehicleItemView extends StatelessWidget {
     final localizations = context.localizations;
 
     return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(Spacing.normal),
-        child: Column(
-          spacing: Spacing.small,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              spacing: Spacing.small,
-              textBaseline: TextBaseline.alphabetic,
-              crossAxisAlignment: CrossAxisAlignment.baseline,
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Flexible(
-                  child: Text.rich(
-                    TextSpan(
-                      children: [
-                        TextSpan(text: data.manufacturer),
-                        if (data.characteristics != null) ...[
-                          const TextSpan(text: ' - '),
-                          TextSpan(text: data.characteristics!.color),
+      child: InkWell(
+        onTap: () {
+          context.push('/customer/logistic/vehicle/view/${data.id}', extra: {'vehicle': data});
+        },
+        child: Padding(
+          padding: const EdgeInsets.all(Spacing.normal),
+          child: Column(
+            spacing: Spacing.small,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                spacing: Spacing.small,
+                textBaseline: TextBaseline.alphabetic,
+                crossAxisAlignment: CrossAxisAlignment.baseline,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Flexible(
+                    child: Text.rich(
+                      TextSpan(
+                        children: [
+                          TextSpan(text: data.manufacturer),
+                          if (data.characteristics != null) ...[
+                            const TextSpan(text: ' - '),
+                            TextSpan(text: data.characteristics!.color),
+                          ],
                         ],
+                      ),
+                      style: textTheme.bodyLarge,
+                    ),
+                  ),
+                  if (data.characteristics != null) Text(data.characteristics!.year),
+                ],
+              ),
+              Table(
+                textBaseline: TextBaseline.alphabetic,
+                defaultVerticalAlignment: TableCellVerticalAlignment.baseline,
+                columnWidths: {0: const FlexColumnWidth(1), 1: const FlexColumnWidth(2)},
+                children: [
+                  TableRow(
+                    children: [
+                      TableCell(
+                        child: Text(localizations.vinLabel, style: TextStyle(color: colorScheme.onSurfaceVariant)),
+                      ),
+                      TableCell(child: Text(data.vin)),
+                    ],
+                  ),
+                  if (data.customer != null)
+                    TableRow(
+                      children: [
+                        TableCell(
+                          child: Text(localizations.customerLabel, style: TextStyle(color: colorScheme
+                              .onSurfaceVariant)),
+                        ),
+                        TableCell(child: Text(data.customer!.fullName)),
                       ],
                     ),
-                    style: textTheme.bodyLarge,
-                  ),
-                ),
-                if (data.characteristics != null) Text(data.characteristics!.year),
-              ],
-            ),
-            Table(
-              textBaseline: TextBaseline.alphabetic,
-              defaultVerticalAlignment: TableCellVerticalAlignment.baseline,
-              columnWidths: {0: const FlexColumnWidth(1), 1: const FlexColumnWidth(2)},
-              children: [
-                TableRow(
-                  children: [
-                    TableCell(
-                      child: Text(localizations.vinLabel, style: TextStyle(color: colorScheme.onSurfaceVariant)),
+                  if (data.destination != null)
+                    TableRow(
+                      children: [
+                        TableCell(
+                          child: Text(
+                            localizations.destinationsLabel,
+                            style: TextStyle(color: colorScheme.onSurfaceVariant),
+                          ),
+                        ),
+                        TableCell(
+                          child: Text(
+                            '${data.destination!.country.byLocale(languageCode)}, ${data.destination!.city.byLocale(
+                                languageCode)}',
+                          ),
+                        ),
+                      ],
                     ),
-                    TableCell(child: Text(data.vin)),
-                  ],
-                ),
-                if (data.customer != null)
-                  TableRow(
-                    children: [
-                      TableCell(
-                        child: Text(localizations.customerLabel, style: TextStyle(color: colorScheme.onSurfaceVariant)),
-                      ),
-                      TableCell(child: Text(data.customer!.fullName)),
-                    ],
-                  ),
-                if (data.destination != null)
-                  TableRow(
-                    children: [
-                      TableCell(
-                        child: Text(
-                          localizations.destinationsLabel,
-                          style: TextStyle(color: colorScheme.onSurfaceVariant),
+                  if (data.status?.status != null)
+                    TableRow(
+                      children: [
+                        TableCell(
+                          child: Text(
+                            localizations.statusColumnLabel,
+                            style: TextStyle(color: colorScheme.onSurfaceVariant),
+                          ),
                         ),
-                      ),
-                      TableCell(
-                        child: Text(
-                          '${data.destination!.country.byLocale(languageCode)}, ${data.destination!.city.byLocale(languageCode)}',
-                        ),
-                      ),
-                    ],
-                  ),
-                if (data.status?.status != null)
-                  TableRow(
-                    children: [
-                      TableCell(
-                        child: Text(
-                          localizations.statusColumnLabel,
-                          style: TextStyle(color: colorScheme.onSurfaceVariant),
-                        ),
-                      ),
-                      TableCell(child: Text(data.status!.status!.name.byLocale(languageCode))),
-                    ],
-                  ),
-              ],
-            ),
-          ],
+                        TableCell(child: Text(data.status!.status!.name.byLocale(languageCode))),
+                      ],
+                    ),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );

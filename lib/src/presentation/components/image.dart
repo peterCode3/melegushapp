@@ -207,7 +207,7 @@ class NetworkImageBuilder extends StatelessWidget {
 
     return Material(
       elevation: elevation ?? 0,
-      type: MaterialType.canvas,
+      type: MaterialType.transparency,
       shape: effectiveShapeBorder,
       clipBehavior: Clip.antiAlias,
       child: child,

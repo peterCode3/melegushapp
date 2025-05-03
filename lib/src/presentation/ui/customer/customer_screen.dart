@@ -37,25 +37,34 @@ class _CustomerView extends StatelessWidget {
       CustomerNavDestination.users => const CustomerUsersView(),
     };
 
-    return Scaffold(
-      body: PageTransitionSwitcher(
-        transitionBuilder: (child, primaryAnimation, secondaryAnimation) {
-          return SharedAxisTransition(
-            animation: primaryAnimation,
-            secondaryAnimation: secondaryAnimation,
-            transitionType: SharedAxisTransitionType.vertical,
-            fillColor: Colors.transparent,
-            child: child,
-          );
-        },
-        child: content,
-      ),
-      bottomNavigationBar: BottomNavigation(
-        destination: selectedDestination,
-        onChanged: (destination) {
-          HapticFeedback.mediumImpact();
-          context.read<CustomerNavigationBloc>().add(CustomerNavigationDestinationChanged(destination));
-        },
+    return PopScope(
+      canPop: selectedDestination == CustomerNavDestination.dashboard,
+      onPopInvokedWithResult: (didPop, result) {
+        if (didPop) return;
+        context.read<CustomerNavigationBloc>().add(
+          const CustomerNavigationDestinationChanged(CustomerNavDestination.dashboard),
+        );
+      },
+      child: Scaffold(
+        body: PageTransitionSwitcher(
+          transitionBuilder: (child, primaryAnimation, secondaryAnimation) {
+            return SharedAxisTransition(
+              animation: primaryAnimation,
+              secondaryAnimation: secondaryAnimation,
+              transitionType: SharedAxisTransitionType.vertical,
+              fillColor: Colors.transparent,
+              child: child,
+            );
+          },
+          child: content,
+        ),
+        bottomNavigationBar: BottomNavigation(
+          destination: selectedDestination,
+          onChanged: (destination) {
+            HapticFeedback.mediumImpact();
+            context.read<CustomerNavigationBloc>().add(CustomerNavigationDestinationChanged(destination));
+          },
+        ),
       ),
     );
   }

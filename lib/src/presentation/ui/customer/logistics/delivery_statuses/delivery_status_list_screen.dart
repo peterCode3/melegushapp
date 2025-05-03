@@ -120,6 +120,13 @@ class _LogisticDeliveryStatusListContentViewState extends State<_LogisticDeliver
                     return _DeliveryStatusItemView(data: deliveryStatus);
                   },
                 ),
+              )
+            else if (!loading)
+              SliverSafeArea(
+                top: false,
+                bottom: false,
+                minimum: const EdgeInsets.all(Spacing.normal),
+                sliver: SliverToBoxAdapter(child: EmptyDataView(title: context.localizations.noDataFoundMessage)),
               ),
             if (loading)
               const SliverSafeArea(

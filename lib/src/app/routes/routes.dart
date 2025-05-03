@@ -66,7 +66,7 @@ class AppRoutes with ChangeNotifier {
               if (isCustomer) return '/customer';
 
               return '/customer';
-              return null;
+              // return null;
             },
             routes: [
               // logistic routes
@@ -85,7 +85,7 @@ class AppRoutes with ChangeNotifier {
                           if (state.extra case {'vehicle': LogisticVehicleData data}) {
                             vehicleData = data;
                           }
-                          return ViewVehicleScreen(id: id, vehicleData: vehicleData);
+                          return VehicleInfoScreen(id: id, vehicleData: vehicleData);
                         },
                       ),
                       GoRoute(
@@ -696,6 +696,19 @@ class AppRoutes with ChangeNotifier {
             path: 'logistic/vehicle',
             builder: (context, state) => const LogisticVehicleListScreen(),
             redirect: _requirePermission(UserPermissionConstants.viewLogisticVehicles),
+            routes: [
+              GoRoute(
+                path: 'view/:id',
+                builder: (context, state) {
+                  final id = state.pathParameters['id'].toInt();
+                  LogisticVehicleData? vehicleData;
+                  if (state.extra case {'vehicle': LogisticVehicleData data}) {
+                    vehicleData = data;
+                  }
+                  return VehicleInfoScreen(id: id, vehicleData: vehicleData);
+                },
+              ),
+            ],
           ),
           GoRoute(
             path: 'logistic/destination',

@@ -115,6 +115,13 @@ class _ShipmentListContentViewState extends State<_ShipmentListContentView> {
                     return _ShipmentItemView(data: shipment);
                   },
                 ),
+              )
+            else if (!loading)
+              SliverSafeArea(
+                top: false,
+                bottom: false,
+                minimum: const EdgeInsets.all(Spacing.normal),
+                sliver: SliverToBoxAdapter(child: EmptyDataView(title: context.localizations.noDataFoundMessage)),
               ),
             if (loading)
               const SliverSafeArea(
