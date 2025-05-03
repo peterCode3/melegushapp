@@ -65,8 +65,7 @@ class AppRoutes with ChangeNotifier {
               bool isCustomer = context.read<UserProfileBloc>().state.data?.isCustomer ?? true;
               if (isCustomer) return '/customer';
 
-              return '/customer';
-              // return null;
+              return null;
             },
             routes: [
               // logistic routes
@@ -686,8 +685,8 @@ class AppRoutes with ChangeNotifier {
         redirect: (context, state) {
           if (!_userAuthorized) return '/auth';
 
-          // bool isCustomer = context.read<UserProfileBloc>().state.data?.isCustomer ?? true;
-          // if (!isCustomer) return '/';
+          bool isCustomer = context.read<UserProfileBloc>().state.data?.isCustomer ?? true;
+          if (!isCustomer) return '/';
 
           return null;
         },

@@ -118,6 +118,13 @@ class _FinanceCustomerInvoicesListContentViewState extends State<_FinanceCustome
                     return _MyInvoiceItemView(data: invoiceData);
                   },
                 ),
+              )
+            else if (!loading)
+              SliverSafeArea(
+                top: false,
+                bottom: false,
+                minimum: const EdgeInsets.all(Spacing.normal),
+                sliver: SliverToBoxAdapter(child: EmptyDataView(title: context.localizations.noDataFoundMessage)),
               ),
             if (loading)
               const SliverSafeArea(
