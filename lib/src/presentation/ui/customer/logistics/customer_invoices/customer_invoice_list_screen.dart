@@ -150,7 +150,6 @@ class _PhotoCategoryItemView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ThemeData(:colorScheme, :textTheme) = context.theme;
-    final languageCode = context.locale.languageCode;
 
     final fileSizeInBytes = data.file.fileSize;
     final fileSizeInKb = fileSizeInBytes / 1024;

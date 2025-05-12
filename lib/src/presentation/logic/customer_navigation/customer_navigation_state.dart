@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
 
-enum CustomerNavDestination { dashboard, logistics, shipments, finance, users }
+enum CustomerNavDestination { dashboard, vehicles, shipments, finance, profile }
 
 class CustomerNavigationState extends Equatable {
   final CustomerNavDestination destination;

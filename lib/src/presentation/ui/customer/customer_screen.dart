@@ -31,10 +31,10 @@ class _CustomerView extends StatelessWidget {
 
     final content = switch (selectedDestination) {
       CustomerNavDestination.dashboard => const CustomerDashboardView(),
-      CustomerNavDestination.logistics => const CustomerLogisticsView(),
+      CustomerNavDestination.vehicles => const CustomerLogisticsView(),
       CustomerNavDestination.shipments => const CustomerShipmentsView(),
       CustomerNavDestination.finance => const CustomerFinanceView(),
-      CustomerNavDestination.users => const CustomerUsersView(),
+      CustomerNavDestination.profile => const CustomerUsersView(),
     };
 
     return PopScope(
@@ -46,6 +46,8 @@ class _CustomerView extends StatelessWidget {
         );
       },
       child: Scaffold(
+        extendBodyBehindAppBar: true,
+        extendBody: true,
         body: PageTransitionSwitcher(
           transitionBuilder: (child, primaryAnimation, secondaryAnimation) {
             return SharedAxisTransition(

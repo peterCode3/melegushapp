@@ -41,7 +41,7 @@ class MelegushAppTheme {
   static final AppThemeColors defaultThemeColor = availableThemeColors.first;
 
   static final availableThemeColors = [
-    const AppThemeColors(primary: Color(0xFF2065D1), onPrimary: Color(0xFFFFFFFF)),
+    const AppThemeColors(primary: Color(0xFF357EEE), onPrimary: Color(0xFFFFFFFF)),
     const AppThemeColors(primary: Color(0xFF0064FF), onPrimary: Color(0xFFFFFFFF)),
     const AppThemeColors(primary: Color(0xFF7635DC), onPrimary: Color(0xFFFFFFFF)),
     const AppThemeColors(primary: Color(0xFF00AB55), onPrimary: Color(0xFFFFFFFF)),

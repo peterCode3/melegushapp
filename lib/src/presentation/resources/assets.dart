@@ -58,3 +58,13 @@ abstract interface class LanguageIcons {
   static const String english = '${_path}en.svg';
   static const String russian = '${_path}ru.svg';
 }
+
+abstract interface class CustomerNavIcons {
+  static const _path = 'assets/icons/customer/';
+
+  static const String dashboard = '${_path}dashboard.svg';
+  static const String finance = '${_path}finance.svg';
+  static const String profile = '${_path}profile.svg';
+  static const String shipments = '${_path}shipments.svg';
+  static const String vehicles = '${_path}vehicles.svg';
+}

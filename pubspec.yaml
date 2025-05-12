@@ -92,6 +92,7 @@ flutter:
     - assets/icons/
     - assets/icons/language/
     - assets/icons/nav/
+    - assets/icons/customer/
 
   fonts:
     - family: PublicSans

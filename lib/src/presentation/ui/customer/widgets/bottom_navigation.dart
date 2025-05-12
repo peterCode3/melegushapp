@@ -20,86 +20,68 @@ class BottomNavigation extends StatelessWidget {
 
     final hasPermission = context.select<UserProfileBloc, UserPermissionChecker>((bloc) => bloc.permissionChecker);
 
-    bool hasLogisticPermission =
-        hasPermission(UserPermissionConstants.viewLogisticVehicles) ||
-        hasPermission(UserPermissionConstants.viewLogisticDestinations) ||
-        hasPermission(UserPermissionConstants.viewLogisticDeliveryStatus) ||
-        hasPermission(UserPermissionConstants.viewLogisticVehiclePhotoCategory) ||
-        hasPermission(UserPermissionConstants.viewLogisticInvoices) ||
-        hasPermission(UserPermissionConstants.viewLogisticPricing);
-
-    bool hasShipmentPermission =
-        hasPermission(UserPermissionConstants.viewShipment) ||
-        hasPermission(UserPermissionConstants.viewShipmentType) ||
-        hasPermission(UserPermissionConstants.viewShipmentCompany) ||
-        hasPermission(UserPermissionConstants.viewVehicleTaskType);
-
-    bool hasFinancePermission =
-        hasPermission(UserPermissionConstants.viewFinanceCustomerInvoices) ||
-        hasPermission(UserPermissionConstants.viewFinanceMyInvoices);
-
-    bool hasUserPermission =
-        hasPermission(UserPermissionConstants.viewUsers) || hasPermission(UserPermissionConstants.viewGroups);
-
     final items = [
       _BottomNavItemView(
-        icon: MainNavIcons.dashboard,
+        icon: CustomerNavIcons.dashboard,
         label: 'Dashboard',
         selected: destination == CustomerNavDestination.dashboard,
         onPressed: () => onChanged(CustomerNavDestination.dashboard),
       ),
 
-      if (hasLogisticPermission)
+      if (hasPermission(UserPermissionConstants.viewLogisticVehicles))
         _BottomNavItemView(
-          icon: MainNavIcons.logistics,
+          icon: CustomerNavIcons.vehicles,
           label: 'Logistics',
-          selected: destination == CustomerNavDestination.logistics,
-          onPressed: () => onChanged(CustomerNavDestination.logistics),
+          selected: destination == CustomerNavDestination.vehicles,
+          onPressed: () => onChanged(CustomerNavDestination.vehicles),
         ),
 
-      if (hasShipmentPermission)
+      if (hasPermission(UserPermissionConstants.viewShipment))
         _BottomNavItemView(
-          icon: MainNavIcons.shipment,
+          icon: CustomerNavIcons.shipments,
           label: 'Shipments',
           selected: destination == CustomerNavDestination.shipments,
           onPressed: () => onChanged(CustomerNavDestination.shipments),
         ),
 
-      if (hasFinancePermission)
+      if (hasPermission(UserPermissionConstants.viewFinanceMyInvoices))
         _BottomNavItemView(
-          icon: MainNavIcons.finance,
+          icon: CustomerNavIcons.finance,
           label: 'Finance',
           selected: destination == CustomerNavDestination.finance,
           onPressed: () => onChanged(CustomerNavDestination.finance),
         ),
 
-      if (hasUserPermission)
-        _BottomNavItemView(
-          icon: MainNavIcons.users,
-          label: 'Users',
-          selected: destination == CustomerNavDestination.users,
-          onPressed: () => onChanged(CustomerNavDestination.users),
-        ),
+      _BottomNavItemView(
+        icon: CustomerNavIcons.profile,
+        label: 'Profile',
+        selected: destination == CustomerNavDestination.profile,
+        onPressed: () => onChanged(CustomerNavDestination.profile),
+      ),
     ];
 
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: colorScheme.surfaceContainerLowest,
-        border: Border(top: BorderSide(color: colorScheme.outline)),
-      ),
-      child: SafeArea(
-        top: false,
-        maintainBottomViewPadding: true,
-        minimum: const EdgeInsets.symmetric(horizontal: Spacing.medium),
-        child: Center(
-          heightFactor: 1.0,
+    return SafeArea(
+      top: false,
+      maintainBottomViewPadding: true,
+      minimum: const EdgeInsets.symmetric(horizontal: Spacing.normal),
+      child: Center(
+        heightFactor: 1.0,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: Spacing.small),
           child: ConstrainedBox(
             constraints: LayoutConstraints.bottomNavigation,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: List.generate(items.length, (index) {
-                return Expanded(child: items[index]);
-              }),
+            child: Material(
+              color: colorScheme.primary,
+              shape: const StadiumBorder(),
+              child: Padding(
+                padding: const EdgeInsets.all(Spacing.xSmall),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: List.generate(items.length, (index) {
+                    return Flexible(child: items[index]);
+                  }),
+                ),
+              ),
             ),
           ),
         ),
@@ -114,50 +96,22 @@ class _BottomNavItemView extends StatelessWidget {
   final String icon;
   final String label;
   final bool selected;
-
   final VoidCallback onPressed;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
-    final selectedColor = theme.colorScheme.onPrimaryContainer;
-    final unselectedColor = theme.colorScheme.onSurfaceVariant;
-
-    return Material(
-      type: MaterialType.transparency,
-      shape: LinearBorder(
-        side: BorderSide(width: 2, color: theme.colorScheme.onPrimaryContainer),
-        top: selected ? const LinearBorderEdge(size: 0.8) : null,
+    return IconButton(
+      style: IconButton.styleFrom(
+          backgroundColor: selected ? theme.colorScheme.inversePrimary : Colors.transparent,
+          foregroundColor: selected ? theme.colorScheme.primary : theme.colorScheme.onPrimary,
+          shape: const StadiumBorder(),
+          fixedSize: const Size(64, 48)
       ),
-      child: InkWell(
-        onTap: onPressed,
-        borderRadius: ShapeBorderRadius.medium,
-        focusColor: selectedColor.withValues(alpha: 0.05),
-        highlightColor: selectedColor.withValues(alpha: 0.05),
-        splashColor: selectedColor.withValues(alpha: 0.05),
-        hoverColor: selectedColor.withValues(alpha: 0.05),
-        child: Container(
-          padding: const EdgeInsets.symmetric(vertical: Spacing.xSmall, horizontal: Spacing.small),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            spacing: Spacing.xSmall,
-            children: [
-              SvgIcon(icon, color: selected ? selectedColor : unselectedColor),
-              Flexible(
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Text(
-                    label,
-                    style: TextStyle(fontSize: 12, color: selected ? selectedColor : unselectedColor, height: 1.0),
-                    softWrap: false,
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
+      onPressed: onPressed,
+      tooltip: label,
+      icon: SvgIcon(icon),
     );
   }
 }

@@ -154,7 +154,6 @@ class _PhotoCategoryItemView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ThemeData(:colorScheme, :textTheme) = context.theme;
-    final languageCode = context.locale.languageCode;
     final localizations = context.localizations;
 
     return Card(

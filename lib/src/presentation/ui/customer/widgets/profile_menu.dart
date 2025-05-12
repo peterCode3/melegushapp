@@ -30,7 +30,7 @@ class ProfileMenuButton extends StatelessWidget {
 }
 
 class _ProfileMenuSheet extends StatelessWidget {
-  const _ProfileMenuSheet({super.key});
+  const _ProfileMenuSheet();
 
   void _openThemeSettings(BuildContext context) {
     showCommonBottomSheet<void>(
