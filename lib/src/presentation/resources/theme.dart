@@ -58,12 +58,12 @@ class MelegushAppTheme {
       primary: appColorScheme.primary,
       onPrimary: appColorScheme.onPrimary,
       primaryContainer: Color.alphaBlend(Colors.white.withValues(alpha: 0.75), appColorScheme.primary),
-      onPrimaryContainer: Color.alphaBlend(Colors.black.withValues(alpha: 0.25), appColorScheme.primary),
+      onPrimaryContainer: appColorScheme.primary,
       secondary: const Color(0xFF00B8D9),
       onSecondary: const Color(0xFF111111),
       error: const Color(0xFFF62F2F),
       onError: const Color(0xFFFFFFFF),
-      surface: const Color(0xFFFCFCFC),
+      surface: const Color(0xFFF9FAFB),
       onSurface: const Color(0xFF212B36),
       surfaceContainerLowest: const Color(0xFFFFFFFF),
       surfaceContainerLow: const Color(0xFFF5F7FC),
@@ -71,9 +71,10 @@ class MelegushAppTheme {
       surfaceContainerHigh: const Color(0xFFE9ECEE),
       surfaceContainerHighest: const Color(0xFFE3E7EA),
       onSurfaceVariant: const Color(0xFF637381),
-      outline: const Color(0xFFDFE4E8),
+      outline: const Color(0xFFEDEDED),
       outlineVariant: const Color(0xFFCFCFD0),
       surfaceTint: Colors.transparent,
+      shadow: const Color(0x262E2212),
     );
 
     return _getTheme(colorScheme, mediaQuerySize, mediaQueryPadding);
@@ -88,7 +89,7 @@ class MelegushAppTheme {
       primary: appColorScheme.primary,
       onPrimary: appColorScheme.onPrimary,
       primaryContainer: Color.alphaBlend(Colors.black.withValues(alpha: 0.75), appColorScheme.primary),
-      onPrimaryContainer: Color.alphaBlend(Colors.white.withValues(alpha: 0.25), appColorScheme.primary),
+      onPrimaryContainer: appColorScheme.primary,
       secondary: const Color(0xFF00B8D9),
       onSecondary: const Color(0xFF111111),
       error: const Color(0xFFEC3E33),
@@ -104,6 +105,7 @@ class MelegushAppTheme {
       outline: const Color(0xFF343B45),
       outlineVariant: const Color(0xFF45505C),
       surfaceTint: Colors.transparent,
+      shadow: const Color(0x122E2212),
     );
 
     return _getTheme(colorScheme, mediaQuerySize, mediaQueryPadding);
@@ -161,7 +163,12 @@ class MelegushAppTheme {
   }
 
   CardThemeData _cardThemeData(ColorScheme colorScheme) {
-    return CardThemeData(elevation: 0, margin: EdgeInsets.zero, color: colorScheme.surfaceContainerLowest);
+    return CardThemeData(
+      elevation: 4,
+      margin: EdgeInsets.zero,
+      color: colorScheme.surfaceContainerLowest,
+      shape: Shapes.medium.copyWith(side: BorderSide(color: colorScheme.outline)),
+    );
   }
 
   AppBarTheme _appBarTheme(ColorScheme colorScheme) {
@@ -181,7 +188,7 @@ class MelegushAppTheme {
   InputDecorationTheme _inputDecorationTheme(ColorScheme colorScheme) {
     final border = WidgetStateInputBorder.resolveWith((states) {
       final defaultBorder = OutlineInputBorder(
-        borderRadius: ShapeBorderRadius.small,
+        borderRadius: ShapeBorderRadius.medium,
         borderSide: BorderSide(color: colorScheme.outline),
       );
 

@@ -25,6 +25,7 @@ abstract interface class SvgIcons {
   static const String filter = '${_path}filter.svg';
   static const String search = '${_path}search.svg';
   static const String close = '${_path}close.svg';
+  static const String clock = '${_path}clock.svg';
   static const String copy = '${_path}copy.svg';
   static const String add = '${_path}add.svg';
   static const String camera = '${_path}camera.svg';

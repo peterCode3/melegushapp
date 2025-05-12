@@ -112,8 +112,6 @@ class GridMenuTile extends StatelessWidget {
     final ThemeData(:colorScheme, :textTheme) = Theme.of(context);
 
     return Card(
-      color: colorScheme.surfaceContainer,
-      clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onPressed,
         child: Padding(

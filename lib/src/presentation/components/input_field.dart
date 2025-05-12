@@ -148,7 +148,6 @@ class SearchInputField extends StatelessWidget {
       style: const TextStyle(fontSize: 14),
       enableSuggestions: true,
       decoration: InputDecoration(
-        filled: true,
         hintText: hintText,
         prefixIcon: IconButton(
           onPressed: () {
