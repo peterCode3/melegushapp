@@ -709,70 +709,9 @@ class AppRoutes with ChangeNotifier {
             ],
           ),
           GoRoute(
-            path: 'logistic/destination',
-            builder: (context, state) => const LogisticDestinationListScreen(),
-            redirect: _requirePermission(UserPermissionConstants.viewLogisticDestinations),
-          ),
-          GoRoute(
-            path: 'logistic/delivery-status',
-            builder: (context, state) => const LogisticDeliveryStatusListScreen(),
-            redirect: _requirePermission(UserPermissionConstants.viewLogisticDeliveryStatus),
-          ),
-          GoRoute(
-            path: 'logistic/vehicle-photo-category',
-            builder: (context, state) => const LogisticPhotoCategoryListScreen(),
-            redirect: _requirePermission(UserPermissionConstants.viewLogisticVehiclePhotoCategory),
-          ),
-          GoRoute(
-            path: 'logistic/invoice',
-            builder: (context, state) => const LogisticInvoiceListScreen(),
-            redirect: _requirePermission(UserPermissionConstants.viewLogisticInvoices),
-          ),
-          GoRoute(
-            path: 'logistic/pricing',
-            builder: (context, state) => const LogisticCustomerInvoiceListScreen(),
-            redirect: _requirePermission(UserPermissionConstants.viewLogisticPricing),
-          ),
-
-          GoRoute(
-            path: 'shipment/shipment',
-            builder: (context, state) => const ShipmentListScreen(),
-            redirect: _requirePermission(UserPermissionConstants.viewShipment),
-          ),
-          GoRoute(
-            path: 'shipment/shipment-type',
-            builder: (context, state) => const ShipmentTypeListScreen(),
-            redirect: _requirePermission(UserPermissionConstants.viewShipmentType),
-          ),
-          GoRoute(
-            path: 'shipment/shipment-company',
-            builder: (context, state) => const ShipmentCompanyListScreen(),
-            redirect: _requirePermission(UserPermissionConstants.viewShipmentCompany),
-          ),
-          GoRoute(
-            path: 'shipment/vehicle-task-type',
-            builder: (context, state) => const VehicleTaskTypeListScreen(),
-            redirect: _requirePermission(UserPermissionConstants.viewVehicleTaskType),
-          ),
-          GoRoute(
-            path: 'finance/customer-invoice',
-            builder: (context, state) => const FinanceCustomerInvoicesListScreen(),
-            redirect: _requirePermission(UserPermissionConstants.viewFinanceCustomerInvoices),
-          ),
-          GoRoute(
             path: 'finance/my-invoice',
             builder: (context, state) => const FinanceMyInvoicesListScreen(),
             redirect: _requirePermission(UserPermissionConstants.viewFinanceMyInvoices),
-          ),
-          GoRoute(
-            path: 'user/user',
-            builder: (context, state) => const UsersListScreen(),
-            redirect: _requirePermission(UserPermissionConstants.viewUsers),
-          ),
-          GoRoute(
-            path: 'user/group',
-            builder: (context, state) => const GroupsListScreen(),
-            redirect: _requirePermission(UserPermissionConstants.viewGroups),
           ),
         ],
       ),
