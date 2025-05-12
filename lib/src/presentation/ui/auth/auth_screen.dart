@@ -103,7 +103,7 @@ class _AuthViewState extends State<_AuthView> {
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     const AppLogo(width: 120),
-                    Text(localizations.loginScreenTitle, style: textTheme.headlineLarge, textAlign: TextAlign.center,),
+                    Text(localizations.loginScreenTitle, style: textTheme.headlineLarge, textAlign: TextAlign.center),
                   ],
                 ),
                 const Gap(Spacing.xLarge),
@@ -136,22 +136,24 @@ class _AuthViewState extends State<_AuthView> {
                     BlocSelector<LoginCubit, LoginState, UsernameInput>(
                       selector: (state) => state.usernameInput,
                       builder: (context, usernameInput) {
-                        return TextFormField(
-                          controller: _usernameController,
-                          focusNode: _usernameFocusNode,
-                          textInputAction: TextInputAction.next,
-                          keyboardType: TextInputType.emailAddress,
-                          autofillHints: {AutofillHints.username},
-                          onChanged: (value) => context.read<LoginCubit>().onUsernameChanged(value),
-                          onFieldSubmitted: (value) => _passwordFocusNode.requestFocus(),
-                          inputFormatters: [FilteringTextInputFormatter.deny(AppConstants.emojiPatternRegExp)],
-                          decoration: InputDecoration(
-                            hintText: localizations.usernameFieldHint,
-                            labelText: localizations.usernameFieldLabel,
-                            errorText: switch (usernameInput.displayError) {
-                              UsernameInputError.required => localizations.errorUsernameRequired,
-                              null => null,
-                            },
+                        return InputFieldDecoration(
+                          labelText: localizations.usernameFieldLabel,
+                          child: TextFormField(
+                            controller: _usernameController,
+                            focusNode: _usernameFocusNode,
+                            textInputAction: TextInputAction.next,
+                            keyboardType: TextInputType.emailAddress,
+                            autofillHints: {AutofillHints.username},
+                            onChanged: (value) => context.read<LoginCubit>().onUsernameChanged(value),
+                            onFieldSubmitted: (value) => _passwordFocusNode.requestFocus(),
+                            inputFormatters: [FilteringTextInputFormatter.deny(AppConstants.emojiPatternRegExp)],
+                            decoration: InputDecoration(
+                              hintText: localizations.usernameFieldHint,
+                              errorText: switch (usernameInput.displayError) {
+                                UsernameInputError.required => localizations.errorUsernameRequired,
+                                null => null,
+                              },
+                            ),
                           ),
                         );
                       },

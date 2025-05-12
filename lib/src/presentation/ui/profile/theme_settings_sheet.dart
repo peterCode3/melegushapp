@@ -135,14 +135,14 @@ class _ThemeOptions extends StatelessWidget {
     final ThemeData(:colorScheme, :textTheme) = context.theme;
     final bool selected = context.select<AppThemeBloc, bool>((value) => value.state.themeMode == mode);
 
-    Color effectiveBackgroundColor = selected ? colorScheme.primaryContainer : colorScheme.surfaceContainer;
+    Color effectiveBackgroundColor = selected ? colorScheme.primaryContainer : colorScheme.surfaceContainerLowest;
     Color effectiveForegroundColor = selected ? colorScheme.onPrimaryContainer : colorScheme.onSurface;
     Color effectiveOutlineColor = selected ? colorScheme.primary : colorScheme.outline;
 
     return Card(
       elevation: 0,
       color: effectiveBackgroundColor,
-      shape: Shapes.medium.copyWith(side: BorderSide(color: effectiveOutlineColor, width: 2)),
+      shape: Shapes.medium.copyWith(side: BorderSide(color: effectiveOutlineColor)),
       child: InkWell(
         borderRadius: ShapeBorderRadius.medium,
         onTap: onPressed,

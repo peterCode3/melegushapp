@@ -5,8 +5,8 @@ import 'package:melegush/src/core/core.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/utils/utils.dart';
 
-class EditProfileState extends Equatable with FormzMixin {
-  const EditProfileState({
+class MyProfileState extends Equatable with FormzMixin {
+  const MyProfileState({
     this.firstNameInput = const UserFirstNameInput.pure(),
     this.lastNameInput = const UserLastNameInput.pure(),
     this.usernameInput = const UsernameInput.pure(),
@@ -47,7 +47,7 @@ class EditProfileState extends Equatable with FormzMixin {
     phoneNumberInput,
   ];
 
-  EditProfileState copyWith({
+  MyProfileState copyWith({
     UserFirstNameInput? firstNameInput,
     UserLastNameInput? lastNameInput,
     UsernameInput? usernameInput,
@@ -57,7 +57,7 @@ class EditProfileState extends Equatable with FormzMixin {
     Optional<FileAttachment>? avatar,
     ProgressStatus<UserProfileData>? status,
   }) {
-    return EditProfileState(
+    return MyProfileState(
       firstNameInput: firstNameInput ?? this.firstNameInput,
       lastNameInput: lastNameInput ?? this.lastNameInput,
       usernameInput: usernameInput ?? this.usernameInput,

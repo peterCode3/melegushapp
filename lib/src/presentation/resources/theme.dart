@@ -27,7 +27,7 @@ class MelegushAppTheme {
 
   final BuildContext context;
 
-  static const String defaultFontFamily = 'PublicSans';
+  static const String defaultFontFamily = 'Poppins';
 
   static StatusColor get _statusColor {
     return const StatusColor(
@@ -61,9 +61,9 @@ class MelegushAppTheme {
       onPrimaryContainer: Color.alphaBlend(Colors.black.withValues(alpha: 0.25), appColorScheme.primary),
       secondary: const Color(0xFF00B8D9),
       onSecondary: const Color(0xFF111111),
-      error: const Color(0xFFEC3E33),
+      error: const Color(0xFFF62F2F),
       onError: const Color(0xFFFFFFFF),
-      surface: const Color(0xFFF5F7FC),
+      surface: const Color(0xFFFCFCFC),
       onSurface: const Color(0xFF212B36),
       surfaceContainerLowest: const Color(0xFFFFFFFF),
       surfaceContainerLow: const Color(0xFFF5F7FC),
@@ -113,7 +113,6 @@ class MelegushAppTheme {
     return ThemeData(
       colorScheme: colorScheme,
       fontFamily: defaultFontFamily,
-      visualDensity: VisualDensity.standard,
       extensions: {_statusColor},
       shadowColor: colorScheme.shadow,
       hintColor: colorScheme.onSurfaceVariant,
@@ -149,7 +148,7 @@ class MelegushAppTheme {
       headlineLarge: TextStyle(fontSize: 28, fontWeight: FontWeight.w700, letterSpacing: 0.0, height: 1.2),
       headlineMedium: TextStyle(fontSize: 24, fontWeight: FontWeight.w700, letterSpacing: 0.0, height: 1.2),
       headlineSmall: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, letterSpacing: 0.0, height: 1.2),
-      titleLarge: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, letterSpacing: 0.0, height: 1.2),
+      titleLarge: TextStyle(fontSize: 18, fontWeight: FontWeight.w600, letterSpacing: 0.0, height: 1.2),
       titleMedium: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, letterSpacing: 0.15, height: 1.2),
       titleSmall: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, letterSpacing: 0.1, height: 1.2),
       labelLarge: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, letterSpacing: 0.1, height: 1.2),
@@ -209,9 +208,16 @@ class MelegushAppTheme {
       return colorScheme.onSurfaceVariant;
     });
 
+    final fillColor = WidgetStateColor.resolveWith((states) {
+      if (states.contains(WidgetState.disabled)) {
+        return colorScheme.onSurface.withValues(alpha: 0.1);
+      }
+      return colorScheme.surfaceContainerLowest;
+    });
+
     return InputDecorationTheme(
       constraints: LayoutConstraints.formField,
-      contentPadding: const EdgeInsets.all(Spacing.medium),
+      contentPadding: const EdgeInsets.all(Spacing.normal),
       hintStyle: TextStyle(fontSize: 14, color: colorScheme.onSurfaceVariant, fontWeight: FontWeight.w400),
       border: border,
       errorMaxLines: 3,
@@ -220,7 +226,8 @@ class MelegushAppTheme {
       prefixIconColor: iconColor,
       floatingLabelAlignment: FloatingLabelAlignment.start,
       floatingLabelBehavior: FloatingLabelBehavior.always,
-      filled: false,
+      fillColor: fillColor,
+      filled: true,
     );
   }
 
@@ -271,10 +278,11 @@ class MelegushAppTheme {
     return BottomSheetThemeData(
       clipBehavior: Clip.antiAlias,
       backgroundColor: colorScheme.surface,
+      modalBackgroundColor: colorScheme.surface,
       dragHandleColor: colorScheme.outline,
       shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: ShapeCornerRadius.normal)),
       constraints: LayoutConstraints.compat.copyWith(maxHeight: maxHeight),
-      dragHandleSize: const Size(144, 4),
+      dragHandleSize: const Size(84, 4),
     );
   }
 

@@ -15,11 +15,14 @@ class MainRouteShell extends StatelessWidget {
 }
 
 class MainDrawerButton extends StatelessWidget {
-  const MainDrawerButton({super.key});
+  const MainDrawerButton({super.key, this.color});
+
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
     return MenuIconButton(
+      color: color,
       onPressed: () {
         MainDrawerHandler.of(context).openDrawer();
       },

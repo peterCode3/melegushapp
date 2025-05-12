@@ -8,8 +8,8 @@ import 'package:melegush/src/utils/utils.dart';
 
 import 'edit_profile_state.dart';
 
-final class EditProfileCubit extends BaseCubit<EditProfileState> {
-  EditProfileCubit({
+final class MyProfileCubit extends BaseCubit<MyProfileState> {
+  MyProfileCubit({
     required this.userData,
     required LoadingHandler loadingHandler,
     required PermissionHandler photosPermissionHandler,
@@ -17,7 +17,7 @@ final class EditProfileCubit extends BaseCubit<EditProfileState> {
   }) : _loadingHandler = loadingHandler,
        _photosPermissionHandler = photosPermissionHandler,
        super(
-         EditProfileState(
+         MyProfileState(
            firstNameInput: UserFirstNameInput.dirty(userData.firstName),
            lastNameInput: UserLastNameInput.dirty(userData.lastName),
            usernameInput: UsernameInput.dirty(userData.username),

@@ -8,7 +8,6 @@ import 'package:melegush/src/presentation/helpers/user_permission_helper.dart';
 import 'package:melegush/src/presentation/logic/user_profile.dart';
 import 'package:melegush/src/utils/utils.dart';
 
-import 'profile_menu.dart';
 
 class CustomerShipmentsView extends StatelessWidget {
   const CustomerShipmentsView({super.key});
@@ -40,7 +39,7 @@ class CustomerShipmentsView extends StatelessWidget {
     ];
 
     return Scaffold(
-      appBar: const AppToolbar(title: Text('Shipments'), actions: [ProfileMenuButton()]),
+      appBar: const AppToolbar(title: Text('Shipments')),
       body: CustomScrollView(
         slivers: [
           const SliverGap(Spacing.medium),

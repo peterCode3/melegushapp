@@ -8,8 +8,8 @@ import 'widgets/bottom_navigation.dart';
 import 'widgets/dashboard_view.dart';
 import 'widgets/finance_view.dart';
 import 'widgets/logistics_view.dart';
+import 'widgets/profile_view.dart';
 import 'widgets/shipments_view.dart';
-import 'widgets/users_view.dart';
 
 class CustomerScreen extends StatelessWidget {
   const CustomerScreen({super.key});
@@ -34,7 +34,7 @@ class _CustomerView extends StatelessWidget {
       CustomerNavDestination.vehicles => const CustomerLogisticsView(),
       CustomerNavDestination.shipments => const CustomerShipmentsView(),
       CustomerNavDestination.finance => const CustomerFinanceView(),
-      CustomerNavDestination.profile => const CustomerUsersView(),
+      CustomerNavDestination.profile => const CustomerProfileView(),
     };
 
     return PopScope(

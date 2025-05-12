@@ -671,7 +671,6 @@ class AppRoutes with ChangeNotifier {
                 builder: (context, state) => const ProfileScreen(),
                 redirect: _requirePermission(UserPermissionConstants.updateProfile),
               ),
-              GoRoute(path: 'settings', builder: (context, state) => const SettingsScreen()),
             ],
           ),
         ],

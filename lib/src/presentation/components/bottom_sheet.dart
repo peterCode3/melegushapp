@@ -89,7 +89,7 @@ class BottomSheetDragHandle extends StatelessWidget {
       label: MaterialLocalizations.of(context).modalBarrierDismissLabel,
       container: true,
       child: Material(
-        color: theme.bottomSheetTheme.backgroundColor ?? theme.colorScheme.surfaceContainer,
+        type: MaterialType.transparency,
         child: SizedBox(
           height: 20,
           child: Center(
@@ -163,7 +163,10 @@ class BottomSheetHeader extends StatelessWidget implements PreferredSizeWidget {
     }
 
     return Material(
-      color: theme.bottomSheetTheme.backgroundColor ?? theme.colorScheme.surfaceContainerLow,
+      color:
+          theme.bottomSheetTheme.modalBackgroundColor ??
+          theme.bottomSheetTheme.modalBackgroundColor ??
+          theme.colorScheme.surfaceContainerLow,
       shape: LinearBorder(side: BorderSide(color: theme.colorScheme.outline), bottom: const LinearBorderEdge()),
       child: SafeAreaDirectional(
         bottom: false,

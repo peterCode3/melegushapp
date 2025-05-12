@@ -45,9 +45,7 @@
   "drawerSubItemShipmentCompanies": "Shipment Companies",
   "drawerSubItemVehicleTaskTypes": "Vehicle Task Types",
   "drawerSubItemMyInvoices": "My Invoices",
-  "logoutModalTitle": "Attention",
-  "logoutDescription": "Are you sure you want to log out?",
-  "logoutButtonLabel": "Logout",
+  "logoutModalTitle": "Logout",
   "cancelButtonLabel": "Cancel",
   "errorPasswordRequired": "Please enter password!",
   "errorPasswordInvalidPattern": "Password must be at least 8 characters, uppercase, lowercase, number and special characters like !@#$%^&*_,.?’:;",
@@ -95,9 +93,8 @@
   "lightModeLabel": "Light",
   "darkModeLabel": "Dark",
   "systemModeLabel": "System",
-  "logoutModalDescription": "You will need to log in again to access your account.",
+  "logoutModalDescription": "Are you sure you want to logout?",
   "profileUpdateSuccessMessage": "User profile updated successfully!",
-  "editProfileModalTitle": "Edit Profile",
   "firstNameFieldHint": "First name",
   "firstNameFieldLabel": "First name",
   "lastNameFieldHint": "Last name",
@@ -284,14 +281,6 @@
   "vehiclesColumnLabel": "Vehicles",
   "transportCompanyColumnLabel": "Transport Company",
   "vehiclesCountLabel": "{count, plural, =0{No Vehicle} =1{1 Vehicle} other{{count} Vehicles}}",
-  "@vehiclesCountLabel": {
-    "placeholders": {
-      "count": {
-        "type": "int",
-        "format": "compact"
-      }
-    }
-  },
   "shipmentInfoScreenTitle": "Shipment Info",
   "mainDataTitle": "Main Data",
   "vehicleInformationTitle": "Vehicle Information",
@@ -427,5 +416,8 @@
   "manufacturerFieldLabel": "Manufacturer",
   "errorManufacturerRequired": "Manufacturer is required!",
   "myDeliveryStatisticsTitle": "My Delivery Statistics",
-  "myFinancesTitle": "My Finances"
+  "myFinancesTitle": "My Finances",
+  "updateButtonLabel": "Update",
+  "myProfileModalTitle": "My Profile",
+  "confirmButtonLabel": "Confirm"
 }

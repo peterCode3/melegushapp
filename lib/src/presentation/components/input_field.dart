@@ -1,3 +1,4 @@
+import 'package:adaptive_layout/adaptive_layout.dart';
 import 'package:cross_file/cross_file.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -6,6 +7,34 @@ import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/resources/assets.dart';
 import 'package:melegush/src/utils/extensions/build_context_extensions.dart';
 import 'package:ui_components/ui_components.dart';
+
+class InputFieldLabel extends StatelessWidget {
+  const InputFieldLabel(this.data, {super.key});
+
+  final String data;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Text(data, style: theme.textTheme.bodyMedium);
+  }
+}
+
+class InputFieldDecoration extends StatelessWidget {
+  const InputFieldDecoration({super.key, required this.labelText, required this.child});
+
+  final String labelText;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      spacing: Spacing.xSmall,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [InputFieldLabel(labelText), child],
+    );
+  }
+}
 
 class PasswordTextField extends StatefulWidget {
   const PasswordTextField({
@@ -16,8 +45,8 @@ class PasswordTextField extends StatefulWidget {
     this.validator,
     this.autofillHints,
     this.textInputAction,
-    this.hintText,
-    this.labelText,
+    required this.hintText,
+    required this.labelText,
     this.errorText,
     this.onChanged,
     this.onFieldSubmitted,
@@ -29,8 +58,8 @@ class PasswordTextField extends StatefulWidget {
   final FormFieldValidator<String>? validator;
   final Iterable<String>? autofillHints;
   final TextInputAction? textInputAction;
-  final String? hintText;
-  final String? labelText;
+  final String hintText;
+  final String labelText;
   final String? errorText;
   final ValueChanged<String>? onChanged;
   final ValueChanged<String>? onFieldSubmitted;
@@ -44,35 +73,37 @@ class _PasswordTextFieldState extends State<PasswordTextField> {
 
   @override
   Widget build(BuildContext context) {
-    return TextFormField(
-      controller: widget.controller,
-      focusNode: widget.focusNode,
-      autofocus: widget.autofocus,
-      obscureText: !_isPasswordVisible,
-      obscuringCharacter: '●',
-      autovalidateMode: AutovalidateMode.onUserInteraction,
-      autofillHints: widget.autofillHints,
-      validator: widget.validator,
-      onTapOutside: (event) => FocusScope.of(context).unfocus(),
-      textInputAction: widget.textInputAction,
-      keyboardType: TextInputType.emailAddress,
-      onChanged: widget.onChanged,
-      onFieldSubmitted: widget.onFieldSubmitted,
-      inputFormatters: [
-        FilteringTextInputFormatter.allow(RegExp(r'[A-Za-z0-9!@#$%^&*_,.?’:;"]')),
-        LengthLimitingTextInputFormatter(56),
-      ],
-      decoration: InputDecoration(
-        labelText: widget.labelText,
-        hintText: widget.hintText,
-        errorText: widget.errorText,
-        suffixIcon: IconButton(
-          onPressed: () {
-            setState(() {
-              _isPasswordVisible = !_isPasswordVisible;
-            });
-          },
-          icon: SvgIcon(_isPasswordVisible ? SvgIcons.eye : SvgIcons.eyeSlash),
+    return InputFieldDecoration(
+      labelText: widget.labelText,
+      child: TextFormField(
+        controller: widget.controller,
+        focusNode: widget.focusNode,
+        autofocus: widget.autofocus,
+        obscureText: !_isPasswordVisible,
+        obscuringCharacter: '●',
+        autovalidateMode: AutovalidateMode.onUserInteraction,
+        autofillHints: widget.autofillHints,
+        validator: widget.validator,
+        onTapOutside: (event) => FocusScope.of(context).unfocus(),
+        textInputAction: widget.textInputAction,
+        keyboardType: TextInputType.emailAddress,
+        onChanged: widget.onChanged,
+        onFieldSubmitted: widget.onFieldSubmitted,
+        inputFormatters: [
+          FilteringTextInputFormatter.allow(RegExp(r'[A-Za-z0-9!@#$%^&*_,.?’:;"]')),
+          LengthLimitingTextInputFormatter(56),
+        ],
+        decoration: InputDecoration(
+          hintText: widget.hintText,
+          errorText: widget.errorText,
+          suffixIcon: IconButton(
+            onPressed: () {
+              setState(() {
+                _isPasswordVisible = !_isPasswordVisible;
+              });
+            },
+            icon: SvgIcon(_isPasswordVisible ? SvgIcons.eye : SvgIcons.eyeSlash),
+          ),
         ),
       ),
     );

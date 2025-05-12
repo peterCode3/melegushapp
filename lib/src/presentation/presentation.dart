@@ -84,4 +84,3 @@ export 'ui/main/user/users/manage/manage_user_screen.dart';
 export 'ui/main/user/users/users_screen.dart';
 export 'ui/main/user/users/users_shell_builder.dart';
 export 'ui/main/user/users/view/view_user_screen.dart';
-export 'ui/settings/settings_screen.dart';

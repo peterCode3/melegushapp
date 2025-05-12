@@ -46,8 +46,6 @@
   "drawerSubItemVehicleTaskTypes": "Типы заданий транспорта",
   "drawerSubItemMyInvoices": "Мои счета",
   "logoutModalTitle": "Внимание",
-  "logoutDescription": "Вы уверены, что хотите выйти из аккаунта?",
-  "logoutButtonLabel": "Выйти",
   "cancelButtonLabel": "Отмена",
   "errorPasswordRequired": "Пожалуйста, введите пароль!",
   "errorPasswordInvalidPattern": "Пароль должен содержать не менее 8 символов, заглавные и строчные буквы, цифры и специальные символы, такие как !@#$%^&*_,.?’:;",
@@ -97,7 +95,6 @@
   "systemModeLabel": "Системная",
   "logoutModalDescription": "Вам нужно будет войти снова, чтобы получить доступ к аккаунту.",
   "profileUpdateSuccessMessage": "Профиль пользователя успешно обновлён!",
-  "editProfileModalTitle": "Редактировать профиль",
   "firstNameFieldHint": "Имя",
   "firstNameFieldLabel": "Имя",
   "lastNameFieldHint": "Фамилия",
@@ -284,14 +281,6 @@
   "vehiclesColumnLabel": "Транспорт",
   "transportCompanyColumnLabel": "Транспортная компания",
   "vehiclesCountLabel": "{count, plural, =0{Нет автомобилей} =1{1 автомобиль} other{{count} автомобиля}}",
-  "@vehiclesCountLabel": {
-    "placeholders": {
-      "count": {
-        "type": "int",
-        "format": "compact"
-      }
-    }
-  },
   "shipmentInfoScreenTitle": "Информация об отправлении",
   "mainDataTitle": "Основные данные",
   "vehicleInformationTitle": "Информация о транспортном средстве",

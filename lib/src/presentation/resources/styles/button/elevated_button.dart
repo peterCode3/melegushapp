@@ -6,7 +6,7 @@ class ElevatedButtonDefaultStyle extends ButtonStyle with _ButtonExpandedForegro
   final ColorScheme colorScheme;
 
   @override
-  WidgetStateProperty<OutlinedBorder?>? get shape => const WidgetStatePropertyAll(Shapes.small);
+  WidgetStateProperty<OutlinedBorder?>? get shape => const WidgetStatePropertyAll(Shapes.medium);
 
   @override
   WidgetStateProperty<Size?>? get minimumSize => const WidgetStatePropertyAll(LayoutConstants.minimumButtonSize);

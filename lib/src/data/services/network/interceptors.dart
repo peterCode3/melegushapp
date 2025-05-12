@@ -104,7 +104,7 @@ class ApiInterceptor extends Interceptor {
                 final Map<String, String> errors = {};
                 responseData.forEach((key, value) {
                   if (value is Iterable && value.isNotEmpty) {
-                    errors[key] = nonFieldErrors.first['message'].toString();
+                    errors[key] = value.first['message'].toString();
                   }
                 });
 

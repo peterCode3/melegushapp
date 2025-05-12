@@ -73,6 +73,7 @@ class AppBlocObserver extends BlocObserver {
     // Show errors with overlay context
     final context = navigatorKey.currentContext;
     final localizations = context?.localizations;
+    _log('_handleExceptions: ${error.runtimeType}');
 
     if (localizations == null) return;
 
@@ -95,9 +96,12 @@ class AppBlocObserver extends BlocObserver {
       case SessionExpiredException():
         context?.read<UserProfileBloc>().add(const UserLoggedOut());
         break;
-      case InvalidResponseException(message: String? message):
+      case InvalidResponseException(message: String? message, errors: Map<String, dynamic>? errors):
         if (message != null && message.isNotEmpty) {
           showErrorMessage(context: overlayContext, content: message);
+        } else if (errors != null && errors.isNotEmpty) {
+          String error = errors.entries.fold('', (previousValue, element) => '$previousValue${element.value}\n').trim();
+          showErrorMessage(context: overlayContext, content: error);
         } else {
           showErrorMessage(context: overlayContext, content: localizations.unknownErrorMessage);
         }

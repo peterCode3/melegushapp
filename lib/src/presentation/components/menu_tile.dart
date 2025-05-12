@@ -39,10 +39,9 @@ class MenuTile extends StatelessWidget {
     }
 
     return ListTile(
-      shape: Shapes.medium,
-      tileColor: colorScheme.surfaceContainer,
+      shape: Shapes.medium.copyWith(side: BorderSide(color: colorScheme.outline)),
+      tileColor: colorScheme.surfaceContainerLowest,
       titleTextStyle: textTheme.labelLarge,
-      visualDensity: VisualDensity.comfortable,
       leadingAndTrailingTextStyle: textTheme.bodyMedium,
       contentPadding: contentPadding ?? const EdgeInsetsDirectional.only(start: Spacing.normal, end: Spacing.small),
       iconColor: color ?? colorScheme.onPrimaryContainer,
@@ -113,6 +112,7 @@ class GridMenuTile extends StatelessWidget {
     final ThemeData(:colorScheme, :textTheme) = Theme.of(context);
 
     return Card(
+      color: colorScheme.surfaceContainer,
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onPressed,

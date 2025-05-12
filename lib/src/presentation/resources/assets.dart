@@ -5,6 +5,8 @@ abstract interface class SvgIcons {
   static const String arrowRight = '${_path}arrow-right.svg';
   static const String arrowUp = '${_path}arrow-up.svg';
   static const String arrowDown = '${_path}arrow-down.svg';
+  static const String arrowBack = '${_path}arrow-back.svg';
+  static const String arrowNext = '${_path}arrow-next.svg';
   static const String menu = '${_path}menu.svg';
   static const String warning = '${_path}warning.svg';
   static const String eye = '${_path}eye.svg';
@@ -67,4 +69,27 @@ abstract interface class CustomerNavIcons {
   static const String profile = '${_path}profile.svg';
   static const String shipments = '${_path}shipments.svg';
   static const String vehicles = '${_path}vehicles.svg';
+}
+
+abstract interface class ProfileMenuIcons {
+  static const _path = 'assets/icons/profile/';
+
+  static const String changePassword = '${_path}change-password.svg';
+  static const String language = '${_path}language.svg';
+  static const String logout = '${_path}logout.svg';
+  static const String myProfile = '${_path}my-profile.svg';
+  static const String theme = '${_path}theme.svg';
+
+  static const String dashboard = '${_path}dashboard.svg';
+  static const String finance = '${_path}finance.svg';
+  static const String profile = '${_path}profile.svg';
+  static const String shipments = '${_path}shipments.svg';
+  static const String vehicles = '${_path}vehicles.svg';
+}
+
+abstract interface class VectorImages {
+  static const _path = 'assets/vectors/';
+
+  static const String headerDecoration = '${_path}header-decoration.svg';
+  static const String logout = '${_path}logout.svg';
 }

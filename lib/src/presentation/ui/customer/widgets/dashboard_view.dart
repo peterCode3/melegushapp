@@ -5,7 +5,6 @@ import 'package:melegush/src/presentation/components/components.dart';
 
 import '../../main/dashboard/logic/dashboard_bloc.dart';
 import '../../main/dashboard/logic/dashboard_event.dart';
-import 'profile_menu.dart';
 
 class CustomerDashboardView extends StatelessWidget {
   const CustomerDashboardView({super.key});
@@ -27,7 +26,7 @@ class _DashboardView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const Scaffold(
-      appBar: AppToolbar(title: Text('Dashboard'), actions: [ProfileMenuButton()]),
+      appBar: AppToolbar(title: Text('Dashboard')),
       body: _DashboardContentView(),
     );
   }
