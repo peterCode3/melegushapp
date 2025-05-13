@@ -5,9 +5,8 @@ import 'package:gap/gap.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
+import 'package:melegush/src/presentation/logic/vehicle_detail.dart';
 import 'package:melegush/src/utils/utils.dart';
-
-import 'logic/vehicle_info_cubit.dart';
 
 class VehicleInfoScreen extends StatelessWidget {
   const VehicleInfoScreen({super.key, required this.id, this.vehicleData});
@@ -19,7 +18,7 @@ class VehicleInfoScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) {
-        return VehicleInfoCubit(id: id, vehicleData: vehicleData, logisticRepository: RepositoryProvider.of(context))
+        return VehicleDetailCubit(id: id, vehicleData: vehicleData, logisticRepository: RepositoryProvider.of(context))
           ..fetch();
       },
       child: const _VehicleInfoView(),
@@ -53,9 +52,9 @@ class _VehicleInfoContentView extends StatelessWidget {
     final ThemeData(:colorScheme, :textTheme) = context.theme;
     final localizations = context.localizations;
 
-    final vehicleData = context.select<VehicleInfoCubit, LogisticVehicleData?>((cubit) => cubit.state.data);
+    final vehicleData = context.select<VehicleDetailCubit, LogisticVehicleData?>((cubit) => cubit.state.data);
     if (vehicleData == null) {
-      final loading = context.select<VehicleInfoCubit, bool>((cubit) => cubit.state.loading);
+      final loading = context.select<VehicleDetailCubit, bool>((cubit) => cubit.state.loading);
       return Visibility(visible: loading, child: const LoadingIndicator());
     }
 

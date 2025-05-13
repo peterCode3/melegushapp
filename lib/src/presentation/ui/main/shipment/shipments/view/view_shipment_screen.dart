@@ -7,12 +7,11 @@ import 'package:melegush/src/data/model/shipment/shipment_model.dart';
 import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/helpers/user_permission_helper.dart';
+import 'package:melegush/src/presentation/logic/shipment_detail.dart';
 import 'package:melegush/src/presentation/logic/user_profile.dart';
 import 'package:melegush/src/presentation/resources/resources.dart';
 import 'package:melegush/src/utils/utils.dart';
 import 'package:ui_components/ui_components.dart';
-
-import 'logic/shipment_detail_cubit.dart';
 
 class ViewShipmentScreen extends StatelessWidget {
   const ViewShipmentScreen({super.key, required this.id, this.shipmentData});
@@ -26,7 +25,7 @@ class ViewShipmentScreen extends StatelessWidget {
       create: (context) {
         return ShipmentDetailCubit(
           id: id,
-          shipmentData: shipmentData,
+          initialShipmentData: shipmentData,
           shipmentRepository: RepositoryProvider.of(context),
         )..fetch();
       },

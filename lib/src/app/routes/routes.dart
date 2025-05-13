@@ -65,6 +65,7 @@ class AppRoutes with ChangeNotifier {
               bool isCustomer = context.read<UserProfileBloc>().state.data?.isCustomer ?? true;
               if (isCustomer) return '/customer';
 
+              // return '/customer';
               return null;
             },
             routes: [
@@ -84,7 +85,7 @@ class AppRoutes with ChangeNotifier {
                           if (state.extra case {'vehicle': LogisticVehicleData data}) {
                             vehicleData = data;
                           }
-                          return VehicleInfoScreen(id: id, vehicleData: vehicleData);
+                          return ViewVehicleScreen(id: id, vehicleData: vehicleData);
                         },
                       ),
                       GoRoute(
@@ -680,38 +681,44 @@ class AppRoutes with ChangeNotifier {
       ),
       GoRoute(
         path: '/customer',
-        builder: (context, state) => const CustomerScreen(),
         redirect: (context, state) {
           if (!_userAuthorized) return '/auth';
 
-          bool isCustomer = context.read<UserProfileBloc>().state.data?.isCustomer ?? true;
-          if (!isCustomer) return '/';
+          // bool isCustomer = context.read<UserProfileBloc>().state.data?.isCustomer ?? true;
+          // if (!isCustomer) return '/';
 
           return null;
         },
+        builder: (context, state) => const CustomerScreen(),
         routes: [
           GoRoute(
-            path: 'logistic/vehicle',
-            builder: (context, state) => const LogisticVehicleListScreen(),
+            path: 'vehicle/detail/:id',
             redirect: _requirePermission(UserPermissionConstants.viewLogisticVehicles),
-            routes: [
-              GoRoute(
-                path: 'view/:id',
-                builder: (context, state) {
-                  final id = state.pathParameters['id'].toInt();
-                  LogisticVehicleData? vehicleData;
-                  if (state.extra case {'vehicle': LogisticVehicleData data}) {
-                    vehicleData = data;
-                  }
-                  return VehicleInfoScreen(id: id, vehicleData: vehicleData);
-                },
-              ),
-            ],
+            builder: (context, state) {
+              final id = state.pathParameters['id'].toInt();
+              LogisticVehicleData? vehicleData;
+              if (state.extra case {'vehicleData': LogisticVehicleData data}) {
+                vehicleData = data;
+              }
+              return CustomerVehicleDetailScreen(id: id, vehicleData: vehicleData);
+            },
+          ),
+          GoRoute(
+            path: 'shipment/detail/:id',
+            redirect: _requirePermission(UserPermissionConstants.viewShipment),
+            builder: (context, state) {
+              final id = state.pathParameters['id'].toInt();
+              ShipmentData? shipmentData;
+              if (state.extra case {'shipmentData': ShipmentData data}) {
+                shipmentData = data;
+              }
+              return CustomerShipmentDetailScreen(id: id, shipmentData: shipmentData);
+            },
           ),
           GoRoute(
             path: 'finance/my-invoice',
-            builder: (context, state) => const FinanceMyInvoicesListScreen(),
             redirect: _requirePermission(UserPermissionConstants.viewFinanceMyInvoices),
+            builder: (context, state) => const FinanceMyInvoicesListScreen(),
           ),
         ],
       ),

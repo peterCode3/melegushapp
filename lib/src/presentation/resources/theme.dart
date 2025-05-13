@@ -31,9 +31,9 @@ class MelegushAppTheme {
 
   static StatusColor get _statusColor {
     return const StatusColor(
-      pending: Color(0xFFF5AF19),
-      inProgress: Color(0xFFFF6B00),
-      success: Color(0xFF00AA73),
+      pending: Color(0xFFDEAE00),
+      inProgress: Color(0xFFD6720E),
+      success: Color(0xFF077C56),
       warning: Color(0xFF32ADE6),
     );
   }
@@ -57,8 +57,8 @@ class MelegushAppTheme {
       brightness: Brightness.light,
       primary: appColorScheme.primary,
       onPrimary: appColorScheme.onPrimary,
-      primaryContainer: Color.alphaBlend(Colors.white.withValues(alpha: 0.75), appColorScheme.primary),
-      onPrimaryContainer: appColorScheme.primary,
+      primaryContainer: Color.alphaBlend(appColorScheme.primary.withValues(alpha: 0.25), Colors.white),
+      onPrimaryContainer: Color.alphaBlend(appColorScheme.primary.withValues(alpha: 0.75), Colors.black),
       secondary: const Color(0xFF00B8D9),
       onSecondary: const Color(0xFF111111),
       error: const Color(0xFFF62F2F),
@@ -88,8 +88,8 @@ class MelegushAppTheme {
       brightness: Brightness.dark,
       primary: appColorScheme.primary,
       onPrimary: appColorScheme.onPrimary,
-      primaryContainer: Color.alphaBlend(Colors.black.withValues(alpha: 0.75), appColorScheme.primary),
-      onPrimaryContainer: appColorScheme.primary,
+      primaryContainer: Color.alphaBlend(appColorScheme.primary.withValues(alpha: 0.25), Colors.black),
+      onPrimaryContainer: Color.alphaBlend(appColorScheme.primary.withValues(alpha: 0.75), Colors.white),
       secondary: const Color(0xFF00B8D9),
       onSecondary: const Color(0xFF111111),
       error: const Color(0xFFEC3E33),
@@ -139,6 +139,12 @@ class MelegushAppTheme {
       chipTheme: _chipThemeData(colorScheme),
       drawerTheme: _drawerThemeData(colorScheme),
       dataTableTheme: _dataTableThemeData(colorScheme),
+      scrollbarTheme: ScrollbarThemeData(
+        mainAxisMargin: Spacing.xSmall,
+        radius: ShapeCornerRadius.small,
+        crossAxisMargin: Spacing.xSmall,
+        thumbColor: WidgetStatePropertyAll(colorScheme.surfaceContainerHighest),
+      ),
     );
   }
 
@@ -157,14 +163,14 @@ class MelegushAppTheme {
       labelMedium: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, letterSpacing: 0.5, height: 1.2),
       labelSmall: TextStyle(fontSize: 11, fontWeight: FontWeight.w500, letterSpacing: 0.5, height: 1.2),
       bodyLarge: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, letterSpacing: 0.5, height: 1.5),
-      bodyMedium: TextStyle(fontSize: 14, fontWeight: FontWeight.w400, letterSpacing: 0.25, height: 1.5),
+      bodyMedium: TextStyle(fontSize: 14, fontWeight: FontWeight.w500, letterSpacing: 0.25, height: 1.5),
       bodySmall: TextStyle(fontSize: 12, fontWeight: FontWeight.w400, letterSpacing: 0.4, height: 1.5),
     );
   }
 
   CardThemeData _cardThemeData(ColorScheme colorScheme) {
     return CardThemeData(
-      elevation: 4,
+      elevation: 0,
       margin: EdgeInsets.zero,
       color: colorScheme.surfaceContainerLowest,
       shape: Shapes.medium.copyWith(side: BorderSide(color: colorScheme.outline)),

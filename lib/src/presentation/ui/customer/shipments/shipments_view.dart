@@ -2,11 +2,12 @@ import 'package:adaptive_layout/adaptive_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
+import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/logic/pagination/pagination_event.dart';
-import 'package:melegush/src/presentation/resources/assets.dart';
+import 'package:melegush/src/presentation/resources/resources.dart';
 import 'package:melegush/src/utils/utils.dart';
 import 'package:ui_components/ui_components.dart';
 
@@ -33,7 +34,10 @@ class _ShipmentListView extends StatelessWidget {
   Widget build(BuildContext context) {
     final localizations = context.localizations;
 
-    return Scaffold(appBar: AppToolbar(title: Text("Shipment List")), body: const _ShipmentListContentView());
+    return Scaffold(
+      appBar: AppToolbar(title: Text(localizations.shipmentListScreenTitle)),
+      body: const _ShipmentListContentView(),
+    );
   }
 }
 
@@ -141,83 +145,114 @@ class _ShipmentItemView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final ThemeData(:colorScheme, :textTheme, :extension) = context.theme;
+    final statusColor = extension<StatusColor>()!;
     final languageCode = context.locale.languageCode;
-    final ThemeData(:colorScheme, :textTheme) = context.theme;
 
     return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(Spacing.medium),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: Spacing.small,
-          children: [
-            Column(
-              spacing: Spacing.xSmall,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'ID: ${data.id}',
-                  style: textTheme.bodySmall?.copyWith(fontFeatures: [const FontFeature.tabularFigures()]),
-                ),
-                Text(
-                  data.shipmentType.name.byLocale(languageCode),
-                  style: textTheme.titleMedium?.copyWith(color: colorScheme.primary),
-                ),
-                Text(data.company?.name ?? '-', style: textTheme.bodySmall?.copyWith(color: colorScheme.primary)),
-              ],
-            ),
-            Row(
-              spacing: Spacing.small,
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Flexible(
-                  child: Wrap(
-                    spacing: Spacing.medium,
-                    runSpacing: Spacing.medium,
-                    children: [
-                      Container(
-                        decoration: BoxDecoration(
-                          borderRadius: ShapeBorderRadius.small,
-                          border: Border.all(color: colorScheme.outline),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: () => context.push('/customer/shipment/detail/${data.id}', extra: {'shipmentData': data}),
+        child: Padding(
+          padding: const EdgeInsets.all(Spacing.medium),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: Spacing.medium,
+            children: [
+              Row(
+                spacing: Spacing.small,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: Column(
+                      spacing: Spacing.xSmall,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'ID: ${data.id}',
+                          style: textTheme.bodySmall?.copyWith(fontFeatures: [const FontFeature.tabularFigures()]),
                         ),
-                        padding: const EdgeInsets.all(Spacing.small),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          spacing: Spacing.xSmall,
-                          children: [
-                            SvgIcon(SvgIcons.calendar, size: 16, color: colorScheme.onSurfaceVariant),
-                            Text(
-                              data.datetime.toLocalString(AppConstants.localDateFormat),
-                              style: textTheme.bodySmall?.copyWith(color: colorScheme.onSurfaceVariant),
-                            ),
-                          ],
+                        Text(
+                          data.shipmentType.name.byLocale(languageCode),
+                          style: textTheme.titleMedium?.copyWith(color: colorScheme.primary),
                         ),
-                      ),
-                      Container(
-                        decoration: BoxDecoration(
-                          borderRadius: ShapeBorderRadius.small,
-                          border: Border.all(color: colorScheme.outline),
+                        Text(
+                          data.company?.name ?? '-',
+                          style: textTheme.bodySmall?.copyWith(color: colorScheme.primary),
                         ),
-                        padding: const EdgeInsets.all(Spacing.small),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          spacing: Spacing.xSmall,
-                          children: [
-                            SvgIcon(SvgIcons.clock, size: 16, color: colorScheme.onSurfaceVariant),
-                            Text(
-                              data.datetime.toLocalString(AppConstants.localTimeFormat),
-                              style: textTheme.bodySmall?.copyWith(color: colorScheme.onSurfaceVariant),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
-                ),
-                SvgIcon(SvgIcons.arrowNext, color: colorScheme.primary),
-              ],
-            ),
-          ],
+                  Material(
+                    shape: const StadiumBorder(),
+                    color: Color.alphaBlend(
+                      (data.completed ? statusColor.success : statusColor.inProgress).withAlpha(50),
+                      colorScheme.surfaceContainerLowest,
+                    ),
+                    textStyle: textTheme.labelMedium,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: Spacing.medium, vertical: Spacing.small),
+                      child: Text(
+                        data.completed ? 'Completed' : 'In-Progress',
+                        style: TextStyle(color: data.completed ? statusColor.success : statusColor.inProgress),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              Row(
+                spacing: Spacing.small,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Flexible(
+                    child: Wrap(
+                      spacing: Spacing.medium,
+                      runSpacing: Spacing.medium,
+                      children: [
+                        Container(
+                          decoration: BoxDecoration(
+                            borderRadius: ShapeBorderRadius.small,
+                            border: Border.all(color: colorScheme.outline),
+                          ),
+                          padding: const EdgeInsets.all(Spacing.small),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            spacing: Spacing.xSmall,
+                            children: [
+                              SvgIcon(SvgIcons.calendar, size: 16, color: colorScheme.onSurfaceVariant),
+                              Text(
+                                data.datetime.toLocalString(AppConstants.localDateFormat),
+                                style: textTheme.bodySmall?.copyWith(color: colorScheme.onSurfaceVariant),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Container(
+                          decoration: BoxDecoration(
+                            borderRadius: ShapeBorderRadius.small,
+                            border: Border.all(color: colorScheme.outline),
+                          ),
+                          padding: const EdgeInsets.all(Spacing.small),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            spacing: Spacing.xSmall,
+                            children: [
+                              SvgIcon(SvgIcons.clock, size: 16, color: colorScheme.onSurfaceVariant),
+                              Text(
+                                data.datetime.toLocalString(AppConstants.localTimeFormat),
+                                style: textTheme.bodySmall?.copyWith(color: colorScheme.onSurfaceVariant),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  SvgIcon(SvgIcons.arrowNext, color: colorScheme.primary),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );
