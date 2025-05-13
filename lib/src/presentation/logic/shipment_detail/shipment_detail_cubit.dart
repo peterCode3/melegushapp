@@ -5,8 +5,8 @@ import 'package:melegush/src/data/data.dart';
 typedef ShipmentDetailState = DataState<ShipmentData>;
 
 final class ShipmentDetailCubit extends BaseCubit<ShipmentDetailState> {
-  ShipmentDetailCubit({required this.id, required this.shipmentRepository, ShipmentData? shipmentData})
-    : super(ShipmentDetailState(data: shipmentData));
+  ShipmentDetailCubit({required this.id, required this.shipmentRepository, ShipmentData? initialShipmentData})
+    : super(ShipmentDetailState(data: initialShipmentData));
 
   final int id;
   @protected
