@@ -224,6 +224,7 @@ final class LogisticRepository extends BaseRepository {
     required LocalizedValue name,
     required int? iconId,
     required XFile? icon,
+    required String statusType,
   }) async {
     if (icon != null) {
       final attachment = await _apiService.uploadFile('destination_icon', icon);
@@ -232,8 +233,9 @@ final class LogisticRepository extends BaseRepository {
     final request = CreateUpdateLogisticDeliveryStatusRequest(
       id: id,
       name: name,
-      icon: iconId!,
+      icon: iconId,
       datetime: DateTime.now().toUtc().toIso8601String(),
+      statusType: statusType,
     );
     LogisticDeliveryStatusData responseData;
     if (id == null) {

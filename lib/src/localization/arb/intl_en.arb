@@ -419,5 +419,13 @@
   "myFinancesTitle": "My Finances",
   "updateButtonLabel": "Update",
   "myProfileModalTitle": "My Profile",
-  "confirmButtonLabel": "Confirm"
+  "confirmButtonLabel": "Confirm",
+  "shipmentListScreenTitle": "Shipment List",
+  "shipmentDetailsScreenTitle": "Shipment Details",
+  "vehicleListScreenTitle": "Vehicle List",
+  "vehicleDetailsScreenTitle": "Vehicle Details",
+  "statusTypeColumnLabel": "Status Type",
+  "errorStatusTypeIsRequired": "Status type is required!",
+  "statusTypeFieldLabel": "Status Type",
+  "statusTypeFieldHint": "Select status type"
 }

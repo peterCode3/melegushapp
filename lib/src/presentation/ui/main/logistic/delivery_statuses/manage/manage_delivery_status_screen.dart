@@ -6,6 +6,7 @@ import 'package:melegush/src/core/base/progress_status.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
+import 'package:melegush/src/presentation/helpers/delivery_status_type_helper.dart';
 import 'package:melegush/src/presentation/helpers/loading_dialog_handler.dart';
 import 'package:melegush/src/presentation/presentation.dart';
 import 'package:melegush/src/presentation/resources/resources.dart';
@@ -73,9 +74,7 @@ class _ManageLogisticDeliveryStatusView extends StatelessWidget {
         child: BottomPersistenceBar(
           children: [
             BlocSelector<ManageLogisticDeliveryStatusCubit, ManageLogisticDeliveryStatusState, bool>(
-              selector: (state) {
-                return !state.isPure && state.isValid && (state.attachment.hasValue || state.attachmentFile.hasValue);
-              },
+              selector: (state) => !state.isPure && state.isValid,
               builder: (context, isValid) {
                 return ElevatedButton(
                   style: ElevatedButtonPrimaryStyle(context),
@@ -171,6 +170,36 @@ class _ManageLogisticDeliveryStatusFormState extends State<_ManageLogisticDelive
                           labelText: '${localizations.nameFieldLabel} (${Language.russian.name})',
                           errorText: switch (russianNameInput.displayError) {
                             LogisticDeliveryStatusNameInputError.required => localizations.errorNameRequired,
+                            null => null,
+                          },
+                        ),
+                      );
+                    },
+                  ),
+                  BlocSelector<
+                    ManageLogisticDeliveryStatusCubit,
+                    ManageLogisticDeliveryStatusState,
+                    LogisticDeliveryStatusTypeInput
+                  >(
+                    selector: (state) => state.statusTypeInput,
+                    builder: (context, statusTypeInput) {
+                      return DropdownButtonFormField<String>(
+                        value: statusTypeInput.value,
+                        items: List.generate(statusTypes.length, (index) {
+                          final statusType = statusTypes[index];
+                          return DropdownMenuItem<String>(
+                            value: statusType,
+                            child: Text(DeliveryStatusTypeWrapper(statusType).getLabel(context)),
+                          );
+                        }),
+                        onChanged: (value) {
+                          context.read<ManageLogisticDeliveryStatusCubit>().onStatusTypeChanged(value);
+                        },
+                        decoration: InputDecoration(
+                          labelText: localizations.statusTypeFieldLabel,
+                          hintText: localizations.statusTypeFieldHint,
+                          errorText: switch (statusTypeInput.displayError) {
+                            LogisticDeliveryStatusTypeInputError.required => localizations.errorStatusTypeIsRequired,
                             null => null,
                           },
                         ),

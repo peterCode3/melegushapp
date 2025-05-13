@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
+import 'package:melegush/src/presentation/helpers/delivery_status_type_helper.dart';
 import 'package:melegush/src/presentation/helpers/user_permission_helper.dart';
 import 'package:melegush/src/presentation/presentation.dart';
 import 'package:melegush/src/utils/utils.dart';
@@ -120,6 +121,7 @@ class _LogisticDeliveryStatusContentViewState extends State<_LogisticDeliverySta
                     columns: [
                       PaginationDataColumn(label: localizations.idColumnLabel),
                       PaginationDataColumn(label: localizations.nameColumnLabel),
+                      PaginationDataColumn(label: localizations.statusTypeColumnLabel),
                       PaginationDataColumn(label: localizations.iconColumnLabel),
                       PaginationDataColumn(label: localizations.actionsColumnLabel),
                     ],
@@ -128,6 +130,12 @@ class _LogisticDeliveryStatusContentViewState extends State<_LogisticDeliverySta
                         children: [
                           PaginationDataCell(child: Text(data[index].id.toString())),
                           PaginationDataCell(label: data[index].name.byLocale(languageCode)),
+                          PaginationDataCell(
+                            label:
+                                data[index].statusType == null
+                                    ? null
+                                    : DeliveryStatusTypeWrapper(data[index].statusType!).getLabel(context),
+                          ),
                           PaginationDataCell(
                             child: Builder(
                               builder: (context) {

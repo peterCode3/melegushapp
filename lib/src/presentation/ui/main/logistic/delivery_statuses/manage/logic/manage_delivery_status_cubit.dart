@@ -24,6 +24,10 @@ final class ManageLogisticDeliveryStatusCubit extends BaseCubit<ManageLogisticDe
                data == null
                    ? const LogisticDeliveryStatusNameInput.pure()
                    : LogisticDeliveryStatusNameInput.dirty(data.name.ru),
+           statusTypeInput:
+               data == null
+                   ? const LogisticDeliveryStatusTypeInput.pure()
+                   : LogisticDeliveryStatusTypeInput.dirty(data.statusType),
            attachment: Optional(data?.icon),
          ),
        );
@@ -42,6 +46,10 @@ final class ManageLogisticDeliveryStatusCubit extends BaseCubit<ManageLogisticDe
     emit(state.copyWith(russianNameInput: LogisticDeliveryStatusNameInput.dirty(value)));
   }
 
+  void onStatusTypeChanged(String? value) {
+    emit(state.copyWith(statusTypeInput: LogisticDeliveryStatusTypeInput.dirty(value)));
+  }
+
   Future<void> onSelectAttachment() async {
     final result = await FilePicker.platform.pickFiles(
       withData: true,
@@ -58,7 +66,7 @@ final class ManageLogisticDeliveryStatusCubit extends BaseCubit<ManageLogisticDe
   }
 
   Future<void> save() async {
-    if (state.isNotValid || (state.attachmentFile.value == null && state.attachment.value == null)) return;
+    if (state.isNotValid) return;
 
     try {
       emit(state.copyWith(status: const ProgressStatus.processing()));
@@ -68,6 +76,7 @@ final class ManageLogisticDeliveryStatusCubit extends BaseCubit<ManageLogisticDe
           name: LocalizedValue(en: state.englishNameInput.value.trim(), ru: state.russianNameInput.value.trim()),
           icon: state.attachmentFile.value,
           iconId: state.attachment.value?.id,
+          statusType: state.statusTypeInput.value!,
         ),
         loadingHandler: _loadingHandler.handleLoading,
         throwOnError: true,

@@ -85,8 +85,7 @@ final class LogisticPhotoCategoryListRequest extends Equatable {
 final class LogisticInvoiceListRequest extends Equatable {
   const LogisticInvoiceListRequest({required this.page, required this.pageSize, this.search});
 
-  factory LogisticInvoiceListRequest.fromJson(Map<String, dynamic> json) =>
-      _$LogisticInvoiceListRequestFromJson(json);
+  factory LogisticInvoiceListRequest.fromJson(Map<String, dynamic> json) => _$LogisticInvoiceListRequestFromJson(json);
 
   final int page;
   final int pageSize;
@@ -179,6 +178,7 @@ final class CreateUpdateLogisticDeliveryStatusRequest extends Equatable {
     required this.name,
     required this.icon,
     required this.datetime,
+    required this.statusType,
   });
 
   factory CreateUpdateLogisticDeliveryStatusRequest.fromJson(Map<String, dynamic> json) =>
@@ -186,11 +186,12 @@ final class CreateUpdateLogisticDeliveryStatusRequest extends Equatable {
 
   final int? id;
   final LocalizedValue name;
-  final int icon;
+  final int? icon;
   final String datetime;
+  final String statusType;
 
   @override
-  List<Object?> get props => [id, name, icon, datetime];
+  List<Object?> get props => [id, name, icon, datetime, statusType];
 
   Map<String, dynamic> toJson() => _$CreateUpdateLogisticDeliveryStatusRequestToJson(this);
 }
