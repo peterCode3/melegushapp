@@ -78,22 +78,47 @@ class _DeliveryHistoryItemView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ThemeData(:colorScheme, :textTheme) = context.theme;
+    final ThemeData(:colorScheme, :textTheme, :extension) = context.theme;
+    final statusColor = extension<StatusColor>()!;
     final languageCode = context.locale.languageCode;
 
     return Card(
       child: Padding(
-        padding: EdgeInsets.all(Spacing.medium),
+        padding: const EdgeInsets.all(Spacing.medium),
         child: Column(
           spacing: Spacing.medium,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
                   data.status?.name.byLocale(languageCode) ?? '-',
                   style: textTheme.titleMedium?.copyWith(color: colorScheme.primary),
                 ),
+                if (data.status?.statusType != null)
+                  Builder(
+                    builder: (context) {
+                      Color color = switch (data.status?.statusType) {
+                        'initial' => statusColor.pending,
+                        'complete' || 'handed_over' => statusColor.success,
+                        _ => statusColor.inProgress,
+                      };
+
+                      return Material(
+                        shape: const StadiumBorder(),
+                        color: Color.alphaBlend(color.withAlpha(50), colorScheme.surfaceContainerLowest),
+                        textStyle: textTheme.labelMedium,
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: Spacing.medium, vertical: Spacing.small),
+                          child: Text(
+                            DeliveryStatusTypeWrapper(data.status?.statusType ?? '').getLabel(context),
+                            style: TextStyle(color: color),
+                          ),
+                        ),
+                      );
+                    },
+                  ),
               ],
             ),
 

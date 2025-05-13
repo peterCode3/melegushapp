@@ -5,6 +5,7 @@ import 'package:gap/gap.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
+import 'package:melegush/src/presentation/helpers/delivery_status_type_helper.dart';
 import 'package:melegush/src/presentation/logic/vehicle_detail.dart';
 import 'package:melegush/src/presentation/resources/resources.dart';
 import 'package:melegush/src/utils/utils.dart';
@@ -51,7 +52,6 @@ class _VehicleDetailContentView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final languageCode = context.locale.languageCode;
     final ThemeData(:colorScheme, :textTheme) = context.theme;
     final localizations = context.localizations;
 
@@ -78,125 +78,117 @@ class _VehicleDetailContentView extends StatelessWidget {
           SafeArea(
             top: false,
             bottom: false,
-            minimum: const EdgeInsets.all(Spacing.normal),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: Spacing.normal,
-              children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  spacing: Spacing.medium,
-                  children: [
-                    Text(localizations.mainDataTitle, style: textTheme.titleMedium),
-                    InfoTable(
+            minimum: const EdgeInsets.symmetric(horizontal: Spacing.normal),
+            child: Card(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  ListTile(
+                    titleTextStyle: textTheme.titleMedium,
+                    title: Text(localizations.vehicleTitleInformationTitle),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(Spacing.normal, Spacing.small, Spacing.normal, Spacing.normal),
+                    child: Column(
+                      spacing: Spacing.small,
                       children: [
-                        InfoTableRow(label: Text(localizations.idColumnLabel), child: Text(data.id.toString())),
-                        InfoTableRow(label: Text(localizations.manufactureColumnLabel), child: Text(data.manufacturer)),
-                        InfoTableRow(label: Text(localizations.modelColumnLabel), child: Text(data.model)),
-                        InfoTableRow(label: Text(localizations.vinColumnLabel), child: Text(data.vin)),
-                        InfoTableRow(
-                          label: Text(localizations.customerColumnLabel),
-                          child: Text(data.customer?.fullName ?? '-'),
+                        Row(
+                          textBaseline: TextBaseline.alphabetic,
+                          crossAxisAlignment: CrossAxisAlignment.baseline,
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Flexible(child: Text('Title Received Date', style: textTheme.bodySmall)),
+                            Flexible(
+                              child: Text(
+                                data.title?.titleReceivedDate?.toLocalString(AppConstants.localDateFormat) ?? '-',
+                                style: TextStyle(color: colorScheme.primary, fontWeight: FontWeight.w600),
+                              ),
+                            ),
+                          ],
                         ),
-                        InfoTableRow(
-                          label: Text(localizations.deliveryDestinationsColumnLabel),
-                          child:
-                              data.destination == null
-                                  ? Text(localizations.notSpecifiedLabel, style: TextStyle(color: colorScheme.error))
-                                  : Text(
-                                    '${data.destination?.country.byLocale(languageCode)}, ${data.destination?.city.byLocale(languageCode)}',
-                                  ),
+                        Row(
+                          textBaseline: TextBaseline.alphabetic,
+                          crossAxisAlignment: CrossAxisAlignment.baseline,
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Flexible(child: Text('Title', style: textTheme.bodySmall)),
+                            Flexible(
+                              child: Text(
+                                data.title?.isTitle ?? false ? localizations.yesLabel : localizations.noLabel,
+                                style: TextStyle(color: colorScheme.primary),
+                              ),
+                            ),
+                          ],
                         ),
-                        InfoTableRow(
-                          label: Text(localizations.statusColumnLabel),
-                          child: Text(data.status?.status?.name.byLocale(languageCode) ?? '-'),
+                        Row(
+                          textBaseline: TextBaseline.alphabetic,
+                          crossAxisAlignment: CrossAxisAlignment.baseline,
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Flexible(child: Text('Title Type', style: textTheme.bodySmall)),
+                            Flexible(
+                              child: Text(data.title?.titleType ?? '-', style: TextStyle(color: colorScheme.primary)),
+                            ),
+                          ],
                         ),
-                        InfoTableRow(
-                          label: Text(localizations.containerNumberColumnLabel),
-                          child: Text(data.containerNo ?? '-'),
+                        Row(
+                          textBaseline: TextBaseline.alphabetic,
+                          crossAxisAlignment: CrossAxisAlignment.baseline,
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Flexible(child: Text('Title Number', style: textTheme.bodySmall)),
+                            Flexible(
+                              child: Text(data.title?.titleNo ?? '-', style: TextStyle(color: colorScheme.primary)),
+                            ),
+                          ],
                         ),
-                        InfoTableRow(
-                          label: Text(localizations.keysColumnLabel),
-                          child: Text(data.isKey ? localizations.yesLabel : localizations.noLabel),
+                        Row(
+                          textBaseline: TextBaseline.alphabetic,
+                          crossAxisAlignment: CrossAxisAlignment.baseline,
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Flexible(child: Text('Title State', style: textTheme.bodySmall)),
+                            Flexible(
+                              child: Text(data.title?.titleState ?? '-', style: TextStyle(color: colorScheme.primary)),
+                            ),
+                          ],
                         ),
-                        InfoTableRow(
-                          label: Text(localizations.hybridColumnLabel),
-                          child: Text(data.isHybrid ? localizations.yesLabel : localizations.noLabel),
+                        Row(
+                          textBaseline: TextBaseline.alphabetic,
+                          crossAxisAlignment: CrossAxisAlignment.baseline,
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Flexible(child: Text('Title Amount', style: textTheme.titleMedium)),
+                            Flexible(
+                              child: Text(
+                                data.title?.titleAmount == null ? '-' : '\$${data.title?.titleAmount}',
+                                style: TextStyle(color: colorScheme.primary, fontSize: 20, fontWeight: FontWeight.w700),
+                              ),
+                            ),
+                          ],
                         ),
                       ],
                     ),
-                  ],
-                ),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  spacing: Spacing.medium,
-                  children: [
-                    Text(localizations.vehicleCharacteristicsTitle, style: textTheme.titleMedium),
-                    InfoTable(
-                      children: [
-                        InfoTableRow(
-                          label: Text(localizations.yearsOfManufactureColumnLabel),
-                          child: Text(data.characteristics?.year ?? '-'),
-                        ),
-                        InfoTableRow(
-                          label: Text(localizations.colorColumnLabel),
-                          child: Text(data.characteristics?.color ?? '-'),
-                        ),
-                        InfoTableRow(
-                          label: Text(localizations.lotIdColumnLabel),
-                          child: Text(data.characteristics?.lotId ?? '-'),
-                        ),
-                        InfoTableRow(
-                          label: Text(localizations.buyerIdColumnLabel),
-                          child: Text(data.characteristics?.buyerId ?? '-'),
-                        ),
-                      ],
+                  ),
+                  if (data.documents.isNotEmpty) ...[
+                    const Divider(indent: Spacing.normal, endIndent: Spacing.normal),
+                    const Gap(Spacing.small),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      spacing: Spacing.xSmall,
+                      children: List.generate(data.documents.length, (index) {
+                        final document = data.documents[index];
+
+                        return _DocumentItemView(document: document);
+                      }),
                     ),
+                    const Gap(Spacing.normal),
                   ],
-                ),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  spacing: Spacing.medium,
-                  children: [
-                    Text(localizations.vehicleTitleInformationTitle, style: textTheme.titleMedium),
-                    InfoTable(
-                      children: [
-                        InfoTableRow(
-                          label: Text(localizations.titleColumnLabel),
-                          child: Text((data.title?.isTitle ?? false) ? localizations.yesLabel : localizations.noLabel),
-                        ),
-                        InfoTableRow(
-                          label: Text(localizations.titleTypeColumnLabel),
-                          child: Text(data.title?.titleType?.toUpperCase() ?? '-'),
-                        ),
-                        InfoTableRow(
-                          label: Text(localizations.titleReceivedDateColumnLabel),
-                          child: Text(
-                            data.title?.titleReceivedDate?.toLocalString(AppConstants.localDateFormat) ?? '-',
-                          ),
-                        ),
-                        InfoTableRow(
-                          label: Text(localizations.titleNumberColumnLabel),
-                          child: Text(data.title?.titleNo ?? '-'),
-                        ),
-                        InfoTableRow(
-                          label: Text(localizations.titleStateColumnLabel),
-                          child: Text(data.title?.titleState ?? '-'),
-                        ),
-                        InfoTableRow(
-                          label: Text(localizations.titleAmountColumnLabel),
-                          child: Text(data.title?.titleAmount ?? '-'),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-                if (data.history.isNotEmpty) _DeliveryHistory(history: data.history),
-                if (data.documents.isNotEmpty) _DocumentView(documents: data.documents),
-              ],
+                ],
+              ),
             ),
           ),
-          if (data.characteristics != null) const _VehicleCharacteristics(),
+          if (data.characteristics != null) _VehicleCharacteristics(data: data),
           _DeliveryHistoryTile(data: data),
           Gap(context.mediaQueryPadding.bottom + Spacing.normal),
         ],
@@ -205,113 +197,55 @@ class _VehicleDetailContentView extends StatelessWidget {
   }
 }
 
-class _DeliveryHistory extends StatelessWidget {
-  const _DeliveryHistory({required this.history});
+class _DocumentItemView extends StatelessWidget {
+  const _DocumentItemView({required this.document});
 
-  final List<LogisticVehicleStatus> history;
+  final LogisticDocumentData document;
 
   @override
   Widget build(BuildContext context) {
     final ThemeData(:colorScheme, :textTheme) = context.theme;
-    final languageCode = context.locale.languageCode;
-    final localizations = context.localizations;
 
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(Spacing.medium),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: Spacing.medium,
-          children: [
-            Text(localizations.deliveryHistoryTitle, style: textTheme.titleMedium),
-            Column(
-              spacing: Spacing.small,
-              children: List.generate(history.length, (index) {
-                final data = history[index];
+    final fileSizeInBytes = document.file.fileSize;
+    final fileSizeInKb = fileSizeInBytes / 1024;
+    final fileSizeInMb = fileSizeInKb / 1024;
 
-                return Row(
-                  spacing: Spacing.medium,
-                  textBaseline: TextBaseline.alphabetic,
-                  crossAxisAlignment: CrossAxisAlignment.baseline,
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: Spacing.normal, vertical: Spacing.small),
+      child: Row(
+        spacing: Spacing.small,
+        children: [
+          Material(
+            color: colorScheme.primaryContainer,
+            borderRadius: ShapeBorderRadius.small,
+            child: Padding(
+              padding: const EdgeInsets.all(Spacing.small),
+              child: SvgIcon(SvgIcons.document, color: colorScheme.onPrimaryContainer),
+            ),
+          ),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(document.name),
+              Text.rich(
+                TextSpan(
                   children: [
-                    Text('•', style: TextStyle(color: colorScheme.onPrimaryContainer, fontWeight: FontWeight.w900)),
-                    Text(data.datetime?.toLocalString(AppConstants.localDateFormat) ?? '-'),
-                    Flexible(child: Text(data.status?.name.byLocale(languageCode) ?? '-')),
+                    if (fileSizeInKb >= 1024) ...[
+                      TextSpan(text: fileSizeInMb.toStringAsFixed(2)),
+                      const TextSpan(text: ' '),
+                      const TextSpan(text: 'MB'),
+                    ] else ...[
+                      TextSpan(text: fileSizeInKb.toStringAsFixed(2)),
+                      const TextSpan(text: ' '),
+                      const TextSpan(text: 'KB'),
+                    ],
                   ],
-                );
-              }),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _DocumentView extends StatelessWidget {
-  const _DocumentView({required this.documents});
-
-  final List<LogisticDocumentData> documents;
-
-  @override
-  Widget build(BuildContext context) {
-    final ThemeData(:colorScheme, :textTheme) = context.theme;
-    final localizations = context.localizations;
-
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(Spacing.medium),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: Spacing.medium,
-          children: [
-            Text(localizations.documentsTitle, style: textTheme.titleMedium),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: Spacing.small,
-              children: List.generate(documents.length, (index) {
-                final document = documents[index];
-
-                final fileSizeInBytes = document.file.fileSize;
-                final fileSizeInKb = fileSizeInBytes / 1024;
-                final fileSizeInMb = fileSizeInKb / 1024;
-
-                return Card(
-                  elevation: 0,
-                  color: colorScheme.surfaceContainerHigh,
-                  shape: Shapes.small.copyWith(side: BorderSide(color: colorScheme.outline)),
-                  child: Padding(
-                    padding: const EdgeInsets.all(Spacing.medium),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(document.name),
-                        Text.rich(
-                          TextSpan(
-                            children: [
-                              if (fileSizeInKb >= 1024) ...[
-                                TextSpan(text: fileSizeInMb.toStringAsFixed(2)),
-                                const TextSpan(text: ' '),
-                                const TextSpan(text: 'MB'),
-                              ] else ...[
-                                TextSpan(text: fileSizeInKb.toStringAsFixed(2)),
-                                const TextSpan(text: ' '),
-                                const TextSpan(text: 'KB'),
-                              ],
-                              const TextSpan(text: ' • ', style: TextStyle(fontWeight: FontWeight.w900)),
-                              TextSpan(text: document.file.name),
-                            ],
-                          ),
-                          style: textTheme.bodySmall?.copyWith(color: colorScheme.onSurfaceVariant),
-                        ),
-                      ],
-                    ),
-                  ),
-                );
-              }),
-            ),
-          ],
-        ),
+                ),
+                style: textTheme.bodySmall?.copyWith(color: colorScheme.onSurfaceVariant),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }
