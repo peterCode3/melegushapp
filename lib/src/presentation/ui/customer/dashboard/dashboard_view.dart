@@ -73,7 +73,13 @@ class _DashboardViewState extends State<_DashboardView> {
         leadingSpacing: Spacing.normal,
         titleSpacing: Spacing.normal,
         centerTitle: false,
-        leading: const UserAvatarView(),
+        leading: UserAvatarView(
+          onPressed: () {
+            context.read<CustomerNavigationBloc>().add(
+              const CustomerNavigationDestinationChanged(CustomerNavDestination.profile),
+            );
+          },
+        ),
         title: Builder(
           builder: (context) {
             final ThemeData(:colorScheme, :textTheme) = context.theme;

@@ -139,12 +139,7 @@ class MelegushAppTheme {
       chipTheme: _chipThemeData(colorScheme),
       drawerTheme: _drawerThemeData(colorScheme),
       dataTableTheme: _dataTableThemeData(colorScheme),
-      scrollbarTheme: ScrollbarThemeData(
-        mainAxisMargin: Spacing.xSmall,
-        radius: ShapeCornerRadius.small,
-        crossAxisMargin: Spacing.xSmall,
-        thumbColor: WidgetStatePropertyAll(colorScheme.surfaceContainerHighest),
-      ),
+      tooltipTheme: _tooltipThemeData(colorScheme),
     );
   }
 
@@ -345,6 +340,13 @@ class MelegushAppTheme {
       ),
       columnSpacing: Spacing.xLarge,
       horizontalMargin: Spacing.medium,
+    );
+  }
+
+  TooltipThemeData _tooltipThemeData(ColorScheme colorScheme) {
+    return TooltipThemeData(
+      decoration: ShapeDecoration(shape: const StadiumBorder(), color: colorScheme.primaryContainer),
+      textStyle: TextStyle(color: colorScheme.onPrimaryContainer),
     );
   }
 }

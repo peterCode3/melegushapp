@@ -132,6 +132,7 @@ class _AvailableCarsStatisticsState extends State<_AvailableCarsStatistics> {
                 double centerSpaceRadius = (constraints.smallest.shortestSide / 2).clamp(60, 100);
 
                 return PieChart(
+                  key: const ValueKey('available_car'),
                   PieChartData(
                     pieTouchData: PieTouchData(
                       enabled: true,
@@ -230,6 +231,7 @@ class _CustomerFinanceStatistics extends StatelessWidget {
                 double centerSpaceRadius = (constraints.smallest.shortestSide / 2).clamp(60, 100);
 
                 return PieChart(
+                  key: const ValueKey("customer_finance"),
                   PieChartData(
                     startDegreeOffset: -90,
                     pieTouchData: PieTouchData(enabled: false),
