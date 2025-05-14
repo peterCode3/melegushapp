@@ -357,3 +357,35 @@ class LogisticVehicleFilterData extends Equatable {
   @override
   List<Object?> get props => [destination, status, customer];
 }
+
+@JsonSerializable()
+class LogisticVehicleStatusCount extends Equatable {
+  const LogisticVehicleStatusCount({
+    this.initial,
+    this.onHand,
+    this.manifest,
+    this.onTheWay,
+    this.shipped,
+    this.pickedUp,
+    this.arrived,
+    this.handedOver,
+    this.complete,
+  });
+
+  final ({int count})? initial;
+  final ({int count})? onHand;
+  final ({int count})? manifest;
+  final ({int count})? onTheWay;
+  final ({int count})? shipped;
+  final ({int count})? pickedUp;
+  final ({int count})? arrived;
+  final ({int count})? handedOver;
+  final ({int count})? complete;
+
+  @override
+  List<Object?> get props => [initial, onHand, manifest, onTheWay, shipped, pickedUp, arrived, handedOver, complete];
+
+  factory LogisticVehicleStatusCount.fromJson(Map<String, dynamic> json) => _$LogisticVehicleStatusCountFromJson(json);
+
+  Map<String, dynamic> toJson() => _$LogisticVehicleStatusCountToJson(this);
+}

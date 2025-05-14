@@ -429,4 +429,16 @@ final class LogisticRepository extends BaseRepository {
     dioClient.close();
     return saveFilePath;
   }
+
+  Future<int> getVehiclesCount() {
+    return _apiService.getLogisticVehiclesCount();
+  }
+
+  Future<LogisticVehicleStatusCount> getVehicleStatusCount() {
+    return _apiService.getLogisticVehicleStatusCount();
+  }
+
+  Future<int> getMyVehicleTasksCount() {
+    return _apiService.getLogisticMyVehicleTasksCount();
+  }
 }

@@ -31,7 +31,7 @@ class UserData extends Equatable {
     required this.lastName,
     required this.fullName,
     required this.email,
-    required this.phone,
+    this.phone = '',
     required this.avatar,
     required this.isStaff,
     required this.isActive,

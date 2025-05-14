@@ -425,6 +425,34 @@ class ApiService {
     );
   }
 
+  Future<int> getLogisticVehiclesCount() async {
+    final response = await _dioClient.get<dynamic>('/v1/logistic/vehicle/count');
+    return _parseResponseData(response, (responseData) {
+      if (responseData case {'count': int count}) {
+        return count;
+      }
+      return 0;
+    });
+  }
+
+  Future<LogisticVehicleStatusCount> getLogisticVehicleStatusCount() async {
+    final response = await _dioClient.get<dynamic>('/v1/logistic/vehicle/vehicle-status-count');
+    return _parseResponseData(
+      response,
+      (responseData) => LogisticVehicleStatusCount.fromJson(responseData as Map<String, dynamic>),
+    );
+  }
+
+  Future<int> getLogisticMyVehicleTasksCount() async {
+    final response = await _dioClient.get<dynamic>('/v1/logistic/vehicle-task/my/count');
+    return _parseResponseData(response, (responseData) {
+      if (responseData case {'count': int count}) {
+        return count;
+      }
+      return 0;
+    });
+  }
+
   //endregion ---------------------------------------- Logistic ----------------------------------------
 
   //region ---------------------------------------- Shipment ----------------------------------------
