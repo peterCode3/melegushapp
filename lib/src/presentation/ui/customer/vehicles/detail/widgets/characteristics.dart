@@ -43,7 +43,7 @@ class _VehicleCharacteristics extends StatelessWidget {
               ),
               Expanded(
                 child: _CharacteristicsCard(
-                  icon: SvgIcons.vehicleType,
+                  icon: SvgIcons.vehicleBuyer,
                   label: 'Buyer ID',
                   value: data.characteristics?.buyerId ?? '-',
                 ),

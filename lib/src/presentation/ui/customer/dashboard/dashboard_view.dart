@@ -7,10 +7,14 @@ import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
+import 'package:melegush/src/presentation/logic/customer_navigation.dart';
 import 'package:melegush/src/presentation/logic/dashboard.dart';
 import 'package:melegush/src/presentation/logic/user_profile.dart';
 import 'package:melegush/src/presentation/resources/resources.dart';
 import 'package:melegush/src/utils/utils.dart';
+import 'package:ui_components/ui_components.dart';
+
+import 'logic/customer_dashboard_cubit.dart';
 
 part 'widgets/quick_menus.dart';
 part 'widgets/statistics.dart';
@@ -20,10 +24,19 @@ class CustomerDashboardView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) {
-        return DashboardCubit(dashboardRepository: RepositoryProvider.of(context))..fetchData();
-      },
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(
+          create: (context) {
+            return DashboardCubit(dashboardRepository: RepositoryProvider.of(context))..fetchData();
+          },
+        ),
+        BlocProvider(
+          create: (context) {
+            return CustomerDashboardCubit(logisticRepository: RepositoryProvider.of(context))..fetchData();
+          },
+        ),
+      ],
       child: const _DashboardView(),
     );
   }
@@ -211,9 +224,13 @@ class _DashboardContentView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
     return RefreshIndicator(
-      onRefresh: () => context.read<DashboardCubit>().fetchData(),
+      onRefresh: () {
+        return Future.wait([
+          context.read<DashboardCubit>().fetchData(),
+          context.read<CustomerDashboardCubit>().fetchData(),
+        ]);
+      },
       child: PrimaryScrollController(
         controller: scrollController,
         child: CustomScrollView(

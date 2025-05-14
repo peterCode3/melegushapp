@@ -43,6 +43,8 @@ abstract interface class SvgIcons {
   static const String vehicleColor = '${_path}vehicle-color.svg';
   static const String vehicleModelYear = '${_path}vehicle-model-year.svg';
   static const String vehicleType = '${_path}vehicle-type.svg';
+  static const String vehicleCount = '${_path}vehicle-count.svg';
+  static const String vehiclePickedUp = '${_path}vehicle-picked-up.svg';
 }
 
 abstract interface class AppImages {

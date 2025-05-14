@@ -21,7 +21,15 @@ class _StatisticsCardState extends State<_StatisticsCard> {
     if (data == null) {
       final loading = context.select<DashboardCubit, bool>((bloc) => bloc.state.loading);
       if (loading) {
-        return const Center(child: LoadingIndicator());
+        return Card(
+          shape: Shapes.medium,
+          elevation: 4,
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 240),
+            alignment: Alignment.center,
+            child: const LoadingIndicator(),
+          ),
+        );
       }
       return const SizedBox.shrink();
     }

@@ -3,11 +3,11 @@ import 'dart:async';
 import 'package:adaptive_layout/adaptive_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:gap/gap.dart';
 import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/utils/utils.dart';
+import 'package:ui_components/ui_components.dart';
 
 import 'logic/finance_invoices_cubit.dart';
 
@@ -54,28 +54,20 @@ class _FinanceInvoicesView extends StatelessWidget {
 
     return Scaffold(
       appBar: const AppToolbar(title: Text('Finance')),
-      body: CustomScrollView(
-        slivers: [
-          const SliverGap(Spacing.medium),
-          SliverSafeArea(
-            top: false,
-            bottom: false,
-            minimum: const EdgeInsets.symmetric(horizontal: Spacing.normal),
-            sliver: SliverGrid.builder(
-              gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-                maxCrossAxisExtent: 200,
-                childAspectRatio: 1.5,
-                crossAxisSpacing: Spacing.medium,
-                mainAxisSpacing: Spacing.medium,
-              ),
-              itemCount: menuItems.length,
-              itemBuilder: (context, index) {
-                return menuItems[index];
-              },
-            ),
-          ),
-          SliverGap(mediaQueryPadding.bottom + Spacing.medium),
-        ],
+      body: GridView.builder(
+        padding:
+            calculateSafeAreaPadding(context: context, minimum: const EdgeInsets.all(Spacing.normal)) +
+            EdgeInsets.only(bottom: mediaQueryPadding.bottom),
+        gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+          maxCrossAxisExtent: 240,
+          childAspectRatio: 1.5,
+          crossAxisSpacing: Spacing.medium,
+          mainAxisSpacing: Spacing.medium,
+        ),
+        itemCount: menuItems.length,
+        itemBuilder: (context, index) {
+          return menuItems[index];
+        },
       ),
     );
   }
