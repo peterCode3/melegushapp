@@ -2,23 +2,27 @@ import 'package:adaptive_layout/adaptive_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
+import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/logic/pagination/pagination_event.dart';
 import 'package:melegush/src/presentation/resources/resources.dart';
 import 'package:melegush/src/utils/utils.dart';
+import 'package:ui_components/ui_components.dart';
 
 import 'logic/my_invoices_list_bloc.dart';
 
 class FinanceMyInvoicesListScreen extends StatelessWidget {
-  const FinanceMyInvoicesListScreen({super.key});
+  const FinanceMyInvoicesListScreen({super.key, required this.status});
+
+  final InvoiceStatus status;
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) {
-        return FinanceMyInvoicesListBloc(financeRepository: RepositoryProvider.of(context))
+        return FinanceMyInvoicesListBloc(status: status, financeRepository: RepositoryProvider.of(context))
           ..add(const PaginationListFetch());
       },
       child: const _FinanceMyInvoicesListView(),
@@ -69,7 +73,7 @@ class _FinanceMyInvoicesListContentViewState extends State<_FinanceMyInvoicesLis
   Widget build(BuildContext context) {
     final localizations = context.localizations;
     final mediaQueryPadding = context.mediaQueryPadding;
-    final data = context.select<FinanceMyInvoicesListBloc, List<FinanceInvoiceData>>((bloc) => bloc.state.data);
+    final data = context.select<FinanceMyInvoicesListBloc, List<PartialFinanceInvoiceData>>((bloc) => bloc.state.data);
     final loading = context.select<FinanceMyInvoicesListBloc, bool>((bloc) => bloc.state.loading);
 
     return RefreshIndicator(
@@ -142,7 +146,7 @@ class _FinanceMyInvoicesListContentViewState extends State<_FinanceMyInvoicesLis
 class _MyInvoiceItemView extends StatelessWidget {
   const _MyInvoiceItemView({required this.data});
 
-  final FinanceInvoiceData data;
+  final PartialFinanceInvoiceData data;
 
   @override
   Widget build(BuildContext context) {
@@ -150,90 +154,109 @@ class _MyInvoiceItemView extends StatelessWidget {
     final statusColor = extension<StatusColor>()!;
     final localizations = context.localizations;
 
+    final statusLabel = switch (data.status) {
+      InvoiceStatus.unpaid => localizations.unpaidStatusLabel,
+      InvoiceStatus.paid => localizations.paidStatusLabel,
+      InvoiceStatus.partiallyPaid => localizations.partiallyPaidStatusLabel,
+    };
+
+    final effectiveStatusColor = switch (data.status) {
+      InvoiceStatus.unpaid => statusColor.pending,
+      InvoiceStatus.paid => statusColor.success,
+      InvoiceStatus.partiallyPaid => statusColor.inProgress,
+    };
+
     return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(Spacing.normal),
-        child: Column(
-          spacing: Spacing.small,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(data.name, style: textTheme.bodyLarge),
-            Table(
-              textBaseline: TextBaseline.alphabetic,
-              defaultVerticalAlignment: TableCellVerticalAlignment.baseline,
-              columnWidths: {0: const FlexColumnWidth(1), 1: const FlexColumnWidth(2)},
-              children: [
-                TableRow(
-                  children: [
-                    TableCell(
-                      child: Text(
-                        localizations.statusColumnLabel,
-                        style: TextStyle(color: colorScheme.onSurfaceVariant),
-                      ),
-                    ),
-                    TableCell(
-                      child: Text(
-                        switch (data.status) {
-                          InvoiceStatus.unpaid => localizations.unpaidStatusLabel,
-                          InvoiceStatus.paid => localizations.paidStatusLabel,
-                          InvoiceStatus.partiallyPaid => localizations.partiallyPaidStatusLabel,
-                        },
-                        style: TextStyle(
-                          fontWeight: FontWeight.w600,
-                          color: switch (data.status) {
-                            InvoiceStatus.unpaid => statusColor.inProgress,
-                            InvoiceStatus.paid => statusColor.success,
-                            InvoiceStatus.partiallyPaid => statusColor.pending,
-                          },
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: () => context.push('/customer/finance/invoices/pdf/${data.id}'),
+        child: Padding(
+          padding: const EdgeInsets.all(Spacing.medium),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: Spacing.medium,
+            children: [
+              Row(
+                spacing: Spacing.small,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: Column(
+                      spacing: Spacing.xSmall,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'ID: ${data.id}',
+                          style: textTheme.bodySmall?.copyWith(fontFeatures: [const FontFeature.tabularFigures()]),
                         ),
-                      ),
+                        Text(data.name, style: textTheme.titleMedium?.copyWith(color: colorScheme.primary)),
+                      ],
                     ),
-                  ],
-                ),
-                TableRow(
-                  children: [
-                    TableCell(
-                      child: Text(
-                        localizations.amountColumnLabel,
-                        style: TextStyle(color: colorScheme.onSurfaceVariant),
-                      ),
+                  ),
+                  Material(
+                    shape: const StadiumBorder(),
+                    color: Color.alphaBlend(effectiveStatusColor.withAlpha(50), colorScheme.surfaceContainerLowest),
+                    textStyle: textTheme.labelMedium,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: Spacing.medium, vertical: Spacing.small),
+                      child: Text(statusLabel, style: TextStyle(color: effectiveStatusColor)),
                     ),
-                    TableCell(child: Text('${data.totalAmountInDefault.toStringAsFixed(2)} ${data.currency.code}')),
-                  ],
-                ),
-                TableRow(
-                  children: [
-                    TableCell(
-                      child: Text(localizations.paidColumnLabel, style: TextStyle(color: colorScheme.onSurfaceVariant)),
+                  ),
+                ],
+              ),
+              Row(
+                spacing: Spacing.small,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Flexible(
+                    child: Wrap(
+                      spacing: Spacing.medium,
+                      runSpacing: Spacing.medium,
+                      children: [
+                        Container(
+                          decoration: BoxDecoration(
+                            borderRadius: ShapeBorderRadius.small,
+                            border: Border.all(color: colorScheme.outline),
+                          ),
+                          padding: const EdgeInsets.all(Spacing.small),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            spacing: Spacing.xSmall,
+                            children: [
+                              SvgIcon(SvgIcons.calendar, size: 16, color: colorScheme.onSurfaceVariant),
+                              Text(
+                                data.datetime.toLocalString(AppConstants.localDateFormat),
+                                style: textTheme.bodySmall?.copyWith(color: colorScheme.onSurfaceVariant),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Container(
+                          decoration: BoxDecoration(
+                            borderRadius: ShapeBorderRadius.small,
+                            border: Border.all(color: colorScheme.outline),
+                          ),
+                          padding: const EdgeInsets.all(Spacing.small),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            spacing: Spacing.xSmall,
+                            children: [
+                              SvgIcon(SvgIcons.clock, size: 16, color: colorScheme.onSurfaceVariant),
+                              Text(
+                                data.datetime.toLocalString(AppConstants.localTimeFormat),
+                                style: textTheme.bodySmall?.copyWith(color: colorScheme.onSurfaceVariant),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
                     ),
-                    TableCell(child: Text('${data.paidInDefault.toStringAsFixed(2)} ${data.currency.code}')),
-                  ],
-                ),
-                TableRow(
-                  children: [
-                    TableCell(
-                      child: Text(
-                        localizations.balanceColumnLabel,
-                        style: TextStyle(color: colorScheme.onSurfaceVariant),
-                      ),
-                    ),
-                    TableCell(child: Text('${data.balance.toStringAsFixed(2)} ${data.currency.code}')),
-                  ],
-                ),
-                TableRow(
-                  children: [
-                    TableCell(
-                      child: Text(
-                        localizations.dateAndTimeColumnLabel,
-                        style: TextStyle(color: colorScheme.onSurfaceVariant),
-                      ),
-                    ),
-                    TableCell(child: Text(data.datetime.toLocalString(AppConstants.localDateTimeFormat))),
-                  ],
-                ),
-              ],
-            ),
-          ],
+                  ),
+                  SvgIcon(SvgIcons.download, color: colorScheme.onPrimaryContainer),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );

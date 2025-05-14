@@ -70,7 +70,7 @@ class _ShipmentListContentViewState extends State<_ShipmentListContentView> {
   Widget build(BuildContext context) {
     final localizations = context.localizations;
     final mediaQueryPadding = context.mediaQueryPadding;
-    final data = context.select<ShipmentListBloc, List<ShipmentData>>((bloc) => bloc.state.data);
+    final data = context.select<ShipmentListBloc, List<CustomerShipmentData>>((bloc) => bloc.state.data);
     final loading = context.select<ShipmentListBloc, bool>((bloc) => bloc.state.loading);
 
     return RefreshIndicator(
@@ -141,7 +141,7 @@ class _ShipmentListContentViewState extends State<_ShipmentListContentView> {
 class _ShipmentItemView extends StatelessWidget {
   const _ShipmentItemView({required this.data});
 
-  final ShipmentData data;
+  final CustomerShipmentData data;
 
   @override
   Widget build(BuildContext context) {
@@ -152,7 +152,7 @@ class _ShipmentItemView extends StatelessWidget {
     return Card(
       clipBehavior: Clip.antiAlias,
       child: InkWell(
-        onTap: () => context.push('/customer/shipment/detail/${data.id}', extra: {'shipmentData': data}),
+        onTap: () => context.push('/customer/shipment/detail/${data.id}'),
         child: Padding(
           padding: const EdgeInsets.all(Spacing.medium),
           child: Column(

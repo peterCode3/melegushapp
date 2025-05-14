@@ -36,6 +36,7 @@ abstract interface class SvgIcons {
   static const String slidesShow = '${_path}slides-show.svg';
   static const String user = '${_path}user.svg';
   static const String document = '${_path}document.svg';
+  static const String download = '${_path}download.svg';
 
   static const String vehicleBuyer = '${_path}vehicle-buyer.svg';
   static const String vehicleColor = '${_path}vehicle-color.svg';

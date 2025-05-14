@@ -43,7 +43,7 @@ class _FinanceInvoicesView extends StatelessWidget {
       _FinanceInvoicesCount(
         count: data?.partiallyPaid ?? 0,
         label: 'Partially Paid',
-        onPressed: () => context.go('/customer/invoices/partially-paid'),
+        onPressed: () => context.go('/customer/finance/invoices/partially-paid'),
       ),
       _FinanceInvoicesCount(
         count: data?.unpaid ?? 0,

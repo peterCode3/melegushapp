@@ -716,9 +716,30 @@ class AppRoutes with ChangeNotifier {
             },
           ),
           GoRoute(
-            path: 'finance/my-invoice',
+            path: 'finance/invoices/unpaid',
             redirect: _requirePermission(UserPermissionConstants.viewFinanceMyInvoices),
-            builder: (context, state) => const FinanceMyInvoicesListScreen(),
+            builder: (context, state) => const FinanceMyInvoicesListScreen(status: InvoiceStatus.unpaid),
+          ),
+          GoRoute(
+            path: 'finance/invoices/paid',
+            redirect: _requirePermission(UserPermissionConstants.viewFinanceMyInvoices),
+            builder: (context, state) => const FinanceMyInvoicesListScreen(status: InvoiceStatus.paid),
+          ),
+          GoRoute(
+            path: 'finance/invoices/partially-paid',
+            redirect: _requirePermission(UserPermissionConstants.viewFinanceMyInvoices),
+            builder: (context, state) => const FinanceMyInvoicesListScreen(status: InvoiceStatus.partiallyPaid),
+          ),
+          GoRoute(
+            path: 'finance/invoices/pdf/:id',
+            pageBuilder: (context, state) {
+              final id = state.pathParameters['id'].toInt();
+              return MaterialPage(
+                maintainState: true,
+                fullscreenDialog: true,
+                child: FinanceCustomerInvoicePdfScreen(id: id),
+              );
+            },
           ),
         ],
       ),
