@@ -157,7 +157,7 @@ class _FinanceCustomerInvoiceContentViewState extends State<_FinanceCustomerInvo
                       _searchController.clear();
                       _searchFocusNode.unfocus();
                       context.read<FinanceCustomerInvoiceBloc>().add(
-                        const FinanceCustomerInvoiceSearchQueryChanged(query: ' '),
+                        const FinanceCustomerInvoiceSearchQueryChanged(query: ''),
                       );
                     },
                   ),

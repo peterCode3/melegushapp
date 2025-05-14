@@ -105,7 +105,7 @@ class _LogisticMyVehicleTasksContentViewState extends State<_LogisticMyVehicleTa
                       _searchController.clear();
                       _searchFocusNode.unfocus();
                       context.read<LogisticMyVehicleTasksBloc>().add(
-                        const LogisticMyVehicleTasksSearchQueryChanged(query: ' '),
+                        const LogisticMyVehicleTasksSearchQueryChanged(query: ''),
                       );
                     },
                   ),

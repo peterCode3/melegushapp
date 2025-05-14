@@ -107,7 +107,7 @@ class _VehicleTaskTypeTypeContentViewState extends State<_VehicleTaskTypeTypeCon
                     onClear: () {
                       _searchController.clear();
                       _searchFocusNode.unfocus();
-                      context.read<VehicleTaskTypeBloc>().add(const VehicleTaskTypeSearchQueryChanged(query: ' '));
+                      context.read<VehicleTaskTypeBloc>().add(const VehicleTaskTypeSearchQueryChanged(query: ''));
                     },
                   ),
                   PaginationDataTable(

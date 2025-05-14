@@ -132,7 +132,7 @@ class _FinanceInvoiceContentViewState extends State<_FinanceInvoiceContentView> 
                     onClear: () {
                       _searchController.clear();
                       _searchFocusNode.unfocus();
-                      context.read<FinanceInvoiceBloc>().add(const FinanceInvoiceSearchQueryChanged(query: ' '));
+                      context.read<FinanceInvoiceBloc>().add(const FinanceInvoiceSearchQueryChanged(query: ''));
                     },
                   ),
                   PaginationDataTable(

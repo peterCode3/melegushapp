@@ -146,7 +146,7 @@ class _LogisticCustomerInvoiceContentViewState extends State<_LogisticCustomerIn
                       _searchController.clear();
                       _searchFocusNode.unfocus();
                       context.read<LogisticCustomerInvoiceBloc>().add(
-                        const LogisticCustomerInvoiceSearchQueryChanged(query: ' '),
+                        const LogisticCustomerInvoiceSearchQueryChanged(query: ''),
                       );
                     },
                   ),

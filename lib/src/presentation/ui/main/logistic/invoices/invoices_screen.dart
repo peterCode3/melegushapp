@@ -112,7 +112,7 @@ class _LogisticInvoicesContentViewState extends State<_LogisticInvoicesContentVi
                     onClear: () {
                       _searchController.clear();
                       _searchFocusNode.unfocus();
-                      context.read<LogisticInvoicesBloc>().add(const LogisticInvoicesSearchQueryChanged(query: ' '));
+                      context.read<LogisticInvoicesBloc>().add(const LogisticInvoicesSearchQueryChanged(query: ''));
                     },
                   ),
                   PaginationDataTable(

@@ -99,7 +99,7 @@ class _LogisticTasksContentViewState extends State<_LogisticTasksContentView> {
                     onClear: () {
                       _searchController.clear();
                       _searchFocusNode.unfocus();
-                      context.read<LogisticTasksBloc>().add(const LogisticTasksSearchQueryChanged(query: ' '));
+                      context.read<LogisticTasksBloc>().add(const LogisticTasksSearchQueryChanged(query: ''));
                     },
                   ),
                   PaginationDataTable(

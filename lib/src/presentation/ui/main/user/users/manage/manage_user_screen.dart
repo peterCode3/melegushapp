@@ -151,10 +151,10 @@ class _ManageUserFormState extends State<_ManageUserForm> {
 
     return SingleChildScrollView(
       child: SafeArea(
-        minimum: const EdgeInsets.all(Spacing.medium),
+        minimum: const EdgeInsets.all(Spacing.normal),
         child: CompatConstrainedBox(
           child: Column(
-            spacing: Spacing.medium,
+            spacing: Spacing.normal,
             children: [
               Builder(
                 builder: (context) {
@@ -166,139 +166,144 @@ class _ManageUserFormState extends State<_ManageUserForm> {
                   );
                 },
               ),
-              Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(Spacing.normal),
-                  child: Column(
-                    spacing: Spacing.normal,
-                    children: [
-                      BlocSelector<ManageUserCubit, ManageUserState, UserFirstNameInput>(
-                        selector: (state) => state.firstNameInput,
-                        builder: (context, firstNameInput) {
-                          return TextFormField(
-                            controller: _firsNameController,
-                            keyboardType: TextInputType.name,
-                            textInputAction: TextInputAction.next,
-                            onChanged: (value) => context.read<ManageUserCubit>().onFirstNameChanged(value),
-                            decoration: InputDecoration(
-                              hintText: localizations.firstNameFieldHint,
-                              labelText: localizations.firstNameFieldLabel,
-                              errorText: firstNameInput.displayError?.getErrorMessage(context),
-                            ),
-                          );
-                        },
-                      ),
-                      BlocSelector<ManageUserCubit, ManageUserState, UserLastNameInput>(
-                        selector: (state) => state.lastNameInput,
-                        builder: (context, state) {
-                          return TextFormField(
-                            controller: _lastNameController,
-                            keyboardType: TextInputType.name,
-                            textInputAction: TextInputAction.next,
-                            onChanged: (value) => context.read<ManageUserCubit>().onLastNameChanged(value),
-                            decoration: InputDecoration(
-                              hintText: localizations.lastNameFieldHint,
-                              labelText: localizations.lastNameFieldLabel,
-                            ),
-                          );
-                        },
-                      ),
-                      BlocSelector<ManageUserCubit, ManageUserState, UsernameInput>(
-                        selector: (state) => state.usernameInput,
-                        builder: (context, state) {
-                          return TextFormField(
-                            controller: _usernameController,
-                            keyboardType: TextInputType.name,
-                            textInputAction: TextInputAction.next,
-                            autofillHints: {AutofillHints.newUsername},
-                            onChanged: (value) => context.read<ManageUserCubit>().onUsernameChanged(value),
-                            decoration: InputDecoration(
-                              hintText: localizations.usernameFieldHint,
-                              labelText: localizations.usernameFieldLabel,
-                              errorText: state.displayError?.getErrorMessage(context),
-                            ),
-                          );
-                        },
-                      ),
-                      BlocSelector<ManageUserCubit, ManageUserState, EmailAddressInput>(
-                        selector: (state) => state.emailAddressInput,
-                        builder: (context, state) {
-                          return TextFormField(
-                            controller: _emailAddressController,
-                            keyboardType: TextInputType.emailAddress,
-                            textInputAction: TextInputAction.next,
-                            onChanged: (value) => context.read<ManageUserCubit>().onEmailAddressChanged(value),
-                            decoration: InputDecoration(
-                              hintText: localizations.emailAddressFieldHint,
-                              labelText: localizations.emailAddressFieldLabel,
-                              errorText: state.displayError?.getErrorMessage(context),
-                            ),
-                          );
-                        },
-                      ),
-                      BlocSelector<ManageUserCubit, ManageUserState, PhoneNumberInput>(
-                        selector: (state) => state.phoneNumberInput,
-                        builder: (context, state) {
-                          return TextFormField(
-                            controller: _phoneNumberController,
-                            keyboardType: TextInputType.phone,
-                            textInputAction: TextInputAction.next,
-                            onChanged: (value) => context.read<ManageUserCubit>().onPhoneNumberChanged(value),
-                            decoration: InputDecoration(
-                              hintText: localizations.phoneNumberFieldHint,
-                              labelText: localizations.phoneNumberHintLabel,
-                              errorText: state.displayError?.getErrorMessage(context),
-                            ),
-                          );
-                        },
-                      ),
-                      BlocSelector<ManageUserCubit, ManageUserState, PasswordInput>(
-                        selector: (state) => state.passwordInput,
-                        builder: (context, state) {
-                          return PasswordTextField(
-                            controller: _passwordController,
-                            onChanged: (value) => context.read<ManageUserCubit>().onPasswordChanged(value),
-                            hintText: localizations.passwordFieldHint,
-                            labelText: localizations.passwordFieldLabel,
-                            errorText: state.displayError?.getErrorMessage(context),
-                            textInputAction: TextInputAction.done,
-                            autofillHints: {AutofillHints.newPassword},
-                          );
-                        },
-                      ),
-                      BlocSelector<ManageUserCubit, ManageUserState, List<GroupData>>(
-                        selector: (state) => state.groups,
-                        builder: (context, groups) {
-                          return GestureDetector(
-                            onTap: _selectGroups,
-                            child: InputDecorator(
-                              isEmpty: groups.isEmpty,
-                              decoration: InputDecoration(
-                                hintText: localizations.groupsFieldHint,
-                                labelText: localizations.groupsFieldLabel,
-                                floatingLabelBehavior: FloatingLabelBehavior.always,
-                              ),
-                              child: Wrap(
-                                spacing: Spacing.small,
-                                runSpacing: Spacing.small,
-                                children: List.generate(groups.length, (index) {
-                                  final group = groups.elementAt(index);
-                                  return Chip(
-                                    clipBehavior: Clip.antiAlias,
-                                    materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                                    label: Text(group.title),
-                                    deleteIcon: const SvgIcon(SvgIcons.close),
-                                    onDeleted: () => context.read<ManageUserCubit>().onGroupRemoved(group.id),
-                                  );
-                                }),
-                              ),
-                            ),
-                          );
-                        },
-                      ),
-                    ],
+              Column(
+                spacing: Spacing.normal,
+                children: [
+                  BlocSelector<ManageUserCubit, ManageUserState, UserFirstNameInput>(
+                    selector: (state) => state.firstNameInput,
+                    builder: (context, firstNameInput) {
+                      return InputFieldDecoration(
+                        labelText: localizations.firstNameFieldLabel,
+                        child: TextFormField(
+                          controller: _firsNameController,
+                          keyboardType: TextInputType.name,
+                          textInputAction: TextInputAction.next,
+                          onChanged: (value) => context.read<ManageUserCubit>().onFirstNameChanged(value),
+                          decoration: InputDecoration(
+                            hintText: localizations.firstNameFieldHint,
+                            errorText: firstNameInput.displayError?.getErrorMessage(context),
+                          ),
+                        ),
+                      );
+                    },
                   ),
-                ),
+                  BlocSelector<ManageUserCubit, ManageUserState, UserLastNameInput>(
+                    selector: (state) => state.lastNameInput,
+                    builder: (context, state) {
+                      return InputFieldDecoration(
+                        labelText: localizations.lastNameFieldLabel,
+                        child: TextFormField(
+                          controller: _lastNameController,
+                          keyboardType: TextInputType.name,
+                          textInputAction: TextInputAction.next,
+                          onChanged: (value) => context.read<ManageUserCubit>().onLastNameChanged(value),
+                          decoration: InputDecoration(hintText: localizations.lastNameFieldHint),
+                        ),
+                      );
+                    },
+                  ),
+                  BlocSelector<ManageUserCubit, ManageUserState, UsernameInput>(
+                    selector: (state) => state.usernameInput,
+                    builder: (context, state) {
+                      return InputFieldDecoration(
+                        labelText: localizations.usernameFieldLabel,
+                        child: TextFormField(
+                          controller: _usernameController,
+                          keyboardType: TextInputType.name,
+                          textInputAction: TextInputAction.next,
+                          autofillHints: {AutofillHints.newUsername},
+                          onChanged: (value) => context.read<ManageUserCubit>().onUsernameChanged(value),
+                          decoration: InputDecoration(
+                            hintText: localizations.usernameFieldHint,
+                            errorText: state.displayError?.getErrorMessage(context),
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                  BlocSelector<ManageUserCubit, ManageUserState, EmailAddressInput>(
+                    selector: (state) => state.emailAddressInput,
+                    builder: (context, state) {
+                      return InputFieldDecoration(
+                        labelText: localizations.emailAddressFieldLabel,
+                        child: TextFormField(
+                          controller: _emailAddressController,
+                          keyboardType: TextInputType.emailAddress,
+                          textInputAction: TextInputAction.next,
+                          onChanged: (value) => context.read<ManageUserCubit>().onEmailAddressChanged(value),
+                          decoration: InputDecoration(
+                            hintText: localizations.emailAddressFieldHint,
+                            errorText: state.displayError?.getErrorMessage(context),
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                  BlocSelector<ManageUserCubit, ManageUserState, PhoneNumberInput>(
+                    selector: (state) => state.phoneNumberInput,
+                    builder: (context, state) {
+                      return InputFieldDecoration(
+                        labelText: localizations.phoneNumberHintLabel,
+                        child: TextFormField(
+                          controller: _phoneNumberController,
+                          keyboardType: TextInputType.phone,
+                          textInputAction: TextInputAction.next,
+                          onChanged: (value) => context.read<ManageUserCubit>().onPhoneNumberChanged(value),
+                          decoration: InputDecoration(
+                            hintText: localizations.phoneNumberFieldHint,
+                            errorText: state.displayError?.getErrorMessage(context),
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                  BlocSelector<ManageUserCubit, ManageUserState, PasswordInput>(
+                    selector: (state) => state.passwordInput,
+                    builder: (context, state) {
+                      return PasswordTextField(
+                        controller: _passwordController,
+                        onChanged: (value) => context.read<ManageUserCubit>().onPasswordChanged(value),
+                        hintText: localizations.passwordFieldHint,
+                        labelText: localizations.passwordFieldLabel,
+                        errorText: state.displayError?.getErrorMessage(context),
+                        textInputAction: TextInputAction.done,
+                        autofillHints: {AutofillHints.newPassword},
+                      );
+                    },
+                  ),
+                  BlocSelector<ManageUserCubit, ManageUserState, List<GroupData>>(
+                    selector: (state) => state.groups,
+                    builder: (context, groups) {
+                      return InputFieldDecoration(
+                        labelText: localizations.groupsFieldLabel,
+                        child: GestureDetector(
+                          onTap: _selectGroups,
+                          child: InputDecorator(
+                            isEmpty: groups.isEmpty,
+                            decoration: InputDecoration(
+                              hintText: localizations.groupsFieldHint,
+                              floatingLabelBehavior: FloatingLabelBehavior.always,
+                            ),
+                            child: Wrap(
+                              spacing: Spacing.small,
+                              runSpacing: Spacing.small,
+                              children: List.generate(groups.length, (index) {
+                                final group = groups.elementAt(index);
+                                return Chip(
+                                  clipBehavior: Clip.antiAlias,
+                                  materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                                  label: Text(group.title),
+                                  deleteIcon: const SvgIcon(SvgIcons.close),
+                                  onDeleted: () => context.read<ManageUserCubit>().onGroupRemoved(group.id),
+                                );
+                              }),
+                            ),
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                ],
               ),
               Card(
                 clipBehavior: Clip.antiAlias,

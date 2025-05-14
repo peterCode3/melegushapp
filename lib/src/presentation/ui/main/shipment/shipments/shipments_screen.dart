@@ -109,7 +109,7 @@ class _ShipmentsContentViewState extends State<_ShipmentsContentView> {
                     onClear: () {
                       _searchController.clear();
                       _searchFocusNode.unfocus();
-                      context.read<ShipmentsBloc>().add(const ShipmentSearchQueryChanged(query: ' '));
+                      context.read<ShipmentsBloc>().add(const ShipmentSearchQueryChanged(query: ''));
                     },
                   ),
                   PaginationDataTable(

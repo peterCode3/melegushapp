@@ -139,7 +139,7 @@ class FinanceInvoiceTemplateContentViewState extends State<FinanceInvoiceTemplat
                       _searchController.clear();
                       _searchFocusNode.unfocus();
                       context.read<FinanceInvoiceTemplateBloc>().add(
-                        const FinanceInvoiceTemplateSearchQueryChanged(query: ' '),
+                        const FinanceInvoiceTemplateSearchQueryChanged(query: ''),
                       );
                     },
                   ),

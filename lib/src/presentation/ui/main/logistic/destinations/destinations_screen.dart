@@ -110,7 +110,7 @@ class _LogisticDestinationContentViewState extends State<_LogisticDestinationCon
                       _searchController.clear();
                       _searchFocusNode.unfocus();
                       context.read<LogisticDestinationBloc>().add(
-                        const LogisticDestinationSearchQueryChanged(query: ' '),
+                        const LogisticDestinationSearchQueryChanged(query: ''),
                       );
                     },
                   ),

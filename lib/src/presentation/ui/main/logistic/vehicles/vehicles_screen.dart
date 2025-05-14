@@ -142,7 +142,7 @@ class _LogisticVehiclesContentViewState extends State<_LogisticVehiclesContentVi
                     onClear: () {
                       _searchController.clear();
                       _searchFocusNode.unfocus();
-                      context.read<LogisticVehiclesBloc>().add(const LogisticVehicleSearchQueryChanged(query: ' '));
+                      context.read<LogisticVehiclesBloc>().add(const LogisticVehicleSearchQueryChanged(query: ''));
                     },
                   ),
                   PaginationDataTable(
@@ -164,7 +164,7 @@ class _LogisticVehiclesContentViewState extends State<_LogisticVehiclesContentVi
                               mainAxisSize: MainAxisSize.min,
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text(data[index].manufacturer),
+                                Text(data[index].manufacturer, softWrap: false, overflow: TextOverflow.fade),
                                 if (data[index].characteristics?.color != null)
                                   Text('${data[index].characteristics?.color}, ${data[index].characteristics?.year}'),
                               ],

@@ -118,55 +118,54 @@ class _ManageGroupFormState extends State<_ManageGroupForm> {
 
     return SingleChildScrollView(
       child: SafeArea(
-        minimum: const EdgeInsets.all(Spacing.medium),
+        minimum: const EdgeInsets.all(Spacing.normal),
         child: CompatConstrainedBox(
-          child: Card(
-            child: Padding(
-              padding: const EdgeInsets.all(Spacing.normal),
-              child: Column(
-                spacing: Spacing.normal,
-                children: [
-                  BlocSelector<ManageGroupCubit, ManageGroupState, GroupTitleInput>(
-                    selector: (state) => state.titleInput,
-                    builder: (context, titleInput) {
-                      return TextFormField(
-                        controller: _titleController,
-                        keyboardType: TextInputType.name,
-                        textInputAction: TextInputAction.next,
-                        onChanged: (value) => context.read<ManageGroupCubit>().onTitleChanged(value),
-                        decoration: InputDecoration(
-                          hintText: localizations.titleFieldHint,
-                          labelText: localizations.titleFieldLabel,
-                          errorText: switch (titleInput.displayError) {
-                            GroupTitleInputError.required => localizations.errorTitleRequired,
-                            _ => null,
-                          },
-                        ),
-                      );
-                    },
-                  ),
-                  BlocSelector<ManageGroupCubit, ManageGroupState, GroupNameInput>(
-                    selector: (state) => state.nameInput,
-                    builder: (context, nameInput) {
-                      return TextFormField(
-                        controller: _nameController,
-                        keyboardType: TextInputType.name,
-                        textInputAction: TextInputAction.done,
-                        onChanged: (value) => context.read<ManageGroupCubit>().onNameChanged(value),
-                        decoration: InputDecoration(
-                          hintText: localizations.nameFieldHint,
-                          labelText: localizations.nameFieldLabel,
-                          errorText: switch (nameInput.displayError) {
-                            GroupNameInputError.required => localizations.errorNameRequired,
-                            _ => null,
-                          },
-                        ),
-                      );
-                    },
-                  ),
-                ],
+          child: Column(
+            spacing: Spacing.normal,
+            children: [
+              BlocSelector<ManageGroupCubit, ManageGroupState, GroupTitleInput>(
+                selector: (state) => state.titleInput,
+                builder: (context, titleInput) {
+                  return InputFieldDecoration(
+                    labelText: localizations.titleFieldLabel,
+                    child: TextFormField(
+                      controller: _titleController,
+                      keyboardType: TextInputType.name,
+                      textInputAction: TextInputAction.next,
+                      onChanged: (value) => context.read<ManageGroupCubit>().onTitleChanged(value),
+                      decoration: InputDecoration(
+                        hintText: localizations.titleFieldHint,
+                        errorText: switch (titleInput.displayError) {
+                          GroupTitleInputError.required => localizations.errorTitleRequired,
+                          _ => null,
+                        },
+                      ),
+                    ),
+                  );
+                },
               ),
-            ),
+              BlocSelector<ManageGroupCubit, ManageGroupState, GroupNameInput>(
+                selector: (state) => state.nameInput,
+                builder: (context, nameInput) {
+                  return InputFieldDecoration(
+                    labelText: localizations.nameFieldLabel,
+                    child: TextFormField(
+                      controller: _nameController,
+                      keyboardType: TextInputType.name,
+                      textInputAction: TextInputAction.done,
+                      onChanged: (value) => context.read<ManageGroupCubit>().onNameChanged(value),
+                      decoration: InputDecoration(
+                        hintText: localizations.nameFieldHint,
+                        errorText: switch (nameInput.displayError) {
+                          GroupNameInputError.required => localizations.errorNameRequired,
+                          _ => null,
+                        },
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ],
           ),
         ),
       ),

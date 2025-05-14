@@ -111,7 +111,7 @@ class _LogisticPhotoCategoriesContentViewState extends State<_LogisticPhotoCateg
                       _searchController.clear();
                       _searchFocusNode.unfocus();
                       context.read<LogisticPhotoCategoriesBloc>().add(
-                        const LogisticPhotoCategoriesSearchQueryChanged(query: ' '),
+                        const LogisticPhotoCategoriesSearchQueryChanged(query: ''),
                       );
                     },
                   ),
