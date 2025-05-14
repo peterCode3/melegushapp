@@ -1,4 +1,5 @@
 import 'package:adaptive_layout/adaptive_layout.dart';
+import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
@@ -6,12 +7,13 @@ import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
+import 'package:melegush/src/presentation/logic/dashboard.dart';
 import 'package:melegush/src/presentation/logic/user_profile.dart';
-import 'package:melegush/src/presentation/resources/assets.dart';
+import 'package:melegush/src/presentation/resources/resources.dart';
 import 'package:melegush/src/utils/utils.dart';
 
-import '../../main/dashboard/logic/dashboard_bloc.dart';
-import '../../main/dashboard/logic/dashboard_event.dart';
+part 'widgets/quick_menus.dart';
+part 'widgets/statistics.dart';
 
 class CustomerDashboardView extends StatelessWidget {
   const CustomerDashboardView({super.key});
@@ -20,7 +22,7 @@ class CustomerDashboardView extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) {
-        return DashboardBloc(dashboardRepository: RepositoryProvider.of(context))..add(const DashboardFetch());
+        return DashboardCubit(dashboardRepository: RepositoryProvider.of(context))..fetchData();
       },
       child: const _DashboardView(),
     );
@@ -203,74 +205,37 @@ class _HeaderDecorationState extends State<_HeaderDecoration> {
 }
 
 class _DashboardContentView extends StatelessWidget {
-  const _DashboardContentView({this.scrollController});
+  const _DashboardContentView({required this.scrollController});
 
-  final ScrollController? scrollController;
+  final ScrollController scrollController;
 
   @override
   Widget build(BuildContext context) {
-    final data = context.select<DashboardBloc, DashboardData?>((bloc) => bloc.state.data);
-    if (data == null) {
-      final loading = context.select<DashboardBloc, bool>((bloc) => bloc.state.loading);
-      if (loading) {
-        return const Center(child: LoadingIndicator());
-      }
-      return const SizedBox.shrink();
-    }
-
-    final localizations = context.localizations;
 
     return RefreshIndicator(
-      onRefresh: () {
-        context.read<DashboardBloc>().add(const DashboardFetch());
-        return Future.value();
-      },
-      child: CustomScrollView(
+      onRefresh: () => context.read<DashboardCubit>().fetchData(),
+      child: PrimaryScrollController(
         controller: scrollController,
-        slivers: [
-          const SliverGap(Spacing.normal),
-          const SliverSafeArea(
-            top: false,
-            bottom: false,
-            minimum: EdgeInsets.symmetric(horizontal: Spacing.normal),
-            sliver: SliverToBoxAdapter(child: _QuickMenuCard()),
-          ),
-          const SliverGap(Spacing.normal),
-          const SliverSafeArea(
-            top: false,
-            bottom: false,
-            minimum: EdgeInsets.symmetric(horizontal: Spacing.normal),
-            sliver: SliverToBoxAdapter(child: _StatisticsCard()),
-          ),
-          SliverGap(Spacing.normal + context.mediaQueryPadding.bottom),
-        ],
+        child: CustomScrollView(
+          slivers: [
+            const SliverGap(Spacing.normal),
+            const SliverSafeArea(
+              top: false,
+              bottom: false,
+              minimum: EdgeInsets.symmetric(horizontal: Spacing.normal),
+              sliver: SliverToBoxAdapter(child: _QuickMenuCard()),
+            ),
+            const SliverGap(Spacing.normal),
+            const SliverSafeArea(
+              top: false,
+              bottom: false,
+              minimum: EdgeInsets.symmetric(horizontal: Spacing.normal),
+              sliver: SliverToBoxAdapter(child: _StatisticsCard()),
+            ),
+            SliverGap(Spacing.normal + context.mediaQueryPadding.bottom),
+          ],
+        ),
       ),
-    );
-  }
-}
-
-class _QuickMenuCard extends StatelessWidget {
-  const _QuickMenuCard({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Card(
-      shape: Shapes.medium,
-      elevation: 4,
-      child: Column(children: [ListTile(onTap: () => context.push("/customer/tasks"), title: Text("Quick Menus"))]),
-    );
-  }
-}
-
-class _StatisticsCard extends StatelessWidget {
-  const _StatisticsCard({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Card(
-      shape: Shapes.medium,
-      elevation: 4,
-      child: const Column(children: [ListTile(title: Text("Statistics"))]),
     );
   }
 }

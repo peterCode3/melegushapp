@@ -1,21 +1,16 @@
-import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:melegush/src/core/core.dart';
 import 'package:melegush/src/data/data.dart';
 
-import 'dashboard_event.dart';
-import 'dashboard_state.dart';
+typedef DashboardState = DataState<DashboardData>;
 
-final class DashboardBloc extends BaseBloc<DashboardEvent, DashboardState> {
-  DashboardBloc({required this.dashboardRepository}) : super(const DashboardState()) {
-    on<DashboardFetch>(_onFetch, transformer: restartable());
-  }
+final class DashboardCubit extends BaseCubit<DashboardState> {
+  DashboardCubit({required this.dashboardRepository}) : super(const DashboardState());
 
   @protected
   final DashboardRepository dashboardRepository;
 
-  Future<void> _onFetch(DashboardFetch event, Emitter<DashboardState> emit) async {
+  Future<void> fetchData() async {
     emit(const DashboardState());
     final result = await processRequest(
       dashboardRepository.getDashboard,

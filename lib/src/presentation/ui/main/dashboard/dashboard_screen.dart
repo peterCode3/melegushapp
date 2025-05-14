@@ -5,11 +5,9 @@ import 'package:gap/gap.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
+import 'package:melegush/src/presentation/logic/dashboard.dart';
 import 'package:melegush/src/presentation/presentation.dart';
 import 'package:melegush/src/utils/utils.dart';
-
-import 'logic/dashboard_bloc.dart';
-import 'logic/dashboard_event.dart';
 
 class DashboardScreen extends StatelessWidget {
   const DashboardScreen({super.key});
@@ -18,7 +16,7 @@ class DashboardScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) {
-        return DashboardBloc(dashboardRepository: RepositoryProvider.of(context))..add(const DashboardFetch());
+        return DashboardCubit(dashboardRepository: RepositoryProvider.of(context))..fetchData();
       },
       child: const _DashboardView(),
     );
@@ -39,9 +37,9 @@ class _DashboardContentView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final data = context.select<DashboardBloc, DashboardData?>((bloc) => bloc.state.data);
+    final data = context.select<DashboardCubit, DashboardData?>((bloc) => bloc.state.data);
     if (data == null) {
-      final loading = context.select<DashboardBloc, bool>((bloc) => bloc.state.loading);
+      final loading = context.select<DashboardCubit, bool>((bloc) => bloc.state.loading);
       if (loading) {
         return const Center(child: LoadingIndicator());
       }
@@ -51,10 +49,7 @@ class _DashboardContentView extends StatelessWidget {
     final localizations = context.localizations;
 
     return RefreshIndicator(
-      onRefresh: () {
-        context.read<DashboardBloc>().add(const DashboardFetch());
-        return Future.value();
-      },
+      onRefresh: () => context.read<DashboardCubit>().fetchData(),
       child: CustomScrollView(
         slivers: [
           SliverSafeArea(
