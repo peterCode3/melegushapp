@@ -117,7 +117,7 @@ class _LogisticVehiclesContentViewState extends State<_LogisticVehiclesContentVi
           title: Text(localizations.vehiclesScreenTitle),
           trailing:
               hasPermission(UserPermissionConstants.addLogisticVehicles)
-                  ? AddButton(onPressed: () => context.push('/logistic/pricing/create'))
+                  ? AddButton(onPressed: () => context.push('/logistic/vehicle/create'))
                   : null,
         ),
         Expanded(
