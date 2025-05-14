@@ -21,6 +21,36 @@ class FinanceInvoiceList extends Equatable {
 }
 
 @JsonSerializable()
+class CustomerFinanceInvoiceList extends Equatable {
+  const CustomerFinanceInvoiceList({required this.page, this.results});
+
+  factory CustomerFinanceInvoiceList.fromJson(Map<String, dynamic> json) => _$CustomerFinanceInvoiceListFromJson(json);
+
+  final PageMetadata page;
+  final FinanceStatusWiseInvoiceList? results;
+
+  @override
+  List<Object?> get props => [page, results];
+
+  Map<String, dynamic> toJson() => _$CustomerFinanceInvoiceListToJson(this);
+}
+
+@JsonSerializable()
+class FinanceStatusWiseInvoiceList extends Equatable {
+  const FinanceStatusWiseInvoiceList({this.invoices = const []});
+
+  factory FinanceStatusWiseInvoiceList.fromJson(Map<String, dynamic> json) =>
+      _$FinanceStatusWiseInvoiceListFromJson(json);
+
+  final List<PartialFinanceInvoiceData> invoices;
+
+  @override
+  List<Object?> get props => [invoices];
+
+  Map<String, dynamic> toJson() => _$FinanceStatusWiseInvoiceListToJson(this);
+}
+
+@JsonSerializable()
 class FinanceInvoiceFilterData extends Equatable {
   const FinanceInvoiceFilterData({this.customer = const []});
 
@@ -161,8 +191,8 @@ final class FinanceInvoiceItem extends BaseEntity {
 class FinanceInvoiceExtraData extends Equatable {
   const FinanceInvoiceExtraData({required this.footer, required this.header});
 
-  final String footer;
-  final String header;
+  final String? footer;
+  final String? header;
 
   factory FinanceInvoiceExtraData.fromJson(Map<String, dynamic> json) => _$FinanceInvoiceExtraDataFromJson(json);
 

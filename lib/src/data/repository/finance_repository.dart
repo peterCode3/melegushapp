@@ -161,4 +161,21 @@ final class FinanceRepository extends BaseRepository {
     final responseData = await _apiService.getFinanceCustomerInvoicesCount();
     return responseData.statusCounts;
   }
+
+  Future<CustomerFinanceInvoiceList> getStatusWiseInvoiceList(
+    InvoiceStatus status, {
+    int page = 1,
+    int pageSize = 10,
+    String? searchQuery,
+  }) async {
+    final responseData = await _apiService.getFinanceStatusWiseInvoiceList(
+      FinanceStatusWiseInvoiceListRequest(
+        page: page,
+        pageSize: pageSize,
+        status: status,
+        search: searchQuery?.isEmpty ?? true ? null : searchQuery,
+      ),
+    );
+    return responseData;
+  }
 }

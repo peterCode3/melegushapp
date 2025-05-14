@@ -21,6 +21,21 @@ class ShipmentDataList extends Equatable {
 }
 
 @JsonSerializable()
+class CustomerShipmentDataList extends Equatable {
+  const CustomerShipmentDataList({required this.page, this.results = const []});
+
+  final PageMetadata page;
+  final List<CustomerShipmentData> results;
+
+  factory CustomerShipmentDataList.fromJson(Map<String, dynamic> json) => _$CustomerShipmentDataListFromJson(json);
+
+  Map<String, dynamic> toJson() => _$CustomerShipmentDataListToJson(this);
+
+  @override
+  List<Object?> get props => [page, results];
+}
+
+@JsonSerializable()
 final class ShipmentData extends BaseEntity {
   const ShipmentData({
     required super.id,
@@ -59,6 +74,42 @@ final class ShipmentData extends BaseEntity {
     vehicles,
     documents,
   ];
+}
+
+@JsonSerializable()
+final class CustomerShipmentData extends BaseEntity {
+  const CustomerShipmentData({
+    required super.id,
+    required this.company,
+    required this.shipmentType,
+    required this.datetime,
+    required this.completeDatetime,
+    this.completed = false,
+    required this.note,
+  });
+
+  final ShipmentCompanyData? company;
+  final ShipmentTypeData shipmentType;
+  final DateTime datetime;
+  final DateTime? completeDatetime;
+  final bool completed;
+  final String? note;
+
+  factory CustomerShipmentData.fromJson(Map<String, dynamic> json) => _$CustomerShipmentDataFromJson(json);
+
+  Map<String, dynamic> toJson() => _$CustomerShipmentDataToJson(this);
+
+  @override
+  List<Object?> get props =>
+      [
+        id,
+        company,
+        shipmentType,
+        datetime,
+        completeDatetime,
+        completed,
+        note,
+      ];
 }
 
 @JsonSerializable()

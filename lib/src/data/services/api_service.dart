@@ -45,6 +45,12 @@ class ApiService {
 
   FutureOr<T> _parseResponseData<T>(Response<dynamic> response, T Function(dynamic responseData) parser) {
     return compute((message) {
+      try {
+        return parser(message);
+      } catch (error, stackTrace) {
+        Log.error('_parseList => $error');
+        Log.error('_parseList => $stackTrace');
+      }
       return parser(message);
     }, response.data);
   }
@@ -431,14 +437,14 @@ class ApiService {
     );
   }
 
-  Future<ShipmentDataList> getUserShipmentList(ShipmentListRequest request) async {
+  Future<CustomerShipmentDataList> getUserShipmentList(ShipmentListRequest request) async {
     final response = await _dioClient.get<dynamic>(
       '/v1//logistic/shipment/user-shipments/',
       queryParameters: request.toJson(),
     );
     return _parseResponseData(
       response,
-      (responseData) => ShipmentDataList.fromJson(responseData as Map<String, dynamic>),
+      (responseData) => CustomerShipmentDataList.fromJson(responseData as Map<String, dynamic>),
     );
   }
 
@@ -750,6 +756,19 @@ class ApiService {
     return _parseResponseData(
       response,
       (responseData) => FinanceInvoicesCount.fromJson(responseData as Map<String, dynamic>),
+    );
+  }
+
+  Future<CustomerFinanceInvoiceList> getFinanceStatusWiseInvoiceList(
+    FinanceStatusWiseInvoiceListRequest request,
+  ) async {
+    final response = await _dioClient.get<dynamic>(
+      '/v1/finance/customer-invoice/my-count-by-status',
+      queryParameters: request.toJson(),
+    );
+    return _parseResponseData(
+      response,
+      (responseData) => CustomerFinanceInvoiceList.fromJson(responseData as Map<String, dynamic>),
     );
   }
 

@@ -134,3 +134,26 @@ class CreateUpdateFinanceInvoiceRequestData extends Equatable {
   @override
   List<Object?> get props => [datetime, customer, name, id, template, data, items, payments];
 }
+
+@JsonSerializable()
+final class FinanceStatusWiseInvoiceListRequest extends Equatable {
+  const FinanceStatusWiseInvoiceListRequest({
+    required this.page,
+    required this.pageSize,
+    required this.status,
+    this.search,
+  });
+
+  factory FinanceStatusWiseInvoiceListRequest.fromJson(Map<String, dynamic> json) =>
+      _$FinanceStatusWiseInvoiceListRequestFromJson(json);
+
+  final int page;
+  final int pageSize;
+  final InvoiceStatus status;
+  final String? search;
+
+  @override
+  List<Object?> get props => [page, pageSize, search, status];
+
+  Map<String, dynamic> toJson() => _$FinanceStatusWiseInvoiceListRequestToJson(this);
+}
