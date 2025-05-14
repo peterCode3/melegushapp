@@ -129,7 +129,7 @@ final class LogisticRepository extends BaseRepository {
     return responseData;
   }
 
-  Future<LogisticMyVehicleTaskList> getMyVehicleTasks({int page = 1, int pageSize = 10, String? searchQuery}) async {
+  Future<LogisticVehicleTaskList> getMyVehicleTasks({int page = 1, int pageSize = 10, String? searchQuery}) async {
     final responseData = await _apiService.getLogisticMyVehicleTasks(
       LogisticVehicleListRequest(
         page: page,
@@ -140,7 +140,7 @@ final class LogisticRepository extends BaseRepository {
     return responseData;
   }
 
-  Future<LogisticMyVehicleTaskData> getMyVehicleTaskData(int id) async {
+  Future<LogisticVehicleTaskData> getMyVehicleTaskData(int id) async {
     final responseData = await _apiService.getLogisticMyVehicleTaskData(id);
     return responseData;
   }

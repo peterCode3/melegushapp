@@ -12,7 +12,6 @@ export 'model/logistic/customer_invoice_model.dart';
 export 'model/logistic/delivery_status_model.dart';
 export 'model/logistic/destination_model.dart';
 export 'model/logistic/invoice_model.dart';
-export 'model/logistic/my_task_model.dart';
 export 'model/logistic/photo_category_model.dart';
 export 'model/logistic/vehicle_model.dart';
 export 'model/logistic/vehicle_task_model.dart';

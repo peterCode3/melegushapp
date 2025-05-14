@@ -20,18 +20,56 @@ class LogisticVehicleTaskList extends Equatable {
   List<Object?> get props => [page, results];
 }
 
+@JsonEnum(valueField: 'value')
+enum LogisticTaskStatus {
+  pending('pending'),
+  inProcess('in_process'),
+  cancelled('cancelled'),
+  completed('completed');
+
+  final String value;
+
+  const LogisticTaskStatus(this.value);
+}
+
 @JsonSerializable()
 final class LogisticVehicleTaskData extends BaseEntity {
-  const LogisticVehicleTaskData({required super.id, required this.taskType, required this.vehicle, required this.note});
+  const LogisticVehicleTaskData({
+    required super.id,
+    required this.taskType,
+    required this.vehicle,
+    this.note = '',
+    this.status = LogisticTaskStatus.pending,
+    this.createdAt,
+  });
 
   factory LogisticVehicleTaskData.fromJson(Map<String, dynamic> json) => _$LogisticVehicleTaskDataFromJson(json);
 
-  final String taskType;
-  final String vehicle;
+  final VehicleTaskType taskType;
+  final PartialLogisticVehicleData vehicle;
   final String note;
+  final LogisticTaskStatus status;
+  @dateTimeFieldNullable
+  final DateTime? createdAt;
 
   @override
-  List<Object?> get props => [id, taskType, vehicle, note];
+  List<Object?> get props => [id, taskType, vehicle, note, status];
 
   Map<String, dynamic> toJson() => _$LogisticVehicleTaskDataToJson(this);
+}
+
+@JsonSerializable()
+final class VehicleTaskType extends BaseEntity {
+  const VehicleTaskType({required super.id, required this.name, this.assignedTo = const [], required this.icon});
+
+  final String name;
+  final List<CustomerData> assignedTo;
+  final FileAttachment? icon;
+
+  factory VehicleTaskType.fromJson(Map<String, dynamic> json) => _$VehicleTaskTypeFromJson(json);
+
+  Map<String, dynamic> toJson() => _$VehicleTaskTypeToJson(this);
+
+  @override
+  List<Object?> get props => [id, name, assignedTo, icon];
 }
