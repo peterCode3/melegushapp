@@ -156,4 +156,9 @@ final class FinanceRepository extends BaseRepository {
     dioClient.close();
     return saveFilePath;
   }
+
+  Future<InvoicesStatusCounts> getCustomerInvoicesCount() async {
+    final responseData = await _apiService.getFinanceCustomerInvoicesCount();
+    return responseData.statusCounts;
+  }
 }

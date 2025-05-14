@@ -16,6 +16,13 @@ final class ShipmentRepository extends BaseRepository {
     return responseData;
   }
 
+  Future<ShipmentDataList> getUserShipmentList({int page = 1, int pageSize = 10, String? searchQuery}) async {
+    final responseData = await _apiService.getUserShipmentList(
+      ShipmentListRequest(page: page, pageSize: pageSize, search: searchQuery?.isEmpty ?? true ? null : searchQuery),
+    );
+    return responseData;
+  }
+
   Future<ShipmentData> getShipmentData(int id) async {
     final responseData = await _apiService.getShipmentData(id);
     return responseData;

@@ -4,6 +4,7 @@ export 'model/common/page_metadata_model.dart';
 export 'model/currency_model.dart';
 export 'model/customer_model.dart';
 export 'model/dashboard_model.dart';
+export 'model/finance/invoice_count.dart';
 export 'model/finance/invoice_model.dart';
 export 'model/finance/template_model.dart';
 export 'model/invoice_url_model.dart';

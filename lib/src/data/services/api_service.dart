@@ -431,6 +431,17 @@ class ApiService {
     );
   }
 
+  Future<ShipmentDataList> getUserShipmentList(ShipmentListRequest request) async {
+    final response = await _dioClient.get<dynamic>(
+      '/v1//logistic/shipment/user-shipments/',
+      queryParameters: request.toJson(),
+    );
+    return _parseResponseData(
+      response,
+      (responseData) => ShipmentDataList.fromJson(responseData as Map<String, dynamic>),
+    );
+  }
+
   Future<ShipmentData> getShipmentData(int id) async {
     final response = await _dioClient.get<dynamic>('/v1/logistic/shipment/$id');
     return _parseResponseData(response, (responseData) => ShipmentData.fromJson(responseData as Map<String, dynamic>));
@@ -731,6 +742,14 @@ class ApiService {
     return _parseResponseData(
       response,
       (responseData) => InvoiceUrlData.fromJson(responseData as Map<String, dynamic>),
+    );
+  }
+
+  Future<FinanceInvoicesCount> getFinanceCustomerInvoicesCount() async {
+    final response = await _dioClient.get<dynamic>('/v1/finance/customer-invoice/my-count-all-status');
+    return _parseResponseData(
+      response,
+      (responseData) => FinanceInvoicesCount.fromJson(responseData as Map<String, dynamic>),
     );
   }
 
