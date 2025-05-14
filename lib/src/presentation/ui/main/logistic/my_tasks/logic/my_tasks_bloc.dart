@@ -10,7 +10,7 @@ import 'package:stream_transform/stream_transform.dart';
 
 import 'my_tasks_event.dart';
 
-typedef LogisticMyVehicleTasksState = PaginationState<LogisticMyVehicleTaskData>;
+typedef LogisticMyVehicleTasksState = PaginationState<LogisticVehicleTaskData>;
 
 final class LogisticMyVehicleTasksBloc extends BaseBloc<LogisticMyVehicleTasksEvent, LogisticMyVehicleTasksState> {
   LogisticMyVehicleTasksBloc({required this.logisticRepository}) : super(const LogisticMyVehicleTasksState()) {

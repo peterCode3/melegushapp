@@ -4,12 +4,12 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:melegush/src/presentation/logic/customer_navigation.dart';
 
+import 'dashboard/dashboard_view.dart';
 import 'finance/finance_view.dart';
 import 'profile/profile_view.dart';
 import 'shipments/shipments_view.dart';
 import 'vehicles/vehicles_view.dart';
 import 'widgets/bottom_navigation.dart';
-import 'widgets/dashboard_view.dart';
 
 class CustomerScreen extends StatelessWidget {
   const CustomerScreen({super.key});

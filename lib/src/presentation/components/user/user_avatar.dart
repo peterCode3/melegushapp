@@ -45,7 +45,7 @@ class UserAvatarView extends StatelessWidget {
       size: size,
       onPressed: onPressed,
       placeholderBuilder: (context) {
-        return _UserAvatarPlaceholder(nameCharacter: firstName.characters.take(1).toString(), size: size);
+        return _UserAvatarPlaceholder(nameCharacter: firstName.characters.take(1).toUpperCase().toString(), size: size);
       },
     );
   }

@@ -692,6 +692,11 @@ class AppRoutes with ChangeNotifier {
         builder: (context, state) => const CustomerScreen(),
         routes: [
           GoRoute(
+            path: 'tasks',
+            redirect: _requirePermission(UserPermissionConstants.viewMyTasks),
+            builder: (context, state) => const CustomerTasksScreen(),
+          ),
+          GoRoute(
             path: 'vehicle/detail/:id',
             redirect: _requirePermission(UserPermissionConstants.viewLogisticVehicles),
             builder: (context, state) {

@@ -122,7 +122,7 @@ class _ProfileHeader extends StatelessWidget {
       spacing: Spacing.small,
       children: [
         SizedBox(
-          height: mediaQueryPadding.top + 160,
+          height: mediaQueryPadding.top + 120 + 56,
           child: Stack(
             children: [
               Positioned.fill(

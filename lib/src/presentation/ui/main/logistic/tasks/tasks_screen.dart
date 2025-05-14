@@ -114,8 +114,10 @@ class _LogisticTasksContentViewState extends State<_LogisticTasksContentView> {
                       return PaginationDataRow(
                         children: [
                           PaginationDataCell(child: Text(data[index].id.toString())),
-                          PaginationDataCell(label: data[index].taskType),
-                          PaginationDataCell(label: data[index].vehicle),
+                          PaginationDataCell(label: data[index].taskType.name),
+                          PaginationDataCell(
+                            label: '${data[index].vehicle.manufacturer} - ${data[index].vehicle.model}',
+                          ),
                           PaginationDataCell(label: data[index].note),
                           PaginationDataCell(
                             child: Row(

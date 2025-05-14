@@ -58,6 +58,7 @@ class _TaskInfoContentView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final localizations = context.localizations;
+
     final taskData = context.select<TaskDetailCubit, LogisticVehicleTaskData?>((cubit) => cubit.state.data);
     if (taskData == null) {
       final loading = context.select<TaskDetailCubit, bool>((cubit) => cubit.state.loading);
@@ -70,8 +71,11 @@ class _TaskInfoContentView extends StatelessWidget {
         child: InfoTable(
           children: [
             InfoTableRow(label: Text(localizations.idColumnLabel), child: Text(taskData.id.toString())),
-            InfoTableRow(label: Text(localizations.taskTypeColumnLabel), child: Text(taskData.taskType)),
-            InfoTableRow(label: Text(localizations.vehicleColumnLabel), child: Text(taskData.vehicle)),
+            InfoTableRow(label: Text(localizations.taskTypeColumnLabel), child: Text(taskData.taskType.name)),
+            InfoTableRow(
+              label: Text(localizations.vehicleColumnLabel),
+              child: Text('${taskData.vehicle.manufacturer} - ${taskData.vehicle.model}'),
+            ),
             InfoTableRow(label: Text(localizations.noteColumnLabel), child: Text(taskData.note)),
           ],
         ),

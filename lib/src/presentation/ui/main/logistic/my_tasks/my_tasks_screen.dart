@@ -68,7 +68,7 @@ class _LogisticMyVehicleTasksContentViewState extends State<_LogisticMyVehicleTa
 
   @override
   Widget build(BuildContext context) {
-    final data = context.select<LogisticMyVehicleTasksBloc, List<LogisticMyVehicleTaskData>>((bloc) => bloc.state.data);
+    final data = context.select<LogisticMyVehicleTasksBloc, List<LogisticVehicleTaskData>>((bloc) => bloc.state.data);
     final loading = context.select<LogisticMyVehicleTasksBloc, bool>((bloc) => bloc.state.loading);
     final ThemeData(:colorScheme, :textTheme) = context.theme;
     final localizations = context.localizations;
@@ -122,10 +122,12 @@ class _LogisticMyVehicleTasksContentViewState extends State<_LogisticMyVehicleTa
                       return PaginationDataRow(
                         children: [
                           PaginationDataCell(child: Text(data[index].id.toString())),
-                          PaginationDataCell(label: data[index].taskType),
-                          PaginationDataCell(label: data[index].vehicle),
+                          PaginationDataCell(label: data[index].taskType.name),
+                          PaginationDataCell(
+                            label: '${data[index].vehicle.manufacturer} - ${data[index].vehicle.model}',
+                          ),
                           PaginationDataCell(label: data[index].note),
-                          PaginationDataCell(label: data[index].status),
+                          PaginationDataCell(label: data[index].status.value),
                           PaginationDataCell(
                             child: Row(
                               mainAxisSize: MainAxisSize.min,

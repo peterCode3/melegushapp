@@ -92,4 +92,6 @@ abstract interface class UserPermissionConstants {
   static final String addLogisticPricing = 'logistic.add_pricing';
   static final String editLogisticPricing = 'logistic.change_pricing';
   static final String deleteLogisticPricing = 'logistic.delete_pricing';
+
+  static final String viewMyTasks = 'logistic.view_my_tasks';
 }

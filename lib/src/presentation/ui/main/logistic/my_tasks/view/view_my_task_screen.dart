@@ -2,7 +2,7 @@ import 'package:adaptive_layout/adaptive_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:melegush/src/data/model/logistic/my_task_model.dart';
+import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/resources/resources.dart';
@@ -14,7 +14,7 @@ class ViewMyTaskScreen extends StatelessWidget {
   const ViewMyTaskScreen({super.key, required this.id, this.myTaskData});
 
   final int id;
-  final LogisticMyVehicleTaskData? myTaskData;
+  final LogisticVehicleTaskData? myTaskData;
 
   @override
   Widget build(BuildContext context) {
@@ -59,7 +59,8 @@ class _MyTaskInfoContentView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final localizations = context.localizations;
-    final myTaskData = context.select<MyTaskDetailCubit, LogisticMyVehicleTaskData?>((cubit) => cubit.state.data);
+
+    final myTaskData = context.select<MyTaskDetailCubit, LogisticVehicleTaskData?>((cubit) => cubit.state.data);
     if (myTaskData == null) {
       final loading = context.select<MyTaskDetailCubit, bool>((cubit) => cubit.state.loading);
       return Visibility(visible: loading, child: const LoadingIndicator());
@@ -71,10 +72,17 @@ class _MyTaskInfoContentView extends StatelessWidget {
         child: InfoTable(
           children: [
             InfoTableRow(label: Text(localizations.idColumnLabel), child: Text(myTaskData.id.toString())),
-            InfoTableRow(label: Text(localizations.taskTypeColumnLabel), child: Text(myTaskData.taskType)),
-            InfoTableRow(label: Text(localizations.vehicleColumnLabel), child: Text(myTaskData.vehicle)),
+            InfoTableRow(
+              label: Text(localizations.taskTypeColumnLabel),
+              child: Text(myTaskData.taskType.name),
+            ),
+            InfoTableRow(
+              label: Text(localizations.vehicleColumnLabel),
+              child: Text('${myTaskData.vehicle.manufacturer} - ${myTaskData.vehicle.model}'),
+            ),
             InfoTableRow(label: Text(localizations.noteColumnLabel), child: Text(myTaskData.note)),
-            InfoTableRow(label: Text(localizations.statusColumnLabel), child: Text(myTaskData.status)),
+
+            InfoTableRow(label: Text(localizations.statusColumnLabel), child: Text(myTaskData.status.value)),
           ],
         ),
       ),

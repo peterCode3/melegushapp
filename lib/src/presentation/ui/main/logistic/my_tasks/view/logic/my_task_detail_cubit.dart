@@ -2,10 +2,10 @@ import 'package:flutter/foundation.dart';
 import 'package:melegush/src/core/core.dart';
 import 'package:melegush/src/data/data.dart';
 
-typedef MyTaskDetailState = DataState<LogisticMyVehicleTaskData>;
+typedef MyTaskDetailState = DataState<LogisticVehicleTaskData>;
 
 final class MyTaskDetailCubit extends BaseCubit<MyTaskDetailState> {
-  MyTaskDetailCubit({required this.id, required this.logisticRepository, LogisticMyVehicleTaskData? myTaskData})
+  MyTaskDetailCubit({required this.id, required this.logisticRepository, LogisticVehicleTaskData? myTaskData})
     : super(MyTaskDetailState(data: myTaskData));
 
   final int id;
