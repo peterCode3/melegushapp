@@ -14,7 +14,7 @@ class ViewMyTaskScreen extends StatelessWidget {
   const ViewMyTaskScreen({super.key, required this.id, this.myTaskData});
 
   final int id;
-  final LogisticVehicleTaskData? myTaskData;
+  final LogisticVehicleTaskDetail? myTaskData;
 
   @override
   Widget build(BuildContext context) {
@@ -60,7 +60,7 @@ class _MyTaskInfoContentView extends StatelessWidget {
   Widget build(BuildContext context) {
     final localizations = context.localizations;
 
-    final myTaskData = context.select<MyTaskDetailCubit, LogisticVehicleTaskData?>((cubit) => cubit.state.data);
+    final myTaskData = context.select<MyTaskDetailCubit, LogisticVehicleTaskDetail?>((cubit) => cubit.state.data);
     if (myTaskData == null) {
       final loading = context.select<MyTaskDetailCubit, bool>((cubit) => cubit.state.loading);
       return Visibility(visible: loading, child: const LoadingIndicator());

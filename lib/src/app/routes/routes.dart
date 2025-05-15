@@ -695,6 +695,16 @@ class AppRoutes with ChangeNotifier {
             path: 'tasks',
             redirect: _requirePermission(UserPermissionConstants.viewMyTasks),
             builder: (context, state) => const CustomerTasksScreen(),
+            routes: [
+              GoRoute(
+                path: 'detail/:id',
+                redirect: _requirePermission(UserPermissionConstants.viewMyTasks),
+                builder: (context, state) {
+                  final id = state.pathParameters['id'].toInt();
+                  return CustomerVehicleTaskDetailScreen(id: id);
+                },
+              ),
+            ],
           ),
           GoRoute(
             path: 'vehicle/detail/:id',

@@ -2,6 +2,7 @@ import 'package:adaptive_layout/adaptive_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
+import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
@@ -166,95 +167,98 @@ class _TaskItemView extends StatelessWidget {
 
     return Card(
       clipBehavior: Clip.antiAlias,
-      child: Padding(
-        padding: const EdgeInsets.all(Spacing.medium),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: Spacing.small,
-          children: [
-            Row(
-              spacing: Spacing.small,
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Material(
-                  color: statusColor.pending.withAlpha(50),
-                  borderRadius: ShapeBorderRadius.small,
-                  child: Padding(
-                    padding: const EdgeInsets.all(Spacing.small),
-                    child: SvgIcon(SvgIcons.task, color: statusColor.pending),
-                  ),
-                ),
-                Material(
-                  shape: const StadiumBorder(),
-                  color: Color.alphaBlend(effectiveStatusColor.withAlpha(50), colorScheme.surfaceContainerLowest),
-                  textStyle: textTheme.labelMedium,
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: Spacing.medium, vertical: Spacing.small),
-                    child: Text(statusLabel, style: TextStyle(color: effectiveStatusColor)),
-                  ),
-                ),
-              ],
-            ),
-
-            Column(
-              spacing: Spacing.xSmall,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  '${data.vehicle.manufacturer} - ${data.vehicle.model}',
-                  style: textTheme.titleMedium?.copyWith(color: colorScheme.primary),
-                ),
-                Text(data.taskType.name, style: textTheme.bodySmall),
-              ],
-            ),
-
-            if (data.note.isNotEmpty)
-              Text(data.note, style: textTheme.bodySmall?.copyWith(color: colorScheme.onSurfaceVariant)),
-
-            if (data.createdAt != null)
-              Wrap(
-                spacing: Spacing.medium,
-                runSpacing: Spacing.medium,
+      child: InkWell(
+        onTap: () => context.go('/customer/tasks/detail/${data.id}'),
+        child: Padding(
+          padding: const EdgeInsets.all(Spacing.medium),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: Spacing.small,
+            children: [
+              Row(
+                spacing: Spacing.small,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Container(
-                    decoration: BoxDecoration(
-                      borderRadius: ShapeBorderRadius.small,
-                      border: Border.all(color: colorScheme.outline),
-                    ),
-                    padding: const EdgeInsets.all(Spacing.small),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      spacing: Spacing.xSmall,
-                      children: [
-                        SvgIcon(SvgIcons.calendar, size: 16, color: colorScheme.onSurfaceVariant),
-                        Text(
-                          data.createdAt!.toLocalString(AppConstants.localDateFormat),
-                          style: textTheme.bodySmall?.copyWith(color: colorScheme.onSurfaceVariant),
-                        ),
-                      ],
+                  Material(
+                    color: statusColor.pending.withAlpha(50),
+                    borderRadius: ShapeBorderRadius.small,
+                    child: Padding(
+                      padding: const EdgeInsets.all(Spacing.small),
+                      child: SvgIcon(SvgIcons.task, color: statusColor.pending),
                     ),
                   ),
-                  Container(
-                    decoration: BoxDecoration(
-                      borderRadius: ShapeBorderRadius.small,
-                      border: Border.all(color: colorScheme.outline),
-                    ),
-                    padding: const EdgeInsets.all(Spacing.small),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      spacing: Spacing.xSmall,
-                      children: [
-                        SvgIcon(SvgIcons.clock, size: 16, color: colorScheme.onSurfaceVariant),
-                        Text(
-                          data.createdAt!.toLocalString(AppConstants.localTimeFormat),
-                          style: textTheme.bodySmall?.copyWith(color: colorScheme.onSurfaceVariant),
-                        ),
-                      ],
+                  Material(
+                    shape: const StadiumBorder(),
+                    color: Color.alphaBlend(effectiveStatusColor.withAlpha(50), colorScheme.surfaceContainerLowest),
+                    textStyle: textTheme.labelMedium,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: Spacing.medium, vertical: Spacing.small),
+                      child: Text(statusLabel, style: TextStyle(color: effectiveStatusColor)),
                     ),
                   ),
                 ],
               ),
-          ],
+
+              Column(
+                spacing: Spacing.xSmall,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    '${data.vehicle.manufacturer} - ${data.vehicle.model}',
+                    style: textTheme.titleMedium?.copyWith(color: colorScheme.primary),
+                  ),
+                  Text(data.taskType.name, style: textTheme.bodySmall),
+                ],
+              ),
+
+              if (data.note.isNotEmpty)
+                Text(data.note, style: textTheme.bodySmall?.copyWith(color: colorScheme.onSurfaceVariant)),
+
+              if (data.createdAt != null)
+                Wrap(
+                  spacing: Spacing.medium,
+                  runSpacing: Spacing.medium,
+                  children: [
+                    Container(
+                      decoration: BoxDecoration(
+                        borderRadius: ShapeBorderRadius.small,
+                        border: Border.all(color: colorScheme.outline),
+                      ),
+                      padding: const EdgeInsets.all(Spacing.small),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        spacing: Spacing.xSmall,
+                        children: [
+                          SvgIcon(SvgIcons.calendar, size: 16, color: colorScheme.onSurfaceVariant),
+                          Text(
+                            data.createdAt!.toLocalString(AppConstants.localDateFormat),
+                            style: textTheme.bodySmall?.copyWith(color: colorScheme.onSurfaceVariant),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Container(
+                      decoration: BoxDecoration(
+                        borderRadius: ShapeBorderRadius.small,
+                        border: Border.all(color: colorScheme.outline),
+                      ),
+                      padding: const EdgeInsets.all(Spacing.small),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        spacing: Spacing.xSmall,
+                        children: [
+                          SvgIcon(SvgIcons.clock, size: 16, color: colorScheme.onSurfaceVariant),
+                          Text(
+                            data.createdAt!.toLocalString(AppConstants.localTimeFormat),
+                            style: textTheme.bodySmall?.copyWith(color: colorScheme.onSurfaceVariant),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+            ],
+          ),
         ),
       ),
     );

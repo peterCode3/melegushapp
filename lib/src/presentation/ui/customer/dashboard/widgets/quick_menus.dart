@@ -41,15 +41,6 @@ class _QuickMenuCard extends StatelessWidget {
               Builder(
                 builder: (context) {
                   final int count = context.select<CustomerDashboardCubit, int>(
-                    (value) => value.state.vehicleStatusCount.initial?.count ?? 0,
-                  );
-                  return _QuickMenuTile(icon: SvgIcons.vehicleCount, label: 'Initial', count: count);
-                },
-              ),
-
-              Builder(
-                builder: (context) {
-                  final int count = context.select<CustomerDashboardCubit, int>(
                     (value) => value.state.vehicleStatusCount.onHand?.count ?? 0,
                   );
                   return _QuickMenuTile(icon: SvgIcons.vehicleCount, label: 'On Hand', count: count);

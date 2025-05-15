@@ -54,6 +54,7 @@ class _VehicleDetailContentView extends StatelessWidget {
   Widget build(BuildContext context) {
     final ThemeData(:colorScheme, :textTheme) = context.theme;
     final localizations = context.localizations;
+    final languageCode = context.locale.languageCode;
 
     final data = context.select<VehicleDetailCubit, LogisticVehicleData?>((cubit) => cubit.state.data);
     if (data == null) {
@@ -83,6 +84,70 @@ class _VehicleDetailContentView extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  ListTile(titleTextStyle: textTheme.titleMedium, title: Text("Vehicle Details")),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(Spacing.normal, Spacing.small, Spacing.normal, Spacing.normal),
+                    child: Column(
+                      spacing: Spacing.small,
+                      children: [
+                        _VehicleInfoTile(
+                          title: 'Manufacturer',
+                          value: data.manufacturer,
+                          valueTextStyle: const TextStyle(fontWeight: FontWeight.w600),
+                        ),
+                        _VehicleInfoTile(
+                          title: 'Model',
+                          value: data.model,
+                          valueTextStyle: const TextStyle(fontWeight: FontWeight.w600),
+                        ),
+                        _VehicleInfoTile(title: 'VIN Number', value: data.vin),
+                        _VehicleInfoTile(title: 'Customer', value: data.customer?.fullName ?? '-'),
+                        if (data.destination != null)
+                          _VehicleInfoTile(
+                            title: 'Delivery Destination',
+                            value:
+                                '${data.destination?.country.byLocale(languageCode)}, ${data.destination?.city.byLocale(languageCode)}',
+                          ),
+                        if (data.status != null)
+                          _VehicleInfoTile(
+                            title: 'Status',
+                            value: data.status?.status?.name.byLocale(languageCode) ?? '-',
+                          ),
+                        if (data.containerNo != null)
+                          _VehicleInfoTile(title: 'Container Number', value: data.containerNo ?? '-'),
+                        _VehicleInfoTile(
+                          title: 'Keys',
+                          value: data.isKey ? localizations.yesLabel : localizations.noLabel,
+                        ),
+                      ],
+                    ),
+                  ),
+                  if (data.documents.isNotEmpty) ...[
+                    const Divider(indent: Spacing.normal, endIndent: Spacing.normal),
+                    const Gap(Spacing.small),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      spacing: Spacing.xSmall,
+                      children: List.generate(data.documents.length, (index) {
+                        final document = data.documents[index];
+
+                        return _DocumentItemView(document: document);
+                      }),
+                    ),
+                    const Gap(Spacing.normal),
+                  ],
+                ],
+              ),
+            ),
+          ),
+          SafeArea(
+            top: false,
+            bottom: false,
+            minimum: const EdgeInsets.symmetric(horizontal: Spacing.normal),
+            child: Card(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
                   ListTile(
                     titleTextStyle: textTheme.titleMedium,
                     title: Text(localizations.vehicleTitleInformationTitle),
@@ -92,80 +157,27 @@ class _VehicleDetailContentView extends StatelessWidget {
                     child: Column(
                       spacing: Spacing.small,
                       children: [
-                        Row(
-                          textBaseline: TextBaseline.alphabetic,
-                          crossAxisAlignment: CrossAxisAlignment.baseline,
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Flexible(child: Text('Title Received Date', style: textTheme.bodySmall)),
-                            Flexible(
-                              child: Text(
-                                data.title?.titleReceivedDate?.toLocalString(AppConstants.localDateFormat) ?? '-',
-                                style: TextStyle(color: colorScheme.primary, fontWeight: FontWeight.w600),
-                              ),
-                            ),
-                          ],
+                        _VehicleInfoTile(
+                          title: 'Title Received Date',
+                          value: data.title?.titleReceivedDate?.toLocalString(AppConstants.localDateFormat) ?? '-',
+                          valueTextStyle: const TextStyle(fontWeight: FontWeight.w600),
                         ),
-                        Row(
-                          textBaseline: TextBaseline.alphabetic,
-                          crossAxisAlignment: CrossAxisAlignment.baseline,
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Flexible(child: Text('Title', style: textTheme.bodySmall)),
-                            Flexible(
-                              child: Text(
-                                data.title?.isTitle ?? false ? localizations.yesLabel : localizations.noLabel,
-                                style: TextStyle(color: colorScheme.primary),
-                              ),
-                            ),
-                          ],
+                        _VehicleInfoTile(
+                          title: 'Title',
+                          value: data.title?.isTitle ?? false ? localizations.yesLabel : localizations.noLabel,
                         ),
-                        Row(
-                          textBaseline: TextBaseline.alphabetic,
-                          crossAxisAlignment: CrossAxisAlignment.baseline,
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Flexible(child: Text('Title Type', style: textTheme.bodySmall)),
-                            Flexible(
-                              child: Text(data.title?.titleType ?? '-', style: TextStyle(color: colorScheme.primary)),
-                            ),
-                          ],
+                        _VehicleInfoTile(title: 'Title Type', value: data.title?.titleType ?? '-'),
+                        _VehicleInfoTile(title: 'Title Number', value: data.title?.titleNo ?? '-'),
+                        _VehicleInfoTile(
+                          title: 'Title State',
+                          value: data.title?.titleState ?? '-',
+                          valueTextStyle: const TextStyle(fontWeight: FontWeight.w600),
                         ),
-                        Row(
-                          textBaseline: TextBaseline.alphabetic,
-                          crossAxisAlignment: CrossAxisAlignment.baseline,
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Flexible(child: Text('Title Number', style: textTheme.bodySmall)),
-                            Flexible(
-                              child: Text(data.title?.titleNo ?? '-', style: TextStyle(color: colorScheme.primary)),
-                            ),
-                          ],
-                        ),
-                        Row(
-                          textBaseline: TextBaseline.alphabetic,
-                          crossAxisAlignment: CrossAxisAlignment.baseline,
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Flexible(child: Text('Title State', style: textTheme.bodySmall)),
-                            Flexible(
-                              child: Text(data.title?.titleState ?? '-', style: TextStyle(color: colorScheme.primary)),
-                            ),
-                          ],
-                        ),
-                        Row(
-                          textBaseline: TextBaseline.alphabetic,
-                          crossAxisAlignment: CrossAxisAlignment.baseline,
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Flexible(child: Text('Title Amount', style: textTheme.titleMedium)),
-                            Flexible(
-                              child: Text(
-                                data.title?.titleAmount == null ? '-' : '\$${data.title?.titleAmount}',
-                                style: TextStyle(color: colorScheme.primary, fontSize: 20, fontWeight: FontWeight.w700),
-                              ),
-                            ),
-                          ],
+                        _VehicleInfoTile(
+                          title: 'Title Amount',
+                          value: data.title?.titleAmount == null ? '-' : '\$${data.title?.titleAmount}',
+                          titleTextStyle: textTheme.titleMedium,
+                          valueTextStyle: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
                         ),
                       ],
                     ),
@@ -193,6 +205,30 @@ class _VehicleDetailContentView extends StatelessWidget {
           Gap(context.mediaQueryPadding.bottom + Spacing.normal),
         ],
       ),
+    );
+  }
+}
+
+class _VehicleInfoTile extends StatelessWidget {
+  const _VehicleInfoTile({required this.title, required this.value, this.valueTextStyle, this.titleTextStyle});
+
+  final String title;
+  final String value;
+  final TextStyle? titleTextStyle;
+  final TextStyle? valueTextStyle;
+
+  @override
+  Widget build(BuildContext context) {
+    final ThemeData(:colorScheme, :textTheme) = context.theme;
+
+    return Row(
+      textBaseline: TextBaseline.alphabetic,
+      crossAxisAlignment: CrossAxisAlignment.baseline,
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Flexible(child: Text(title, style: titleTextStyle ?? textTheme.bodySmall)),
+        Flexible(child: Text(value, style: TextStyle(color: colorScheme.primary).merge(valueTextStyle))),
+      ],
     );
   }
 }

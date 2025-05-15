@@ -20,19 +20,13 @@ final class LogisticVehicleList extends Equatable {
   Map<String, dynamic> toJson() => _$LogisticVehicleListToJson(this);
 }
 
-@JsonSerializable()
-final class LogisticVehicleData extends BaseEntity {
-  const LogisticVehicleData({
+abstract base class BaseLogisticVehicleData extends BaseEntity {
+  const BaseLogisticVehicleData({
     required super.id,
     required this.manufacturer,
     required this.model,
     required this.vin,
     required this.characteristics,
-    required this.customer,
-    required this.destination,
-    required this.status,
-    this.history = const [],
-    this.photos = const [],
     this.documents = const [],
     this.title,
     this.isKey = false,
@@ -40,22 +34,58 @@ final class LogisticVehicleData extends BaseEntity {
     required this.containerNo,
   });
 
-  factory LogisticVehicleData.fromJson(Map<String, dynamic> json) => _$LogisticVehicleDataFromJson(json);
-
   final String manufacturer;
   final String model;
   final String vin;
   final VehicleCharacteristics? characteristics;
-  final CustomerData? customer;
-  final LogisticDestinationData? destination;
-  final LogisticVehicleStatus? status;
-  final List<LogisticVehicleStatus> history;
-  final List<LogisticVehiclePhoto> photos;
   final List<LogisticDocumentData> documents;
   final LogisticVehicleTitle? title;
   final bool isKey;
   final bool isHybrid;
   final String? containerNo;
+
+  @override
+  List<Object?> get props => [
+    id,
+    manufacturer,
+    model,
+    vin,
+    characteristics,
+    documents,
+    title,
+    isKey,
+    isHybrid,
+    containerNo,
+  ];
+}
+
+@JsonSerializable()
+final class LogisticVehicleData extends BaseLogisticVehicleData {
+  const LogisticVehicleData({
+    required super.id,
+    required super.manufacturer,
+    required super.model,
+    required super.vin,
+    required super.characteristics,
+    required this.customer,
+    required this.destination,
+    required this.status,
+    this.history = const [],
+    this.photos = const [],
+    super.documents = const [],
+    super.title,
+    super.isKey = false,
+    super.isHybrid = false,
+    required super.containerNo,
+  });
+
+  factory LogisticVehicleData.fromJson(Map<String, dynamic> json) => _$LogisticVehicleDataFromJson(json);
+
+  final CustomerData? customer;
+  final LogisticDestinationData? destination;
+  final LogisticVehicleStatus? status;
+  final List<LogisticVehicleStatus> history;
+  final List<LogisticVehiclePhoto> photos;
 
   @override
   List<Object?> get props => [
@@ -213,41 +243,32 @@ class LogisticVehicleFormData extends Equatable {
 }
 
 @JsonSerializable()
-final class PartialLogisticVehicleData extends BaseEntity {
+final class PartialLogisticVehicleData extends BaseLogisticVehicleData {
   const PartialLogisticVehicleData({
     required super.id,
-    required this.manufacturer,
-    required this.model,
-    required this.vin,
-    required this.characteristics,
+    required super.manufacturer,
+    required super.model,
+    required super.vin,
+    required super.characteristics,
     required this.customer,
     required this.destination,
     required this.status,
     this.history = const [],
     this.photos = const [],
-    this.documents = const [],
-    this.title,
-    this.isKey = false,
-    this.isHybrid = false,
-    required this.containerNo,
+    super.documents = const [],
+    super.title,
+    super.isKey = false,
+    super.isHybrid = false,
+    required super.containerNo,
   });
 
   factory PartialLogisticVehicleData.fromJson(Map<String, dynamic> json) => _$PartialLogisticVehicleDataFromJson(json);
 
-  final String manufacturer;
-  final String model;
-  final String vin;
   final int? customer;
   final int? destination;
   final int? status;
-  final VehicleCharacteristics? characteristics;
   final List<PartialLogisticVehicleStatus> history;
   final List<PartialLogisticVehiclePhoto> photos;
-  final List<LogisticDocumentData> documents;
-  final LogisticVehicleTitle? title;
-  final bool isKey;
-  final bool isHybrid;
-  final String? containerNo;
 
   @override
   List<Object?> get props => [

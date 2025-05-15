@@ -32,30 +32,65 @@ enum LogisticTaskStatus {
   const LogisticTaskStatus(this.value);
 }
 
-@JsonSerializable()
-final class LogisticVehicleTaskData extends BaseEntity {
-  const LogisticVehicleTaskData({
+abstract base class BaseLogisticVehicleTaskData extends BaseEntity {
+  const BaseLogisticVehicleTaskData({
     required super.id,
     required this.taskType,
-    required this.vehicle,
     this.note = '',
     this.status = LogisticTaskStatus.pending,
     this.createdAt,
   });
 
-  factory LogisticVehicleTaskData.fromJson(Map<String, dynamic> json) => _$LogisticVehicleTaskDataFromJson(json);
-
   final VehicleTaskType taskType;
-  final PartialLogisticVehicleData vehicle;
   final String note;
   final LogisticTaskStatus status;
   @dateTimeFieldNullable
   final DateTime? createdAt;
 
   @override
+  List<Object?> get props => [id, taskType, note, status];
+}
+
+@JsonSerializable()
+final class LogisticVehicleTaskData extends BaseLogisticVehicleTaskData {
+  const LogisticVehicleTaskData({
+    required super.id,
+    required super.taskType,
+    required this.vehicle,
+    super.note = '',
+    super.status = LogisticTaskStatus.pending,
+    super.createdAt,
+  });
+
+  factory LogisticVehicleTaskData.fromJson(Map<String, dynamic> json) => _$LogisticVehicleTaskDataFromJson(json);
+
+  final PartialLogisticVehicleData vehicle;
+
+  @override
   List<Object?> get props => [id, taskType, vehicle, note, status];
 
   Map<String, dynamic> toJson() => _$LogisticVehicleTaskDataToJson(this);
+}
+
+@JsonSerializable()
+final class LogisticVehicleTaskDetail extends BaseLogisticVehicleTaskData {
+  const LogisticVehicleTaskDetail({
+    required super.id,
+    required super.taskType,
+    required this.vehicle,
+    super.note = '',
+    super.status = LogisticTaskStatus.pending,
+    super.createdAt,
+  });
+
+  factory LogisticVehicleTaskDetail.fromJson(Map<String, dynamic> json) => _$LogisticVehicleTaskDetailFromJson(json);
+
+  final LogisticVehicleData vehicle;
+
+  @override
+  List<Object?> get props => [id, taskType, vehicle, note, status];
+
+  Map<String, dynamic> toJson() => _$LogisticVehicleTaskDetailToJson(this);
 }
 
 @JsonSerializable()

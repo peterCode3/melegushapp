@@ -259,11 +259,11 @@ class ApiService {
     );
   }
 
-  Future<LogisticVehicleTaskData> getLogisticMyVehicleTaskData(int id) async {
-    final response = await _dioClient.get<dynamic>('/v1/logistic/vehicle/my/$id');
+  Future<LogisticVehicleTaskDetail> getLogisticMyVehicleTaskData(int id) async {
+    final response = await _dioClient.get<dynamic>('/v1/logistic/vehicle-task/my/$id');
     return _parseResponseData(
       response,
-      (responseData) => LogisticVehicleTaskData.fromJson(responseData as Map<String, dynamic>),
+      (responseData) => LogisticVehicleTaskDetail.fromJson(responseData as Map<String, dynamic>),
     );
   }
 

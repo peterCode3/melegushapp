@@ -427,5 +427,6 @@
   "statusTypeColumnLabel": "Status Type",
   "errorStatusTypeIsRequired": "Status type is required!",
   "statusTypeFieldLabel": "Status Type",
-  "statusTypeFieldHint": "Select status type"
+  "statusTypeFieldHint": "Select status type",
+  "taskDetailScreenTitle": "Task Detail"
 }
