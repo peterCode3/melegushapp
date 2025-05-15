@@ -65,89 +65,84 @@ class _CustomerLogisticVehiclesFilterSheetState extends State<CustomerLogisticVe
     return BottomSheetLayout(
       header: const BottomSheetHeader(title: Text('Filters')),
       content: SingleChildScrollView(
+        padding: const EdgeInsets.all(Spacing.normal),
         child: Column(
+          spacing: Spacing.normal,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Padding(
-              padding: const EdgeInsets.all(Spacing.normal),
-              child: ValueListenableBuilder(
-                valueListenable: _statusNotifier,
-                builder: (context, status, _) {
-                  final statuses = widget.filterData?.status ?? [];
+            ValueListenableBuilder(
+              valueListenable: _statusNotifier,
+              builder: (context, status, _) {
+                final statuses = widget.filterData?.status ?? [];
 
-                  return InputFieldDecoration(
-                    labelText: localizations.statusFilterTitle,
-                    child: DropdownButtonFormField<int>(
-                      value: statuses.isEmpty ? null : status,
-                      items: List.generate(statuses.length, (index) {
-                        final status = statuses[index];
-                        return DropdownMenuItem(
-                          value: status.id,
-                          child: Text(status.name.byLocale(languageCode), softWrap: false, overflow: TextOverflow.fade),
-                        );
-                      }),
-                      onChanged: (value) => _statusNotifier.value = value,
-                      isExpanded: true,
-                      borderRadius: ShapeBorderRadius.small,
-                      decoration: InputDecoration(
-                        hintText: localizations.selectStatusHint,
-                        suffixIcon:
-                            status == null
-                                ? null
-                                : IconButton(
-                                  onPressed: () => _statusNotifier.value = null,
-                                  icon: const SvgIcon(SvgIcons.close),
-                                ),
-                      ),
+                return InputFieldDecoration(
+                  labelText: localizations.statusFilterTitle,
+                  child: DropdownButtonFormField<int>(
+                    value: statuses.isEmpty ? null : status,
+                    items: List.generate(statuses.length, (index) {
+                      final status = statuses[index];
+                      return DropdownMenuItem(
+                        value: status.id,
+                        child: Text(status.name.byLocale(languageCode), softWrap: false, overflow: TextOverflow.fade),
+                      );
+                    }),
+                    onChanged: (value) => _statusNotifier.value = value,
+                    isExpanded: true,
+                    borderRadius: ShapeBorderRadius.small,
+                    decoration: InputDecoration(
+                      hintText: localizations.selectStatusHint,
+                      suffixIcon:
+                          status == null
+                              ? null
+                              : IconButton(
+                                onPressed: () => _statusNotifier.value = null,
+                                icon: const SvgIcon(SvgIcons.close),
+                              ),
                     ),
-                  );
-                },
-              ),
+                  ),
+                );
+              },
             ),
-            const Divider(),
-            Padding(
-              padding: const EdgeInsets.all(Spacing.normal),
-              child: ValueListenableBuilder(
-                valueListenable: _destinationNotifier,
-                builder: (context, destination, _) {
-                  final destinations = widget.filterData?.destination ?? [];
+            ValueListenableBuilder(
+              valueListenable: _destinationNotifier,
+              builder: (context, destination, _) {
+                final destinations = widget.filterData?.destination ?? [];
 
-                  return InputFieldDecoration(
-                    labelText: localizations.destinationFilterTitle,
-                    child: DropdownButtonFormField<int>(
-                      value: destinations.isEmpty ? null : destination,
-                      items: List.generate(destinations.length, (index) {
-                        final destination = destinations[index];
-                        return DropdownMenuItem(
-                          value: destination.id,
-                          child: Text(
-                            [
-                              destination.country.byLocale(languageCode),
-                              destination.city.byLocale(languageCode),
-                            ].join(', '),
-                            softWrap: false,
-                            overflow: TextOverflow.fade,
-                          ),
-                        );
-                      }),
-                      onChanged: (value) => _destinationNotifier.value = value,
-                      isExpanded: true,
-                      borderRadius: ShapeBorderRadius.small,
-                      decoration: InputDecoration(
-                        hintText: localizations.selectDestinationFieldHint,
-                        suffixIcon:
-                            destination == null
-                                ? null
-                                : IconButton(
-                                  onPressed: () => _destinationNotifier.value = null,
-                                  icon: const SvgIcon(SvgIcons.close),
-                                ),
-                      ),
+                return InputFieldDecoration(
+                  labelText: localizations.destinationFilterTitle,
+                  child: DropdownButtonFormField<int>(
+                    value: destinations.isEmpty ? null : destination,
+                    items: List.generate(destinations.length, (index) {
+                      final destination = destinations[index];
+                      return DropdownMenuItem(
+                        value: destination.id,
+                        child: Text(
+                          [
+                            destination.country.byLocale(languageCode),
+                            destination.city.byLocale(languageCode),
+                          ].join(', '),
+                          softWrap: false,
+                          overflow: TextOverflow.fade,
+                        ),
+                      );
+                    }),
+                    onChanged: (value) => _destinationNotifier.value = value,
+                    isExpanded: true,
+                    borderRadius: ShapeBorderRadius.small,
+                    decoration: InputDecoration(
+                      hintText: localizations.selectDestinationFieldHint,
+                      suffixIcon:
+                          destination == null
+                              ? null
+                              : IconButton(
+                                onPressed: () => _destinationNotifier.value = null,
+                                icon: const SvgIcon(SvgIcons.close),
+                              ),
                     ),
-                  );
-                },
-              ),
+                  ),
+                );
+              },
             ),
           ],
         ),
