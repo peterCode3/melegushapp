@@ -104,10 +104,10 @@ class _BottomNavItemView extends StatelessWidget {
 
     return IconButton(
       style: IconButton.styleFrom(
-          backgroundColor: selected ? theme.colorScheme.inversePrimary : Colors.transparent,
-          foregroundColor: selected ? theme.colorScheme.primary : theme.colorScheme.onPrimary,
-          shape: const StadiumBorder(),
-          fixedSize: const Size(64, 48)
+        backgroundColor: selected ? theme.colorScheme.inversePrimary : Colors.transparent,
+        foregroundColor: selected ? theme.colorScheme.primary : theme.colorScheme.onPrimary,
+        shape: const StadiumBorder(),
+        fixedSize: const Size(64, 48),
       ),
       onPressed: onPressed,
       tooltip: label,

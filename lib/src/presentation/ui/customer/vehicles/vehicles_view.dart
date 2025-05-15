@@ -7,12 +7,14 @@ import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
-import 'package:melegush/src/presentation/logic/pagination/pagination_event.dart';
 import 'package:melegush/src/presentation/resources/resources.dart';
 import 'package:melegush/src/utils/utils.dart';
 import 'package:ui_components/ui_components.dart';
 
 import 'logic/vehicle_list_bloc.dart';
+import 'logic/vehicle_list_event.dart';
+import 'logic/vehicle_list_state.dart';
+import 'widgets/vehicles_filter_sheet.dart';
 
 class CustomerVehiclesView extends StatelessWidget {
   const CustomerVehiclesView({super.key});
@@ -22,7 +24,8 @@ class CustomerVehiclesView extends StatelessWidget {
     return BlocProvider(
       create: (context) {
         return LogisticVehicleListBloc(logisticRepository: RepositoryProvider.of(context))
-          ..add(const PaginationListFetch());
+          ..add(const LogisticVehicleListFetch())
+          ..add(const LogisticVehicleListFetchFilter());
       },
       child: const _VehicleListView(),
     );
@@ -32,12 +35,46 @@ class CustomerVehiclesView extends StatelessWidget {
 class _VehicleListView extends StatelessWidget {
   const _VehicleListView();
 
+  Future<void> _showFilterSheet(BuildContext context) async {
+    final state = context.read<LogisticVehicleListBloc>().state;
+
+    final result = await showCommonBottomSheet<CustomerLogisticVehiclesFilter>(
+      context: context,
+      isScrollControlled: false,
+      builder: (context) {
+        return CustomerLogisticVehiclesFilterSheet(
+          filter: state.filter,
+          filterData: state.filterData.data,
+          hasFilter: state.filter != const CustomerLogisticVehiclesFilter(),
+        );
+      },
+    );
+    if (result != null && context.mounted) {
+      context.read<LogisticVehicleListBloc>().add(LogisticVehicleListFilterChanged(filter: result));
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final localizations = context.localizations;
 
     return Scaffold(
-      appBar: AppToolbar(title: Text(localizations.vehicleListScreenTitle)),
+      appBar: AppToolbar(
+        title: Text(localizations.vehicleListScreenTitle),
+        actions: [
+          Builder(
+            builder: (context) {
+              bool hasFilters = context.select<LogisticVehicleListBloc, bool>(
+                (bloc) => bloc.state.filter != const CustomerLogisticVehiclesFilter(),
+              );
+              return Visibility(
+                visible: true,
+                child: FilterIconButton(isActive: hasFilters, onPressed: () => _showFilterSheet(context)),
+              );
+            },
+          ),
+        ],
+      ),
       body: const _VehicleListContentView(),
     );
   }
@@ -77,9 +114,9 @@ class _VehicleListContentViewState extends State<_VehicleListContentView> {
 
     return Scrollbar(
       child: RefreshIndicator(
-        onRefresh: () async => context.read<LogisticVehicleListBloc>().add(const PaginationListRefresh()),
+        onRefresh: () async => context.read<LogisticVehicleListBloc>().add(const LogisticVehicleListRefresh()),
         child: LoadMoreListener(
-          onScrollToEnd: () => context.read<LogisticVehicleListBloc>().add(const PaginationListLoadMore()),
+          onScrollToEnd: () => context.read<LogisticVehicleListBloc>().add(const LogisticVehicleListLoadMore()),
           child: CustomScrollView(
             slivers: [
               SliverSafeArea(
@@ -92,15 +129,17 @@ class _VehicleListContentViewState extends State<_VehicleListContentView> {
                     focusNode: _searchFocusNode,
                     hintText: localizations.searchFieldHint,
                     onChanged: (value) {
-                      context.read<LogisticVehicleListBloc>().add(PaginationListSearchQueryChanged(query: value));
+                      context.read<LogisticVehicleListBloc>().add(LogisticVehicleListSearchQueryChanged(query: value));
                     },
                     onSearch: (value) {
-                      context.read<LogisticVehicleListBloc>().add(PaginationListSearchQueryChanged(query: value));
+                      context.read<LogisticVehicleListBloc>().add(LogisticVehicleListSearchQueryChanged(query: value));
                     },
                     onClear: () {
                       _searchController.clear();
                       _searchFocusNode.unfocus();
-                      context.read<LogisticVehicleListBloc>().add(const PaginationListSearchQueryChanged(query: ''));
+                      context.read<LogisticVehicleListBloc>().add(
+                        const LogisticVehicleListSearchQueryChanged(query: ''),
+                      );
                     },
                   ),
                 ),

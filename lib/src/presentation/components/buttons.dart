@@ -53,12 +53,8 @@ class FilterIconButton extends StatelessWidget {
     final colorScheme = context.colorScheme;
     return IconButton(
       style: IconButton.styleFrom(
-        backgroundColor: isActive ? colorScheme.surfaceContainerLow : Colors.transparent,
+        backgroundColor: isActive ? colorScheme.primaryContainer : Colors.transparent,
         foregroundColor: isActive ? colorScheme.onPrimaryContainer : colorScheme.onSurface,
-        side: BorderSide(
-          color: isActive ? colorScheme.onPrimaryContainer : colorScheme.outline,
-          width: isActive ? 2 : 1,
-        ),
       ),
       onPressed: onPressed,
       icon: const SvgIcon(SvgIcons.filter),

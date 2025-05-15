@@ -13,11 +13,7 @@ abstract interface class LayoutConstants {
 abstract interface class LayoutConstraints {
   static const BoxConstraints modalDialog = BoxConstraints(maxWidth: 480, maxHeight: 640, minWidth: 280);
   static const BoxConstraints fullScreenDialog = BoxConstraints(maxWidth: 1200, maxHeight: 720);
-  static const BoxConstraints bottomNavigation = BoxConstraints(
-    maxWidth: AdaptiveLayoutBreakpoints.compat,
-    maxHeight: 52,
-    minHeight: 52,
-  );
+  static const BoxConstraints bottomNavigation = BoxConstraints(maxWidth: 400);
   static const BoxConstraints compat = BoxConstraints(maxWidth: AdaptiveLayoutBreakpoints.compat);
   static const BoxConstraints medium = BoxConstraints(maxWidth: AdaptiveLayoutBreakpoints.medium);
 

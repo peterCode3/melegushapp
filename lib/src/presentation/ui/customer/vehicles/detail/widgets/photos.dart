@@ -12,14 +12,14 @@ class _VehiclePhotosView extends StatefulWidget {
 class _VehiclePhotosViewState extends State<_VehiclePhotosView> {
   int? _selectedPhotoCategoryId = -1;
   late final PageController _pageController;
-  late final ScrollController _vehiclesScrollController;
+  late final ScrollController _thumbnailsScrollController;
   Set<LogisticPhotoCategoryData> _photoCategories = {};
 
   @override
   void initState() {
     super.initState();
     _pageController = PageController();
-    _vehiclesScrollController = ScrollController();
+    _thumbnailsScrollController = ScrollController();
     _arrangeData();
   }
 
@@ -33,7 +33,7 @@ class _VehiclePhotosViewState extends State<_VehiclePhotosView> {
 
   @override
   void dispose() {
-    _vehiclesScrollController.dispose();
+    _thumbnailsScrollController.dispose();
     _pageController.dispose();
     super.dispose();
   }
@@ -55,12 +55,21 @@ class _VehiclePhotosViewState extends State<_VehiclePhotosView> {
       _selectedPhotoCategoryId = id;
     });
     _pageController.jumpToPage(0);
-    _vehiclesScrollController.jumpTo(0);
+    _thumbnailsScrollController.jumpTo(0);
   }
 
   void _onPageChanged(int index) {
-    double scrollPosition = index * 72 + ((index - 1) * 8);
-    _vehiclesScrollController.animateTo(scrollPosition, duration: Durations.medium2, curve: Curves.ease);
+    if (_thumbnailsScrollController.hasClients && _thumbnailsScrollController.positions.isNotEmpty) {
+      double scrollPosition = index * 72 + ((index - 1) * 8);
+      _thumbnailsScrollController.animateTo(
+        scrollPosition.clamp(
+          _thumbnailsScrollController.position.minScrollExtent,
+          _thumbnailsScrollController.position.maxScrollExtent,
+        ),
+        duration: Durations.medium2,
+        curve: Curves.ease,
+      );
+    }
   }
 
   @override
@@ -161,7 +170,7 @@ class _VehiclePhotosViewState extends State<_VehiclePhotosView> {
             SizedBox(
               height: 48,
               child: ListView.separated(
-                controller: _vehiclesScrollController,
+                controller: _thumbnailsScrollController,
                 scrollDirection: Axis.horizontal,
                 padding: const EdgeInsets.symmetric(horizontal: Spacing.normal),
                 itemCount: photos.length,
