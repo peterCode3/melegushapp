@@ -57,7 +57,7 @@ class _VehicleCharacteristics extends StatelessWidget {
 }
 
 class _CharacteristicsCard extends StatelessWidget {
-  const _CharacteristicsCard({super.key, required this.icon, required this.label, required this.value});
+  const _CharacteristicsCard({required this.icon, required this.label, required this.value});
 
   final String icon;
   final String label;

@@ -60,6 +60,7 @@ class _LogisticCustomerInvoiceFilterSheetState extends State<LogisticCustomerInv
     final localizations = context.localizations;
 
     return BottomSheetLayout(
+      header: const BottomSheetHeader(title: Text('Filters')),
       content: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,

@@ -58,52 +58,74 @@ class UserProfileView extends StatelessWidget {
   Widget build(BuildContext context) {
     final ThemeData(:colorScheme) = context.theme;
 
-    return CustomScrollView(
-      slivers: [
-        const SliverPinnedHeader(child: _ProfileHeader()),
-        SliverSafeArea(
-          top: false,
-          bottom: false,
-          minimum: const EdgeInsets.fromLTRB(Spacing.normal, Spacing.xxxLarge, Spacing.normal, Spacing.normal),
-          sliver: SliverToBoxAdapter(
-            child: CompatConstrainedBox(
-              child: Column(
-                spacing: Spacing.normal,
-                children: [
-                  _ProfileMenuTile(
-                    icon: ProfileMenuIcons.myProfile,
-                    title: 'My Profile',
-                    onPressed: () => _openEditProfile(context),
-                  ),
-                  _ProfileMenuTile(
-                    icon: ProfileMenuIcons.changePassword,
-                    title: 'Change Password',
-                    onPressed: () => _openChangePassword(context),
-                  ),
-                  _ProfileMenuTile(
-                    icon: ProfileMenuIcons.language,
-                    title: 'Language',
-                    onPressed: () => _openLanguageSettings(context),
-                  ),
-                  _ProfileMenuTile(
-                    icon: ProfileMenuIcons.theme,
-                    title: 'Theme',
-                    onPressed: () => _openThemeSettings(context),
-                  ),
-                  _ProfileMenuTile(
-                    icon: ProfileMenuIcons.logout,
-                    title: 'Logout',
-                    onPressed: () => _openLogoutSheet(context),
-                    foregroundColor: colorScheme.error,
-                    autoImplyTrailing: false,
-                  ),
-                ],
+    return Builder(
+      builder: (context) {
+        return Stack(
+          fit: StackFit.expand,
+          children: [
+            const Positioned(top: 0, left: 0, right: 0, child: HeaderDecoration()),
+            Positioned.fill(
+              top: context.mediaQueryPadding.top,
+              child: MediaQuery.removePadding(
+                context: context,
+                removeTop: true,
+                child: CustomScrollView(
+                  slivers: [
+                    const SliverToBoxAdapter(child: _ProfileHeader()),
+                    SliverSafeArea(
+                      top: false,
+                      bottom: false,
+                      minimum: const EdgeInsets.fromLTRB(
+                        Spacing.normal,
+                        Spacing.xxxLarge,
+                        Spacing.normal,
+                        Spacing.normal,
+                      ),
+                      sliver: SliverToBoxAdapter(
+                        child: CompatConstrainedBox(
+                          child: Column(
+                            spacing: Spacing.normal,
+                            children: [
+                              _ProfileMenuTile(
+                                icon: ProfileMenuIcons.myProfile,
+                                title: 'My Profile',
+                                onPressed: () => _openEditProfile(context),
+                              ),
+                              _ProfileMenuTile(
+                                icon: ProfileMenuIcons.changePassword,
+                                title: 'Change Password',
+                                onPressed: () => _openChangePassword(context),
+                              ),
+                              _ProfileMenuTile(
+                                icon: ProfileMenuIcons.language,
+                                title: 'Language',
+                                onPressed: () => _openLanguageSettings(context),
+                              ),
+                              _ProfileMenuTile(
+                                icon: ProfileMenuIcons.theme,
+                                title: 'Theme',
+                                onPressed: () => _openThemeSettings(context),
+                              ),
+                              _ProfileMenuTile(
+                                icon: ProfileMenuIcons.logout,
+                                title: 'Logout',
+                                onPressed: () => _openLogoutSheet(context),
+                                foregroundColor: colorScheme.error,
+                                autoImplyTrailing: false,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                    SliverGap(context.mediaQueryPadding.bottom),
+                  ],
+                ),
               ),
             ),
-          ),
-        ),
-        SliverGap(context.mediaQueryPadding.bottom),
-      ],
+          ],
+        );
+      },
     );
   }
 }
@@ -114,52 +136,14 @@ class _ProfileHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ThemeData(:colorScheme, :textTheme) = context.theme;
-    final mediaQueryPadding = context.mediaQueryPadding;
 
     final userProfile = context.select<UserProfileBloc, UserProfileData?>((value) => value.state.data);
 
     return Column(
       spacing: Spacing.small,
       children: [
-        SizedBox(
-          height: mediaQueryPadding.top + 120 + 56,
-          child: Stack(
-            children: [
-              Positioned.fill(
-                bottom: 56,
-                child: Material(
-                  color: colorScheme.primary,
-                  clipBehavior: Clip.antiAlias,
-                  child: LayoutBuilder(
-                    builder: (context, constraints) {
-                      return Stack(
-                        children: [
-                          PositionedDirectional(
-                            top: 0,
-                            start: constraints.maxWidth - 180,
-                            child: const SvgImageFromAsset(
-                              VectorImages.headerDecoration,
-                              alignment: Alignment(0.5, 0),
-                              width: 240,
-                            ),
-                          ),
-                        ],
-                      );
-                    },
-                  ),
-                ),
-              ),
-              Align(
-                alignment: Alignment.bottomCenter,
-                child: CircleAvatar(
-                  radius: 56,
-                  backgroundColor: colorScheme.surface,
-                  child: const UserAvatarView(size: 52 * 2),
-                ),
-              ),
-            ],
-          ),
-        ),
+        const Gap(32),
+        CircleAvatar(radius: 56, backgroundColor: colorScheme.surface, child: const UserAvatarView(size: 52 * 2)),
         Column(
           spacing: Spacing.xSmall,
           children: [

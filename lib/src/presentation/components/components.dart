@@ -8,6 +8,7 @@ export 'constraints.dart';
 export 'empty_view.dart';
 export 'filter/filter_action_bar.dart';
 export 'filter/selection_chip.dart';
+export 'header_decoration.dart';
 export 'image.dart';
 export 'input_field.dart';
 export 'load_more_listener.dart';

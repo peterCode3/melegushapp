@@ -231,7 +231,7 @@ class _CustomerFinanceStatistics extends StatelessWidget {
                 double centerSpaceRadius = (constraints.smallest.shortestSide / 2).clamp(60, 100);
 
                 return PieChart(
-                  key: const ValueKey("customer_finance"),
+                  key: const ValueKey('customer_finance'),
                   PieChartData(
                     startDegreeOffset: -90,
                     pieTouchData: PieTouchData(enabled: false),

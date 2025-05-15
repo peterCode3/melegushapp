@@ -52,7 +52,6 @@ class _ShipmentInfoContentView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ThemeData(:colorScheme, :textTheme, :extension) = context.theme;
-    final statusColor = extension<StatusColor>()!;
     final localizations = context.localizations;
     final languageCode = context.locale.languageCode;
 

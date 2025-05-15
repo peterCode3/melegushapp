@@ -30,8 +30,6 @@ class _FinanceInvoicesView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final mediaQueryPadding = context.mediaQueryPadding;
-
     final data = context.select<FinanceInvoicesCubit, InvoicesStatusCounts?>((cubit) => cubit.state.data);
 
     final menuItems = [

@@ -12,11 +12,12 @@ class ProfileScreen extends StatelessWidget {
     final ThemeData(:colorScheme) = context.theme;
 
     return Scaffold(
+      extendBodyBehindAppBar: true,
+      extendBody: true,
       appBar: AppToolbar(
         leading: MainDrawerButton(color: colorScheme.onPrimary),
         title: Text('My Profile', style: TextStyle(color: colorScheme.onPrimary)),
       ),
-      extendBodyBehindAppBar: true,
       body: const UserProfileView(),
     );
   }

@@ -138,7 +138,7 @@ class _DeliveryHistoryItemView extends StatelessWidget {
                     children: [
                       SvgIcon(SvgIcons.calendar, size: 16, color: colorScheme.onSurfaceVariant),
                       Text(
-                        data.datetime?.toLocalString(AppConstants.localDateFormat) ?? "-",
+                        data.datetime?.toLocalString(AppConstants.localDateFormat) ?? '-',
                         style: textTheme.bodySmall?.copyWith(color: colorScheme.onSurfaceVariant),
                       ),
                     ],

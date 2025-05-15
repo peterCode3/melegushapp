@@ -65,6 +65,7 @@ class _LogisticVehiclesFilterSheetState extends State<LogisticVehiclesFilterShee
     final localizations = context.localizations;
 
     return BottomSheetLayout(
+      header: const BottomSheetHeader(title: Text('Filters')),
       content: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,

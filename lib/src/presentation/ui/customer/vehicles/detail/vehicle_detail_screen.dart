@@ -84,7 +84,7 @@ class _VehicleDetailContentView extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  ListTile(titleTextStyle: textTheme.titleMedium, title: Text("Vehicle Details")),
+                  ListTile(titleTextStyle: textTheme.titleMedium, title: const Text('Vehicle Details')),
                   Padding(
                     padding: const EdgeInsets.fromLTRB(Spacing.normal, Spacing.small, Spacing.normal, Spacing.normal),
                     child: Column(

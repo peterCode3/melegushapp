@@ -11,8 +11,8 @@ class CustomerProfileView extends StatelessWidget {
     final ThemeData(:colorScheme) = context.theme;
 
     return Scaffold(
-      appBar: AppToolbar(title: Text('My Profile', style: TextStyle(color: colorScheme.onPrimary))),
       extendBodyBehindAppBar: true,
+      appBar: AppToolbar(title: Text('My Profile', style: TextStyle(color: colorScheme.onPrimary))),
       body: const UserProfileView(),
     );
   }
