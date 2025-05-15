@@ -23,7 +23,6 @@ class StatisticsByDestinationsView extends StatelessWidget {
     final baseUrl = DependencyHelper.instance.get<AppEnvironment>().apiBaseUrl;
 
     return Card(
-      color: colorScheme.surfaceContainer,
       child: Column(
         children: [
           ListTile(

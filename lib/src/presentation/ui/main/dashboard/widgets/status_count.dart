@@ -55,8 +55,6 @@ class _DashboardCardState extends State<DashboardCard> with SingleTickerProvider
     final ThemeData(:colorScheme, :textTheme) = context.theme;
 
     return Card(
-      clipBehavior: Clip.antiAlias,
-      color: colorScheme.surfaceContainer,
       child: Padding(
         padding: const EdgeInsets.all(Spacing.normal),
         child: Column(

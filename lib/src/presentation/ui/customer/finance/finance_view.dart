@@ -55,9 +55,7 @@ class _FinanceInvoicesView extends StatelessWidget {
     return Scaffold(
       appBar: const AppToolbar(title: Text('Finance')),
       body: GridView.builder(
-        padding:
-            calculateSafeAreaPadding(context: context, minimum: const EdgeInsets.all(Spacing.normal)) +
-            EdgeInsets.only(bottom: mediaQueryPadding.bottom),
+        padding: calculateSafeAreaPadding(top: false, context: context, minimum: const EdgeInsets.all(Spacing.normal)),
         gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
           maxCrossAxisExtent: 240,
           childAspectRatio: 1.5,

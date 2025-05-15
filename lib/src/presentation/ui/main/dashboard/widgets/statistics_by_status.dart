@@ -18,7 +18,6 @@ class StatisticsByStatusView extends StatelessWidget {
     final localizations = context.localizations;
 
     return Card(
-      color: colorScheme.surfaceContainer,
       child: Column(
         children: [
           ListTile(

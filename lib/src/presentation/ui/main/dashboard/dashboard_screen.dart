@@ -9,6 +9,12 @@ import 'package:melegush/src/presentation/logic/dashboard.dart';
 import 'package:melegush/src/presentation/presentation.dart';
 import 'package:melegush/src/utils/utils.dart';
 
+import 'widgets/customer_finance.dart';
+import 'widgets/statistics_by_customers.dart';
+import 'widgets/statistics_by_destinations.dart';
+import 'widgets/statistics_by_status.dart';
+import 'widgets/status_count.dart';
+
 class DashboardScreen extends StatelessWidget {
   const DashboardScreen({super.key});
 

@@ -84,8 +84,6 @@ class MainDrawer extends StatelessWidget {
         shape: Shapes.medium,
         textColor: colorScheme.onSurface,
         iconColor: colorScheme.onSurface,
-        selectedTileColor: colorScheme.primaryContainer,
-        selectedColor: colorScheme.onPrimaryContainer,
         titleTextStyle: textTheme.labelLarge,
         child: Column(
           spacing: Spacing.small,
@@ -199,7 +197,8 @@ class _ProfileCard extends StatelessWidget {
 
     return Card(
       elevation: 0,
-      color: colorScheme.surfaceContainer,
+      color: colorScheme.surfaceContainerHighest,
+      shape: Shapes.medium,
       child: Padding(padding: const EdgeInsets.all(Spacing.medium), child: content),
     );
   }

@@ -82,7 +82,7 @@ class _PaginationDataTableFooterState extends State<PaginationDataTableFooter> {
     final buttonStyle = IconButton.styleFrom(foregroundColor: colorScheme.primary, fixedSize: const Size.square(48));
 
     return Material(
-      color: colorScheme.surfaceContainerLow,
+      color: colorScheme.surfaceContainer,
       shape: LinearBorder(side: BorderSide(color: colorScheme.outline), top: const LinearBorderEdge()),
       child: BottomPersistenceBar(
         constraints: LayoutConstraints.medium,
