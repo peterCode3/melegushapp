@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/data.dart';
+import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/utils/utils.dart';
 import 'package:ui_components/ui_components.dart';
@@ -30,28 +31,29 @@ class _FinanceInvoicesView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final localizations = context.localizations;
     final data = context.select<FinanceInvoicesCubit, InvoicesStatusCounts?>((cubit) => cubit.state.data);
 
     final menuItems = [
       _FinanceInvoicesCount(
         count: data?.paid ?? 0,
-        label: 'Paid',
+        label: localizations.paidLabel,
         onPressed: () => context.go('/customer/finance/invoices/paid'),
       ),
       _FinanceInvoicesCount(
         count: data?.partiallyPaid ?? 0,
-        label: 'Partially Paid',
+        label: localizations.partiallyPaidLabel,
         onPressed: () => context.go('/customer/finance/invoices/partially-paid'),
       ),
       _FinanceInvoicesCount(
         count: data?.unpaid ?? 0,
-        label: 'Unpaid',
+        label: localizations.unpaidLabel,
         onPressed: () => context.go('/customer/finance/invoices/unpaid'),
       ),
     ];
 
     return Scaffold(
-      appBar: const AppToolbar(title: Text('Finance')),
+      appBar: AppToolbar(title: Text(localizations.financeScreenTitle)),
       body: GridView.builder(
         padding: calculateSafeAreaPadding(top: false, context: context, minimum: const EdgeInsets.all(Spacing.normal)),
         gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(

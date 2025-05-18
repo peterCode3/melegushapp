@@ -11,16 +11,15 @@ import 'package:ui_components/ui_components.dart';
 import 'logic/task_detail_cubit.dart';
 
 class ViewTaskScreen extends StatelessWidget {
-  const ViewTaskScreen({super.key, required this.id, this.taskData});
+  const ViewTaskScreen({super.key, required this.id});
 
   final int id;
-  final LogisticVehicleTaskData? taskData;
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) {
-        return TaskDetailCubit(id: id, taskData: taskData, logisticRepository: RepositoryProvider.of(context))..fetch();
+        return TaskDetailCubit(id: id, logisticRepository: RepositoryProvider.of(context))..fetch();
       },
       child: const _TaskInfoView(),
     );
@@ -59,7 +58,7 @@ class _TaskInfoContentView extends StatelessWidget {
   Widget build(BuildContext context) {
     final localizations = context.localizations;
 
-    final taskData = context.select<TaskDetailCubit, LogisticVehicleTaskData?>((cubit) => cubit.state.data);
+    final taskData = context.select<TaskDetailCubit, LogisticVehicleTaskDetail?>((cubit) => cubit.state.data);
     if (taskData == null) {
       final loading = context.select<TaskDetailCubit, bool>((cubit) => cubit.state.loading);
       return Visibility(visible: loading, child: const LoadingIndicator());

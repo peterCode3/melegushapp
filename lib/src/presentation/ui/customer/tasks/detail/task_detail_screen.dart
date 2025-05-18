@@ -57,10 +57,10 @@ class _ShipmentInfoContentView extends StatelessWidget {
     }
 
     final statusLabel = switch (data.status) {
-      LogisticTaskStatus.pending => 'Pending',
-      LogisticTaskStatus.inProcess => 'In-Process',
-      LogisticTaskStatus.cancelled => 'Cancelled',
-      LogisticTaskStatus.completed => 'Completed',
+      LogisticTaskStatus.pending => localizations.taskStatusPending,
+      LogisticTaskStatus.inProcess => localizations.taskStatusInProcess,
+      LogisticTaskStatus.cancelled => localizations.taskStatusCancelled,
+      LogisticTaskStatus.completed => localizations.Completed,
     };
 
     final effectiveStatusColor = switch (data.status) {
@@ -95,7 +95,7 @@ class _ShipmentInfoContentView extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'ID: ${data.id}',
+                                '${localizations.idColumnLabel}: ${data.id}',
                                 style: textTheme.bodySmall?.copyWith(
                                   color: colorScheme.onPrimary,
                                   fontFeatures: [const FontFeature.tabularFigures()],

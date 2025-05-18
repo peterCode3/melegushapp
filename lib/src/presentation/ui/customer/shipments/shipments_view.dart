@@ -148,6 +148,7 @@ class _ShipmentItemView extends StatelessWidget {
     final ThemeData(:colorScheme, :textTheme, :extension) = context.theme;
     final statusColor = extension<StatusColor>()!;
     final languageCode = context.locale.languageCode;
+    final localizations = context.localizations;
 
     return Card(
       clipBehavior: Clip.antiAlias,
@@ -169,7 +170,7 @@ class _ShipmentItemView extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'ID: ${data.id}',
+                          '${localizations.idColumnLabel}: ${data.id}',
                           style: textTheme.bodySmall?.copyWith(fontFeatures: [const FontFeature.tabularFigures()]),
                         ),
                         Text(
@@ -193,7 +194,7 @@ class _ShipmentItemView extends StatelessWidget {
                     child: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: Spacing.medium, vertical: Spacing.small),
                       child: Text(
-                        data.completed ? 'Completed' : 'In-Progress',
+                        data.completed ? localizations.completedStatusLabel : localizations.inProgressStatusLabel,
                         style: TextStyle(color: data.completed ? statusColor.success : statusColor.inProgress),
                       ),
                     ),

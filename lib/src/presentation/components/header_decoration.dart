@@ -5,7 +5,7 @@ import 'package:melegush/src/utils/utils.dart';
 import 'image.dart';
 
 class HeaderDecoration extends StatefulWidget {
-  const HeaderDecoration({super.key});
+  const HeaderDecoration({required Key super.key});
 
   @override
   State<HeaderDecoration> createState() => _HeaderDecorationState();

@@ -8,6 +8,7 @@ class _VehicleCharacteristics extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ThemeData(:colorScheme, :textTheme) = context.theme;
+    final localizations = context.localizations;
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: Spacing.normal),
@@ -15,7 +16,7 @@ class _VehicleCharacteristics extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: Spacing.medium,
         children: [
-          Text('Vehicle Characteristics', style: textTheme.titleMedium),
+          Text(localizations.vehicleCharacteristicsTitle, style: textTheme.titleMedium),
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             spacing: Spacing.small,
@@ -23,28 +24,28 @@ class _VehicleCharacteristics extends StatelessWidget {
               Expanded(
                 child: _CharacteristicsCard(
                   icon: SvgIcons.vehicleModelYear,
-                  label: 'Model Year',
+                  label: localizations.modelYearLabel,
                   value: data.characteristics?.year ?? '-',
                 ),
               ),
               Expanded(
                 child: _CharacteristicsCard(
                   icon: SvgIcons.vehicleColor,
-                  label: 'Color',
+                  label: localizations.colorLabel,
                   value: data.characteristics?.color ?? '-',
                 ),
               ),
               Expanded(
                 child: _CharacteristicsCard(
                   icon: SvgIcons.vehicleType,
-                  label: 'Hybrid',
-                  value: data.isHybrid ? 'Yes' : 'No',
+                  label: localizations.hybridLabel,
+                  value: data.isHybrid ? localizations.yesLabel : localizations.noLabel,
                 ),
               ),
               Expanded(
                 child: _CharacteristicsCard(
                   icon: SvgIcons.vehicleBuyer,
-                  label: 'Buyer ID',
+                  label: localizations.buyerIdLabel,
                   value: data.characteristics?.buyerId ?? '-',
                 ),
               ),
@@ -98,12 +99,15 @@ class _CharacteristicsCard extends StatelessWidget {
                   ),
                 ),
               ),
-              Column(
-                spacing: Spacing.xSmall,
-                children: [
-                  Text(label, style: textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w500)),
-                  Text(value, style: textTheme.bodySmall?.copyWith(fontSize: 10)),
-                ],
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Column(
+                  spacing: Spacing.xSmall,
+                  children: [
+                    Text(label, style: textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w500)),
+                    Text(value, style: textTheme.bodySmall?.copyWith(fontSize: 10)),
+                  ],
+                ),
               ),
             ],
           ),

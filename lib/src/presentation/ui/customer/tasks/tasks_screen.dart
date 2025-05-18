@@ -150,12 +150,13 @@ class _TaskItemView extends StatelessWidget {
   Widget build(BuildContext context) {
     final ThemeData(:colorScheme, :textTheme, :extension) = context.theme;
     final statusColor = extension<StatusColor>()!;
+    final localizations = context.localizations;
 
     final statusLabel = switch (data.status) {
-      LogisticTaskStatus.pending => 'Pending',
-      LogisticTaskStatus.inProcess => 'In-Process',
-      LogisticTaskStatus.cancelled => 'Cancelled',
-      LogisticTaskStatus.completed => 'Completed',
+      LogisticTaskStatus.pending => localizations.taskStatusPending,
+      LogisticTaskStatus.inProcess => localizations.taskStatusInProcess,
+      LogisticTaskStatus.cancelled => localizations.taskStatusCancelled,
+      LogisticTaskStatus.completed => localizations.Completed,
     };
 
     final effectiveStatusColor = switch (data.status) {
@@ -164,7 +165,6 @@ class _TaskItemView extends StatelessWidget {
       LogisticTaskStatus.cancelled => statusColor.warning,
       LogisticTaskStatus.completed => statusColor.success,
     };
-
     return Card(
       clipBehavior: Clip.antiAlias,
       child: InkWell(

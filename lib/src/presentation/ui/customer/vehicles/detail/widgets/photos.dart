@@ -76,6 +76,7 @@ class _VehiclePhotosViewState extends State<_VehiclePhotosView> {
   Widget build(BuildContext context) {
     final ThemeData(:colorScheme, :textTheme) = context.theme;
     final languageCode = context.locale.languageCode;
+    final localizations = context.localizations;
 
     final photos = widget.photos.where((element) => element.category.id == _selectedPhotoCategoryId);
 
@@ -135,7 +136,7 @@ class _VehiclePhotosViewState extends State<_VehiclePhotosView> {
           children: [
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: Spacing.normal),
-              child: Text('Photos', style: textTheme.titleMedium),
+              child: Text(localizations.photosTitle, style: textTheme.titleMedium),
             ),
             SingleChildScrollView(
               padding: const EdgeInsets.symmetric(horizontal: Spacing.normal),

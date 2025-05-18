@@ -68,7 +68,10 @@ class _VehicleDetailContentView extends StatelessWidget {
         children: [
           Column(
             children: [
-              Text('ID: ${data.id}', style: TextStyle(color: colorScheme.primary.withAlpha(200))),
+              Text(
+                '${localizations.idColumnLabel}: ${data.id}',
+                style: TextStyle(color: colorScheme.primary.withAlpha(200)),
+              ),
               Text(
                 '${data.manufacturer} - ${data.model}',
                 style: textTheme.headlineSmall?.copyWith(color: colorScheme.primary),
@@ -84,39 +87,39 @@ class _VehicleDetailContentView extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  ListTile(titleTextStyle: textTheme.titleMedium, title: const Text('Vehicle Details')),
+                  ListTile(titleTextStyle: textTheme.titleMedium, title: Text(localizations.vehicleDetailsTitle)),
                   Padding(
                     padding: const EdgeInsets.fromLTRB(Spacing.normal, Spacing.small, Spacing.normal, Spacing.normal),
                     child: Column(
                       spacing: Spacing.small,
                       children: [
                         _VehicleInfoTile(
-                          title: 'Manufacturer',
+                          title: localizations.manufacturerLabel,
                           value: data.manufacturer,
                           valueTextStyle: const TextStyle(fontWeight: FontWeight.w600),
                         ),
                         _VehicleInfoTile(
-                          title: 'Model',
+                          title: localizations.modelLabel,
                           value: data.model,
                           valueTextStyle: const TextStyle(fontWeight: FontWeight.w600),
                         ),
-                        _VehicleInfoTile(title: 'VIN Number', value: data.vin),
-                        _VehicleInfoTile(title: 'Customer', value: data.customer?.fullName ?? '-'),
+                        _VehicleInfoTile(title: localizations.vinNumberLabel, value: data.vin),
+                        _VehicleInfoTile(title: localizations.customerLabel, value: data.customer?.fullName ?? '-'),
                         if (data.destination != null)
                           _VehicleInfoTile(
-                            title: 'Delivery Destination',
+                            title: localizations.deliveryDestinationLabel,
                             value:
                                 '${data.destination?.country.byLocale(languageCode)}, ${data.destination?.city.byLocale(languageCode)}',
                           ),
                         if (data.status != null)
                           _VehicleInfoTile(
-                            title: 'Status',
+                            title: localizations.statusLabel,
                             value: data.status?.status?.name.byLocale(languageCode) ?? '-',
                           ),
                         if (data.containerNo != null)
-                          _VehicleInfoTile(title: 'Container Number', value: data.containerNo ?? '-'),
+                          _VehicleInfoTile(title: localizations.containerNumberLabel, value: data.containerNo ?? '-'),
                         _VehicleInfoTile(
-                          title: 'Keys',
+                          title: localizations.keysLabel,
                           value: data.isKey ? localizations.yesLabel : localizations.noLabel,
                         ),
                       ],
@@ -158,23 +161,23 @@ class _VehicleDetailContentView extends StatelessWidget {
                       spacing: Spacing.small,
                       children: [
                         _VehicleInfoTile(
-                          title: 'Title Received Date',
+                          title: localizations.titleReceivedDateLabel,
                           value: data.title?.titleReceivedDate?.toLocalString(AppConstants.localDateFormat) ?? '-',
                           valueTextStyle: const TextStyle(fontWeight: FontWeight.w600),
                         ),
                         _VehicleInfoTile(
-                          title: 'Title',
+                          title: localizations.titleLabel,
                           value: data.title?.isTitle ?? false ? localizations.yesLabel : localizations.noLabel,
                         ),
-                        _VehicleInfoTile(title: 'Title Type', value: data.title?.titleType ?? '-'),
-                        _VehicleInfoTile(title: 'Title Number', value: data.title?.titleNo ?? '-'),
+                        _VehicleInfoTile(title: localizations.titleTypeLabel, value: data.title?.titleType ?? '-'),
+                        _VehicleInfoTile(title: localizations.titleNumberLabel, value: data.title?.titleNo ?? '-'),
                         _VehicleInfoTile(
-                          title: 'Title State',
+                          title: localizations.titleStateLabel,
                           value: data.title?.titleState ?? '-',
                           valueTextStyle: const TextStyle(fontWeight: FontWeight.w600),
                         ),
                         _VehicleInfoTile(
-                          title: 'Title Amount',
+                          title: localizations.titleAmountLabel,
                           value: data.title?.titleAmount == null ? '-' : '\$${data.title?.titleAmount}',
                           titleTextStyle: textTheme.titleMedium,
                           valueTextStyle: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700),

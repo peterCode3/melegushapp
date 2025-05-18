@@ -5,12 +5,14 @@ class _QuickMenuCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final localizations = context.localizations;
+    
     return Card(
       shape: Shapes.medium,
       elevation: 4,
       child: Column(
         children: [
-          const ListTile(title: Text('Quick Menus')),
+          ListTile(title: Text(localizations.quickMenusTitle)),
           GridView(
             physics: const NeverScrollableScrollPhysics(),
             padding: const EdgeInsets.fromLTRB(Spacing.normal, Spacing.none, Spacing.normal, Spacing.normal),
@@ -27,7 +29,7 @@ class _QuickMenuCard extends StatelessWidget {
                   final int count = context.select<CustomerDashboardCubit, int>((value) => value.state.vehicles);
                   return _QuickMenuTile(
                     icon: SvgIcons.vehicleCount,
-                    label: 'Vehicles',
+                    label: localizations.vehiclesLabel,
                     count: count,
                     onPressed: () {
                       context.read<CustomerNavigationBloc>().add(
@@ -43,7 +45,7 @@ class _QuickMenuCard extends StatelessWidget {
                   final int count = context.select<CustomerDashboardCubit, int>(
                     (value) => value.state.vehicleStatusCount.onHand?.count ?? 0,
                   );
-                  return _QuickMenuTile(icon: SvgIcons.vehicleCount, label: 'On Hand', count: count);
+                  return _QuickMenuTile(icon: SvgIcons.vehicleCount, label: localizations.onHandLabel, count: count);
                 },
               ),
 
@@ -52,7 +54,7 @@ class _QuickMenuCard extends StatelessWidget {
                   final int count = context.select<CustomerDashboardCubit, int>(
                     (value) => value.state.vehicleStatusCount.manifest?.count ?? 0,
                   );
-                  return _QuickMenuTile(icon: SvgIcons.vehicleCount, label: 'Manifest', count: count);
+                  return _QuickMenuTile(icon: SvgIcons.vehicleCount, label: localizations.manifestLabel, count: count);
                 },
               ),
 
@@ -61,7 +63,8 @@ class _QuickMenuCard extends StatelessWidget {
                   final int count = context.select<CustomerDashboardCubit, int>(
                     (value) => value.state.vehicleStatusCount.pickedUp?.count ?? 0,
                   );
-                  return _QuickMenuTile(icon: SvgIcons.vehiclePickedUp, label: 'Picked Up', count: count);
+                  return _QuickMenuTile(
+                      icon: SvgIcons.vehiclePickedUp, label: localizations.pickedUpLabel, count: count);
                 },
               ),
               Builder(
@@ -70,7 +73,7 @@ class _QuickMenuCard extends StatelessWidget {
                     (value) => value.state.vehicleStatusCount.onTheWay?.count ?? 0,
                   );
 
-                  return _QuickMenuTile(icon: SvgIcons.vehicleCount, label: 'On The Way', count: count);
+                  return _QuickMenuTile(icon: SvgIcons.vehicleCount, label: localizations.onTheWayLabel, count: count);
                 },
               ),
               Builder(
@@ -79,7 +82,7 @@ class _QuickMenuCard extends StatelessWidget {
                     (value) => value.state.vehicleStatusCount.shipped?.count ?? 0,
                   );
 
-                  return _QuickMenuTile(icon: SvgIcons.vehicleCount, label: 'Shipped', count: count);
+                  return _QuickMenuTile(icon: SvgIcons.vehicleCount, label: localizations.shippedLabel, count: count);
                 },
               ),
               Builder(
@@ -88,7 +91,7 @@ class _QuickMenuCard extends StatelessWidget {
                     (value) => value.state.vehicleStatusCount.arrived?.count ?? 0,
                   );
 
-                  return _QuickMenuTile(icon: SvgIcons.vehicleCount, label: 'Arrived', count: count);
+                  return _QuickMenuTile(icon: SvgIcons.vehicleCount, label: localizations.arrivedLabel, count: count);
                 },
               ),
               Builder(
@@ -97,7 +100,8 @@ class _QuickMenuCard extends StatelessWidget {
                     (value) => value.state.vehicleStatusCount.handedOver?.count ?? 0,
                   );
 
-                  return _QuickMenuTile(icon: SvgIcons.vehicleCount, label: 'handed Over', count: count);
+                  return _QuickMenuTile(
+                      icon: SvgIcons.vehicleCount, label: localizations.handedOverLabel, count: count);
                 },
               ),
               Builder(
@@ -105,7 +109,7 @@ class _QuickMenuCard extends StatelessWidget {
                   final int count = context.select<CustomerDashboardCubit, int>((value) => value.state.tasks);
                   return _QuickMenuTile(
                     icon: SvgIcons.task,
-                    label: 'Tasks',
+                    label: localizations.tasksLabel,
                     count: count,
                     onPressed: () => context.push('/customer/tasks'),
                   );

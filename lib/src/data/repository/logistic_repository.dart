@@ -124,7 +124,7 @@ final class LogisticRepository extends BaseRepository {
     return responseData;
   }
 
-  Future<LogisticVehicleTaskData> getVehicleTaskData(int id) async {
+  Future<LogisticVehicleTaskDetail> getVehicleTaskData(int id) async {
     final responseData = await _apiService.getLogisticTaskData(id);
     return responseData;
   }

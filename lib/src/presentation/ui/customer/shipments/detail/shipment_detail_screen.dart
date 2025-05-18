@@ -86,7 +86,7 @@ class _ShipmentInfoContentView extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'ID: ${data.id}',
+                                '${localizations.idColumnLabel}: ${data.id}',
                                 style: textTheme.bodySmall?.copyWith(
                                   color: colorScheme.onPrimary,
                                   fontFeatures: [const FontFeature.tabularFigures()],
@@ -110,7 +110,7 @@ class _ShipmentInfoContentView extends StatelessWidget {
                           child: Padding(
                             padding: const EdgeInsets.symmetric(horizontal: Spacing.medium, vertical: Spacing.small),
                             child: Text(
-                              data.completed ? 'Completed' : 'In-Progress',
+                              data.completed ? localizations.completedStatusLabel : localizations.inProgressStatusLabel,
                               style: TextStyle(color: colorScheme.onPrimaryContainer),
                             ),
                           ),

@@ -2,6 +2,7 @@ import 'package:adaptive_layout/adaptive_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:melegush/src/data/data.dart';
+import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/resources/assets.dart';
 import 'package:melegush/src/utils/utils.dart';
@@ -17,6 +18,7 @@ class VehicleTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final ThemeData(:colorScheme, :textTheme) = context.theme;
     final languageCode = context.locale.languageCode;
+    final localizations = context.localizations;
 
     return Card(
       clipBehavior: Clip.antiAlias,
@@ -97,7 +99,7 @@ class VehicleTile extends StatelessWidget {
                 child: Padding(
                   padding: const EdgeInsets.all(Spacing.medium),
                   child: Text(
-                    'VIN NO : ${vehicleData.vin}',
+                    '${localizations.vinNoLabel} : ${vehicleData.vin}',
                     textAlign: TextAlign.center,
                     style: TextStyle(color: colorScheme.primary.withAlpha(200)),
                   ),

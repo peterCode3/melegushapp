@@ -82,13 +82,14 @@ class _DashboardViewState extends State<_DashboardView> {
         title: Builder(
           builder: (context) {
             final ThemeData(:colorScheme, :textTheme) = context.theme;
+            final localizations = context.localizations;
 
             final now = DateTime.now();
             final String greetings = switch (now.hour) {
-              > 6 => 'Good Morning',
-              > 12 => 'Good Afternoon',
-              > 17 => 'Good Evening',
-              _ => 'Good Night',
+              > 6 => localizations.morningGreeting,
+              > 12 => localizations.afternoonGreeting,
+              > 17 => localizations.eveningGreeting,
+              _ => localizations.nightGreeting,
             };
 
             final fullName = context.select<UserProfileBloc, String?>((bloc) => bloc.state.data?.fullName);
@@ -98,7 +99,10 @@ class _DashboardViewState extends State<_DashboardView> {
               crossAxisAlignment: CrossAxisAlignment.start,
               spacing: Spacing.xSmall,
               children: [
-                Text('Hi ${fullName ?? ""}', style: TextStyle(color: colorScheme.onPrimary)),
+                Text(
+                  '${localizations.helloGreeting} ${fullName ?? ""}',
+                  style: TextStyle(color: colorScheme.onPrimary),
+                ),
                 Text(greetings, style: textTheme.bodySmall?.copyWith(color: colorScheme.onPrimary.withAlpha(180))),
               ],
             );
@@ -110,11 +114,14 @@ class _DashboardViewState extends State<_DashboardView> {
           return Stack(
             fit: StackFit.expand,
             children: [
-              const Positioned(top: 0, left: 0, right: 0, child: HeaderDecoration()),
+              const Positioned(top: 0, left: 0, right: 0, child: HeaderDecoration(key: Key('dashboard_header'))),
               Positioned.fill(
                 top: context.mediaQueryPadding.top,
                 child: MediaQuery.removePadding(
-                    context: context, removeTop: true, child: const _DashboardContentView()),
+                  context: context,
+                  removeTop: true,
+                  child: const _DashboardContentView(),
+                ),
               ),
             ],
           );

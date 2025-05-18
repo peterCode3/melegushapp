@@ -34,13 +34,15 @@ class _StatisticsCardState extends State<_StatisticsCard> {
       return const SizedBox.shrink();
     }
 
+    final localizations = context.localizations;
+
     return Card(
       shape: Shapes.medium,
       elevation: 4,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const ListTile(title: Text('Statistics')),
+          ListTile(title: Text(localizations.statisticsTitle)),
           Padding(
             padding: const EdgeInsets.fromLTRB(Spacing.normal, Spacing.none, Spacing.normal, Spacing.medium),
             child: Wrap(
@@ -48,12 +50,12 @@ class _StatisticsCardState extends State<_StatisticsCard> {
               runSpacing: Spacing.small,
               children: [
                 _StatisticsSelectionChip(
-                  label: 'Available Cars',
+                  label: localizations.availableCarsLabel,
                   selected: _selected == 0,
                   onPressed: () => _onSelectedChanged(0),
                 ),
                 _StatisticsSelectionChip(
-                  label: 'Customer Finance',
+                  label: localizations.customerFinanceLabel,
                   selected: _selected == 1,
                   onPressed: () => _onSelectedChanged(1),
                 ),
@@ -218,6 +220,7 @@ class _CustomerFinanceStatistics extends StatelessWidget {
   Widget build(BuildContext context) {
     final ThemeData(:colorScheme, :textTheme, :extension) = context.theme;
     final statusColor = extension<StatusColor>()!;
+    final localizations = context.localizations;
 
     return Padding(
       padding: const EdgeInsets.all(Spacing.normal),
@@ -243,7 +246,7 @@ class _CustomerFinanceStatistics extends StatelessWidget {
                         color: statusColor.success,
                         value: data.first.totalPaidInvoiceAmount.toDouble(),
                         radius: 30,
-                        title: 'Paid',
+                        title: localizations.paidLabel,
                         titleStyle: TextStyle(color: statusColor.success),
                         titlePositionPercentageOffset: 2,
                       ),
@@ -251,7 +254,7 @@ class _CustomerFinanceStatistics extends StatelessWidget {
                         color: statusColor.inProgress,
                         value: data.first.totalUnpaidInvoiceAmount.toDouble(),
                         radius: 30,
-                        title: 'Unpaid',
+                        title: localizations.unpaidLabel,
                         titleStyle: TextStyle(color: statusColor.warning),
                         titlePositionPercentageOffset: 2,
                       ),
@@ -259,7 +262,7 @@ class _CustomerFinanceStatistics extends StatelessWidget {
                         color: statusColor.pending,
                         value: data.first.balance.abs().toDouble(),
                         radius: 30,
-                        title: 'Balance',
+                        title: localizations.balanceLabel,
                         titleStyle: TextStyle(color: statusColor.pending),
                         titlePositionPercentageOffset: 2,
                       ),
@@ -275,17 +278,17 @@ class _CustomerFinanceStatistics extends StatelessWidget {
             children: [
               _StatisticsTile(
                 color: statusColor.success,
-                title: 'Paid',
+                title: localizations.paidLabel,
                 value: '\$${data.first.totalPaidInvoiceAmount.toStringAsFixed(2)}',
               ),
               _StatisticsTile(
                 color: statusColor.inProgress,
-                title: 'Unpaid',
+                title: localizations.unpaidLabel,
                 value: '\$${data.first.totalUnpaidInvoiceAmount.toStringAsFixed(2)}',
               ),
               _StatisticsTile(
                 color: statusColor.pending,
-                title: 'Balance',
+                title: localizations.balanceLabel,
                 value: '\$${data.first.balance.toStringAsFixed(2)}',
               ),
             ],

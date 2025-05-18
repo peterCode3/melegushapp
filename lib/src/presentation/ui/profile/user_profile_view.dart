@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 import 'package:melegush/src/data/data.dart';
+import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/logic/user_profile.dart';
 import 'package:melegush/src/presentation/resources/assets.dart';
@@ -57,13 +58,14 @@ class UserProfileView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ThemeData(:colorScheme) = context.theme;
+    final localizations = context.localizations;
 
     return Builder(
       builder: (context) {
         return Stack(
           fit: StackFit.expand,
           children: [
-            const Positioned(top: 0, left: 0, right: 0, child: HeaderDecoration()),
+            const Positioned(top: 0, left: 0, right: 0, child: HeaderDecoration(key: Key('profile_header'))),
             Positioned.fill(
               top: context.mediaQueryPadding.top,
               child: MediaQuery.removePadding(
@@ -88,27 +90,27 @@ class UserProfileView extends StatelessWidget {
                             children: [
                               _ProfileMenuTile(
                                 icon: ProfileMenuIcons.myProfile,
-                                title: 'My Profile',
+                                title: localizations.myProfileMenuLabel,
                                 onPressed: () => _openEditProfile(context),
                               ),
                               _ProfileMenuTile(
                                 icon: ProfileMenuIcons.changePassword,
-                                title: 'Change Password',
+                                title: localizations.changePasswordMenuLabel,
                                 onPressed: () => _openChangePassword(context),
                               ),
                               _ProfileMenuTile(
                                 icon: ProfileMenuIcons.language,
-                                title: 'Language',
+                                title: localizations.languageMenuLabel,
                                 onPressed: () => _openLanguageSettings(context),
                               ),
                               _ProfileMenuTile(
                                 icon: ProfileMenuIcons.theme,
-                                title: 'Theme',
+                                title: localizations.themeSettingsMenuLabel,
                                 onPressed: () => _openThemeSettings(context),
                               ),
                               _ProfileMenuTile(
                                 icon: ProfileMenuIcons.logout,
-                                title: 'Logout',
+                                title: localizations.logoutMenuLabel,
                                 onPressed: () => _openLogoutSheet(context),
                                 foregroundColor: colorScheme.error,
                                 autoImplyTrailing: false,

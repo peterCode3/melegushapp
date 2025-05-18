@@ -186,7 +186,7 @@ class _MyInvoiceItemView extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'ID: ${data.id}',
+                          '${localizations.idColumnLabel}: ${data.id}',
                           style: textTheme.bodySmall?.copyWith(fontFeatures: [const FontFeature.tabularFigures()]),
                         ),
                         Text(data.name, style: textTheme.titleMedium?.copyWith(color: colorScheme.primary)),

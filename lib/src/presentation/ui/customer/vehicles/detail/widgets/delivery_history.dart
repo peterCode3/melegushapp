@@ -13,6 +13,7 @@ class _DeliveryHistoryTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final ThemeData(:colorScheme, :textTheme, :extension) = context.theme;
     final statusColor = extension<StatusColor>()!;
+    final localizations = context.localizations;
 
     return SafeArea(
       top: false,
@@ -36,11 +37,11 @@ class _DeliveryHistoryTile extends StatelessWidget {
             child: SvgIcon(SvgIcons.clock, color: statusColor.pending),
           ),
         ),
-        title: const Text('Delivery History'),
+        title: Text(localizations.deliveryHistoryTitle),
         trailing: TextButton(
           style: TextButton.styleFrom(foregroundColor: Color.alphaBlend(Colors.black45, statusColor.pending)),
           onPressed: () => _showDeliveryHistory(context),
-          child: const Text('View Details'),
+          child: Text(localizations.viewDetailsButtonLabel),
         ),
       ),
     );
@@ -54,8 +55,10 @@ class _DeliveryHistoryView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final localizations = context.localizations;
+
     return Scaffold(
-      appBar: const AppToolbar(title: Text('Delivery History')),
+      appBar: AppToolbar(title: Text(localizations.deliveryHistoryScreenTitle)),
       body: Scrollbar(
         child: ListView.separated(
           padding: const EdgeInsets.all(Spacing.normal) + EdgeInsets.only(bottom: context.mediaQueryPadding.bottom),
