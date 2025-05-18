@@ -86,9 +86,9 @@ class _DashboardViewState extends State<_DashboardView> {
 
             final now = DateTime.now();
             final String greetings = switch (now.hour) {
-              > 6 => localizations.morningGreeting,
-              > 12 => localizations.afternoonGreeting,
-              > 17 => localizations.eveningGreeting,
+              >= 6 && < 12 => localizations.morningGreeting,
+              >= 12 && < 17 => localizations.afternoonGreeting,
+              >= 17 => localizations.eveningGreeting,
               _ => localizations.nightGreeting,
             };
 
