@@ -65,6 +65,8 @@ class AppRoutes with ChangeNotifier {
               bool isCustomer = context.read<UserProfileBloc>().state.data?.isCustomer ?? true;
               if (isCustomer) return '/customer';
 
+              /*if (isCustomer)*/
+              return '/customer';
               return null;
             },
             routes: [

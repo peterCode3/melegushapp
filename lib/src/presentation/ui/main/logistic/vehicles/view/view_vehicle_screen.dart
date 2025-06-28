@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
+import 'package:melegush/src/presentation/helpers/open_file.dart';
 import 'package:melegush/src/presentation/helpers/user_permission_helper.dart';
 import 'package:melegush/src/presentation/logic/user_profile.dart';
 import 'package:melegush/src/presentation/logic/vehicle_detail.dart';
@@ -109,12 +110,11 @@ class _VehicleInfoContentView extends StatelessWidget {
                     ),
                     InfoTableRow(
                       label: Text(localizations.deliveryDestinationsColumnLabel),
-                      child:
-                          vehicleData.destination == null
-                              ? Text(localizations.notSpecifiedLabel, style: TextStyle(color: colorScheme.error))
-                              : Text(
-                                '${vehicleData.destination?.country.byLocale(languageCode)}, ${vehicleData.destination?.city.byLocale(languageCode)}',
-                              ),
+                      child: vehicleData.destination == null
+                          ? Text(localizations.notSpecifiedLabel, style: TextStyle(color: colorScheme.error))
+                          : Text(
+                              '${vehicleData.destination?.country.byLocale(languageCode)}, ${vehicleData.destination?.city.byLocale(languageCode)}',
+                            ),
                     ),
                     InfoTableRow(
                       label: Text(localizations.statusColumnLabel),
@@ -242,7 +242,10 @@ class _DeliveryHistory extends StatelessWidget {
                   textBaseline: TextBaseline.alphabetic,
                   crossAxisAlignment: CrossAxisAlignment.baseline,
                   children: [
-                    Text('•', style: TextStyle(color: colorScheme.onPrimaryContainer, fontWeight: FontWeight.w900)),
+                    Text(
+                      '•',
+                      style: TextStyle(color: colorScheme.onPrimaryContainer, fontWeight: FontWeight.w900),
+                    ),
                     Text(data.datetime?.toLocalString(AppConstants.localDateFormat) ?? '-'),
                     Flexible(child: Text(data.status?.name.byLocale(languageCode) ?? '-')),
                   ],
@@ -401,31 +404,37 @@ class _DocumentView extends StatelessWidget {
                   elevation: 0,
                   color: colorScheme.surfaceContainerHigh,
                   shape: Shapes.small.copyWith(side: BorderSide(color: colorScheme.outline)),
-                  child: Padding(
-                    padding: const EdgeInsets.all(Spacing.medium),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(document.name),
-                        Text.rich(
-                          TextSpan(
-                            children: [
-                              if (fileSizeInKb >= 1024) ...[
-                                TextSpan(text: fileSizeInMb.toStringAsFixed(2)),
-                                const TextSpan(text: ' '),
-                                const TextSpan(text: 'MB'),
-                              ] else ...[
-                                TextSpan(text: fileSizeInKb.toStringAsFixed(2)),
-                                const TextSpan(text: ' '),
-                                const TextSpan(text: 'KB'),
+                  child: InkWell(
+                    onTap: () => openFile(context, document.file.file),
+                    child: Padding(
+                      padding: const EdgeInsets.all(Spacing.medium),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(document.name),
+                          Text.rich(
+                            TextSpan(
+                              children: [
+                                if (fileSizeInKb >= 1024) ...[
+                                  TextSpan(text: fileSizeInMb.toStringAsFixed(2)),
+                                  const TextSpan(text: ' '),
+                                  const TextSpan(text: 'MB'),
+                                ] else ...[
+                                  TextSpan(text: fileSizeInKb.toStringAsFixed(2)),
+                                  const TextSpan(text: ' '),
+                                  const TextSpan(text: 'KB'),
+                                ],
+                                const TextSpan(
+                                  text: ' • ',
+                                  style: TextStyle(fontWeight: FontWeight.w900),
+                                ),
+                                TextSpan(text: document.file.name),
                               ],
-                              const TextSpan(text: ' • ', style: TextStyle(fontWeight: FontWeight.w900)),
-                              TextSpan(text: document.file.name),
-                            ],
+                            ),
+                            style: textTheme.bodySmall?.copyWith(color: colorScheme.onSurfaceVariant),
                           ),
-                          style: textTheme.bodySmall?.copyWith(color: colorScheme.onSurfaceVariant),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
                 );

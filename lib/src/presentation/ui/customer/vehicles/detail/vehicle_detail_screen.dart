@@ -6,6 +6,7 @@ import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
 import 'package:melegush/src/presentation/helpers/delivery_status_type_helper.dart';
+import 'package:melegush/src/presentation/helpers/open_file.dart';
 import 'package:melegush/src/presentation/logic/vehicle_detail.dart';
 import 'package:melegush/src/presentation/resources/resources.dart';
 import 'package:melegush/src/utils/utils.dart';
@@ -125,20 +126,6 @@ class _VehicleDetailContentView extends StatelessWidget {
                       ],
                     ),
                   ),
-                  if (data.documents.isNotEmpty) ...[
-                    const Divider(indent: Spacing.normal, endIndent: Spacing.normal),
-                    const Gap(Spacing.small),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      spacing: Spacing.xSmall,
-                      children: List.generate(data.documents.length, (index) {
-                        final document = data.documents[index];
-
-                        return _DocumentItemView(document: document);
-                      }),
-                    ),
-                    const Gap(Spacing.normal),
-                  ],
                 ],
               ),
             ),
@@ -230,7 +217,9 @@ class _VehicleInfoTile extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Flexible(child: Text(title, style: titleTextStyle ?? textTheme.bodySmall)),
-        Flexible(child: Text(value, style: TextStyle(color: colorScheme.primary).merge(valueTextStyle))),
+        Flexible(
+          child: Text(value, style: TextStyle(color: colorScheme.primary).merge(valueTextStyle)),
+        ),
       ],
     );
   }
@@ -249,42 +238,45 @@ class _DocumentItemView extends StatelessWidget {
     final fileSizeInKb = fileSizeInBytes / 1024;
     final fileSizeInMb = fileSizeInKb / 1024;
 
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: Spacing.normal, vertical: Spacing.small),
-      child: Row(
-        spacing: Spacing.small,
-        children: [
-          Material(
-            color: colorScheme.primaryContainer,
-            borderRadius: ShapeBorderRadius.small,
-            child: Padding(
-              padding: const EdgeInsets.all(Spacing.small),
-              child: SvgIcon(SvgIcons.document, color: colorScheme.onPrimaryContainer),
-            ),
-          ),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(document.name),
-              Text.rich(
-                TextSpan(
-                  children: [
-                    if (fileSizeInKb >= 1024) ...[
-                      TextSpan(text: fileSizeInMb.toStringAsFixed(2)),
-                      const TextSpan(text: ' '),
-                      const TextSpan(text: 'MB'),
-                    ] else ...[
-                      TextSpan(text: fileSizeInKb.toStringAsFixed(2)),
-                      const TextSpan(text: ' '),
-                      const TextSpan(text: 'KB'),
-                    ],
-                  ],
-                ),
-                style: textTheme.bodySmall?.copyWith(color: colorScheme.onSurfaceVariant),
+    return InkWell(
+      onTap: () => openFile(context, document.file.file),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: Spacing.normal, vertical: Spacing.small),
+        child: Row(
+          spacing: Spacing.small,
+          children: [
+            Material(
+              color: colorScheme.primaryContainer,
+              borderRadius: ShapeBorderRadius.small,
+              child: Padding(
+                padding: const EdgeInsets.all(Spacing.small),
+                child: SvgIcon(SvgIcons.document, color: colorScheme.onPrimaryContainer),
               ),
-            ],
-          ),
-        ],
+            ),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(document.name),
+                Text.rich(
+                  TextSpan(
+                    children: [
+                      if (fileSizeInKb >= 1024) ...[
+                        TextSpan(text: fileSizeInMb.toStringAsFixed(2)),
+                        const TextSpan(text: ' '),
+                        const TextSpan(text: 'MB'),
+                      ] else ...[
+                        TextSpan(text: fileSizeInKb.toStringAsFixed(2)),
+                        const TextSpan(text: ' '),
+                        const TextSpan(text: 'KB'),
+                      ],
+                    ],
+                  ),
+                  style: textTheme.bodySmall?.copyWith(color: colorScheme.onSurfaceVariant),
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }

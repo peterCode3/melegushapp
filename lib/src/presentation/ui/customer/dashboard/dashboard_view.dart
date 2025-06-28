@@ -152,13 +152,13 @@ class _DashboardContentView extends StatelessWidget {
             minimum: EdgeInsets.symmetric(horizontal: Spacing.normal),
             sliver: SliverToBoxAdapter(child: _QuickMenuCard()),
           ),
-          const SliverGap(Spacing.normal),
+          /*const SliverGap(Spacing.normal),
           const SliverSafeArea(
             top: false,
             bottom: false,
             minimum: EdgeInsets.symmetric(horizontal: Spacing.normal),
             sliver: SliverToBoxAdapter(child: _StatisticsCard()),
-          ),
+          ),*/
           SliverGap(Spacing.normal + context.mediaQueryPadding.bottom),
         ],
       ),
