@@ -39,31 +39,43 @@ class _MultiImageViewer extends StatefulWidget {
 }
 
 class _MultiImageViewerState extends State<_MultiImageViewer> {
-  late final PageController _imagesPageController;
+  late final PageController _pageController;
   bool _slideShowEnabled = false;
+  Timer? _timer;
 
   @override
   void initState() {
     super.initState();
-    _imagesPageController = PageController(initialPage: widget.initialIndex);
+    _pageController = PageController(initialPage: widget.initialIndex);
   }
 
   @override
   void dispose() {
-    _imagesPageController.dispose();
+    _pageController.dispose();
     super.dispose();
-  }
-
-  void _onImageSelected(int index) {
-    _imagesPageController.animateToPage(index, duration: Durations.medium2, curve: Curves.ease);
-    if (index == widget.images.length - 1 && _slideShowEnabled) {
-      _toggleSlideShow();
-    }
   }
 
   void _toggleSlideShow() {
     setState(() {
       _slideShowEnabled = !_slideShowEnabled;
+    });
+    if (_slideShowEnabled) {
+      _enableSlideShow();
+    } else {
+      _timer?.cancel();
+    }
+  }
+
+  void _enableSlideShow() {
+    _timer?.cancel();
+    _timer = Timer.periodic(const Duration(seconds: 5), (timer) {
+      if (_pageController.hasClients == true) {
+        if (_pageController.pageIndex < widget.images.length - 1) {
+          _pageController.nextPage(duration: Durations.medium2, curve: Curves.ease);
+        } else {
+          _toggleSlideShow();
+        }
+      }
     });
   }
 
@@ -71,7 +83,10 @@ class _MultiImageViewerState extends State<_MultiImageViewer> {
   Widget build(BuildContext context) {
     final ThemeData(:colorScheme) = context.theme;
     return Scaffold(
+      backgroundColor: Colors.black87,
+      extendBody: true,
       appBar: AppToolbar(
+        backgroundColor: colorScheme.surface,
         actions: [
           IconButton(
             padding: const EdgeInsets.all(Spacing.medium),
@@ -84,8 +99,7 @@ class _MultiImageViewerState extends State<_MultiImageViewer> {
       body: Material(
         color: Colors.black87,
         child: PageView.builder(
-          controller: _imagesPageController,
-          physics: const NeverScrollableScrollPhysics(),
+          controller: _pageController,
           itemCount: widget.images.length,
           itemBuilder: (context, index) {
             final image = widget.images[index];
@@ -133,25 +147,21 @@ class _MultiImageViewerState extends State<_MultiImageViewer> {
           },
         ),
       ),
-      bottomNavigationBar: Material(
-        child: SafeArea(
-          left: false,
-          right: false,
-          minimum: const EdgeInsets.symmetric(vertical: Spacing.small),
-          child: Container(
-            height: 84,
-            padding: const EdgeInsets.symmetric(vertical: Spacing.xSmall),
-            child: LayoutBuilder(
-              builder: (context, constraints) {
-                return _ImagePreviews(
-                  availableWidth: constraints.maxWidth,
-                  images: widget.images,
-                  initialIndex: widget.initialIndex,
-                  slideShowEnabled: _slideShowEnabled,
-                  onImageSelected: _onImageSelected,
-                );
-              },
-            ),
+      bottomNavigationBar: SafeArea(
+        left: false,
+        right: false,
+        minimum: const EdgeInsets.symmetric(vertical: Spacing.small),
+        child: Container(
+          height: 24,
+          padding: const EdgeInsets.symmetric(vertical: Spacing.xSmall),
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              return _ImagesIndicator(
+                availableWidth: constraints.maxWidth,
+                totalImages: widget.images.length,
+                pageController: _pageController,
+              );
+            },
           ),
         ),
       ),
@@ -159,117 +169,106 @@ class _MultiImageViewerState extends State<_MultiImageViewer> {
   }
 }
 
-class _ImagePreviews extends StatefulWidget {
-  const _ImagePreviews({
-    required this.availableWidth,
-    required this.images,
-    required this.initialIndex,
-    required this.slideShowEnabled,
-    required this.onImageSelected,
-  });
+class _ImagesIndicator extends StatefulWidget {
+  const _ImagesIndicator({required this.pageController, required this.availableWidth, required this.totalImages});
+
+  final PageController pageController;
 
   final double availableWidth;
-  final List<FileAttachment> images;
-  final int initialIndex;
-  final bool slideShowEnabled;
-  final void Function(int index) onImageSelected;
+  final int totalImages;
 
   @override
-  State<_ImagePreviews> createState() => _ImagePreviewsState();
+  State<_ImagesIndicator> createState() => _ImagesIndicatorState();
 }
 
-class _ImagePreviewsState extends State<_ImagePreviews> {
+class _ImagesIndicatorState extends State<_ImagesIndicator> {
   PageController? _pageController;
-  Timer? _timer;
   late int _currentIndex;
 
   @override
   void initState() {
     super.initState();
-    _currentIndex = widget.initialIndex;
-    double viewportFraction = 64 / widget.availableWidth;
-    _pageController = PageController(viewportFraction: viewportFraction, initialPage: widget.initialIndex);
+    _currentIndex = widget.pageController.pageIndex;
+    double viewportFraction = 16 / widget.availableWidth;
+    _pageController = PageController(viewportFraction: viewportFraction, initialPage: widget.pageController.pageIndex);
+    widget.pageController.addListener(_pageChangeListener);
   }
 
   @override
-  void didUpdateWidget(covariant _ImagePreviews oldWidget) {
+  void didUpdateWidget(covariant _ImagesIndicator oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (widget.availableWidth != oldWidget.availableWidth) {
       final currentPageController = _pageController;
-      _pageController = PageController(viewportFraction: 64 / widget.availableWidth, initialPage: widget.initialIndex);
+      _pageController = PageController(
+        viewportFraction: 16 / widget.availableWidth,
+        initialPage: widget.pageController.pageIndex,
+      );
       currentPageController?.dispose();
     }
 
-    if (widget.slideShowEnabled != oldWidget.slideShowEnabled) {
-      if (widget.slideShowEnabled) {
-        _enableSlideShow();
-      } else {
-        _timer?.cancel();
-      }
+    if (widget.pageController != oldWidget.pageController) {
+      oldWidget.pageController.removeListener(_pageChangeListener);
+      widget.pageController.addListener(_pageChangeListener);
     }
   }
 
   @override
   void dispose() {
-    _timer?.cancel();
+    widget.pageController.removeListener(_pageChangeListener);
     _pageController?.dispose();
     super.dispose();
+  }
+
+  void _pageChangeListener() {
+    final pageIndex = widget.pageController.pageIndex;
+    if (pageIndex != _currentIndex) {
+      _pageController?.animateToPage(pageIndex, duration: Durations.medium2, curve: Curves.ease);
+    }
   }
 
   void _onPageChanged(int value) {
     setState(() {
       _currentIndex = value;
     });
-    widget.onImageSelected(value);
-  }
-
-  void _onPageSelected(int index) {
-    _pageController?.animateToPage(index, duration: Durations.medium2, curve: Curves.ease);
-  }
-
-  void _enableSlideShow() {
-    _timer?.cancel();
-    _timer = Timer.periodic(const Duration(seconds: 5), (timer) {
-      if (_pageController?.hasClients == true) {
-        if (_currentIndex < widget.images.length - 1) {
-          _pageController?.nextPage(duration: Durations.medium2, curve: Curves.ease);
-        } else {
-          _pageController?.jumpToPage(0);
-        }
-      }
-    });
   }
 
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+
     return PageView.builder(
       controller: _pageController,
-      itemCount: widget.images.length,
+      itemCount: widget.totalImages,
       onPageChanged: _onPageChanged,
       itemBuilder: (context, index) {
-        final image = widget.images.elementAt(index);
+        double size = _currentIndex == index ? 12.0 : (12.0 - (_currentIndex - index).abs() * 2).clamp(6, 12);
 
-        return AnimatedContainer(
-          duration: Durations.medium2,
-          padding: _currentIndex == index ? EdgeInsets.zero : const EdgeInsets.all(Spacing.xSmall),
-          foregroundDecoration:
-              _currentIndex == index
-                  ? BoxDecoration(
-                    borderRadius: ShapeBorderRadius.small,
-                    border: Border.all(color: colorScheme.primary, width: 2),
-                  )
-                  : const BoxDecoration(borderRadius: ShapeBorderRadius.small),
-          child: NetworkImageBuilder(
-            imageUrl: image.file,
-            borderRadius: ShapeBorderRadius.small,
-            placeholderBuilder: (context) => const CommonShimmer(child: Material()),
-            onPressed: () {
-              _onPageSelected(index);
-            },
+        return Center(
+          child: AnimatedContainer(
+            duration: Durations.medium2,
+            padding: _currentIndex == index ? EdgeInsets.zero : const EdgeInsets.all(Spacing.xSmall),
+            height: size,
+            width: size,
+            foregroundDecoration: _currentIndex == index
+                ? BoxDecoration(shape: BoxShape.circle, color: colorScheme.primary)
+                : BoxDecoration(shape: BoxShape.circle, color: colorScheme.surfaceContainerHighest),
           ),
         );
       },
     );
+  }
+}
+
+extension on PageController {
+  int get pageIndex {
+    try {
+      if (hasClients && positions.isNotEmpty && position.hasPixels && position.hasContentDimensions) {
+        return page?.round() ?? 0;
+      } else {
+        return 0;
+      }
+    } catch (e) {
+      return 0;
+    }
   }
 }
