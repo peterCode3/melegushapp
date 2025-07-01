@@ -6,7 +6,7 @@ class _QuickMenuCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final localizations = context.localizations;
-    
+
     return Card(
       shape: Shapes.medium,
       elevation: 4,
@@ -45,7 +45,12 @@ class _QuickMenuCard extends StatelessWidget {
                   final int count = context.select<CustomerDashboardCubit, int>(
                     (value) => value.state.vehicleStatusCount.onHand?.count ?? 0,
                   );
-                  return _QuickMenuTile(icon: SvgIcons.vehicleCount, label: localizations.onHandLabel, count: count);
+                  return _QuickMenuTile(
+                    icon: SvgIcons.vehicleCount,
+                    label: localizations.onHandLabel,
+                    count: count,
+                    onPressed: () => context.push('/customer/vehicle/on_hand'),
+                  );
                 },
               ),
 
@@ -54,7 +59,12 @@ class _QuickMenuCard extends StatelessWidget {
                   final int count = context.select<CustomerDashboardCubit, int>(
                     (value) => value.state.vehicleStatusCount.manifest?.count ?? 0,
                   );
-                  return _QuickMenuTile(icon: SvgIcons.vehicleCount, label: localizations.manifestLabel, count: count);
+                  return _QuickMenuTile(
+                    icon: SvgIcons.vehicleCount,
+                    label: localizations.manifestLabel,
+                    count: count,
+                    onPressed: () => context.push('/customer/vehicle/manifest'),
+                  );
                 },
               ),
 
@@ -64,7 +74,11 @@ class _QuickMenuCard extends StatelessWidget {
                     (value) => value.state.vehicleStatusCount.pickedUp?.count ?? 0,
                   );
                   return _QuickMenuTile(
-                      icon: SvgIcons.vehiclePickedUp, label: localizations.pickedUpLabel, count: count);
+                    icon: SvgIcons.vehiclePickedUp,
+                    label: localizations.pickedUpLabel,
+                    count: count,
+                    onPressed: () => context.push('/customer/vehicle/picked_up'),
+                  );
                 },
               ),
               Builder(
@@ -73,7 +87,12 @@ class _QuickMenuCard extends StatelessWidget {
                     (value) => value.state.vehicleStatusCount.onTheWay?.count ?? 0,
                   );
 
-                  return _QuickMenuTile(icon: SvgIcons.vehicleCount, label: localizations.onTheWayLabel, count: count);
+                  return _QuickMenuTile(
+                    icon: SvgIcons.vehicleCount,
+                    label: localizations.onTheWayLabel,
+                    count: count,
+                    onPressed: () => context.push('/customer/vehicle/on_the_way'),
+                  );
                 },
               ),
               Builder(
@@ -82,7 +101,12 @@ class _QuickMenuCard extends StatelessWidget {
                     (value) => value.state.vehicleStatusCount.shipped?.count ?? 0,
                   );
 
-                  return _QuickMenuTile(icon: SvgIcons.vehicleCount, label: localizations.shippedLabel, count: count);
+                  return _QuickMenuTile(
+                    icon: SvgIcons.vehicleCount,
+                    label: localizations.shippedLabel,
+                    count: count,
+                    onPressed: () => context.push('/customer/vehicle/shipped'),
+                  );
                 },
               ),
               Builder(
@@ -91,7 +115,12 @@ class _QuickMenuCard extends StatelessWidget {
                     (value) => value.state.vehicleStatusCount.arrived?.count ?? 0,
                   );
 
-                  return _QuickMenuTile(icon: SvgIcons.vehicleCount, label: localizations.arrivedLabel, count: count);
+                  return _QuickMenuTile(
+                    icon: SvgIcons.vehicleCount,
+                    label: localizations.arrivedLabel,
+                    count: count,
+                    onPressed: () => context.push('/customer/vehicle/arrived'),
+                  );
                 },
               ),
               Builder(
@@ -101,7 +130,11 @@ class _QuickMenuCard extends StatelessWidget {
                   );
 
                   return _QuickMenuTile(
-                      icon: SvgIcons.vehicleCount, label: localizations.handedOverLabel, count: count);
+                    icon: SvgIcons.vehicleCount,
+                    label: localizations.handedOverLabel,
+                    count: count,
+                    onPressed: () => context.push('/customer/vehicle/handed_over'),
+                  );
                 },
               ),
               Builder(

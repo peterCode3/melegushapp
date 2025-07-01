@@ -20,6 +20,20 @@ final class LogisticVehicleList extends Equatable {
   Map<String, dynamic> toJson() => _$LogisticVehicleListToJson(this);
 }
 
+@JsonSerializable()
+final class LogisticVehicleStatusList extends Equatable {
+  const LogisticVehicleStatusList({this.vehicles = const []});
+
+  factory LogisticVehicleStatusList.fromJson(Map<String, dynamic> json) => _$LogisticVehicleStatusListFromJson(json);
+
+  final List<LogisticVehicleData> vehicles;
+
+  @override
+  List<Object?> get props => [vehicles];
+
+  Map<String, dynamic> toJson() => _$LogisticVehicleStatusListToJson(this);
+}
+
 abstract base class BaseLogisticVehicleData extends BaseEntity {
   const BaseLogisticVehicleData({
     required super.id,

@@ -48,10 +48,10 @@ class ApiService {
       try {
         return parser(message);
       } catch (error, stackTrace) {
-        Log.error('_parseList => $error');
-        Log.error('_parseList => $stackTrace');
+        Log.error('_parseResponseData => $error');
+        Log.error('_parseResponseData => $stackTrace');
+        rethrow;
       }
-      return parser(message);
     }, response.data);
   }
 
@@ -451,6 +451,17 @@ class ApiService {
       }
       return 0;
     });
+  }
+
+  Future<LogisticVehicleStatusList> getLogisticVehicleStatusList(String type) async {
+    final response = await _dioClient.get<dynamic>(
+      '/v1/logistic/vehicle/by-status-type/',
+      queryParameters: {'status_type': type},
+    );
+    return _parseResponseData(
+      response,
+      (responseData) => LogisticVehicleStatusList.fromJson(responseData as Map<String, dynamic>),
+    );
   }
 
   //endregion ---------------------------------------- Logistic ----------------------------------------

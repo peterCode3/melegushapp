@@ -441,4 +441,9 @@ final class LogisticRepository extends BaseRepository {
   Future<int> getMyVehicleTasksCount() {
     return _apiService.getLogisticMyVehicleTasksCount();
   }
+
+  Future<LogisticVehicleStatusList> getVehicleStatusList(String type) async {
+    final responseData = await _apiService.getLogisticVehicleStatusList(type);
+    return responseData;
+  }
 }

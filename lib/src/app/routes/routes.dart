@@ -65,8 +65,6 @@ class AppRoutes with ChangeNotifier {
               bool isCustomer = context.read<UserProfileBloc>().state.data?.isCustomer ?? true;
               if (isCustomer) return '/customer';
 
-              /*if (isCustomer)*/
-              return '/customer';
               return null;
             },
             routes: [
@@ -685,8 +683,8 @@ class AppRoutes with ChangeNotifier {
         redirect: (context, state) {
           if (!_userAuthorized) return '/auth';
 
-          // bool isCustomer = context.read<UserProfileBloc>().state.data?.isCustomer ?? true;
-          // if (!isCustomer) return '/';
+          bool isCustomer = context.read<UserProfileBloc>().state.data?.isCustomer ?? true;
+          if (!isCustomer) return '/';
 
           return null;
         },
@@ -706,6 +704,13 @@ class AppRoutes with ChangeNotifier {
                 },
               ),
             ],
+          ),
+          GoRoute(
+            path: 'vehicle/:type',
+            redirect: _requirePermission(UserPermissionConstants.viewLogisticVehicles),
+            builder: (context, state) {
+              return CustomerVehicleListScreen(type: state.pathParameters['type']!);
+            },
           ),
           GoRoute(
             path: 'vehicle/detail/:id',

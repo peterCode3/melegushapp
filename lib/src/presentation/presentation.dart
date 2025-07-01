@@ -11,6 +11,7 @@ export 'ui/customer/shipments/detail/shipment_detail_screen.dart';
 export 'ui/customer/tasks/detail/task_detail_screen.dart';
 export 'ui/customer/tasks/tasks_screen.dart';
 export 'ui/customer/vehicles/detail/vehicle_detail_screen.dart';
+export 'ui/customer/vehicles/list/vehicle_list_screen.dart';
 export 'ui/main/dashboard/dashboard_screen.dart';
 export 'ui/main/finance/customer_invoice/customer_invoice_screen.dart';
 export 'ui/main/finance/customer_invoice/customer_invoice_shell_builder.dart';
