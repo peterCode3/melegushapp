@@ -30,10 +30,7 @@ class CustomerDashboardView extends StatelessWidget {
       providers: [
         BlocProvider(
           create: (context) {
-            return CustomerDashboardCubit(
-              logisticRepository: RepositoryProvider.of(context),
-              financeRepository: RepositoryProvider.of(context),
-            )..fetchData();
+            return CustomerDashboardCubit(logisticRepository: RepositoryProvider.of(context))..fetchData();
           },
         ),
       ],

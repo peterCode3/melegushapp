@@ -21,7 +21,7 @@ class _QuickMenuCard extends StatelessWidget {
               maxCrossAxisExtent: 120,
               crossAxisSpacing: Spacing.medium,
               mainAxisSpacing: Spacing.medium,
-              mainAxisExtent: math.max(140.0, context.textScaler.scale(28 * 1.5) + 108),
+              mainAxisExtent: math.max(132.0, context.textScaler.scale(28 * 1.5) + 96),
             ),
             children: [
               Builder(
@@ -148,48 +148,6 @@ class _QuickMenuCard extends StatelessWidget {
                   );
                 },
               ),
-
-              Builder(
-                builder: (context) {
-                  final int count = context.select<CustomerDashboardCubit, int>(
-                    (value) => value.state.invoicesStatusCounts.paid,
-                  );
-                  return _QuickMenuTile(
-                    icon: SvgIcons.task,
-                    label: localizations.paidInvoicesLabel,
-                    count: count,
-                    onPressed: () => context.go('/customer/finance/invoices/paid'),
-                  );
-                },
-              ),
-
-              Builder(
-                builder: (context) {
-                  final int count = context.select<CustomerDashboardCubit, int>(
-                    (value) => value.state.invoicesStatusCounts.partiallyPaid,
-                  );
-                  return _QuickMenuTile(
-                    icon: SvgIcons.task,
-                    label: localizations.partiallyPaidInvoicesLabel,
-                    count: count,
-                    onPressed: () => context.go('/customer/finance/invoices/partially-paid'),
-                  );
-                },
-              ),
-
-              Builder(
-                builder: (context) {
-                  final int count = context.select<CustomerDashboardCubit, int>(
-                    (value) => value.state.invoicesStatusCounts.unpaid,
-                  );
-                  return _QuickMenuTile(
-                    icon: SvgIcons.task,
-                    label: localizations.unpaidInvoicesLabel,
-                    count: count,
-                    onPressed: () => context.go('/customer/finance/invoices/unpaid'),
-                  );
-                },
-              ),
             ],
           ),
         ],
@@ -215,70 +173,53 @@ class _QuickMenuTile extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onPressed,
-        child: Padding(
-          padding: const EdgeInsets.all(Spacing.small),
-          child: Column(
-            spacing: Spacing.small,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Flexible(
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Material(
-                    shape: CircleBorder(side: BorderSide(color: colorScheme.primaryContainer, width: 1.5)),
-                    child: Container(
-                      margin: const EdgeInsets.all(Spacing.xSmall),
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        gradient: LinearGradient(
-                          colors: [
-                            colorScheme.primary.withValues(alpha: 0.08),
-                            colorScheme.primary.withValues(alpha: 0.3),
-                          ],
-                          begin: Alignment.bottomCenter,
-                          end: Alignment.topCenter,
-                        ),
-                      ),
-                      padding: const EdgeInsets.all(Spacing.small),
-                      child: CircleAvatar(
-                        radius: 16,
-                        backgroundColor: colorScheme.surfaceContainerLowest,
-                        child: SvgIcon(icon, color: colorScheme.onPrimaryContainer, size: 20),
-                      ),
-                    ),
+        child: Column(
+          spacing: Spacing.small,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Material(
+              shape: CircleBorder(side: BorderSide(color: colorScheme.primaryContainer, width: 1.5)),
+              child: Container(
+                margin: const EdgeInsets.all(Spacing.xSmall),
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  gradient: LinearGradient(
+                    colors: [colorScheme.primary.withValues(alpha: 0.08), colorScheme.primary.withValues(alpha: 0.3)],
+                    begin: Alignment.bottomCenter,
+                    end: Alignment.topCenter,
                   ),
                 ),
+                padding: const EdgeInsets.all(Spacing.small),
+                child: CircleAvatar(
+                  radius: 16,
+                  backgroundColor: colorScheme.surfaceContainerLowest,
+                  child: SvgIcon(icon, color: colorScheme.onPrimaryContainer, size: 20),
+                ),
               ),
-              Column(
-                spacing: Spacing.small,
-                children: [
-                  Center(
+            ),
+            Column(
+              spacing: Spacing.xSmall,
+              children: [
+                Text(label, style: textTheme.labelMedium),
+                Material(
+                  color: colorScheme.primaryContainer,
+                  shape: const StadiumBorder(),
+                  child: Container(
+                    constraints: const BoxConstraints(minWidth: 64),
+                    padding: const EdgeInsets.symmetric(horizontal: Spacing.medium, vertical: Spacing.xSmall),
                     child: Text(
-                      label,
-                      style: textTheme.labelMedium,
+                      count.toString(),
+                      style: textTheme.bodySmall?.copyWith(
+                        color: colorScheme.onPrimaryContainer,
+                        fontFeatures: [const FontFeature.tabularFigures()],
+                      ),
                       textAlign: TextAlign.center,
                     ),
                   ),
-                  Material(
-                    color: colorScheme.primaryContainer,
-                    shape: const StadiumBorder(),
-                    child: Container(
-                      constraints: const BoxConstraints(minWidth: 64),
-                      padding: const EdgeInsets.symmetric(horizontal: Spacing.medium, vertical: Spacing.xSmall),
-                      child: Text(
-                        count.toString(),
-                        style: textTheme.bodySmall?.copyWith(
-                          color: colorScheme.onPrimaryContainer,
-                          fontFeatures: [const FontFeature.tabularFigures()],
-                        ),
-                        textAlign: TextAlign.center,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ),
+                ),
+              ],
+            ),
+          ],
         ),
       ),
     );
