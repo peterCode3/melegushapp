@@ -481,5 +481,7 @@
   "financeScreenTitle": "Finance",
   "accessDeniedTitle": "Access Needed",
   "accessDeniedDescription": "You don't have permission to access this resource.",
-  "backButtonLabel": "Back"
+  "backButtonLabel": "Back",
+  "invoicesLabel": "Invoices",
+  "emptyVehiclesListMessage": "No Vehicles Here!"
 }

@@ -434,6 +434,10 @@ final class LogisticRepository extends BaseRepository {
     return _apiService.getLogisticVehiclesCount();
   }
 
+  Future<int> getInvoicesCount() {
+    return _apiService.getLogisticInvoicesCount();
+  }
+
   Future<LogisticVehicleStatusCount> getVehicleStatusCount() {
     return _apiService.getLogisticVehicleStatusCount();
   }

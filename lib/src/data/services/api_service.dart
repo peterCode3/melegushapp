@@ -435,6 +435,16 @@ class ApiService {
     });
   }
 
+  Future<int> getLogisticInvoicesCount() async {
+    final response = await _dioClient.get<dynamic>('/v1//logistic/invoice/count');
+    return _parseResponseData(response, (responseData) {
+      if (responseData case {'count': int count}) {
+        return count;
+      }
+      return 0;
+    });
+  }
+
   Future<LogisticVehicleStatusCount> getLogisticVehicleStatusCount() async {
     final response = await _dioClient.get<dynamic>('/v1/logistic/vehicle/vehicle-status-count');
     return _parseResponseData(

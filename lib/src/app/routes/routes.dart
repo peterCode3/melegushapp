@@ -706,6 +706,25 @@ class AppRoutes with ChangeNotifier {
             ],
           ),
           GoRoute(
+            path: 'invoices',
+            redirect: _requirePermission(UserPermissionConstants.viewLogisticInvoices),
+            builder: (context, state) => const CustomerInvoicesScreen(),
+            routes: [
+              GoRoute(
+                path: 'pdf/:id',
+                pageBuilder: (context, state) {
+                  final id = state.pathParameters['id'].toInt();
+                  return MaterialPage(
+                    maintainState: true,
+                    fullscreenDialog: true,
+                    child: LogisticInvoicePdfScreen(id: id),
+                  );
+                },
+                redirect: _requirePermission(UserPermissionConstants.generateLogisticInvoices),
+              ),
+            ],
+          ),
+          GoRoute(
             path: 'vehicle/:type',
             redirect: _requirePermission(UserPermissionConstants.viewLogisticVehicles),
             builder: (context, state) {

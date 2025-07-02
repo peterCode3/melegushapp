@@ -19,9 +19,11 @@ class VehicleListSheet extends StatelessWidget {
     final localizations = context.localizations;
     final padding = const EdgeInsets.all(Spacing.normal) + EdgeInsets.only(bottom: context.mediaQueryPadding.bottom);
 
-    return BottomSheetLayout(
-      header: BottomSheetHeader(title: Text(localizations.vehiclesSheetTitle)),
-      content: ListView.separated(
+    Widget content;
+    if (vehicles.isEmpty) {
+      content = EmptyDataView(title: localizations.emptyVehiclesListMessage);
+    } else {
+      content = ListView.separated(
         padding: padding,
         itemCount: vehicles.length,
         separatorBuilder: (context, index) => const Gap(Spacing.small),
@@ -39,7 +41,12 @@ class VehicleListSheet extends StatelessWidget {
             vehicleData: vehicle,
           );
         },
-      ),
+      );
+    }
+
+    return BottomSheetLayout(
+      header: BottomSheetHeader(title: Text(localizations.vehiclesSheetTitle)),
+      content: content,
     );
   }
 }

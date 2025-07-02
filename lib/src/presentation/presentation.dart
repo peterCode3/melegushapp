@@ -7,6 +7,7 @@ export 'ui/access_denied/access_denied_screen.dart';
 export 'ui/auth/auth_screen.dart';
 export 'ui/customer/customer_screen.dart';
 export 'ui/customer/finance/my_invoice/my_invoices_list_screen.dart';
+export 'ui/customer/invoices/invoices_screen.dart';
 export 'ui/customer/shipments/detail/shipment_detail_screen.dart';
 export 'ui/customer/tasks/detail/task_detail_screen.dart';
 export 'ui/customer/tasks/tasks_screen.dart';

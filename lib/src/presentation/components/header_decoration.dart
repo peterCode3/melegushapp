@@ -43,12 +43,13 @@ class _HeaderDecorationState extends State<HeaderDecoration> {
   }
 
   void _scrollListener() {
-    final scrollOffset =
-        _effectiveScrollController?.hasClients ?? false
-            ? _effectiveScrollController?.offset ?? 0
-            : _effectiveScrollController?.initialScrollOffset ?? 0;
+    try {
+      final scrollOffset = _effectiveScrollController?.hasClients ?? false
+          ? _effectiveScrollController?.offset ?? 0
+          : _effectiveScrollController?.initialScrollOffset ?? 0;
 
-    _heightNotifier.value = scrollOffset > 96 ? 0 : 96.0 - scrollOffset;
+      _heightNotifier.value = scrollOffset > 96 ? 0 : 96.0 - scrollOffset;
+    } catch (_) {}
   }
 
   @override
