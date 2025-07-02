@@ -481,5 +481,8 @@
   "financeScreenTitle": "Finance",
   "accessDeniedTitle": "Access Needed",
   "accessDeniedDescription": "You don't have permission to access this resource.",
-  "backButtonLabel": "Back"
+  "backButtonLabel": "Back",
+  "partiallyPaidInvoicesLabel": "Partially Paid Invoices",
+  "paidInvoicesLabel": "Paid Invoices",
+  "unpaidInvoicesLabel": "Unpaid Invoice"
 }

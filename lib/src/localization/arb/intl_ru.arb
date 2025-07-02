@@ -481,5 +481,8 @@
   "financeScreenTitle": "Финансы",
   "accessDeniedTitle": "Требуется доступ",
   "accessDeniedDescription": "У вас нет разрешения на доступ к этому ресурсу.",
-  "backButtonLabel": "Назад"
+  "backButtonLabel": "Назад",
+  "partiallyPaidInvoicesLabel": "Частично оплаченные счета",
+  "paidInvoicesLabel": "Оплаченные счета",
+  "unpaidInvoicesLabel": "Неоплаченные счета"
 }

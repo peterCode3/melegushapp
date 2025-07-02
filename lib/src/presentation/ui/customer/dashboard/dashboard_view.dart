@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:adaptive_layout/adaptive_layout.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
@@ -28,12 +30,10 @@ class CustomerDashboardView extends StatelessWidget {
       providers: [
         BlocProvider(
           create: (context) {
-            return DashboardCubit(dashboardRepository: RepositoryProvider.of(context))..fetchData();
-          },
-        ),
-        BlocProvider(
-          create: (context) {
-            return CustomerDashboardCubit(logisticRepository: RepositoryProvider.of(context))..fetchData();
+            return CustomerDashboardCubit(
+              logisticRepository: RepositoryProvider.of(context),
+              financeRepository: RepositoryProvider.of(context),
+            )..fetchData();
           },
         ),
       ],
@@ -72,6 +72,7 @@ class _DashboardViewState extends State<_DashboardView> {
         leadingSpacing: Spacing.normal,
         titleSpacing: Spacing.normal,
         centerTitle: false,
+        toolbarHeight: 72,
         leading: UserAvatarView(
           onPressed: () {
             context.read<CustomerNavigationBloc>().add(
@@ -138,10 +139,7 @@ class _DashboardContentView extends StatelessWidget {
   Widget build(BuildContext context) {
     return RefreshIndicator(
       onRefresh: () {
-        return Future.wait([
-          context.read<DashboardCubit>().fetchData(),
-          context.read<CustomerDashboardCubit>().fetchData(),
-        ]);
+        return context.read<CustomerDashboardCubit>().fetchData();
       },
       child: CustomScrollView(
         slivers: [
@@ -152,13 +150,6 @@ class _DashboardContentView extends StatelessWidget {
             minimum: EdgeInsets.symmetric(horizontal: Spacing.normal),
             sliver: SliverToBoxAdapter(child: _QuickMenuCard()),
           ),
-          /*const SliverGap(Spacing.normal),
-          const SliverSafeArea(
-            top: false,
-            bottom: false,
-            minimum: EdgeInsets.symmetric(horizontal: Spacing.normal),
-            sliver: SliverToBoxAdapter(child: _StatisticsCard()),
-          ),*/
           SliverGap(Spacing.normal + context.mediaQueryPadding.bottom),
         ],
       ),
