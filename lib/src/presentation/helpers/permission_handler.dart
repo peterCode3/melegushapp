@@ -1,12 +1,12 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:app_settings/app_settings.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:melegush/src/core/core.dart';
 import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
+import 'package:permission_handler/permission_handler.dart';
 
 @immutable
 abstract base class _PermissionHandlerImpl extends PermissionHandler {
@@ -48,7 +48,7 @@ abstract base class _PermissionHandlerImpl extends PermissionHandler {
         context: context,
         title: AppLocalizations.current.permissionDeniedModalTitle,
         content: AppLocalizations.current.permissionDeniedDescription(permissionName),
-        onOpenSettings: () => AppSettings.openAppSettings(type: AppSettingsType.settings),
+        onOpenSettings: openAppSettings,
       );
     }
   }
@@ -61,7 +61,7 @@ abstract base class _PermissionHandlerImpl extends PermissionHandler {
         context: context,
         title: AppLocalizations.current.permissionPermanentlyDeniedModalTitle,
         content: AppLocalizations.current.permissionPermanentlyDeniedDescription(permissionName),
-        onOpenSettings: () => AppSettings.openAppSettings(type: AppSettingsType.settings),
+        onOpenSettings: openAppSettings,
       );
     }
   }

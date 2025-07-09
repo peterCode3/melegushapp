@@ -137,7 +137,7 @@ class _QuickMenuCard extends StatelessWidget {
                   );
                 },
               ),
-              Builder(
+              /*Builder(
                 builder: (context) {
                   final int count = context.select<CustomerDashboardCubit, int>((value) => value.state.tasks);
                   return _QuickMenuTile(
@@ -147,8 +147,7 @@ class _QuickMenuCard extends StatelessWidget {
                     onPressed: () => context.push('/customer/tasks'),
                   );
                 },
-              ),
-
+              ),*/
               Builder(
                 builder: (context) {
                   final int count = context.select<CustomerDashboardCubit, int>((value) => value.state.invoices);

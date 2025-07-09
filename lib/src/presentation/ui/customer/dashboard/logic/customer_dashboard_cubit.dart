@@ -15,7 +15,7 @@ final class CustomerDashboardCubit extends BaseCubit<CustomerDashboardState> {
   Future<void> fetchData() async {
     await Future.wait([
       _fetchVehiclesCount(),
-      _fetchVehicleTasks(),
+      // _fetchVehicleTasks(),
       _fetchVehicleStatusCount(),
       _fetchInvoicesCount(),
     ]);
@@ -28,12 +28,14 @@ final class CustomerDashboardCubit extends BaseCubit<CustomerDashboardState> {
     }
   }
 
+  /*
   Future<void> _fetchVehicleTasks() async {
     final result = await processRequest(logisticRepository.getMyVehicleTasksCount);
     if (result != null) {
       emit(state.copyWith(tasks: result));
     }
   }
+  */
 
   Future<void> _fetchVehicleStatusCount() async {
     final result = await processRequest(logisticRepository.getVehicleStatusCount);
