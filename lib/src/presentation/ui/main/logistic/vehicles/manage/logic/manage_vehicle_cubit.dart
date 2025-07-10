@@ -56,6 +56,10 @@ final class ManageLogisticVehicleCubit extends BaseCubit<ManageLogisticVehicleSt
                   id: e.id,
                   statusInput: DeliveryStatusInput.dirty(e.status),
                   dateTimeInput: DeliveryDateTimeInput.dirty(e.datetime),
+                  exportDateInput: DeliveryDateInput.dirty(e.exportDate),
+                  etaInput: DeliveryDateInput.dirty(e.eta),
+                  bookingNumberInput: DeliveryBookingNumberInput.dirty(e.bookingNumber ?? ''),
+                  loadingDateInput: DeliveryDateInput.dirty(e.loadingDate),
                 ),
               )
               .toList(growable: false),
@@ -259,6 +263,30 @@ final class ManageLogisticVehicleCubit extends BaseCubit<ManageLogisticVehicleSt
     emit(state.copyWith(deliveryHistory: histories));
   }
 
+  void onDeliveryExportDateChanged(int index, DateTime? dateTime) {
+    final histories = [...state.deliveryHistory];
+    histories[index] = histories[index].copyWith(exportDateInput: DeliveryDateInput.dirty(dateTime));
+    emit(state.copyWith(deliveryHistory: histories));
+  }
+
+  void onDeliveryEtaDateChanged(int index, DateTime? dateTime) {
+    final histories = [...state.deliveryHistory];
+    histories[index] = histories[index].copyWith(etaInput: DeliveryDateInput.dirty(dateTime));
+    emit(state.copyWith(deliveryHistory: histories));
+  }
+
+  void onDeliveryBookingNumberChanged(int index, String value) {
+    final histories = [...state.deliveryHistory];
+    histories[index] = histories[index].copyWith(bookingNumberInput: DeliveryBookingNumberInput.dirty(value));
+    emit(state.copyWith(deliveryHistory: histories));
+  }
+
+  void onDeliveryLoadingDateChanged(int index, DateTime? dateTime) {
+    final histories = [...state.deliveryHistory];
+    histories[index] = histories[index].copyWith(loadingDateInput: DeliveryDateInput.dirty(dateTime));
+    emit(state.copyWith(deliveryHistory: histories));
+  }
+
   Future<void> save() async {
     if (state.isNotValid) return;
 
@@ -304,7 +332,17 @@ final class ManageLogisticVehicleCubit extends BaseCubit<ManageLogisticVehicleSt
               .map((e) => (id: e.id, categoryId: e.categoryId, fileId: e.attachment?.id, file: e.attachmentFile))
               .toList(growable: false),
           history: state.deliveryHistory
-              .map((e) => (id: e.id, date: e.dateTimeInput.value!, status: e.statusInput.value!))
+              .map(
+                (e) => (
+                  id: e.id,
+                  date: e.dateTimeInput.value!,
+                  status: e.statusInput.value!,
+                  exportDate: e.exportDateInput.value,
+                  eta: e.etaInput.value,
+                  loadingDate: e.loadingDateInput.value,
+                  bookingNumber: e.bookingNumberInput.value,
+                ),
+              )
               .toList(growable: false),
         ),
         loadingHandler: _loadingHandler.handleLoading,

@@ -6,9 +6,6 @@ version: 1.0.2+6
 environment:
   sdk: ^3.8.0
 
-workspace:
-  - packages/cache_service
-
 dependencies:
   flutter:
     sdk: flutter
@@ -25,9 +22,6 @@ dependencies:
     git:
       url: https://github.com/pintusingh28/flutter-packages
       path: ui_components
-
-  cache_service:
-    path: packages/cache_service
 
   cupertino_icons: ^1.0.8
   intl: ^0.20.2

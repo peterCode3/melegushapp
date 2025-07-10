@@ -140,6 +140,7 @@ class MelegushAppTheme {
       drawerTheme: _drawerThemeData(colorScheme),
       dataTableTheme: _dataTableThemeData(colorScheme),
       tooltipTheme: _tooltipThemeData(colorScheme),
+      datePickerTheme: _datePickerThemeData(colorScheme),
     );
   }
 
@@ -347,6 +348,13 @@ class MelegushAppTheme {
     return TooltipThemeData(
       decoration: ShapeDecoration(shape: const StadiumBorder(), color: colorScheme.primaryContainer),
       textStyle: TextStyle(color: colorScheme.onPrimaryContainer),
+    );
+  }
+
+  DatePickerThemeData _datePickerThemeData(ColorScheme colorScheme) {
+    return DatePickerThemeData(
+      headerBackgroundColor: colorScheme.primaryContainer,
+      headerForegroundColor: colorScheme.onPrimaryContainer,
     );
   }
 }

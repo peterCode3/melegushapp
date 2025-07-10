@@ -322,7 +322,18 @@ final class LogisticRepository extends BaseRepository {
     required bool isKey,
     required bool isHybrid,
     required String? containerNo,
-    required List<({DateTime date, int status, int? id})> history,
+    required List<
+      ({
+        DateTime date,
+        int status,
+        int? id,
+        DateTime? exportDate,
+        DateTime? eta,
+        DateTime? loadingDate,
+        String? bookingNumber,
+      })
+    >
+    history,
     required List<({int? id, String name, int? fileId, XFile? file})> documents,
     required List<({int? id, int categoryId, int? fileId, XFile? file})> photos,
   }) async {
@@ -354,9 +365,12 @@ final class LogisticRepository extends BaseRepository {
     for (final historyItem in history) {
       historiesList.add({
         if (historyItem.id != null) 'id': historyItem.id,
-        'datetime': historyItem.date.toLocalString(AppConstants.serverDateFormat),
+        'datetime': historyItem.date.toLocalString(AppConstants.serverDateTimeFormat),
         'status': historyItem.status,
-        'status_type': '',
+        'export_date': historyItem.exportDate?.toLocalString(AppConstants.serverDateFormat),
+        'eta': historyItem.eta?.toLocalString(AppConstants.serverDateFormat),
+        'loading_date': historyItem.loadingDate?.toLocalString(AppConstants.serverDateFormat),
+        'booking_number': historyItem.bookingNumber,
       });
     }
 

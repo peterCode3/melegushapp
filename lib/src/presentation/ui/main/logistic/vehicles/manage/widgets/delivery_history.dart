@@ -1,5 +1,6 @@
 import 'package:adaptive_layout/adaptive_layout.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/localization/localization.dart';
@@ -87,6 +88,10 @@ class _VehicleDeliveryHistoryForm extends StatefulWidget {
 
 class _VehicleDeliveryHistoryFormState extends State<_VehicleDeliveryHistoryForm> {
   late final TextEditingController _dateAndTimeController;
+  late final TextEditingController _exportDateController;
+  late final TextEditingController _etaDateController;
+  late final TextEditingController _bookingNumberController;
+  late final TextEditingController _loadingDateController;
 
   @override
   void initState() {
@@ -94,17 +99,31 @@ class _VehicleDeliveryHistoryFormState extends State<_VehicleDeliveryHistoryForm
     _dateAndTimeController = TextEditingController(
       text: widget.historyForm.dateTimeInput.value?.toLocalString(AppConstants.localDateTimeFormat),
     );
+    _exportDateController = TextEditingController(
+      text: widget.historyForm.exportDateInput.value?.toLocalString(AppConstants.localDateFormat),
+    );
+    _etaDateController = TextEditingController(
+      text: widget.historyForm.etaInput.value?.toLocalString(AppConstants.localDateFormat),
+    );
+    _bookingNumberController = TextEditingController(text: widget.historyForm.bookingNumberInput.value);
+    _loadingDateController = TextEditingController(
+      text: widget.historyForm.loadingDateInput.value?.toLocalString(AppConstants.localDateFormat),
+    );
   }
 
   @override
   void dispose() {
     _dateAndTimeController.dispose();
+    _exportDateController.dispose();
+    _etaDateController.dispose();
+    _bookingNumberController.dispose();
+    _loadingDateController.dispose();
     super.dispose();
   }
 
   Future<void> _chooseDateTime() async {
     final now = DateTime.now();
-    final firstDate = now.subtract(const Duration(days: 365));
+    final firstDate = now.subtract(const Duration(days: 365 * 10));
     final lastDate = now.add(const Duration(days: 365));
     final initialDateTime = widget.historyForm.dateTimeInput.value;
 
@@ -125,6 +144,46 @@ class _VehicleDeliveryHistoryFormState extends State<_VehicleDeliveryHistoryForm
     final result = dateResult.copyWith(hour: timeResult.hour, minute: timeResult.minute);
     context.read<ManageLogisticVehicleCubit>().onDeliveryDateChanged(widget.index, result);
     _dateAndTimeController.text = result.toLocalString(AppConstants.localDateTimeFormat);
+  }
+
+  Future<DateTime?> _chooseDate({
+    DateTime? initialDate,
+  }) async {
+    final now = DateTime.now();
+    final firstDate = now.subtract(const Duration(days: 365 * 10));
+    final lastDate = now.add(const Duration(days: 365));
+
+    final dateResult = await showDatePicker(
+      context: context,
+      initialDate: initialDate,
+      firstDate: firstDate,
+      lastDate: lastDate,
+    );
+    return dateResult;
+  }
+
+  Future<void> _chooseExportDate() async {
+    final dateResult = await _chooseDate(initialDate: widget.historyForm.exportDateInput.value);
+    if (dateResult == null || !mounted) return;
+
+    context.read<ManageLogisticVehicleCubit>().onDeliveryExportDateChanged(widget.index, dateResult);
+    _exportDateController.text = dateResult.toLocalString(AppConstants.localDateFormat);
+  }
+
+  Future<void> _chooseEtaDate() async {
+    final dateResult = await _chooseDate(initialDate: widget.historyForm.etaInput.value);
+    if (dateResult == null || !mounted) return;
+
+    context.read<ManageLogisticVehicleCubit>().onDeliveryEtaDateChanged(widget.index, dateResult);
+    _etaDateController.text = dateResult.toLocalString(AppConstants.localDateFormat);
+  }
+
+  Future<void> _chooseLoadingDate() async {
+    final dateResult = await _chooseDate(initialDate: widget.historyForm.loadingDateInput.value);
+    if (dateResult == null || !mounted) return;
+
+    context.read<ManageLogisticVehicleCubit>().onDeliveryLoadingDateChanged(widget.index, dateResult);
+    _loadingDateController.text = dateResult.toLocalString(AppConstants.localDateFormat);
   }
 
   @override
@@ -186,6 +245,68 @@ class _VehicleDeliveryHistoryFormState extends State<_VehicleDeliveryHistoryForm
               null => null,
             },
             suffixIcon: IconButton(onPressed: _chooseDateTime, icon: const SvgIcon(SvgIcons.calendar)),
+          ),
+        ),
+
+        TextFormField(
+          controller: _exportDateController,
+          readOnly: true,
+          onTap: _chooseExportDate,
+          decoration: InputDecoration(
+            hintText: localizations.dateFieldHint,
+            labelText: 'Export Date',
+            errorText: switch (widget.historyForm.exportDateInput.displayError) {
+              DeliveryDateInputError.required => 'Export date is required!',
+              null => null,
+            },
+            suffixIcon: IconButton(onPressed: _chooseExportDate, icon: const SvgIcon(SvgIcons.calendar)),
+          ),
+        ),
+
+        TextFormField(
+          controller: _etaDateController,
+          readOnly: true,
+          onTap: _chooseEtaDate,
+          decoration: InputDecoration(
+            hintText: localizations.dateFieldHint,
+            labelText: 'ETA',
+            errorText: switch (widget.historyForm.etaInput.displayError) {
+              DeliveryDateInputError.required => 'ETA is required!',
+              null => null,
+            },
+            suffixIcon: IconButton(onPressed: _chooseEtaDate, icon: const SvgIcon(SvgIcons.calendar)),
+          ),
+        ),
+
+        TextFormField(
+          controller: _bookingNumberController,
+          inputFormatters: [
+            FilteringTextInputFormatter.allow(RegExp(r'[A-Za-z0-9-_+]')),
+          ],
+          onChanged: (value) =>
+              context.read<ManageLogisticVehicleCubit>().onDeliveryBookingNumberChanged(widget.index, value),
+          decoration: InputDecoration(
+            hintText: 'Enter booking number',
+            labelText: 'Booking Number',
+            errorText: switch (widget.historyForm.bookingNumberInput.displayError) {
+              DeliveryBookingNumberInputError.required => 'Booking number is required!',
+              null => null,
+            },
+          ),
+        ),
+
+        TextFormField(
+          controller: _loadingDateController,
+          readOnly: true,
+          onTap: _chooseLoadingDate,
+          decoration: InputDecoration(
+            hintText: localizations.dateFieldHint,
+            labelText: 'Loading Date',
+            errorText: switch (widget.historyForm.etaInput.displayError) {
+              DeliveryDateInputError.required => 'Loading date is required!',
+              null => null,
+            },
+            suffixIcon: IconButton(onPressed: _chooseLoadingDate, icon: const SvgIcon(SvgIcons.calendar)),
           ),
         ),
       ],
