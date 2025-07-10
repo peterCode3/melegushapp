@@ -483,5 +483,19 @@
   "accessDeniedDescription": "You don't have permission to access this resource.",
   "backButtonLabel": "Back",
   "invoicesLabel": "Invoices",
-  "emptyVehiclesListMessage": "No Vehicles Here!"
+  "emptyVehiclesListMessage": "No Vehicles Here!",
+  "shortExportInformationTitle": "Short Export Information",
+  "exportDateLabel": "Export Date",
+  "etaLabel": "ETA",
+  "bookingNumberLabel": "Booking Number",
+  "loadingDateLabel": "Loading Date",
+  "exportDateFieldLabel": "Export Date",
+  "etaFieldLabel": "ETA",
+  "enterBookingNumberFieldHint": "Enter booking number",
+  "bookingNumberFieldLabel": "Booking Number",
+  "loadingDateFieldLabel": "Loading Date",
+  "errorLoadingDateRequired": "Loading date is required!",
+  "errorBookingNumberRequired": "Booking number is required!",
+  "errorEtaRequired": "ETA is required!",
+  "errorExportDateRequired": "Export date is required!"
 }

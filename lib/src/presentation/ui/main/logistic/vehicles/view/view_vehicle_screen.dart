@@ -225,7 +225,6 @@ class _ExportInformation extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ThemeData(:colorScheme, :textTheme) = context.theme;
-    final languageCode = context.locale.languageCode;
     final localizations = context.localizations;
 
     return Card(
@@ -235,7 +234,7 @@ class _ExportInformation extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: Spacing.medium,
           children: [
-            Text('Short Export Information', style: textTheme.titleMedium),
+            Text(localizations.shortExportInformationTitle, style: textTheme.titleMedium),
             Column(
               spacing: Spacing.medium,
               children: List.generate(history.length, (index) {
@@ -245,23 +244,23 @@ class _ExportInformation extends StatelessWidget {
                   backgroundColor: colorScheme.surfaceContainerLow,
                   children: [
                     InfoTableRow(
-                      label: const Text('Status'),
+                      label: Text(localizations.statusLabel),
                       child: Text(data.status?.statusType?.getLabel(context) ?? ''),
                     ),
                     InfoTableRow(
-                      label: const Text('Export Date'),
+                      label: Text(localizations.exportDateLabel),
                       child: Text(data.exportDate?.toLocalString(AppConstants.localDateFormat) ?? '-'),
                     ),
                     InfoTableRow(
-                      label: const Text('ETA'),
+                      label: Text(localizations.etaLabel),
                       child: Text(data.eta?.toLocalString(AppConstants.localDateFormat) ?? '-'),
                     ),
                     InfoTableRow(
-                      label: const Text('Booking Number'),
+                      label: Text(localizations.bookingNumberLabel),
                       child: Text(data.bookingNumber ?? '-'),
                     ),
                     InfoTableRow(
-                      label: const Text('Loading Date'),
+                      label: Text(localizations.loadingDateLabel),
                       child: Text(data.loadingDate?.toLocalString(AppConstants.localDateFormat) ?? '-'),
                     ),
                   ],

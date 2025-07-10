@@ -284,9 +284,9 @@ class _VehicleDeliveryHistoryFormState extends State<_VehicleDeliveryHistoryForm
           onTap: _chooseExportDate,
           decoration: InputDecoration(
             hintText: localizations.dateFieldHint,
-            labelText: 'Export Date',
+            labelText: localizations.exportDateFieldLabel,
             errorText: switch (widget.historyForm.exportDateInput.displayError) {
-              DeliveryDateInputError.required => 'Export date is required!',
+              DeliveryDateInputError.required => localizations.errorExportDateRequired,
               null => null,
             },
             suffixIcon: IconButton(onPressed: _chooseExportDate, icon: const SvgIcon(SvgIcons.calendar)),
@@ -299,9 +299,9 @@ class _VehicleDeliveryHistoryFormState extends State<_VehicleDeliveryHistoryForm
           onTap: _chooseEtaDate,
           decoration: InputDecoration(
             hintText: localizations.dateFieldHint,
-            labelText: 'ETA',
+            labelText: localizations.etaFieldLabel,
             errorText: switch (widget.historyForm.etaInput.displayError) {
-              DeliveryDateInputError.required => 'ETA is required!',
+              DeliveryDateInputError.required => localizations.errorEtaRequired,
               null => null,
             },
             suffixIcon: IconButton(onPressed: _chooseEtaDate, icon: const SvgIcon(SvgIcons.calendar)),
@@ -316,10 +316,10 @@ class _VehicleDeliveryHistoryFormState extends State<_VehicleDeliveryHistoryForm
           onChanged: (value) =>
               context.read<ManageLogisticVehicleCubit>().onDeliveryBookingNumberChanged(widget.index, value),
           decoration: InputDecoration(
-            hintText: 'Enter booking number',
-            labelText: 'Booking Number',
+            hintText: localizations.enterBookingNumberFieldHint,
+            labelText: localizations.bookingNumberFieldLabel,
             errorText: switch (widget.historyForm.bookingNumberInput.displayError) {
-              DeliveryBookingNumberInputError.required => 'Booking number is required!',
+              DeliveryBookingNumberInputError.required => localizations.errorBookingNumberRequired,
               null => null,
             },
           ),
@@ -331,9 +331,9 @@ class _VehicleDeliveryHistoryFormState extends State<_VehicleDeliveryHistoryForm
           onTap: _chooseLoadingDate,
           decoration: InputDecoration(
             hintText: localizations.dateFieldHint,
-            labelText: 'Loading Date',
+            labelText: localizations.loadingDateFieldLabel,
             errorText: switch (widget.historyForm.etaInput.displayError) {
-              DeliveryDateInputError.required => 'Loading date is required!',
+              DeliveryDateInputError.required => localizations.errorLoadingDateRequired,
               null => null,
             },
             suffixIcon: IconButton(onPressed: _chooseLoadingDate, icon: const SvgIcon(SvgIcons.calendar)),

@@ -481,5 +481,21 @@
   "financeScreenTitle": "Финансы",
   "accessDeniedTitle": "Требуется доступ",
   "accessDeniedDescription": "У вас нет разрешения на доступ к этому ресурсу.",
-  "backButtonLabel": "Назад"
+  "backButtonLabel": "Назад",
+  "invoicesLabel": "Счета",
+  "emptyVehiclesListMessage": "Нет транспортных средств!",
+  "shortExportInformationTitle": "Краткая информация об экспорте",
+  "exportDateLabel": "Дата экспорта",
+  "etaLabel": "Ожидаемое прибытие (ETA)",
+  "bookingNumberLabel": "Номер бронирования",
+  "loadingDateLabel": "Дата загрузки",
+  "exportDateFieldLabel": "Дата экспорта",
+  "etaFieldLabel": "Ожидаемое прибытие (ETA)",
+  "enterBookingNumberFieldHint": "Введите номер бронирования",
+  "bookingNumberFieldLabel": "Номер бронирования",
+  "loadingDateFieldLabel": "Дата загрузки",
+  "errorLoadingDateRequired": "Дата загрузки обязательна!",
+  "errorBookingNumberRequired": "Номер бронирования обязателен!",
+  "errorEtaRequired": "Ожидаемое прибытие обязательно!",
+  "errorExportDateRequired": "Дата экспорта обязательна!"
 }
