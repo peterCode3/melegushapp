@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
+import 'package:melegush/src/presentation/helpers/delivery_status_type_helper.dart';
 import 'package:melegush/src/presentation/helpers/open_file.dart';
 import 'package:melegush/src/presentation/helpers/user_permission_helper.dart';
 import 'package:melegush/src/presentation/logic/user_profile.dart';
@@ -202,10 +203,71 @@ class _VehicleInfoContentView extends StatelessWidget {
                 ),
               ],
             ),
-            if (vehicleData.history.isNotEmpty) _DeliveryHistory(history: vehicleData.history),
+            if (vehicleData.history.isNotEmpty) ...[
+              _ExportInformation(history: vehicleData.history),
+              _DeliveryHistory(history: vehicleData.history),
+            ],
             if (vehicleData.photos.isNotEmpty) _PhotosView(photos: vehicleData.photos),
             if (vehicleData.documents.isNotEmpty) _DocumentView(documents: vehicleData.documents),
             const Gap(Spacing.medium),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ExportInformation extends StatelessWidget {
+  const _ExportInformation({required this.history});
+
+  final List<LogisticVehicleHistory> history;
+
+  @override
+  Widget build(BuildContext context) {
+    final ThemeData(:colorScheme, :textTheme) = context.theme;
+    final languageCode = context.locale.languageCode;
+    final localizations = context.localizations;
+
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(Spacing.medium),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: Spacing.medium,
+          children: [
+            Text('Short Export Information', style: textTheme.titleMedium),
+            Column(
+              spacing: Spacing.medium,
+              children: List.generate(history.length, (index) {
+                final data = history[index];
+
+                return InfoTable(
+                  backgroundColor: colorScheme.surfaceContainerLow,
+                  children: [
+                    InfoTableRow(
+                      label: const Text('Status'),
+                      child: Text(data.status?.statusType?.getLabel(context) ?? ''),
+                    ),
+                    InfoTableRow(
+                      label: const Text('Export Date'),
+                      child: Text(data.exportDate?.toLocalString(AppConstants.localDateFormat) ?? '-'),
+                    ),
+                    InfoTableRow(
+                      label: const Text('ETA'),
+                      child: Text(data.eta?.toLocalString(AppConstants.localDateFormat) ?? '-'),
+                    ),
+                    InfoTableRow(
+                      label: const Text('Booking Number'),
+                      child: Text(data.bookingNumber ?? '-'),
+                    ),
+                    InfoTableRow(
+                      label: const Text('Loading Date'),
+                      child: Text(data.loadingDate?.toLocalString(AppConstants.localDateFormat) ?? '-'),
+                    ),
+                  ],
+                );
+              }),
+            ),
           ],
         ),
       ),

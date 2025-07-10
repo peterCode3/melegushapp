@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:melegush/src/data/data.dart';
 import 'package:melegush/src/localization/localization.dart';
 import 'package:melegush/src/presentation/components/components.dart';
+import 'package:melegush/src/presentation/helpers/delivery_status_type_helper.dart';
 import 'package:melegush/src/presentation/resources/resources.dart';
 import 'package:melegush/src/utils/utils.dart';
 import 'package:ui_components/ui_components.dart';
@@ -188,6 +189,7 @@ class _VehicleDeliveryHistoryFormState extends State<_VehicleDeliveryHistoryForm
 
   @override
   Widget build(BuildContext context) {
+    final ThemeData(:colorScheme) = context.theme;
     final languageCode = context.locale.languageCode;
     final localizations = context.localizations;
 
@@ -204,26 +206,54 @@ class _VehicleDeliveryHistoryFormState extends State<_VehicleDeliveryHistoryForm
                     (cubit) => cubit.state.formData.data?.status ?? [],
                   );
 
-                  return DropdownButtonFormField(
-                    value: statuses.isEmpty ? null : widget.historyForm.statusInput.value,
-                    items: List.generate(statuses.length, (index) {
-                      final status = statuses[index];
-                      return DropdownMenuItem(
-                        value: status.id,
-                        child: Text(status.name.byLocale(languageCode), softWrap: false, overflow: TextOverflow.fade),
-                      );
-                    }),
-                    isExpanded: true,
-                    onChanged: (value) {
-                      context.read<ManageLogisticVehicleCubit>().onDeliveryStatusChanged(widget.index, value);
-                    },
-                    decoration: InputDecoration(
-                      labelText: localizations.statusFieldLabel,
-                      errorText: switch (widget.historyForm.statusInput.displayError) {
-                        DeliveryStatusInputError.required => localizations.errorStatusRequired,
-                        null => null,
-                      },
-                    ),
+                  return Column(
+                    spacing: Spacing.normal,
+                    children: [
+                      DropdownButtonFormField(
+                        value: statuses.isEmpty ? null : widget.historyForm.statusInput.value,
+                        items: List.generate(statuses.length, (index) {
+                          final status = statuses[index];
+                          return DropdownMenuItem(
+                            value: status.id,
+                            child: Text(
+                              status.name.byLocale(languageCode),
+                              softWrap: false,
+                              overflow: TextOverflow.fade,
+                            ),
+                          );
+                        }),
+                        isExpanded: true,
+                        onChanged: (value) {
+                          context.read<ManageLogisticVehicleCubit>().onDeliveryStatusChanged(widget.index, value);
+                        },
+                        decoration: InputDecoration(
+                          labelText: localizations.statusFieldLabel,
+                          errorText: switch (widget.historyForm.statusInput.displayError) {
+                            DeliveryStatusInputError.required => localizations.errorStatusRequired,
+                            null => null,
+                          },
+                        ),
+                      ),
+                      if (widget.historyForm.statusInput.value != null)
+                        DropdownButtonFormField(
+                          value: statuses.isEmpty ? null : widget.historyForm.statusInput.value,
+                          items: List.generate(statuses.length, (index) {
+                            final status = statuses[index];
+                            return DropdownMenuItem(
+                              value: status.id,
+                              child: Text(
+                                status.statusType?.getLabel(context) ?? '-',
+                                softWrap: false,
+                                overflow: TextOverflow.fade,
+                                style: TextStyle(color: colorScheme.onSurface),
+                              ),
+                            );
+                          }),
+                          isExpanded: true,
+                          onChanged: null,
+                          decoration: InputDecoration(labelText: localizations.statusTypeFieldLabel),
+                        ),
+                    ],
                   );
                 },
               ),

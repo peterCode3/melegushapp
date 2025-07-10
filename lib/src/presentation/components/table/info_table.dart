@@ -14,8 +14,9 @@ class InfoTableRow extends Equatable {
 }
 
 class InfoTable extends StatelessWidget {
-  const InfoTable({super.key, required this.children});
+  const InfoTable({super.key, required this.children, this.backgroundColor});
 
+  final Color? backgroundColor;
   final List<InfoTableRow> children;
 
   @override
@@ -24,6 +25,7 @@ class InfoTable extends StatelessWidget {
 
     return Card(
       elevation: 0,
+      color: backgroundColor,
       clipBehavior: Clip.antiAlias,
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: Spacing.small),
@@ -39,9 +41,15 @@ class InfoTable extends StatelessWidget {
             final InfoTableRow row = children[index];
             return TableRow(
               children: [
-                _TableCell(child: DefaultTextStyle.merge(style: textTheme.labelLarge, child: row.label)),
-                _TableCell(child: DefaultTextStyle.merge(style: textTheme.labelLarge, child: const Text(':'))),
-                _TableCell(child: DefaultTextStyle.merge(style: textTheme.bodyMedium, child: row.child)),
+                _TableCell(
+                  child: DefaultTextStyle.merge(style: textTheme.labelLarge, child: row.label),
+                ),
+                _TableCell(
+                  child: DefaultTextStyle.merge(style: textTheme.labelLarge, child: const Text(':')),
+                ),
+                _TableCell(
+                  child: DefaultTextStyle.merge(style: textTheme.bodyMedium, child: row.child),
+                ),
               ],
             );
           }, growable: false),

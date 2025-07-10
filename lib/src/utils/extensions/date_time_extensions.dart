@@ -24,10 +24,6 @@ extension DateTimeExtensions on DateTime {
     return DateTime(year, month, day);
   }
 
-  String toFormattedString({String format = 'dd/MM/yyyy'}) {
-    return DateFormat(format).format(this);
-  }
-
   String timeAgo() {
     final Duration difference = DateTime.now().difference(this);
 
