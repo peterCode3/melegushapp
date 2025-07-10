@@ -77,7 +77,7 @@ class _DeliveryHistoryView extends StatelessWidget {
 class _DeliveryHistoryItemView extends StatelessWidget {
   const _DeliveryHistoryItemView({required this.data});
 
-  final LogisticVehicleStatus data;
+  final LogisticVehicleHistory data;
 
   @override
   Widget build(BuildContext context) {

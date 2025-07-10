@@ -98,7 +98,7 @@ final class LogisticVehicleData extends BaseLogisticVehicleData {
   final CustomerData? customer;
   final LogisticDestinationData? destination;
   final LogisticVehicleStatus? status;
-  final List<LogisticVehicleStatus> history;
+  final List<LogisticVehicleHistory> history;
   final List<LogisticVehiclePhoto> photos;
 
   @override
@@ -162,6 +162,41 @@ final class LogisticVehicleStatus extends BaseEntity {
 
   @override
   List<Object?> get props => [id, shipment, vehicle, status, datetime];
+}
+
+@JsonSerializable()
+final class LogisticVehicleHistory extends BaseEntity {
+  const LogisticVehicleHistory({
+    required super.id,
+    required this.shipment,
+    required this.vehicle,
+    required this.status,
+    required this.datetime,
+    required this.exportDate,
+    required this.eta,
+    required this.loadingDate,
+    required this.bookingNumber,
+  });
+
+  final int? shipment;
+  final int? vehicle;
+  final StatusData? status;
+  @dateTimeFieldNullable
+  final DateTime? datetime;
+  @dateFieldNullable
+  final DateTime? exportDate;
+  @dateFieldNullable
+  final DateTime? eta;
+  @dateFieldNullable
+  final DateTime? loadingDate;
+  final String? bookingNumber;
+
+  factory LogisticVehicleHistory.fromJson(Map<String, dynamic> json) => _$LogisticVehicleHistoryFromJson(json);
+
+  Map<String, dynamic> toJson() => _$LogisticVehicleHistoryToJson(this);
+
+  @override
+  List<Object?> get props => [id, shipment, vehicle, status, datetime, exportDate, eta, loadingDate, bookingNumber];
 }
 
 @JsonSerializable()
@@ -281,7 +316,7 @@ final class PartialLogisticVehicleData extends BaseLogisticVehicleData {
   final int? customer;
   final int? destination;
   final int? status;
-  final List<PartialLogisticVehicleStatus> history;
+  final List<PartialLogisticVehicleHistory> history;
   final List<PartialLogisticVehiclePhoto> photos;
 
   @override
@@ -329,6 +364,52 @@ final class PartialLogisticVehicleStatus extends BaseEntity {
 
   @override
   List<Object?> get props => [id, shipment, vehicle, status, datetime];
+}
+
+@JsonSerializable()
+final class PartialLogisticVehicleHistory extends BaseEntity {
+  const PartialLogisticVehicleHistory({
+    required super.id,
+    required this.shipment,
+    required this.vehicle,
+    required this.status,
+    required this.datetime,
+    required this.exportDate,
+    required this.eta,
+    required this.loadingDate,
+    required this.bookingNumber,
+  });
+
+  final int? shipment;
+  final int? vehicle;
+  final int? status;
+  @dateTimeFieldNullable
+  final DateTime? datetime;
+  @dateFieldNullable
+  final DateTime? exportDate;
+  @dateFieldNullable
+  final DateTime? eta;
+  @dateFieldNullable
+  final DateTime? loadingDate;
+  final String? bookingNumber;
+
+  factory PartialLogisticVehicleHistory.fromJson(Map<String, dynamic> json) =>
+      _$PartialLogisticVehicleHistoryFromJson(json);
+
+  Map<String, dynamic> toJson() => _$PartialLogisticVehicleHistoryToJson(this);
+
+  @override
+  List<Object?> get props => [
+    id,
+    shipment,
+    vehicle,
+    status,
+    datetime,
+    exportDate,
+    eta,
+    loadingDate,
+    bookingNumber,
+  ];
 }
 
 @JsonSerializable()
